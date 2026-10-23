@@ -69,9 +69,6 @@
 "root" @keyword.modifier
 (extern_block "extern" @keyword.modifier)
 
-; The queries of a const if condition, keywords there only.
-(const_query name: (identifier) @keyword)
-
 [
   "fn"
   "thread_fn"
