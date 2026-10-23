@@ -179,6 +179,7 @@ struct CodeGen {
     // Finish writes must agree with: every function is emitted by then.
     size_t dlbinds = 0;
     string code;        // Function bodies, size/eq helpers, thunks, main.
+    string exporttypes; // Only the packed types required by the public API.
     string exportprotos;
     bool usesthreads = false;
     bool library = false;
@@ -1595,6 +1596,7 @@ struct CodeGen {
     string GlobalLenLv(VarDef *d);
     void InitGlobalStack(VarDef *d);
     void EmitProgramInit();
+    void EmitExportTypes();
     void EmitExports();
     string MainCall();
     void EmitMain();
@@ -1622,6 +1624,7 @@ struct CodeGen {
         ComputeRelRootMax();
         CollectSpecs();
         FindUnusedLiteralGlobals();
+        if (library) EmitExportTypes();
         for (auto sp : livespecs)
             for (auto fv : sinfo[sp].freevars) capturedvars.insert(fv);
         FindKnownRootParams();
