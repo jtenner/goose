@@ -101,7 +101,8 @@ stdout is never parsed as this channel.
 
 The child's monotonic wall clock starts immediately before invoking the entry
 and stops immediately after it returns, including stack restoration/local
-cleanup. Exclude global initialization, parent/child messages, checksum encoding,
+cleanup. If generated calling conventions place that cleanup in the caller,
+the timed bridge includes it before reading the stop clock. Exclude global initialization, parent/child messages, checksum encoding,
 thermal waiting, process creation/exit, and report writing. Include CPU scheduling
 interruptions, synchronization and I/O performed by the body. No overhead
 subtraction and no automatic multiple-call batching: those would change the
@@ -355,3 +356,413 @@ available with their statuses. Unstarted rows remain explicitly pending. Exit
 0 for success/list, 2 for usage/compile/preflight failures, 1 for measurement
 failure, 130 for interruption. Bound log size and validate private protocol
 messages; a noisy child must not block the supervisor or masquerade as success.
+Retain up to 1 MiB per child stream, drain excess bytes and mark truncation.
+After the final call, require clean child shutdown within the sample timeout;
+abnormal exit or teardown failure invalidates the row even if its checksums
+agreed. Shutdown time is not added to function time.
+
+## Statistics and memory
+
+For accepted measured elapsed seconds x[1..N], report count, median, unscaled
+median absolute deviation `median(abs(x - median(x)))`, MAD percent
+`100 * MAD / median`, minimum and maximum. For even N, median averages the two
+middle values, including for MAD. Derive seconds from integer monotonic elapsed
+nanoseconds. A nonpositive elapsed interval is an invalid measurement and fails
+with a clock-resolution diagnostic, not a fake zero or infinite throughput.
+Keep every attempt, including excluded warmups and thermal rejections. Do not
+report a best-of-N headline, standard error, confidence interval, p95 or p99 from
+seven observations. No assertion that five samples are statistically sufficient
+for every workload; they are the minimum harness contract.
+
+The benchmark returns its checksum, not a work-count structure. The command
+reports seconds per call, not ns/op or units/s. Python knows suite work units
+and may derive per-accepted-sample rates `units / seconds` and latencies
+`seconds * 1e9 / units`, then aggregate each distribution as in the shared native
+harness. Do not derive median throughput by inverting median time for even N.
+Do not add mandatory workload metadata to every declaration just for reporting.
+
+On Linux record kernel process peak RSS, normalized to bytes (getrusage/wait4
+KiB multiplied by 1024), both at each completed call and at child exit. It
+includes runtime and global fixtures. In reuse mode a call's reading is a
+cumulative process high-water mark, not that call's incremental allocation or
+peak. A row's `process_peak_rss_bytes` is the maximum final child high-water
+mark over all its children, including warmups and thermal retries. Never
+subtract setup RSS from a high-water mark. Return null with a reason if an
+accurate native process-peak metric is unavailable. Parent/monitor/compiler
+memory is excluded. This is resident memory, not reserved virtual memory and
+not exact committed/payload bytes; no payload estimate is invented. For
+independent per-call process peaks use process mode, still including setup.
+
+## Human output and stable artifacts
+
+Stdout is always a human table, one row per function/size: key, label, size,
+isolation, accepted count, median ms, MAD %, min ms, max ms, maximum observed
+Tctl C, thermal rejection count, process peak MiB, checksum and status. Print
+units in headings, `n/a` for unavailable values, `UNGATED` for disabled thermal
+control, and an explicit note that RSS is process lifetime. Long labels and
+checksums may be visually truncated; files retain the complete data. A heading
+identifies source, compiler/configuration, warmup count, gate and ceiling.
+Failed/pending rows show statuses rather than invented numbers. Progress,
+thermal waits and compiler/child diagnostics go to stderr. `--json PATH` and
+`--csv PATH` write files, not alternate stdout protocols; `-` is not a file
+option in v1.
+
+Write UTF-8, locale-independent artifacts by temporary file plus atomic rename.
+After each completed attempt checkpoint JSON when requested; finalize artifacts
+on normal success, failure or handled interruption. A crash/SIGKILL can leave
+only the last checkpoint. Do not promise recoverability before parsing the CLI
+and output paths. CSV is written/finalized from the same in-memory records as
+JSON; multi-file updates are not one atomic transaction. Match artifacts by
+`run_id`. Incomplete runs must not be published as successful measurements.
+The Python adapter should request JSON, the authoritative full artifact.
+
+### JSON schema v1
+
+The following is the exhaustive v1 field inventory, with types and semantics.
+All fields listed are present; nullability is stated. No JSON NaN/Infinity.
+Object field order is irrelevant; array order is meaningful. Consumers reject
+unknown schema versions and tolerate unknown fields added within version 1.
+Counts are nonnegative JSON integers. Elapsed nanoseconds are decimal strings
+to preserve precision in common JSON clients; seconds are finite JSON numbers.
+Checksum integer values are also strings, even when small. Paths are strings;
+hashes are lowercase SHA-256 hex. Timestamps are UTC RFC 3339 strings.
+
+Top-level object:
+
+* `schema_version`: integer 1.
+* `run_id`: unique UUID string, shared with CSV and log names.
+* `status`: `running`, `ok`, `listed`, `failed`, or `interrupted`.
+* `started_at`, `finished_at`: timestamps; finished is null while running.
+* `source`: object with `path` (target's absolute path), `sha256` (target bytes),
+  `files` (array of `{path, sha256}` for target, imported source and embedded
+  input files used at compile time), `git_commit` (string or null), and
+  `git_dirty` (bool or null, covers recorded source inputs, including untracked
+  inputs). Runtime fixture files are the author's reproducibility obligation;
+  there is no automatic transitive filesystem tracing.
+* `host`: object with `os`, `kernel`, `architecture`, `cpu_model` (strings),
+  `logical_cpus` (integer), `affinity` (array of effective CPU IDs or null),
+  `clock` (monotonic clock identifier string), `clock_resolution_ns` (decimal
+  string), and `memory_metric` (`linux_process_peak_rss` or `unavailable`).
+* `toolchain`: object with `goose` and `cc`, each an object containing `path`,
+  `sha256`, and `version` strings. Capture versions and hash actual binaries,
+  not just invocation names; include selected compiler wrapper in flags when
+  applicable. `cc` is null for listing/preflight before selection.
+* `configurations`: array of configuration objects described below.
+* `policy`: object with `samples` and `warmups` (requested accepted counts),
+  `isolation` (`reuse` or `process`), `setup_timeout_seconds`,
+  `sample_timeout_seconds`, `gate_timeout_seconds` (numbers), `max_retries`
+  (integer per slot), and `thermal` (object below).
+* `results`: array of row objects, in function source order then canonical size
+  order. Configurations are included in each row's identity.
+* `error`: null or `{code, message}` strings explaining the run-level failure.
+  Codes: `usage`, `compile`, `selection`, `sensor`, `lock`, `setup`, `timeout`,
+  `checksum`, `child_exit`, `protocol`, `thermal_retries`, `clock`, `io`,
+  `interrupted`. A row may provide a more local copy of the same error.
+
+Configuration object:
+
+* `id`: SHA-256 of canonical JSON (sorted keys, compact UTF-8 encoding) of the
+  effective configuration fields `size`, `definitions`, `goose_flags`,
+  `native_flags`, plus toolchain executable hashes and recorded source hashes
+  sorted by path. This is a configuration fingerprint, not a portable cache
+  key across different absolute paths. During listing, use JSON null for an
+  unselected C compiler hash; listing IDs must not be used as execution cache
+  keys. Do not emit configurations whose source/option resolution failed.
+* `size`: `small`, `medium`, or `large`.
+* `definitions`: array sorted by name, each `{name, type, value}` with string
+  type (`bool`, `i64`, `u64`, `string`); value is bool for bool, decimal string
+  for integers, decoded string for strings. Includes `BENCH_SIZE`.
+* `goose_flags`, `native_flags`: arrays of effective option strings in order,
+  including optimization, checks, C macros, link options and backend choice.
+* `executable_sha256`, `generated_c_sha256`: strings or null when not built.
+  Hash immutable artifacts actually executed; never reuse a stale binary after
+  a failed build. Check input/toolchain hashes have not changed during build.
+
+Thermal policy object:
+
+* `mode`: `required` or `disabled`.
+* `reason`: null in normal required mode; diagnostic string on unavailable
+  sensor or explicit disable (including whether discovery was skipped).
+* `gate_c`, `ceiling_c`: finite numbers, retained even when disabled as requested
+  settings; they are not enforced then.
+* `poll_interval_ms`: requested number for active monitoring.
+* `sensors`: array of `{id, chip, device_path, label, input_path}` strings;
+  `label` is `Tctl`, `id` is the resolved input path. Empty when disabled or
+  discovery failed. IDs are unique for the run, not stable hardware serials.
+
+Result row:
+
+* `key`, `label`: qualified function name and decoded label strings.
+* `source_line`: 1-based declaration line integer in target file.
+* `size`, `configuration_id`: variant name and configuration fingerprint.
+* `status`: `pending`, `running`, `ok`, `listed`, `failed`, or `interrupted`.
+* `isolation`: effective mode, repeated for standalone row consumers.
+* `checksum`: null until the first completed call; otherwise a checksum object
+  defined below. This is the expected checksum for all subsequent calls.
+* `accepted_warmups`, `accepted_samples`, `thermal_rejections`: counts so far.
+* `attempts`: array in execution order, defined below. Includes all warmups and
+  rejections; no filtering needed to audit decisions.
+* `summary`: null unless the row is complete and successful; otherwise
+  `{median_seconds, seconds_mad, seconds_mad_percent, seconds_min, seconds_max}`,
+  all numbers computed only over accepted measured calls.
+* `temperature_max_observed_c`: number or null; maximum of this row's recorded
+  bracket/in-call readings over all attempts (excluding gate wait readings).
+* `process_peak_rss_bytes`: integer or null, lifetime maximum defined above.
+* `memory_unavailable_reason`: string when RSS unavailable, otherwise null.
+* `children`: array of `{id, exit_code, signal, process_peak_rss_bytes,
+  stdout_path, stderr_path, logs_truncated}`. ID is a run-local integer; exit
+  code and signal are integers or null before exit/when inapplicable; RSS is
+  integer or null. Log paths are strings (empty logs still get files);
+  `logs_truncated` is bool. Reuse normally has one child; process mode has one
+  per attempt. Setup failures can leave a child without a timed attempt.
+* `error`: null or `{code, message}` using the run error vocabulary.
+
+Attempt object:
+
+* `index`: 1-based attempt sequence within the row.
+* `phase`: `warmup` or `measure`.
+* `slot`: 1-based accepted-slot target within phase. Retries keep the same slot.
+* `retry`: zero-based retry number for that slot.
+* `child_id`: matching child record ID.
+* `status`: `accepted`, `thermal_rejected`, `failed`, or `interrupted`.
+* `elapsed_ns`: decimal string or null if no complete timed call; `seconds`:
+  finite number derived from it or null.
+* `checksum`: the observed typed checksum object, or null if no result. Retain
+  the disagreeing value on failure rather than overwriting the row baseline.
+* `gate_wait_seconds`: number for total wait before this attempt, including
+  time spent discovering that the gate timed out.
+* `temperature_before_c`, `temperature_after_c`, `temperature_max_observed_c`:
+  numbers or null, maxima across the selected sensors at the corresponding
+  reading(s). Null when disabled or no valid reading exists.
+* `temperature_reads`: array of `{sensor_id, offset_ns, c}`. Offset is a signed
+  decimal nanosecond string relative to the child's timer start using the same
+  host clock; pre-read may be negative and post-read after elapsed_ns. `c` is
+  a number. Store bracket/in-call reads, not every gate-wait poll. Empty when
+  no call starts or temperature is disabled. Sensor failure is an error, not
+  a fabricated read. Gate timeout explanation goes into `error`.
+* `temperature_max_poll_gap_ms`: number or null; largest adjacent read gap per
+  sensor including the bracketing endpoints. At least pre/post reads are
+  required for every completed gated attempt.
+* `process_peak_rss_bytes`: child's cumulative high-water reading at completion,
+  integer or null; not a per-call peak in reuse mode.
+* `error`: null or `{code, message}`. Thermal rejection uses null error and
+  its status; exhaustion fails the row with `thermal_retries`.
+
+Checksum object is `{components: [...]}`. Each ordered component is
+`{type, value}`: `type` is one accepted scalar type. `value` is a decimal string
+without leading zeros for integers (negative signed values have `-`), a JSON
+boolean for bool, or a fixed-width lowercase IEEE hex string for floats
+(`0x` plus 8 digits for f32 or 16 for f64, numerical bit order independent of
+host endianness). An observed nonfinite float may be recorded as its hex bits
+on the failed attempt; it can never yield an `ok` row. Example:
+
+```json
+{"components":[{"type":"i64","value":"16000000"},
+               {"type":"u64","value":"18446744073709551615"},
+               {"type":"f64","value":"0x3ff0000000000000"}]}
+```
+
+### CSV schema v1
+
+`--csv results.csv` produces a summary file at that path and raw attempts at
+`results.samples.csv` (insert `.samples` before the last extension; append it
+if none). Use RFC 4180 quoting, header row, comma separator, UTF-8, decimal dot,
+and empty cells for null. Booleans are lowercase `true`/`false`; JSON cells are
+compact JSON with CSV escaping. Integer checksum strings stay inside JSON
+cells; spreadsheet numeric inference must not corrupt them. Each summary row
+represents one selected result, including failures and pending/listed rows.
+
+Summary columns, in exact order:
+
+```text
+schema_version,run_id,key,label,source_path,source_sha256,source_line,size,configuration_id,isolation,status,thermal_mode,gate_c,ceiling_c,warmups_requested,samples_requested,accepted_warmups,accepted_samples,thermal_rejections,median_seconds,seconds_mad,seconds_mad_percent,seconds_min,seconds_max,temperature_max_observed_c,process_peak_rss_bytes,memory_unavailable_reason,checksum_json,error_code,error_message
+```
+
+All names map directly to the JSON definitions: source fields from `source`,
+requests from `policy`, thermal fields from `policy.thermal`, statistics from
+`row.summary`, other measurement fields from the row. `checksum_json` is the
+entire checksum object; error columns flatten row error, falling back to the
+run error for pending rows. Null summary produces empty statistic cells.
+
+Raw attempt columns, in exact order:
+
+```text
+schema_version,run_id,key,size,configuration_id,index,phase,slot,retry,child_id,status,elapsed_ns,seconds,gate_wait_seconds,temperature_before_c,temperature_after_c,temperature_max_observed_c,temperature_max_poll_gap_ms,process_peak_rss_bytes,checksum_json,error_code,error_message
+```
+
+These map directly to the attempt; identifying fields come from its parent row
+and run. There is no row for an attempt that never occurred. Full sensor traces,
+child logs and toolchain provenance remain in JSON; CSV is an analysis/export
+projection, not a replacement for the full reproducibility record. A CSV-only
+consumer can compute timing distributions, identify exclusions, and join
+summary to attempts by `(run_id, configuration_id, key)`.
+
+## Python integration and migration
+
+Add a narrow adapter for native Goose rows, leaving suite orchestration intact.
+It invokes one file/key/size at a time when cross-language alternating order is
+needed, requests JSON, validates schema and successful status, and verifies
+configuration, minimum counts, thermal policy and checksum before publishing.
+A single bench invocation collects a whole row; it cannot interleave foreign
+samples between its calls. Existing shared-native per-sample language
+alternation therefore cannot be preserved transparently. Initially alternate
+whole row blocks across repeated experiments, document that change, and retain
+the existing runner for studies requiring exact per-sample pairing. Do not add
+an interactive one-sample API that bypasses the minimum counts just for that
+migration. Experiments must identify their ordering policy.
+
+For `bench/run_bench.py`, map `ok` from a successful complete row,
+`ms = 1000 * median_seconds`, `peak = process_peak_rss_bytes` (nullable), and
+retain structured checksum/components plus all new measurement metadata.
+The current report helpers expect byte RSS. Extend the adapter/report for null
+RSS and status handling instead of using zero. Do not simply drop new records
+into the old state file and retain its best-time prose: version the Python state
+format, include `statistic=median`, `timing_scope=function`, isolation and thermal
+policy in comparisons/cache identity, and invalidate or segregate historical
+cells/geomeans. Native flags, source hashes, size and function key must also
+match before reusing a result.
+
+For the shared native harness map accepted attempts to its `samples` list,
+`seconds` and its existing aggregate fields. Python supplies scenario units,
+workers and case metadata, derives the rate/latency distributions, and converts
+byte RSS to the existing `process_peak_rss_kib` if that interface is retained.
+It still checks C versus Goose checksums. An internal Goose consistency check
+cannot certify a C result or choose equivalent floating formatting. The
+cross-language suite compares decoded typed values under an explicit case
+rule, not raw JSON to old stdout. Integer and bool print lines convert exactly;
+floating/mixed legacy outputs need an audited per-case mapping. Do not silently
+concatenate several return values into a lossy single checksum.
+
+This command can adopt median without rewriting the foreign stopwatch in this
+task. However a function-only median Goose row versus a best whole-process
+foreign row is not an equivalent timing scope/statistic. Keep it visibly labeled
+and exclude it from headline speedup ratios until the external harness collects
+compatible samples and boundaries, or retain legacy Goose rows for that
+comparison. Merely using process mode does not fix this mismatch. The Python
+harness remains responsible for making the cross-language experiment fair.
+
+Existing `main`/print programs keep working unchanged with `build`/`run` and
+legacy Python paths. `bench` on such a file fails with “no benchmarks declared”
+and migration guidance; it never silently times `main`, parses prints, or
+rewrites source. Migrate one program at a time:
+
+1. Rename the work entry to a stable key, add `bench "label"`, and return the
+   former checksum values in order. Keep real algorithmic loops; remove timing
+   repetition and print protocol. For `bench/goose/sum.goose`, preserve both
+   `data.len` and `total` as two scalar returns and leave construction inside
+   the function to preserve its existing work scope. Its eight algorithmic
+   passes are part of the workload, not harness repetitions.
+2. Replace the Goose `BENCH_N` rewrite point with the in-source size mapping.
+   Audit numerical equivalence with Python's other-language values.
+3. Identify globals/pools, RNGs and external resources changed by the entry.
+   Start uncertain legacy cases in process mode. Adopt reuse only after a state
+   audit and repeated-call validation; matching output by itself is insufficient.
+4. Optionally retain a small ordinary `main` that calls the function and prints
+   its results for old scripts. It is a compatibility wrapper, not required
+   benchmark boilerplate; the measured entry never prints a protocol.
+5. Migrate shared-native programs by moving existing dispatch/settings into
+   source/build configuration and returning checksums. Their internal stopwatch
+   must be removed from the measured path. Keep C baselines and Python test/
+   report machinery. Migrate foreign vendored suites only when explicitly
+   maintained; annotation support does not require a mass source rewrite.
+
+## Compiler and tooling cost surface
+
+This is more than a CLI alias. Keep language support and native measurement
+in separable layers, with these concrete responsibilities:
+
+* **Parser/AST (bounded but cross-cutting).** In `src/parser.h` recognize the
+  contextual prefix in declaration lookahead, dispatch and error recovery, then
+  reuse function parsing. Store label, source span and annotation presence in
+  `SFunction` (`src/ast.h`), including cloning/lifetime considerations. Enforce
+  top-level placement and modifier diagnostics; test comments, escaped labels,
+  qualified names, malformed declarations and recovery into the next function.
+  Do not globally reserve the identifier. No new body AST or fixture DSL.
+* **Checker (moderate).** In the typecheck layers validate unambiguous keys,
+  signature and result types, force concrete zero-argument checking roots, and
+  accommodate bench-only `check` without changing normal executable main
+  requirements. Validate annotation even on otherwise unused functions. Keep
+  namespace/import behavior and diagnostics consistent. Body effects and
+  repeatability are documentation/runtime checks, not a new effect system.
+* **Dump/roundtrip (small implementation, important compatibility).**
+  `src/dump.h` must preserve prefix, string escaping, placement and ordinary
+  signature. `src/main.cpp`'s `CheckRoundtrip` reparses the dump: add fixtures
+  proving label/key survival and identical second dump, with build definitions
+  supplied consistently. A formatter/dump that drops `bench` changes the program.
+  Check doc-comment association and `--dump-docs` output too.
+* **CLI and entry/codegen (substantial).** `src/main.cpp`, native build/toolchain
+  paths and `src/codegen.h` need command options, selection, alternative roots,
+  synthesized entry, ordinary global initialization, scalar/multiple-result
+  bridge, and private supervisor protocol. Existing global/data-stack planning
+  must work without user main. Build the opaque runner separately and disable
+  cross-boundary LTO; native optimizations remain enabled in workload C. This
+  calls for explicit tests of return cleanup and anti-hoisting, not just syntax.
+* **Supervisor/reporting (largest new surface).** Native launch/control, child
+  clocks, hwmon discovery/polling, error/timeout cleanup, bounded logs, checksums,
+  retry accounting, hashing, lock handling, RSS, JSON/CSV and interruption-safe
+  artifacts. Keep platform-specific sensor/RSS/process code behind adapters.
+  Linux x86-64 is the initial execution validation target; do not imply that
+  Windows/macOS, embedded TinyCC or other architectures are already verified.
+* **Language specification and reference (required).** Add grammar and metadata
+  semantics to `docs/goose_spec.md`, user examples/signatures to
+  `docs/reference.md`, generated constant behavior to
+  `docs/compiler-definitions.md`, and command/help documentation. State main
+  behavior, exact checksum encoding, timing boundary and limited static
+  guarantees. Version the artifact contract separately from language grammar.
+* **Goose-in-Goose (independent, not free).** The fixture in
+  `test/goose_in_goose/` is explicitly a subset compiler, not a promised
+  feature-complete second implementation ([README](../../test/goose_in_goose/README.md)).
+  Its `lexer.goose`, `parser.goose`, `model.goose`, `checker.goose` and rendering/
+  emission paths need deliberate annotation recognition, storage, checks and
+  preservation where supported. Follow its clean-room policy: derive behavior
+  from updated spec and black-box tests, not copying C++ implementation. Re-run
+  the stage 1/2/3 fixed-point regression after changes. A native bench command
+  there additionally needs `command.goose`/`driver.goose` entry handling and
+  `platform.goose`/`runtime.goose` host support; that is a separate substantial
+  milestone. Initial parity target is parse/check of supported annotated
+  functions and unchanged ordinary emission; explicitly reject unsupported
+  `bench` execution until implemented. Do not claim CLI parity because syntax
+  parses, and do not silently erase annotations in source rendering.
+* **Other consumers (audit).** Syntax highlighting, LSP declaration spans,
+  symbol listings, documentation and diagnostics should treat `bench` as
+  metadata on the same function symbol. No second function identity. Existing
+  compiler definitions and conditional compilation should be reused rather
+  than forked into a benchmark-specific evaluator.
+
+## Recommended build order and acceptance gates
+
+1. Land/review this contract and versioned artifact examples first. Agree on
+   Python comparison boundaries before publishing any new speedup ratios.
+2. Implement parser/AST/checker/dump/spec support and benchmark discovery/listing,
+   including bench-only check. Test valid declarations and rejected signatures,
+   ambiguous keys, import selection, invalid filtered bodies, inferred and
+   multiple returns, and roundtrip with escaped labels. No timing needed.
+3. Build the native single-call bridge and independent supervisor skeleton.
+   Verify global setup is untimed, local cleanup is timed, result types/bits
+   survive, no user main runs, and optimization cannot collapse calls. Add reuse
+   and process modes together; fixture tests demonstrate mutable-state failures,
+   fresh initialization and checksum failure on warmups and thermal retries.
+4. Add the thermal state machine with a fake sensor/clock/process transport for
+   deterministic acceptance tests: pre-gate wait, exact threshold equality,
+   multiple sockets, mid-call crossing without suspension, retry limits, sensor
+   disappearance, absent sensor, explicit disable, short calls and cancellation.
+   Follow with an explicitly coordinated Linux hwmon smoke run; normal compiler
+   tests must not require a hot CPU or live performance measurements.
+5. Implement exact statistics, RSS labeling, provenance and atomic JSON/CSV
+   checkpoints. Test aggregation against the shared harness's synthetic
+   `[1,2,3,4,100]` case (median 3, MAD 1, min 1, max 100), even counts, large u64,
+   float bits, partial failures, escaping and nulls. Roundtrip the artifacts
+   through a Python adapter; zero/negative durations and incomplete runs fail.
+6. Migrate a minimal scalar benchmark and one setup-heavy/stateful benchmark,
+   verify size/checksum equivalence and inspect measurements in both isolation
+   modes. Update Python state/report labeling before expanding migration.
+   Run required compiler and bootstrap regressions; coordinate real timing
+   separately from correctness tests. Native execution parity in Goose-in-Goose
+   and extra sensor/platform adapters follow as separately scoped work.
+
+Release the usable command only when fresh-process fallback, required/default
+thermal gating, bounded failures, checksum checking and raw artifact retention
+are present. A parser-only milestone is language support, not a trustworthy
+benchmark runner. Remaining experimental limits are explicit: polling misses
+unobserved spikes, checksums do not prove equivalent work, globals can inflate
+fixture RSS, and neither isolation mode guarantees a cold machine.
