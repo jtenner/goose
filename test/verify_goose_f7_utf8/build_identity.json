@@ -1,0 +1,18 @@
+{
+  "source_commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+  "source_tree": "ef0d4f5fe3b7b27558837c606dd08f31d4366a95",
+  "test_checkpoint": "53e5ce71412a18b71f96075f9f5a46c0a92e565c",
+  "configure_command": "cmake -S . -B build-verify-f7 -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG='-O0 -g0' -DCMAKE_C_FLAGS_DEBUG='-O0 -g0' -DGOOSE_BUILTIN_LIBS=",
+  "build_command": "nice -n 10 cmake --build build-verify-f7 --target goose --parallel 1",
+  "test_command": "python3 test/verify_goose_f7_utf8/check_utf8.py --goose build-verify-f7/goose",
+  "cxx_version": "c++ (Debian 14.2.0-19) 14.2.0",
+  "cmake_version": "cmake version 4.4.4",
+  "ninja_version": "1.13.2.git.kitware.jobserver-pipe-1",
+  "platform": "Linux 6.12.113+deb13-amd64 x86_64",
+  "compiler_binary_sha256": "71b041b75f3ded860790d59e73fbb3a16dd17705cb7ab4a1e8edd5a17010fd1a",
+  "product_diff_from_master": "",
+  "configure_exit": 0,
+  "build_exit": 0,
+  "focused_checker_exit": 1,
+  "claude_exit": 0
+}

@@ -1,0 +1,4 @@
+Run from /home/dev/.t3/worktrees/goose/verify-goose-f7-utf8:
+claude -p 'Read /tmp/goose-f7-utf8-review/scope.txt and review every input named there. Use read-only source inspection only. Return an independent assessment and an explicit coverage list.' --model opus --effort high --tools 'Read,Glob,Grep' --disallowedTools 'mcp__*' --permission-mode dontAsk --output-format text --add-dir /tmp/goose-f7-utf8-review
+
+stdout, stderr, and exit status were first saved under /tmp/goose-f7-utf8-review, then copied here. Normal authentication was used. No credentials were accessed or changed.

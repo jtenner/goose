@@ -1,0 +1,66 @@
+## Assessment: `each_utf8` breaks its contract for `[0xC2, 0x41]`
+
+**Verdict:** I confirmed one defect. The valid control case behaves correctly. I didn't run, build or test anything; this comes only from reading the source.
+
+### Confirmed defect
+
+**Severity: Medium.** The stdlib decoder silently returns the wrong result and swallows a valid byte, which breaks its documented contract. It would be High if callers use it to validate or filter input.
+
+**Location:** `stdlib/std.goose:1377-1379`. The contract is stated at `stdlib/std.goose:1368` and `docs/stdlib.md:348`.
+
+**Triggering case:** `[0xC2, 0x41]`
+
+**Trace:**
+1. At `i = 0`, `b = 0xC2`. That is not `< 0x80`, so line 1375 is skipped.
+2. Line 1377: `0xC2 >= 0xC0 && 0xC2 < 0xE0 && 1 < 2` is true, so this branch runs.
+3. Line 1378: `cp = ((0xC2 & 0x1F) << 6) | (0x41 & 0x3F)` = `(0x02 << 6) | 0x01` = **`0x81` (129)**. Line 1379 sets `n = 2`.
+4. `F(0x81)` is called and `i` becomes 2, so the loop ends.
+
+**What you get:** one call, `F(0x81)`.
+
+**What the contract requires:** `0xC2` is a lead byte with no valid continuation byte after it, so it is malformed and must give `0xFFFD`. `0x41` is valid ASCII and should give `0x41`. The expected sequence is `F(0xFFFD), F(0x41)`, which also matches Unicode's recommended "maximal subpart" replacement.
+
+**Source evidence:** the branch at line 1377 checks only the lead byte's range and whether the slice is long enough. It never checks that `s[i+1]` is a continuation byte (`(s[i+1] & 0xC0) == 0x80`). Line 1378 masks `0x41` with `0x3F`, which drops its top bits and makes it look like a continuation byte.
+
+**Risk:**
+- **Wrong output:** it produces U+0081, a code point the input never encoded, so no `0xFFFD` is emitted.
+- **Lost byte:** the valid ASCII byte `A` disappears because `n = 2` steps over it.
+- **Security:** a caller that scans decoded code points for ASCII delimiters or forbidden characters can be bypassed. Any ASCII byte placed after a stray `0xC0`–`0xDF` byte gets absorbed this way.
+
+**Suggested test:**
+- `[0xC2, 0x41]` should give `[0xFFFD, 0x41]`. Today it gives `[0x81]`.
+- `[0xC2, 0xA2]` should give `[0xA2]` (control).
+- Optionally, `[0xC2]` at the end of input should give `[0xFFFD]`. From reading the code, this one should already pass because the `i + 1 < s.len` check fails and the defaults apply.
+
+Collect the code points into an array and compare it with an assertion. `fixture.goose` only prints and asserts nothing.
+
+**Suggested fix:** add `&& ((s[i + 1] as i64) & 0xC0) == 0x80` to the condition at line 1377. Then the defaults (`cp = 0xFFFD`, `n = 1`) apply, and `0x41` is decoded on the next pass.
+
+### Valid control: `[0xC2, 0xA2]` works
+The same branch runs: `cp = (0x02 << 6) | (0xA2 & 0x3F)` = `0x80 | 0x22` = **`0xA2`**, with `n = 2`. That gives one `F(0xA2)` call, U+00A2 (¢), which is correct.
+
+### Unverified risks (outside the two cases in scope)
+These are inferred from the same code and not traced case by case:
+- **Missing continuation checks in the longer branches:** the 3-byte branch (lines 1380-1383) and 4-byte branch (lines 1384-1387) have the same gap, e.g. `[0xE2, 0x41, 0x82]`.
+- **No overlong rejection:** lead bytes `0xC0` and `0xC1`, and overlong 3- and 4-byte forms, are not rejected. For example, `[0xC0, 0x80]` would probably give `0x00`.
+- **No surrogate rejection:** `0xED 0xA0..0xBF` decodes to U+D800–DFFF without being rejected.
+- **No upper bound:** leads `0xF5`–`0xF7` and `0xF4 0x90+` can produce code points above `0x10FFFF`.
+- **Truncated sequences skip only one byte:** for example, `[0xE2, 0x82]` at the end of input gives `0xFFFD` and then the next byte is handled separately. This looks consistent with the contract, but I didn't trace it.
+
+### Docs
+`docs/stdlib.md:348` says "malformed bytes give 0xFFFD", which matches the comment at line 1368. The docs are right; the implementation doesn't match them.
+
+### Coverage
+**Inspected:**
+- `/tmp/goose-f7-utf8-review/scope.txt`
+- `/tmp/goose-f7-utf8-review/stdlib-excerpt.txt` (lines 1366-1394)
+- `/tmp/goose-f7-utf8-review/docs-excerpt.txt` (lines 343-350)
+- `/tmp/goose-f7-utf8-review/fixture.goose`
+- `stdlib/std.goose:1340-1409` in the worktree, to check the excerpt; lines 1368-1394 match it exactly
+- `docs/stdlib.md:340-355` in the worktree; line 348 matches the excerpt
+
+**Caveat:** the worktree is checked out at `53e5ce71`, not the baseline `ad75c5af`. Without a shell I couldn't read the baseline commit directly. The worktree text matches the provided excerpts, which the scope says come from the baseline.
+
+**Present but not read:** `/tmp/goose-f7-utf8-review/stdout.txt`, `stderr.txt`, `configure.log`, `configure-status.txt` and `build.log`. The scope doesn't name them and rules out running anything, so this assessment doesn't rely on any runtime output.
+
+**Not inspected:** any other repo files, PRs or diffs, as the scope directed.

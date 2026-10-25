@@ -1,0 +1,9 @@
+compiler exit: 0
+expected callbacks: ['65533', '65', '162']
+actual callbacks: ['129', '162']
+valid control: PASS
+malformed continuation: FAIL
+compiler stderr:
+parsed ok: 129 top-level declarations, 2 file(s)
+typechecked ok: 59 specialization(s), 2 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated
+bce: elided 12/14 index and 0/0 slice checks

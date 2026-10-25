@@ -1,0 +1,29 @@
+1366: }
+1367:
+1368: // F(codepoint) for each UTF-8 sequence; malformed bytes yield 0xFFFD.
+1369: fn each_utf8<F>(s: u8[:]) {
+1370:     var i = 0;
+1371:     while i < s.len {
+1372:         let b = s[i] as i64;
+1373:         var cp = 0xFFFD;
+1374:         var n = 1;
+1375:         if b < 0x80 {
+1376:             cp = b;
+1377:         } else if b >= 0xC0 && b < 0xE0 && i + 1 < s.len {
+1378:             cp = ((b & 0x1F) << 6) | ((s[i + 1] as i64) & 0x3F);
+1379:             n = 2;
+1380:         } else if b >= 0xE0 && b < 0xF0 && i + 2 < s.len {
+1381:             cp = ((b & 0x0F) << 12) | (((s[i + 1] as i64) & 0x3F) << 6) |
+1382:                  ((s[i + 2] as i64) & 0x3F);
+1383:             n = 3;
+1384:         } else if b >= 0xF0 && b < 0xF8 && i + 3 < s.len {
+1385:             cp = ((b & 0x07) << 18) | (((s[i + 1] as i64) & 0x3F) << 12) |
+1386:                  (((s[i + 2] as i64) & 0x3F) << 6) | ((s[i + 3] as i64) & 0x3F);
+1387:             n = 4;
+1388:         }
+1389:         F(cp);
+1390:         i += n;
+1391:     }
+1392: }
+1393:
+1394: // The UTF-8 bytes of a code point.
