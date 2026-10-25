@@ -8,6 +8,9 @@ This change implements the Python integration and first migration groups from
 at `a9ca81f07220f0a1a5b40900394326087885bcfc`. Its outputs describe the old
 files at their old sizes; they are not measurements of the new entries.
 
+Stage 5 expansion remains blocked until BLOCK review findings 1–9 are resolved.
+The artifact contract remains incomplete until finding 10 is resolved.
+
 ## Completed groups
 
 1. `bench/native_results.py` validates JSON v1, launches one file/key/size,
@@ -27,6 +30,10 @@ files at their old sizes; they are not measurements of the new entries.
    by whole row across `--experiments`; legacy rows still alternate per sample.
    The parent releases the shared lock for the native supervisor and must
    acquire it again before C work. Raw native files survive beside the report.
+
+The native command acquires the shared lock before benchmark compilation and
+holds it until all workload process groups have been cleaned up. An occupied
+lock prevents compiler launch. Listing entries does not acquire this lock.
 
 `--legacy-goose` keeps the old timing boundary and ordering for either harness.
 The suite uses `results-native-v2.json` or `results-legacy-v2.json` under
