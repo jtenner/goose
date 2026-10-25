@@ -145,7 +145,7 @@ Severity: medium. Location: `stdlib/std.goose:1377`.
 
 `each_utf8` promises replacement code point `0xFFFD` for malformed bytes (`docs/stdlib.md:348`). The two-byte branch checks the lead byte and available length but not the continuation byte. For `[0xC2, 0x41]`, line 1378 masks the ASCII `A`, computes 129, and consumes both bytes. Expected callbacks: `[65533, 65]`; actual: `[129]`. A valid `[0xC2, 0xA2]` control returns `[162]`.
 
-The three- and four-byte branches at lines 1380–1387 use the same unchecked masking. A later fix should validate a sequence before consuming its bytes. The focused test below checks the two-byte defect and a valid control only.
+The three- and four-byte branches at lines 1380–1387 use the same unchecked masking. A later fix should validate a sequence before consuming its bytes. The focused test checks the two-byte defect and a valid control only.
 
 ## Finding 8 Line input removes a carriage return at EOF
 
@@ -165,7 +165,7 @@ Expected: `4503599627370497`. Actual: `4503599627370498`. The input is within th
 
 ## Standard library evidence
 
-The small checks and controls use this branch's standard-library source explicitly:
+The small checks use this branch's standard-library source explicitly:
 
 ```sh
 python3 test/bug_hunt_20261025/check_stdlib.py --goose /home/dev/Projects/goose/build/goose
