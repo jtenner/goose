@@ -84,6 +84,61 @@ Evidence is a source trace; no test that depends on scheduling was run:
 
 A later fix should include both call-hierarchy methods in the document-settlement predicate. The source condition and handler path establish this defect without a timing measurement.
 
+## Finding 4 Tail call rewrite loses an earlier argument value
+
+Severity: high. Location: `src/optimize_tre.h:192`.
+
+A recursive call must evaluate and keep its arguments from left to right (`docs/goose_spec.md:198`). `Rebinds` skips an argument when it is the same parameter. If a later argument changes that parameter, the loop rewrite uses the changed value instead of the saved earlier argument.
+
+Evidence: `keep_first` in `test/bug_hunt_20261025/fixtures/optimizer_values.goose:1` returns `keep_first(x, { x += 1; n - 1 })`. It starts with `(7, 3)`. The source call keeps 7 for the first argument before it changes the current frame's `x`. Every recursive callee thus receives 7. At line 192 the rewrite drops that first argument. `Step` at lines 313–319 only assigns `n` from the second argument; that expression increments the loop's `x`. Three iterations leave `x = 10`.
+
+Observed: `-O0` returns `7` (correct); `-O2` returns `10` (wrong). A later fix must preserve every earlier argument value that a later argument can change.
+
+## Finding 5 Tail call accumulator includes an abandoned operation
+
+Severity: high. Location: `src/optimize_tre.h:286` (also lines 363–373).
+
+For `10 + self(argument)`, the rewrite adds 10 to its accumulator before it evaluates the argument. If that argument returns from the current function, the source abandons its pending addition. The rewritten function instead adds the accumulator to the early-return value, including the term that should have been abandoned.
+
+Evidence: `leave_arg` in `test/bug_hunt_20261025/fixtures/optimizer_values.goose:6` calls itself from `n = 2`. At `n = 1`, its argument executes `return 100` before a recursive call occurs. Only the outer frame adds 10, so the result must be 110. `Step` at lines 286–289 adds 10 in each iteration before argument evaluation. `FoldReturns` at lines 363–373 wraps the early return with the accumulator (20), producing 120.
+
+Observed: `-O0` returns `110` (correct); `-O2` returns `120` (wrong). A later fix must defer committing the current term until argument evaluation finishes, or reject this rewrite when an argument can return.
+
+## Finding 6 Constant casts skip the source f32 rounding
+
+Severity: medium. Location: `src/optimize.h:1318` (also line 1329).
+
+A binding with an explicit `f32` type must hold an `f32` value. `16777217.0` rounds to `16777216.0` at that precision. Constant propagation keeps the literal's double-precision payload, and the cast folder reads it without first rounding to the source type.
+
+Evidence: the fixture declares `let x: f32 = 16777217.0`, then prints `x as! i64` and `(x as f64) == 16777216.0`. Expected output is `16777216` and `true`; both optimization levels print `16777217` and `false`.
+
+Source trace: `FltLit::Check` at `src/typecheck_nodes.h:21` carries the literal payload unchanged. `OptStmt` stores the literal at `src/optimize.h:482`, and `CloneLit` copies its double value at line 223. The integer cast reads `fl->val` at line 1318. The widening float cast at line 1329 also keeps it unchanged when the destination is `f64`. In contrast, `FltLit::CgX` at `src/codegen_nodes.h:29` selects an `f32` literal when the value reaches code generation with its source type. The specified IEEE `f32` semantics are in `docs/goose_spec.md:229`; typed bindings are covered by section 6.3.
+
+A later fix must preserve the committed source precision during propagation and folding.
+
+## Combined optimizer evidence
+
+Findings 4–6 share one 20-line fixture. Run:
+
+```sh
+python3 test/bug_hunt_20261025/check_optimizer_values.py --goose /home/dev/Projects/goose/build/goose
+```
+
+Observed output:
+
+```text
+-O0 argument snapshot: expected 7; actual 7; PASS
+-O0 early return: expected 110; actual 110; PASS
+-O0 f32 to integer: expected 16777216; actual 16777217; FAIL
+-O0 f32 to f64: expected true; actual false; FAIL
+-O2 argument snapshot: expected 7; actual 10; FAIL
+-O2 early return: expected 110; actual 120; FAIL
+-O2 f32 to integer: expected 16777216; actual 16777217; FAIL
+-O2 f32 to f64: expected true; actual false; FAIL
+```
+
+The checker exits 1 while the defects are present. The `-O2` diagnostics report two tail loops. No product fixes were made.
+
 ## Review progress
 
 - The baseline worktree was clean.
@@ -98,6 +153,10 @@ A later fix should include both call-hierarchy methods in the document-settlemen
 
 2. Medium — `src/lsp_features.h:1767`: a qualified completion inserts its bare name. The focused protocol check returns `twice` for label `helper::twice`.
 3. Medium — `src/lsp.h:117`: call-hierarchy requests skip document settlement. The source trace returns an old callee after a pending edit.
+
+4. High — `src/optimize_tre.h:192`: an earlier argument value is not saved. The focused test returns `10` at `-O2`, where `7` is required.
+5. High — `src/optimize_tre.h:286`: the accumulator includes an operation abandoned by an early return. The focused test returns `120` at `-O2`, where `110` is required.
+6. Medium — `src/optimize.h:1318`: a constant cast skips source `f32` rounding. Both levels return `16777217` and `false`, where `16777216` and `true` are required.
 
 Branch: `hunt/astra-goose-r1`.
 Reviewed source HEAD: `ad75c5af7afdd589a9ba215e9e04ac9b01f24505`.
