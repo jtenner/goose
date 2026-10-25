@@ -1,0 +1,44 @@
+Compiler source: local master ad75c5af7afdd589a9ba215e9e04ac9b01f24505.
+Fresh separate build. Build tools use -O0 -DNDEBUG; Goose tests use -O0 and -O2.
+One build job; nice priority 15. No optional builtin packages.
+Python checker syntax: PASS (ast.parse).
+
+$ git rev-parse master master^{tree}
+ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+ef0d4f5fe3b7b27558837c606dd08f31d4366a95
+
+exit 0
+
+$ git diff --exit-code master -- src cmake CMakeLists.txt third_party
+
+exit 0
+
+$ c++ --version
+c++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+exit 0
+
+$ cmake --version
+cmake version 4.4.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+exit 0
+
+$ ninja --version
+1.13.2.git.kitware.jobserver-pipe-1
+
+exit 0
+
+$ uname -sm
+Linux x86_64
+
+exit 0
+
+Built executable: /tmp/goose-f5-build-alaxuhp8/goose
+SHA-256: 1a87f2c2b3de1648024f2a1217a1c73363c0740a1eac94dd854d7612cf03ca51
+Build exit: 0

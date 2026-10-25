@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "/tmp/goose-f5-build-alaxuhp8/goose",
+      "/home/dev/.t3/worktrees/goose/verify-goose-f5-tre-accum/test/verify_goose_f5/fixtures/abandoned_accumulator.goose",
+      "-O0"
+    ],
+    "exit_code": 0,
+    "expected": [
+      "0",
+      "100",
+      "110",
+      "120"
+    ],
+    "actual": [
+      "0",
+      "100",
+      "110",
+      "120"
+    ]
+  },
+  {
+    "command": [
+      "/tmp/goose-f5-build-alaxuhp8/goose",
+      "/home/dev/.t3/worktrees/goose/verify-goose-f5-tre-accum/test/verify_goose_f5/fixtures/abandoned_accumulator.goose",
+      "-O2"
+    ],
+    "exit_code": 0,
+    "expected": [
+      "0",
+      "100",
+      "110",
+      "120"
+    ],
+    "actual": [
+      "0",
+      "110",
+      "120",
+      "130"
+    ]
+  }
+]

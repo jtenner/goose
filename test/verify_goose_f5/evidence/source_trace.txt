@@ -1,0 +1,325 @@
+Source commit: ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+
+docs/goose_spec.md:190-205
+ 190: (u8[:])&` parenthesizes to reach an outer one.
+ 191: 
+ 192: `ns::name` names a declaration of namespace `ns` (§11.1) wherever a
+ 193: declaration can be named -- a type, a call, a global, a `return … from`
+ 194: target, a pool; `::name` names a global one explicitly. The `::` token is
+ 195: distinct from `.`, so `image::Shape.Circle` is the variant of a namespaced
+ 196: enum.
+ 197: 
+ 198: Evaluation order is left-to-right everywhere (operands, arguments, field
+ 199: initializers — which named struct literals keep aligned with construction
+ 200: order by requiring declaration order, §4.2). Overlapping copies have
+ 201: memmove semantics.
+ 202: 
+ 203: An earlier by-value operand is read before a later operand executes; a
+ 204: reference or slice retains its address or view, not a snapshot of its
+ 205: contents. Indexing and slicing sample the receiver's region and length
+
+docs/goose_spec.md:2337-2375
+2337: ### 7.3 Return values and result placement
+2338: 
+2339: **Normal completion.** The checker infers whether each function
+2340: specialization can resume its immediate caller. A body whose paths all
+2341: terminate, loop without an exit, or `return ... from` an outer function
+2342: does not resume that caller; this propagates through ordinary calls and
+2343: static function values. A variant-dispatched call has this property only
+2344: when every case does. A return targeting the function itself, including
+2345: one taken by a nested callee, resumes its caller normally.
+2346: 
+2347: A function declared to return values needs no result on a path ending in
+2348: such a call. For example, `fn fail() { abort("failed"); }` permits
+2349: `fn value() -> i64 { fail(); }`. This is a control-flow fact, not a value
+2350: type: `fail()` still produces no value to pass as an `i64` argument or to
+2351: forward in an explicit `return fail();`.
+2352: 
+2353: After a proven exit, the remaining statements and trailing expression in
+2354: that block are neither typechecked nor emitted. They still must parse.
+2355: This does not make checking depend on constant folding: both branches of
+2356: `if false { ... } else { ... }` are checked. Unknown recursive calls are
+2357: assumed to return, so inference may miss a recursive function that never
+2358: returns; it does not skip a continuation merely because the recursive
+2359: callee has not yet been checked.
+2360: 
+2361: Fixed-size returns use registers/native stack or a caller-owned data-stack
+2362: slot for large values (C.3). A variable or resizable return value is
+2363: **constructed directly in its destination**
+2364: (§4.3); the callee is compiled knowing the destination stack (statically or
+2365: as a hidden argument), writes element data there, and returns the value's
+2366: metadata (lengths) outside the element run. Where a result is first built
+2367: with its packed value header, the header is removed in place under §4.3's
+2368: relocation exception (Appendix C.3):
+2369: 
+2370: * `let x = f();` — a fresh stack region (statically assigned to `x`).
+2371: * `v.push(f());` / `v.append(f());` — the top of `v`'s stack; the push is a
+2372:   no-op on return beyond `v.len` adjustment (the data is already in place).
+2373: * `g(f())` — the argument slot of `g` (its statically reserved stack).
+2374: * `x = f();` (resizable `x`) — `x`'s stack, replacing its contents, which
+2375:   `f` may therefore not use (§4.4).
+
+src/optimize.h:594-620
+ 594:     // Driver: constructing the Optimizer runs the whole pass.
+ 595: 
+ 596:     Optimizer(Ast &_ast, int level) : ast(_ast) {
+ 597:         switch (level) {
+ 598:             case 0:  nc = 0;  ncu = 0;  break;
+ 599:             case 1:  nc = 8;  ncu = 48; break;
+ 600:             default: nc = 16; ncu = 96; break;
+ 601:         }
+ 602:         // Reachability and use counts from the roots.
+ 603:         ReachRoots();
+ 604:         // Write/address facts across every live body, before any rewriting.
+ 605:         for (auto sp : postorder) if (sp->body) Analyze(sp->body);
+ 606:         ast.ForEachRootTree([&](Node *n) { Analyze(n); });
+ 607:         // Globals first (fold only), so constant let globals propagate into
+ 608:         // every body below.
+ 609:         caninline = false;
+ 610:         for (auto g : ast.globals) OptGlobal(g);
+ 611:         // Every reachable specialization, callees before callers.
+ 612:         caninline = nc > 0;
+ 613:         for (auto sp : postorder) {
+ 614:             curspec = sp;
+ 615:             SetupBaseCase(sp);
+ 616:             OptBody(sp);
+ 617:             TailRecurse(sp);
+ 618:             Scan(sp);
+ 619:         }
+ 620:         curspec = nullptr;
+
+src/optimize_tre.h:187-225
+ 187:     bool Rebinds(Call *c, vector<pair<VarDef *, Node *>> &out) {
+ 188:         auto an = c->ValueArgNodes();
+ 189:         if (an.size() != sp->params.size()) return false;
+ 190:         for (size_t i = 0; i < an.size(); i++) {
+ 191:             auto p = sp->params[i];
+ 192:             if (auto id = Is<Ident>(an[i]); id && id->vdef == p) continue;
+ 193:             if (!Rebindable(p)) return false;
+ 194:             if (p->type->kind == TY_REF && Locate(an[i]) != LOC_OUT) return false;
+ 195:             out.push_back({ p, an[i] });
+ 196:         }
+ 197:         return true;
+ 198:     }
+ 199: 
+ 200:     // One result expression: a tail call, or a base value (false).
+ 201:     bool Classify(Node *v, Tail &t) {
+ 202:         if (!Optimizer::SameType(v->exprtype, rt)) return false;
+ 203:         if (auto c = SelfCall(v)) { t.call = c; t.e = nullptr; return true; }
+ 204:         auto b = Is<Binary>(v);
+ 205:         TType compop;
+ 206:         int64_t ident;
+ 207:         if (!b || !AssocOp(b->op, compop, ident)) return false;
+ 208:         if (!Optimizer::SameType(b->left->exprtype, rt) ||
+ 209:             !Optimizer::SameType(b->right->exprtype, rt)) return false;
+ 210:         if (auto c = SelfCall(b->right)) {
+ 211:             t.call = c; t.e = b->left; t.op = b->op;
+ 212:             return true;
+ 213:         }
+ 214:         // `self(args) op E` moves E ahead of the call, so E must be inert.
+ 215:         if (auto c = SelfCall(b->left); c && Pure(b->right)) {
+ 216:             t.call = c; t.e = b->right; t.op = b->op;
+ 217:             return true;
+ 218:         }
+ 219:         return false;
+ 220:     }
+ 221: 
+ 222:     Node *AccRef(Line ln) {
+ 223:         auto id = ast.New<Ident>(ln, acc->name);
+ 224:         id->vdef = acc;
+ 225:         id->exprtype = rt;
+
+src/optimize_tre.h:280-328
+ 280: 
+ 281:     // The loop steps replacing one tail return.
+ 282:     Block *Step(Return *r, const Tail &tl) {
+ 283:         auto ln = r->line;
+ 284:         auto b = ast.New<Block>(ln);
+ 285:         b->exprtype = ast.voidtype;
+ 286:         if (tl.e) {
+ 287:             auto a = ast.New<Assign>(ln, comp, AccRef(ln), tl.e);
+ 288:             a->exprtype = ast.voidtype;
+ 289:             b->stmts.push_back(a);
+ 290:         }
+ 291:         vector<pair<VarDef *, Node *>> rb;
+ 292:         Rebinds(tl.call, rb);
+ 293:         vector<VarDef *> tmps;
+ 294:         if (rb.size() > 1) {
+ 295:             // Several parameters change at once and an argument may read
+ 296:             // another of them, so every new value lands before any of them do.
+ 297:             for (auto &[p, val] : rb) {
+ 298:                 auto nv = ast.NewVarDef();
+ 299:                 *nv = *p;
+ 300:                 nv->isparam = false;
+ 301:                 nv->isvar = false;
+ 302:                 nv->captured = false;
+ 303:                 nv->ownerspec = sp;
+ 304:                 auto vd = ast.New<VarDecl>(ln, false);
+ 305:                 vd->names.push_back(nv->name);
+ 306:                 vd->defs.push_back(nv);
+ 307:                 vd->inits.push_back(val);
+ 308:                 vd->exprtype = ast.voidtype;
+ 309:                 b->stmts.push_back(vd);
+ 310:                 tmps.push_back(nv);
+ 311:             }
+ 312:         }
+ 313:         for (size_t i = 0; i < rb.size(); i++) {
+ 314:             auto p = rb[i].first;
+ 315:             auto val = tmps.empty() ? rb[i].second : VarRef(tmps[i], ln);
+ 316:             auto a = ast.New<Assign>(ln, p->type->kind == TY_REF ? T_DOTASSIGN : T_ASSIGN,
+ 317:                                      VarRef(p, ln), val);
+ 318:             a->exprtype = ast.voidtype;
+ 319:             b->stmts.push_back(a);
+ 320:             facts[p].writes++;
+ 321:         }
+ 322:         auto cont = ast.New<Continue>(ln);
+ 323:         cont->exprtype = ast.voidtype;
+ 324:         b->stmts.push_back(cont);
+ 325:         return b;
+ 326:     }
+ 327: 
+ 328:     void RwSlot(Node *&slot) {
+
+src/optimize_tre.h:330-378
+ 330:             auto it = tails.find(r);
+ 331:             if (it != tails.end()) slot = Step(r, it->second);
+ 332:         }
+ 333:         RwWalk(slot);
+ 334:     }
+ 335: 
+ 336:     // Reaches every statement slot a return can occupy, through expressions
+ 337:     // as well (a block used as a value carries statements too).
+ 338:     void RwWalk(Node *n) {
+ 339:         if (!n) return;
+ 340:         if (auto b = Is<Block>(n)) {
+ 341:             for (auto &st : b->stmts) RwSlot(st);
+ 342:             if (b->tail) RwSlot(b->tail);
+ 343:             return;
+ 344:         }
+ 345:         if (auto fi = Is<IfExpr>(n)) {
+ 346:             RwWalk(fi->thenb);
+ 347:             if (fi->elseb) RwSlot(fi->elseb);
+ 348:             return;
+ 349:         }
+ 350:         if (auto me = Is<MatchExpr>(n)) {
+ 351:             RwWalk(me->scrutinee);
+ 352:             for (auto &arm : me->arms) RwSlot(arm.body);
+ 353:             return;
+ 354:         }
+ 355:         RunChildren(n, [&](Node *ch) { RwWalk(ch); });
+ 356:     }
+ 357: 
+ 358:     // Every result that still returns folds the accumulator in on the way
+ 359:     // out — including one inside a tail step's own operand, which abandons
+ 360:     // the pending call exactly as the original return did.
+ 361:     void FoldReturns(Node *n) {
+ 362:         if (!n) return;
+ 363:         if (auto r = Is<Return>(n); r && r->target == sp->sf && r->vals.size() == 1) {
+ 364:             auto val = r->vals[0];
+ 365:             FoldReturns(val);
+ 366:             auto lit = Is<IntLit>(val);
+ 367:             if (lit && lit->val == identity) {
+ 368:                 r->vals[0] = AccRef(r->line);   // The base contributes nothing.
+ 369:                 return;
+ 370:             }
+ 371:             auto bin = ast.New<Binary>(r->line, op, AccRef(r->line), val);
+ 372:             bin->exprtype = rt;
+ 373:             r->vals[0] = bin;
+ 374:             return;
+ 375:         }
+ 376:         RunChildren(n, [&](Node *ch) { FoldReturns(ch); });
+ 377:     }
+ 378: 
+
+src/optimize_tre.h:389-405
+ 389:     bool Applicable(Node *n, bool &selfcalls) {
+ 390:         if (!n) return true;
+ 391:         auto ok = true;
+ 392:         if (auto r = Is<Return>(n)) {
+ 393:             if (r->target == sp->sf && r->vals.size() != 1) return false;
+ 394:         } else if (auto c = Is<Call>(n)) {
+ 395:             if (SelfCall(c)) selfcalls = true;
+ 396:             // A `return ... from` us lands in the innermost active frame
+ 397:             // (§7.9); folding frames away would move where it lands.
+ 398:             if (c->builtin < 0 && c->spec && c->spec->needs.count(sp)) return false;
+ 399:             for (auto d : c->dispatch) if (d->needs.count(sp)) return false;
+ 400:         }
+ 401:         RunChildren(n, [&](Node *ch) { ok = ok && Applicable(ch, selfcalls); });
+ 402:         return ok;
+ 403:     }
+ 404: 
+ 405:     // Candidate tail returns. Only those the loop's own `continue` can reach:
+
+src/optimize_tre.h:428-449
+ 428:     void Run() {
+ 429:         if (sp->rets.size() != 1) return;
+ 430:         rt = sp->rets[0];
+ 431:         if (rt->kind != TY_INT || rt->intstorage == IS_VARINT) return;
+ 432:         auto selfcalls = false;
+ 433:         if (!Applicable(sp->body, selfcalls) || !selfcalls) return;
+ 434:         CollectBound(sp->body);
+ 435:         AccVarForm();
+ 436:         // Classify every result; the accumulating operator is the first one a
+ 437:         // tail call folds with, and a tail on any other operator stays a call.
+ 438:         // The body's value tail is a result too (codegen makes a return of it
+ 439:         // anyway), but it is not a Return node yet, so it is classified here
+ 440:         // and restated below once the rewrite is going ahead.
+ 441:         auto tail = sp->body->tail;
+ 442:         auto tailisvalue = tail && tail->exprtype && tail->exprtype->kind != TY_VOID;
+ 443:         if (auto fi = Is<IfExpr>(tail); fi && !fi->elseb) tailisvalue = false;
+ 444:         vector<pair<Return *, Tail>> found, cands;
+ 445:         Collect(sp->body, true, found);
+ 446:         for (auto &[r, tl] : found) {
+ 447:             vector<pair<VarDef *, Node *>> rb;
+ 448:             if (Rebinds(tl.call, rb)) cands.push_back({ r, tl });
+ 449:         }
+
+src/optimize_tre.h:486-498
+ 486:             facts[acc].writes = 1;   // Never a propagation candidate.
+ 487:         }
+ 488:         RwWalk(sp->body);
+ 489:         if (acc) FoldReturns(sp->body);
+ 490:         // `var acc = <identity>; loop { <body> }`.
+ 491:         auto ln = sp->body->line;
+ 492:         auto inner = ast.New<Block>(ln);
+ 493:         inner->stmts = std::move(sp->body->stmts);
+ 494:         inner->exprtype = ast.voidtype;
+ 495:         if (sp->body->tail) inner->stmts.push_back(sp->body->tail);
+ 496:         if (inner->stmts.empty() || !Diverges(inner->stmts.back())) {
+ 497:             // Falling off the end would repeat the body; the original reached
+ 498:             // the function's own unreachable epilogue, so leave for it.
+
+src/optimize_tre.h:530-537
+ 530: }  // namespace goose
+
+src/codegen_nodes.h:1216-1245
+1216: inline void Return::CgStmt(CodeGen &cg) {
+1217:     // Exiting an inlined body?
+1218:     for (auto i = (int)cg.cscopes.size() - 1; i >= 0; i--) {
+1219:         if (cg.cscopes[i].kind == CodeGen::SC_IB && cg.cscopes[i].ibsf == target) {
+1220:             // A function with several results is never inlined (Optimizer::Scan).
+1221:             assert(vals.size() <= 1);
+1222:             if (!vals.empty()) cg.GenExitValue(vals[0], i);
+1223:             cg.EmitExitRestores(i);
+1224:             cg.cscopes[i].usedbrk = true;
+1225:             cg.L("goto ", cg.cscopes[i].brklbl, ";");
+1226:             cg.termjump = true;
+1227:             return;
+1228:         }
+1229:         if (cg.cscopes[i].kind == CodeGen::SC_FN) break;
+1230:     }
+1231:     if (cg.curspec && target == cg.curspec->sf) {
+1232:         cg.GenNormalReturn(vals);
+1233:         return;
+1234:     }
+1235:     cg.GenFromReturn(this);
+1236: }
+1237: 
+1238: inline void Break::CgStmt(CodeGen &cg) { cg.GenBreakPath(val); }
+1239: inline void Continue::CgStmt(CodeGen &cg) {
+1240:     auto si = -1;
+1241:     for (auto i = (int)cg.cscopes.size() - 1; i >= 0; i--) {
+1242:         if (cg.cscopes[i].kind == CodeGen::SC_LOOP) { si = i; break; }
+1243:         if (cg.cscopes[i].kind == CodeGen::SC_FN) break;
+1244:     }
+1245:     assert(si >= 0);

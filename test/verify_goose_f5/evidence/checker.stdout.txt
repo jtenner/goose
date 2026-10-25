@@ -1,0 +1,8 @@
+-O0 leave_arg(0): expected 0; actual 0; PASS
+-O0 leave_arg(1): expected 100; actual 100; PASS
+-O0 leave_arg(2): expected 110; actual 110; PASS
+-O0 leave_arg(3): expected 120; actual 120; PASS
+-O2 leave_arg(0): expected 0; actual 0; PASS
+-O2 leave_arg(1): expected 100; actual 110; FAIL
+-O2 leave_arg(2): expected 110; actual 120; FAIL
+-O2 leave_arg(3): expected 120; actual 130; FAIL
