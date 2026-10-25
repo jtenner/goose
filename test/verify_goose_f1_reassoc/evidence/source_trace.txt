@@ -3,7 +3,7 @@ Source: current master ad75c5af7afdd589a9ba215e9e04ac9b01f24505. Production sour
 src/typecheck_flow.h:2181-2208
 2181 // ------------------------------------------------------------------
 2182 // Statements.
-2183 
+2183
 2184 // An expression in statement position: control constructs want no value;
 2185 // other values are computed and discarded. Like any statement, it is no
 2186 // part of a value being returned (CheckStmt).
@@ -22,7 +22,7 @@ src/typecheck_flow.h:2181-2208
 2199     if (auto x = Is<LoopExpr>(n)) { CheckLoop(x, nullptr, false); n->exprtype = ast.voidtype; return; }
 2200     NoUntypedEmptyArray(CheckValue(n, nullptr), n, "a statement");
 2201 }
-2202 
+2202
 2203 inline void TypeCheck::CheckVarDecl(VarDecl *vd, bool global) {
 2204     TypeExpr *ann = nullptr;
 2205     if (vd->type) {
@@ -33,7 +33,7 @@ src/typecheck_flow.h:2181-2208
 src/optimize.h:1248-1260
 1248     return this;
 1249 }
-1250 
+1250
 1251 inline Node *Call::Opt(Optimizer &o) {
 1252     // Before the arguments: a chain of min or max calls is still calls.
 1253     if (auto r = o.TryReassoc(this)) return r;
@@ -48,14 +48,14 @@ src/optimize.h:1248-1260
 src/optimize_reassoc.h:93-149
   93         return found;
   94     }
-  95 
+  95
   96     // The parameter an Ident or a `return` of one names.
   97     static VarDef *Returned(Node *n) {
   98         if (auto r = Is<Return>(n); r && r->vals.size() == 1) n = r->vals[0];
   99         auto id = Is<Ident>(n);
  100         return id ? id->vdef : nullptr;
  101     }
- 102 
+ 102
  103     // Whether K is a min or a max of two integers: its body is
  104     // `if x < y { return x or y; } return the other;`.
  105     static bool MinMaxShaped(FnSpec *K) {
@@ -78,14 +78,14 @@ src/optimize_reassoc.h:93-149
  122         auto taken = Returned(ife->thenb->stmts[0]), other = Returned(last);
  123         return (taken == x && other == y) || (taken == y && other == x);
  124     }
- 125 
+ 125
  126     // A call of K in a chain: a plain two-argument call of it.
  127     static bool Link(Node *n, FnSpec *K) {
  128         auto c = Is<Call>(n);
  129         return c && c->spec == K && c->builtin < 0 && c->dispatch.empty() && !c->fvbody &&
  130                Is<Ident>(c->callee) && c->args.size() == 2;
  131     }
- 132 
+ 132
  133     Node *Try(Call *c) {
  134         if (!o.caninline || !o.curspec || o.loopnodes.empty()) return nullptr;
  135         auto K = c->spec;
@@ -126,12 +126,12 @@ src/optimize_reassoc.h:181-208
  199         return o.Opt(blk);
  200     }
  201 };
- 202 
+ 202
  203 inline Node *Optimizer::TryReassoc(Call *c) {
  204     if (!reassoc) reassoc = make_unique<Reassociator>(*this);
  205     return reassoc->Try(c);
  206 }
- 207 
+ 207
  208 }  // namespace goose
 
 Derivation for the fixture:
