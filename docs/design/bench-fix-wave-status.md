@@ -12,8 +12,8 @@ The artifact contract remains incomplete until finding 10 clears review.
 
 | Finding | Worker | Branch | Head | State |
 | --- | --- | --- | --- | --- |
-| 1 | W1 | fix/goose-bench-input-identity | pending | running |
-| 2 | W1 | fix/goose-bench-input-identity | pending | running |
+| 1 | W1 | fix/goose-bench-input-identity | e390c25a4a745d517b2f209e49969d8cde8ad88f | reported fixed; review pending |
+| 2 | W1 | fix/goose-bench-input-identity | e390c25a4a745d517b2f209e49969d8cde8ad88f | reported fixed; review pending |
 | 3 | W2 | fix/goose-bench-experiment-isolation | 68256d01cd30990527871aa38a8bb6639d27c7ac | reported fixed; review pending |
 | 4 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | reported fixed; review pending |
 | 5 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
@@ -66,6 +66,16 @@ The artifact contract remains incomplete until finding 10 clears review.
 - Source access gap: worker could not access review thread `mcp:c782c063`; used assigned findings from the brief.
 - No benchmark runs, extra reviews, or PRs. Worker reports a clean worktree. Review pending.
 
+### W1 — findings 1 and 2
+
+- Branch: `fix/goose-bench-input-identity`.
+- Head: `e390c25a4a745d517b2f209e49969d8cde8ad88f` (four checkpoint commits).
+- Report: input collision checks, native dependency and flag hashes, build-change checks, and compiler-aware cache keys added.
+- Checks reported: compiler build, 36 input checks, 25 declaration checks, and report suite passed. Correctness tests only.
+- Documentation: updated artifact and stage 5 design documents.
+- Limit: CMake sources generated only during the build are rejected. Reviewer must assess this limit.
+- Worker reports a clean worktree and protected file unchanged. No PR created. Review pending.
+
 Task IDs:
 - W1: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w1-v1`
 - W2: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w2-v1`
@@ -75,4 +85,4 @@ Task IDs:
 
 ## Review
 
-Pending five worker reports. No fixes are merged on the coordinator branch.
+All five workers reported. Astra review is ready to start. No fixes are merged on the coordinator branch. Worker tests are reported results, not independent verification. Cross-branch integration has not been tested.
