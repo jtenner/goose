@@ -1,0 +1,10 @@
+input integer cast: expected 4503599627370497; actual 4503599627370497; PASS
+addition trace: expected 4503599627370498; actual 4503599627370498; PASS
+large odd integer: expected 4503599627370497; actual 4503599627370498; FAIL
+lower even control: expected 4503599627370496; actual 4503599627370496; PASS
+upper even control: expected 4503599627370498; actual 4503599627370498; PASS
+negative odd integer: expected -4503599627370497; actual -4503599627370498; FAIL
+half-up control: expected 4; actual 4; PASS
+two-decimal control: expected 0.01; actual 0.01; PASS
+Goose exit: 0
+Checker exit: 1

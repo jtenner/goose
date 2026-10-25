@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/tmp/goose-f1-reassoc-build/goose",
+    "/home/dev/.t3/worktrees/goose/verify-goose-f9-float-format/test/verify_float_format_20261025/fixture.goose",
+    "-O0",
+    "--stdlib",
+    "/home/dev/.t3/worktrees/goose/verify-goose-f9-float-format/stdlib"
+  ],
+  "compiler_sha256_before": "7d26abb67ed71cb797c8cbd77ae9766251a35fc7b23b6de839c11cc977d2c73f",
+  "compiler_sha256_after": "7d26abb67ed71cb797c8cbd77ae9766251a35fc7b23b6de839c11cc977d2c73f",
+  "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+  "fixture_sha256": "aa928aedd5d5e743a9a5d88939c2953f1bf47d70fde7414871e9d24573d74307",
+  "source_master": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+  "goose_exit": 0,
+  "checker_exit": 1
+}
