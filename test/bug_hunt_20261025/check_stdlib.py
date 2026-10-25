@@ -11,6 +11,7 @@ root = Path(__file__).resolve().parents[2]
 fixtures = Path(__file__).parent / 'fixtures'
 failed = False
 cases = [
+    ('large float', 'format_large_float.goose', b'', ['4503599627370497']),
     ('UTF-8', 'utf8_replacement.goose', b'', ['65533', '65', '162']),
     ('CR at EOF', 'read_line_eof.goose', b'ab\r', ['true', '97', '98', '13', 'false']),
     ('CRLF control', 'read_line_eof.goose', b'ab\r\n', ['true', '97', '98', 'false']),
