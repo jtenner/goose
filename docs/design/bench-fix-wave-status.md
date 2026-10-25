@@ -12,16 +12,16 @@ The artifact contract remains incomplete until finding 10 clears review.
 
 | Finding | Worker | Branch | Head | State |
 | --- | --- | --- | --- | --- |
-| 1 | W1 | fix/goose-bench-input-identity | e390c25a4a745d517b2f209e49969d8cde8ad88f | reported fixed; review pending |
-| 2 | W1 | fix/goose-bench-input-identity | e390c25a4a745d517b2f209e49969d8cde8ad88f | reported fixed; review pending |
-| 3 | W2 | fix/goose-bench-experiment-isolation | 68256d01cd30990527871aa38a8bb6639d27c7ac | reported fixed; review pending |
-| 4 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | reported fixed; review pending |
-| 5 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
-| 6 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
-| 7 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | reported fixed; review pending |
-| 8 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | reported fixed; review pending |
-| 9 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | reported fixed; review pending |
-| 10 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | reported fixed; review pending |
+| 1 | W1 | fix/goose-bench-input-identity | e390c25a4a745d517b2f209e49969d8cde8ad88f | not cleared for wave |
+| 2 | W1 | fix/goose-bench-input-identity | e390c25a4a745d517b2f209e49969d8cde8ad88f | not cleared |
+| 3 | W2 | fix/goose-bench-experiment-isolation | 68256d01cd30990527871aa38a8bb6639d27c7ac | cleared in branch; integration untested |
+| 4 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | cleared in branch; integration untested |
+| 5 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | cleared in branch; integration untested |
+| 6 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | cleared in branch; integration untested |
+| 7 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | cleared in branch; integration untested |
+| 8 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | not cleared |
+| 9 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | cleared in branch; integration untested |
+| 10 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | cleared in branch; integration untested |
 
 ## Worker reports
 
@@ -85,8 +85,38 @@ Task IDs:
 
 ## Review
 
-All five workers reported. The single Astra reviewer is running on `gpt-6-astra` with high reasoning. No fixes are merged on the coordinator branch. Worker tests are reported results, not independent verification. Cross-branch integration has not been tested.
+All five workers reported. The single Astra reviewer completed on `gpt-6-astra` with high reasoning. Overall verdict: **BLOCK**. No fixes are merged on the coordinator branch. Worker tests are reported results, not independent verification. Cross-branch integration has not been tested.
 
 Reviewer task: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-astra-review-v1`.
 
 All five branch heads matched the reports before review launch. Review is read-only.
+
+### Astra final assessment
+
+Overall **BLOCK**. Findings 1, 2, and 8 are not cleared for the wave. Findings 3, 4, 5, 6, 7, 9, and 10 are cleared in their branches; finding 4 remains subject to finding 8. No integration build or merge was performed. Stage 5 expansion remains blocked. Finding 10 is cleared in W5, but the complete integrated artifact contract is not established.
+
+#### Required follow-up
+
+- Finding 1 / P1 integration conflict: W3 `src/main.cpp:1878` finalizes an artifact on lock failure before W1 collects sidecars, imports, and native sources in `run()`. Verify paths before finalization or suppress unverified writes. Add an occupied-lock input-preservation check. Source ordering confirmed; integrated execution not performed.
+- Finding 2 / P1: W1 `src/main.cpp:1988` scans generated C with `CFlags()` while final compilation adds `-pthread` from `src/build.h:73`. A header selected under `_REENTRANT` can escape dependency records. Use actual compile arguments for scans; test conditional headers and build-time changes. Reviewer independently confirmed the preprocessor difference.
+- Finding 8 / P2: W3 `src/bench.cpp:215–216` sends SIGKILL, ignores its result, and clears group ownership without confirming helper termination. `lineExit()` reaps only the direct child. The lifecycle test adds a separate wait that production lacks. Confirm group cleanup and handle failures before lock release or the next row; test at the production release point.
+- New P2 CMake compatibility defect: W1 `src/main.cpp:1940` scans every compile-database entry. An unrelated EXCLUDE_FROM_ALL target with a generated source can reject a valid selected target. Restrict scans to the selected target dependency closure. Reviewer confirmed this with a temporary CMake check. Rejection of required build-generated sources is a separate restriction.
+
+The coordinator checked the cited committed source paths and confirmed the flag mismatch, unchecked group stop, early finalization ordering, and all-entry CMake scan. The coordinator made no source fixes or integration changes.
+
+#### Review test evidence
+
+- W1: synthetic report suite passed; compiler preprocessor check confirmed the missing flag. Full 36-check execution suite not repeated.
+- W2: all four mock-state tests passed independently; no cross-run merge remains.
+- W3: occupied-lock compiler blocking, listing, compiler launch after release, EOF/EAGAIN handling, and resource checks passed independently. Helper tests show eventual SIGKILL, not production cleanup completion before release.
+- W4: 13 ordinary-command compatibility checks and all 43 declaration checks passed independently. Execution-command rejection covers both index forms. Benchmark execution checks omitted.
+- W5: 16 scripted thermal scenarios and monitor checks passed independently, including five failure cases; synthetic report checks passed. Six checksum cases reviewed; worker execution results not independently repeated.
+- W3 thermal mismatch output-count failure is consistent with a baseline test error. W5 changes the expected count from two to one; its scripted suite passed.
+
+#### Scope and remaining design work
+
+All baseline-to-head diffs, changed tests, and documents for the five exact supplied heads were read. No changed file was unread. Canonical design is absent at worker heads; reviewer read relevant sections from `b4c3ae23`. D:255–270 still needs index-result rejection, and D:619–623 still needs environment and retained-row identity requirements.
+
+The source review thread was unavailable. Raw worker test logs were not supplied. W3/W4 CLI checks used existing worker binaries; synthetic C++ checks compiled reviewed source. Cross-toolchain behavior, integration, performance, and memory costs remain unverified. No benchmark or timing runs were made.
+
+Shared edits need reconciliation in `src/main.cpp`, `src/bench.cpp`, report code/tests, `test/run_tests.py`, artifact rules, and design documents. W1/W3 stage-block text competes. Preserve W2 state-replacement rules and W1/W5 artifact rules during later integration. No source was edited or branch merged by the reviewer.
