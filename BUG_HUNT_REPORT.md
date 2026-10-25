@@ -182,6 +182,28 @@ CRLF control: expected ['true', '97', '98', 'false']; actual ['true', '97', '98'
 
 The checker exits 1 while the defects are present. The runtime comes from the existing executable. No native rebuild was run.
 
+## Finding 10 Process wrapper can deadlock a child that reads stdin
+
+Severity: medium. Location: `src/process.cpp:61`.
+
+This is a latent failure for a tool or wrapper script that consumes stdin before producing output. `RunProcess` supplies no input and does not close its input pipe before it waits for output.
+
+Source trace: `subprocess_create_ex` retains the parent's stdin writer at `third_party/subprocess/subprocess.h:1758`. The wrapper reads stdout at `src/process.cpp:61`, using blocking `read` at `third_party/subprocess/subprocess.h:2078`. A child waiting for input or EOF keeps stdout open. The writer is closed only inside `subprocess_join`, at `third_party/subprocess/subprocess.h:1939`, but the wrapper reaches join only after the output loop at `src/process.cpp:68`. Thus the parent waits for child output/exit while the child waits for a close the parent cannot reach. Expected: unused input is completed before the output wait. Actual: this sequence cannot complete. No hang or timing test was run. A later fix should define the stdin policy and close unused input before reading output.
+
+## Finding 11 Printed command text changes literal wildcard arguments
+
+Severity: low. Location: `src/process.cpp:240`.
+
+The contract at `src/process.h:58` requires text that a shell reads back as the same arguments. The quote-trigger set omits `*`, `?`, and bracket patterns. Lines 241–242 emit `*.c` without quotes. Thus arguments `tool` and literal `*.c` become `tool *.c`. In a POSIX shell with files `a.c` and `b.c`, that text supplies two file arguments instead of one literal argument. This source trace proves the wrong result. It affects reuse of verbose/dry-run text; direct execution passes argv separately. No shell reproduction was run. A later fix should quote literal pattern characters correctly.
+
+## Claude review record
+
+The initial broad review exited `134` without an assessment. The smaller retry completed with exit `0`. It inspected all of `src/process.cpp` and `src/process.h`, `subprocess.h` lines 100–349 and 831–2200, and relevant callers in `toolchain.h` and `build.h`. The parent and another GPT reviewer independently confirmed findings 10 and 11. The broader build/package scope remains incomplete.
+
+Both runs used normal authentication from the repository root, model `opus`, effort `high`, tools `Read,Glob,Grep`, disallowed `mcp__*`, and permission mode `dontAsk`. Initial brief/stdout/stderr/exit status are saved under `/tmp/goose-hunt-astra-review/claude-*`; retry evidence is under `/tmp/goose-hunt-astra-review/claude-retry/`.
+
+Claude's signal-status observation was not counted as a defect: the wrapper returns nonzero failure and its API does not specify signal-termination encoding. Its read-error, empty-argument, PATH-search, and Windows-status concerns remain unverified. Subprocess helper lines 1–99 and 350–830 and most caller implementations were not fully read.
+
 ## Coverage and limits
 
 This is a bounded review, not a complete audit of every source file. Work was split across GPT-6.1-Sol reviewers with high reasoning. The first T3 delegation response was lost, so native fallback reviews overlapped part of the original work. The original task results were later recovered. No reviewer changed product code.
@@ -190,7 +212,7 @@ This is a bounded review, not a complete audit of every source file. Work was sp
 - Back end: reviewers read the complete tail-recursion transform and the min/max reassociation transform; they read relevant constant propagation, cast folding, base-case, and loop optimization paths. They also read selected scalar code-generation paths, bounds-analysis paths, and the related optimizer, conversion, and argument-evaluation tests. Most aggregate code generation, frame/stack machinery, inlining remapping, and bounds-analysis joins were not audited.
 - Standard library and runtime: the small modules `base64`, `binary`, `csv`, `dictionary`, `math`, `vec`, `exception`, `ffi`, and `os`, plus `runtime_ext.h`, were read. Review also covered portions of `std`, `json`, `regex`, and `runtime_os.h`, with focused checks of the confirmed defects. Regex DFA construction, JSON rounding helpers/tables, and several module tests remain unread.
 - Language server: the reviewer read `json.h`, `lsp_rpc.h`, and `lsp_workspace.h`, plus the server request loop and relevant completion, call-hierarchy, reference, and rename paths. Selected analysis-index and VS Code client files/tests were read. This was not a full audit of feature rendering, extension-host tests, grammar, or packaged assets.
-- Build and packages: the initial read-only Claude Code Opus review exited `134` with empty stdout/stderr and no assessment. Its broad scope is therefore unverified. A smaller read-only retry of `src/process.cpp` and `src/process.h` is pending. No authentication workaround or credential change was used.
+- Build and packages: the initial read-only Claude Code Opus review exited `134` with empty stdout/stderr and no assessment. Its broad scope is therefore unverified. The smaller retry completed as recorded above. No authentication workaround or credential change was used.
 - One language-server lead was not promoted: creating a previously missing import may fail to refresh its importer. The parser's tracking of absent imports was not verified, so this is not a confirmed finding.
 
 The existing binary's original build commit is unknown. Every confirmed finding has a trace through source at the requested baseline; executable output is supporting evidence. Tests that import the standard library explicitly use this branch's `stdlib` directory. Native Windows/macOS behavior was not executed. No performance or memory-footprint claim is made.
@@ -199,7 +221,7 @@ The existing binary's original build commit is unknown. Every confirmed finding 
 
 The scope was committed as `07493655`, the reassociation evidence as `31f9c66e`, the LSP evidence as `fc3ef4c4`, and the tail-call/float-cast evidence as `5da6582c`. Library tests were committed as `e8d4af8f`. An interrupted report write left that checkpoint's report empty; the earlier committed text was restored in `5ca21c9c`, with a follow-up in `1933a740`. The current report was read back and all nine findings were verified present. Subsequent report writes use atomic replacement.
 
-The four standalone Python checks are deliberately failing regression tests for this unfixed baseline. They live outside the normal fixture discovery depth. Their documented controls pass. All four scripts passed a Python syntax check. The final diff contains only this report and `test/bug_hunt_20261025/` files. No product code, benchmark, timing test, full suite, or compiler rebuild was changed or run.
+The four standalone Python checks are deliberately failing regression tests for this unfixed baseline. They live outside the normal fixture discovery depth. Their documented controls pass. All four scripts passed a Python syntax check. The final diff contains only this report and `test/bug_hunt_20261025/` files. No product code was changed. No benchmarks, timing tests, full suites, or compiler rebuilds were run.
 
 ## Confirmed findings
 
@@ -216,6 +238,10 @@ The four standalone Python checks are deliberately failing regression tests for 
 8. Medium — `src/runtime/runtime_os.h:424`: line input strips CR at EOF. The test returns `[97, 98]` instead of `[97, 98, 13]`; the CRLF control passes.
 9. Medium — `stdlib/std.goose:1067`: fixed-decimal formatting changes an exact integer. The test prints `4503599627370498` instead of `4503599627370497`.
 
+10. Medium — `src/process.cpp:61`: output is awaited before unused stdin closes. The pipe ownership and join trace proves a wait cycle for a child that consumes stdin first.
+11. Low — `src/process.cpp:240`: printed commands leave literal wildcards unquoted. The trace changes the one argument `*.c` into shell-expanded file arguments.
+
 Branch: `hunt/astra-goose-r1`.
-Reviewed source HEAD: `ad75c5af7afdd589a9ba215e9e04ac9b01f24505`.
-The final report will identify the final evidence checkpoint. A commit cannot contain its own SHA; the containing report commit can be obtained with `git log -1 --format=%H -- BUG_HUNT_REPORT.md`.
+Reviewed source commit: `ad75c5af7afdd589a9ba215e9e04ac9b01f24505`.
+Head at the final review checkpoint: `1b13a480`.
+Final report-only commit: `HEAD` on this branch; obtain its exact SHA with `git log -1 --format=%H -- BUG_HUNT_REPORT.md`. The handoff gives that SHA. A commit cannot contain its own SHA, so the literal checkpoint above precedes this report-only finalization.
