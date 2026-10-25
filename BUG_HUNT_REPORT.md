@@ -182,13 +182,24 @@ CRLF control: expected ['true', '97', '98', 'false']; actual ['true', '97', '98'
 
 The checker exits 1 while the defects are present. The runtime comes from the existing executable. No native rebuild was run.
 
-## Review progress
+## Coverage and limits
 
-- The baseline worktree was clean.
-- The initial scope was committed as `07493655`.
-- Four GPT review areas and one read-only Claude review were assigned. Tool failures required retries and paused some reviews.
-- The standard-library native reviewer read the small modules and `runtime_ext.h`, found no confirmed defect, and could not finish after tool failures.
-- No product changes, benchmarks, timing tests, or full test suites.
+This is a bounded review, not a complete audit of every source file. Work was split across GPT-6.1-Sol reviewers with high reasoning. The first T3 delegation response was lost, so native fallback reviews overlapped part of the original work. The original task results were later recovered. No reviewer changed product code.
+
+- Front end: the completed partial review read `src/lexer.h` lines 1–60 and 80–549, and `src/parser.h` lines 1390–1510. The remaining lexer/parser sections, most type checks, name resolution, and their tests were not reviewed. The initial front-end task read no source. No confirmed front-end defect was found in the small inspected area.
+- Back end: reviewers read the complete tail-recursion transform and the min/max reassociation transform; they read relevant constant propagation, cast folding, base-case, and loop optimization paths. They also read selected scalar code-generation paths, bounds-analysis paths, and the related optimizer, conversion, and argument-evaluation tests. Most aggregate code generation, frame/stack machinery, inlining remapping, and bounds-analysis joins were not audited.
+- Standard library and runtime: the small modules `base64`, `binary`, `csv`, `dictionary`, `math`, `vec`, `exception`, `ffi`, and `os`, plus `runtime_ext.h`, were read. Review also covered portions of `std`, `json`, `regex`, and `runtime_os.h`, with focused checks of the confirmed defects. Regex DFA construction, JSON rounding helpers/tables, and several module tests remain unread.
+- Language server: the reviewer read `json.h`, `lsp_rpc.h`, and `lsp_workspace.h`, plus the server request loop and relevant completion, call-hierarchy, reference, and rename paths. Selected analysis-index and VS Code client files/tests were read. This was not a full audit of feature rendering, extension-host tests, grammar, or packaged assets.
+- Build and packages: the initial read-only Claude Code Opus review exited `134` with empty stdout/stderr and no assessment. Its broad scope is therefore unverified. A smaller read-only retry of `src/process.cpp` and `src/process.h` is pending. No authentication workaround or credential change was used.
+- One language-server lead was not promoted: creating a previously missing import may fail to refresh its importer. The parser's tracking of absent imports was not verified, so this is not a confirmed finding.
+
+The existing binary's original build commit is unknown. Every confirmed finding has a trace through source at the requested baseline; executable output is supporting evidence. Tests that import the standard library explicitly use this branch's `stdlib` directory. Native Windows/macOS behavior was not executed. No performance or memory-footprint claim is made.
+
+## Checkpoints and validation
+
+The scope was committed as `07493655`, the reassociation evidence as `31f9c66e`, the LSP evidence as `fc3ef4c4`, and the tail-call/float-cast evidence as `5da6582c`. Library tests were committed as `e8d4af8f`. An interrupted report write left that checkpoint's report empty; the earlier committed text was restored in `5ca21c9c`, with a follow-up in `1933a740`. The current report was read back and all nine findings were verified present. Subsequent report writes use atomic replacement.
+
+The four standalone Python checks are deliberately failing regression tests for this unfixed baseline. They live outside the normal fixture discovery depth. Their documented controls pass. All four scripts passed a Python syntax check. The final diff contains only this report and `test/bug_hunt_20261025/` files. No product code, benchmark, timing test, full suite, or compiler rebuild was changed or run.
 
 ## Confirmed findings
 
