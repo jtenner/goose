@@ -1,0 +1,91 @@
+{
+  "master": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+  "hunt": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+  "master_lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+  "unmerged_refs": [
+    {
+      "ref": "refs/heads/design/goose-bench-command",
+      "commit": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/heads/docs/bench-file-inventory",
+      "commit": "a9ca81f07220f0a1a5b40900394326087885bcfc",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-migration",
+      "commit": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-runtime",
+      "commit": "30c0eb2219f392bfaff0e9650270de575acbdb71",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-statistics",
+      "commit": "59e632823a90d99bd8ec941636aad914c7c72208",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-syntax",
+      "commit": "b49b04948141448b5429fc6145a30bdf084fd910",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-thermal",
+      "commit": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/heads/hunt/astra-goose-r1",
+      "commit": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "commit": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/remotes/origin/codex/root-structs",
+      "commit": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "lsp_features_blob": "c25393c105fefb37c00a90b94d1cc69b28125294",
+      "lsp_changes_since_master": "",
+      "diff": "diff --git a/src/lsp.h b/src/lsp.h\nindex ae66e5e6..005064f2 100644\n--- a/src/lsp.h\n+++ b/src/lsp.h\n@@ -238,7 +238,6 @@ struct Server {\n // `goose lsp [--stdlib dir]`, or `goose lsp --probe`.\n inline int RunLsp(const string &exe, const vector<string> &args) {\n     string stdlib;\n-    vector<string> builddefines;\n     for (size_t i = 0; i < args.size(); i++) {\n         if (args[i] == \"--probe\") {\n             printf(\"goose lsp %s\\n\", LSP_VERSION);\n@@ -248,10 +247,6 @@ inline int RunLsp(const string &exe, const vector<string> &args) {\n             stdlib = args[++i];\n             continue;\n         }\n-        if (args[i] == \"--define\" && i + 1 < args.size()) {\n-            builddefines.push_back(args[++i]);\n-            continue;\n-        }\n         // The one transport there is, which clients (vscode-languageclient\n         // among them) name when they start a server on stdio.\n         if (args[i] == \"--stdio\") continue;\n@@ -263,15 +258,6 @@ inline int RunLsp(const string &exe, const vector<string> &args) {\n     // error at its import.\n     package_nofetch = true;\n     Server server(exe, stdlib);\n-    // Validate before the protocol loop, then give every fresh analysis its own symbols.\n-    try {\n-        Ast config;\n-        AddBuildDefinitions(config, builddefines);\n-    } catch (CompileError &e) {\n-        fprintf(stderr, \"%s\\n\", e.msg.c_str());\n-        return 1;\n-    }\n-    server.ws.builddefines = std::move(builddefines);\n     auto code = server.Run();\n     // The reader thread is still blocked in fgetc on stdin, holding the\n     // stream's lock, which glibc's exit waits for while it closes the\ndiff --git a/src/lsp_features.h b/src/lsp_features.h\nindex 9a8ac194..c25393c1 100644\n--- a/src/lsp_features.h\n+++ b/src/lsp_features.h\n@@ -432,15 +432,6 @@ inline HoverText HoverIdent(const Located &loc, const Occurrence &occ) {\n     auto &an = *loc.an;\n     auto &ast = *an.ast;\n     auto id = Is<Ident>(occ.node);\n-    if (auto value = ast.LookupBuildDefinition(id->name, id->ns)) {\n-        auto type = Is<BoolLit>(value) ? string(\"bool\") : Is<StrLit>(value) ? string(\"const u8[:]\")\n-                  : TypeText(Is<IntLit>(value)->fixedtype);\n-        string literal;\n-        value->Dump(literal, 0);\n-        h.header = cat(\"const \", id->name, \": \", type, \" = \", literal);\n-        h.doc = \"Compiler-provided --define value. Read-only; no source declaration.\";\n-        return h;\n-    }\n     if (auto v = PatternVariantOf(an, occ)) {\n         h.header = VariantHeader(EnumOfVariant(ast, v), v);\n         h.doc = DocText(v->doc);\n@@ -984,10 +975,6 @@ inline int SemanticTokenOf(const Located &loc, const Occurrence &occ, int &modif\n         case Occurrence::IDENT: {\n             auto id = Is<Ident>(occ.node);\n             if (PatternVariantOf(an, occ)) return ST_ENUMMEMBER;\n-            if (ast.LookupBuildDefinition(id->name, id->ns)) {\n-                modifiers = SM_READONLY | SM_DEFAULTLIBRARY;\n-                return ST_VARIABLE;\n-            }\n             if (auto ci = ResolvedIdent(an, occ)) {\n                 if (ci->fnref) return ST_FUNCTION;\n                 modifiers = readonly(ci->vdef->isvar);\n@@ -1841,12 +1828,6 @@ inline void ScopeCompletions(const Located &loc, size_t offset, Completions &out\n     auto filens = enclosing.empty() ? NamespaceOfFile(ast, f.fileidx) : enclosing[0]->ns;\n     for (auto &[nsname, ns] : ast.namespaces)\n         NamespaceCompletions(nsname, ns, !nsname.empty() && nsname != filens, out);\n-    if (!ast.builddefinitions.empty()) out.Add(\"build\", CK_MODULE, 1, \"compiler definitions\");\n-    for (auto &[name, value] : ast.builddefinitions) {\n-        string literal;\n-        value->Dump(literal, 0);\n-        out.Add(cat(\"build::\", name), CK_CONSTANT, 1, cat(\"compiler constant = \", literal));\n-    }\n     for (auto &b : builtindefs)\n         if (!(b.flags & BF_PROPERTY)) out.Add(b.name, CK_FUNCTION, 2, \"builtin\");\n     for (int t = T_IMPORT; t <= T_TF64; t++) out.Add(TName((TType)t), CK_KEYWORD, 3);\n@@ -1931,12 +1912,6 @@ inline bool Completion(Workspace &ws, const Json &params, JsonOut &j) {\n         auto nsstart = nsend;\n         while (nsstart > 0 && IsIdentCont(text[nsstart - 1])) nsstart--;\n         auto nsname = text.substr(nsstart, nsend - nsstart);\n-        if (nsname == \"build\")\n-            for (auto &[name, value] : loc.an->ast->builddefinitions) {\n-                string literal;\n-                value->Dump(literal, 0);\n-                out.Add(name, CK_CONSTANT, 1, cat(\"compiler constant = \", literal));\n-            }\n         if (auto ns = loc.an->ast->FindNS(nsname)) NamespaceCompletions(nsname, *ns, false, out);\n     } else {\n         ScopeCompletions(loc, offset, out);\n"
+    },
+    {
+      "ref": "refs/remotes/origin/master",
+      "commit": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "lsp_features_blob": "9a8ac1944faaa04231bceb7f1bba2396774cc5f6",
+      "lsp_changes_since_master": "",
+      "diff": ""
+    },
+    {
+      "ref": "refs/remotes/upstream/codex/root-structs",
+      "commit": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "lsp_features_blob": "c25393c105fefb37c00a90b94d1cc69b28125294",
+      "lsp_changes_since_master": "",
+      "diff": "diff --git a/src/lsp.h b/src/lsp.h\nindex ae66e5e6..005064f2 100644\n--- a/src/lsp.h\n+++ b/src/lsp.h\n@@ -238,7 +238,6 @@ struct Server {\n // `goose lsp [--stdlib dir]`, or `goose lsp --probe`.\n inline int RunLsp(const string &exe, const vector<string> &args) {\n     string stdlib;\n-    vector<string> builddefines;\n     for (size_t i = 0; i < args.size(); i++) {\n         if (args[i] == \"--probe\") {\n             printf(\"goose lsp %s\\n\", LSP_VERSION);\n@@ -248,10 +247,6 @@ inline int RunLsp(const string &exe, const vector<string> &args) {\n             stdlib = args[++i];\n             continue;\n         }\n-        if (args[i] == \"--define\" && i + 1 < args.size()) {\n-            builddefines.push_back(args[++i]);\n-            continue;\n-        }\n         // The one transport there is, which clients (vscode-languageclient\n         // among them) name when they start a server on stdio.\n         if (args[i] == \"--stdio\") continue;\n@@ -263,15 +258,6 @@ inline int RunLsp(const string &exe, const vector<string> &args) {\n     // error at its import.\n     package_nofetch = true;\n     Server server(exe, stdlib);\n-    // Validate before the protocol loop, then give every fresh analysis its own symbols.\n-    try {\n-        Ast config;\n-        AddBuildDefinitions(config, builddefines);\n-    } catch (CompileError &e) {\n-        fprintf(stderr, \"%s\\n\", e.msg.c_str());\n-        return 1;\n-    }\n-    server.ws.builddefines = std::move(builddefines);\n     auto code = server.Run();\n     // The reader thread is still blocked in fgetc on stdin, holding the\n     // stream's lock, which glibc's exit waits for while it closes the\ndiff --git a/src/lsp_features.h b/src/lsp_features.h\nindex 9a8ac194..c25393c1 100644\n--- a/src/lsp_features.h\n+++ b/src/lsp_features.h\n@@ -432,15 +432,6 @@ inline HoverText HoverIdent(const Located &loc, const Occurrence &occ) {\n     auto &an = *loc.an;\n     auto &ast = *an.ast;\n     auto id = Is<Ident>(occ.node);\n-    if (auto value = ast.LookupBuildDefinition(id->name, id->ns)) {\n-        auto type = Is<BoolLit>(value) ? string(\"bool\") : Is<StrLit>(value) ? string(\"const u8[:]\")\n-                  : TypeText(Is<IntLit>(value)->fixedtype);\n-        string literal;\n-        value->Dump(literal, 0);\n-        h.header = cat(\"const \", id->name, \": \", type, \" = \", literal);\n-        h.doc = \"Compiler-provided --define value. Read-only; no source declaration.\";\n-        return h;\n-    }\n     if (auto v = PatternVariantOf(an, occ)) {\n         h.header = VariantHeader(EnumOfVariant(ast, v), v);\n         h.doc = DocText(v->doc);\n@@ -984,10 +975,6 @@ inline int SemanticTokenOf(const Located &loc, const Occurrence &occ, int &modif\n         case Occurrence::IDENT: {\n             auto id = Is<Ident>(occ.node);\n             if (PatternVariantOf(an, occ)) return ST_ENUMMEMBER;\n-            if (ast.LookupBuildDefinition(id->name, id->ns)) {\n-                modifiers = SM_READONLY | SM_DEFAULTLIBRARY;\n-                return ST_VARIABLE;\n-            }\n             if (auto ci = ResolvedIdent(an, occ)) {\n                 if (ci->fnref) return ST_FUNCTION;\n                 modifiers = readonly(ci->vdef->isvar);\n@@ -1841,12 +1828,6 @@ inline void ScopeCompletions(const Located &loc, size_t offset, Completions &out\n     auto filens = enclosing.empty() ? NamespaceOfFile(ast, f.fileidx) : enclosing[0]->ns;\n     for (auto &[nsname, ns] : ast.namespaces)\n         NamespaceCompletions(nsname, ns, !nsname.empty() && nsname != filens, out);\n-    if (!ast.builddefinitions.empty()) out.Add(\"build\", CK_MODULE, 1, \"compiler definitions\");\n-    for (auto &[name, value] : ast.builddefinitions) {\n-        string literal;\n-        value->Dump(literal, 0);\n-        out.Add(cat(\"build::\", name), CK_CONSTANT, 1, cat(\"compiler constant = \", literal));\n-    }\n     for (auto &b : builtindefs)\n         if (!(b.flags & BF_PROPERTY)) out.Add(b.name, CK_FUNCTION, 2, \"builtin\");\n     for (int t = T_IMPORT; t <= T_TF64; t++) out.Add(TName((TType)t), CK_KEYWORD, 3);\n@@ -1931,12 +1912,6 @@ inline bool Completion(Workspace &ws, const Json &params, JsonOut &j) {\n         auto nsstart = nsend;\n         while (nsstart > 0 && IsIdentCont(text[nsstart - 1])) nsstart--;\n         auto nsname = text.substr(nsstart, nsend - nsstart);\n-        if (nsname == \"build\")\n-            for (auto &[name, value] : loc.an->ast->builddefinitions) {\n-                string literal;\n-                value->Dump(literal, 0);\n-                out.Add(name, CK_CONSTANT, 1, cat(\"compiler constant = \", literal));\n-            }\n         if (auto ns = loc.an->ast->FindNS(nsname)) NamespaceCompletions(nsname, *ns, false, out);\n     } else {\n         ScopeCompletions(loc, offset, out);\n"
+    }
+  ]
+}
