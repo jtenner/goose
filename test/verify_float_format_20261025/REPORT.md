@@ -34,8 +34,7 @@ diff from current master. Its source-worktree head at the check was
 `864ad2fc26dbf490be8b6c3bf0bec194335c28c5`; its extra commits contain verification
 files only. `evidence/build.json` records the source check and build flags.
 
-`make -q goose` returned 1 because build rules still require traversal.
-The dry run showed no compile or link command. `make -j1 goose` then
+`make -q goose` returned 1. The dry run showed no compile or link command. `make -j1 goose` then
 succeeded with no compile or link step. The binary SHA-256 was unchanged:
 `7d26abb67ed71cb797c8cbd77ae9766251a35fc7b23b6de839c11cc977d2c73f`.
 The build output is saved in `evidence/build.stdout.txt` and
@@ -98,9 +97,24 @@ or decimal digit output. Severity: medium, as in the hunt report.
 ## Review and checkpoints
 
 The focused fixture, checker, and branch evidence were committed in
-`13fc8042`. This report and the execution evidence form the next checkpoint.
-The read-only Claude Code source review is pending. Its files are outside
-product source at `/tmp/goose-f9-float-format-review`.
+`13fc8042`. The source trace and execution evidence were committed in
+`f736de1d`. The final checkpoint adds the independent review record.
+
+Claude Code Opus completed its read-only review with high effort and exit 0.
+It read the numbered source extract, the documented contract, the Goose
+fixture, and the Python checker. It independently confirmed the same defect
+and controls from the source. It did not run commands or inspect the branch
+audit or execution evidence, as instructed. The parent verified its main
+finding against the source and focused run above. Its wider observations
+and possible fixes were not tested or adopted.
+
+The review used normal authentication, tools `Read,Glob,Grep`, disallowed
+`mcp__*`, permission mode `dontAsk`, and no `--bare` option. No authentication
+failure or denied required read was reported. The command, review scope,
+source extract, stdout, stderr, and exit status are saved in
+`evidence/claude/`, with the original files outside the repository at
+`/tmp/goose-f9-float-format-review`. This was a complete review of the small
+source-and-test scope, not a review of all unlanded compiler changes.
 
 Verdict: **CONFIRMED**.
 Branch: `verify/goose-f9-float-format`.

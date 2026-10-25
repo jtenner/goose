@@ -1,0 +1,86 @@
+990:     var digits: u8[..64] = [];
+991:     var x = v;
+992:     if x == 0 { digits.push('0'); }
+993:     let b = base as u64;
+994:     while x > 0 {
+995:         let d = (x % b) as i64;
+996:         var c: u8 = 0;
+997:         if d < 10 { c = ('0' + d) as u8; } else { c = ('a' + d - 10) as u8; }
+998:         digits.push(c);
+999:         x = x / b;
+1000:     }
+1001:     var padn = width - digits.len;
+1002:     while padn > 0 {
+1003:         out.push(padc);
+1004:         padn -= 1;
+1005:     }
+1006:     each_rev(digits) { out.push(it); };
+1007: }
+1008: 
+1009: // The sign goes in front of any padding: -0042. The magnitude is taken in
+1010: // unsigned arithmetic, which holds i64.min's.
+1011: fn format_int<B>(out: B&, v: i64, base: i64, width: i64, padc: u8) {
+1012:     if v < 0 {
+1013:         out.push('-');
+1014:         format_uint(out, 0 - v as! u64, base, width - 1, padc);
+1015:     } else {
+1016:         format_uint(out, v as u64, base, width, padc);
+1017:     }
+1018: }
+1019: 
+1020: // ULEB128 (§3.6), the encoding an image's framing prefix uses
+1021: // (docs/design/serialization.md): what to_bytes writes in front of an
+1022: // array's bytes, so that a reader of a stream or a file can size its read
+1023: // before it has the whole image.
+1024: fn format_uleb(out: u8[>..]&, v: i64) {
+1025:     var x = v as u64;
+1026:     loop {
+1027:         let b = (x & 0x7f) as u8;
+1028:         x >>= 7;
+1029:         if x == 0 { out.push(b); return; }
+1030:         out.push(b | 0x80);
+1031:     }
+1032: }
+1033: 
+1034: // The ULEB128 at the front of s: its value and its byte count, or 0, 0 when
+1035: // the bytes do not hold one (unterminated, or past the 64-bit range).
+1036: fn parse_uleb(s: u8[:]) -> i64, i64 {
+1037:     var v = 0 as u64;
+1038:     var shift = 0;
+1039:     var i = 0;
+1040:     while i < s.len && i < 10 {
+1041:         let b = s[i];
+1042:         if shift > 63 || (shift == 63 && (b & 0x7e) != 0) { return 0, 0; }
+1043:         v |= (b & 0x7f) as u64 << shift;
+1044:         i++;
+1045:         if b < 0x80 { return v as i64, i; }
+1046:         shift += 7;
+1047:     }
+1048:     return 0, 0;
+1049: }
+1050: 
+1051: // v with a fixed number of decimals, rounded half up; infinities and NaN
+1052: // in their text form (§3.7).
+1053: fn format_flt(out: u8[>..]&, v: f64, decimals: i64) {
+1054:     if v != v || v - v != 0.0 {
+1055:         format(out, v);
+1056:         return;
+1057:     }
+1058:     var x = v;
+1059:     if x < 0.0 {
+1060:         out.push('-');
+1061:         x = -x;
+1062:     }
+1063:     var scale = 1.0;
+1064:     for i in decimals { scale *= 10.0; }
+1065:     // x is not negative, so truncation is floor and adding 0.5 first rounds
+1066:     // half up: `as!`, since dropping the fraction is the point.
+1067:     let scaled = (x * scale + 0.5) as! i64;
+1068:     let iscale = scale as i64;
+1069:     format_uint(out, (scaled / iscale) as u64, 10, 0, ' ');
+1070:     if decimals > 0 {
+1071:         out.push('.');
+1072:         format_uint(out, (scaled % iscale) as u64, 10, decimals, '0');
+1073:     }
+1074: }
+1075: 

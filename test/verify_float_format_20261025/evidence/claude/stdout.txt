@@ -1,0 +1,75 @@
+## Verdict: CONFIRMED, medium severity
+
+`format_flt(out, 4503599627370497.0, 0)` writes `4503599627370498`. The contract (fixed decimals, rounded half up) requires `4503599627370497`. I worked this out by hand from the source; nothing was run, so there is no execution evidence yet.
+
+**Location:** `stdlib/std.goose:1067`, `let scaled = (x * scale + 0.5) as! i64;`. The comment at lines 1065–1066 says adding 0.5 and then truncating rounds half up. That is only true when `x * scale + 0.5` is exact in binary64. Here it isn't. The contract text is at `docs/stdlib.md:332` and matches the comment at `stdlib/std.goose:1051`. The source snapshot in `/tmp/goose-f9-float-format-review/stdlib-source.txt` matches the worktree's lines 990–1075.
+
+### Expected result
+4503599627370497 is 2^52 + 1. It's exact in binary64: every value in [2^52, 2^53) has a spacing (ULP) of exactly 1. The value has no fractional part, so rounding half up at 0 decimals changes nothing and the answer is `4503599627370497`.
+
+### Actual result, step by step
+1. Line 1054: the value is finite, so the early return doesn't fire. Line 1059: it isn't negative.
+2. Line 1064: `for i in decimals` runs zero times, so `scale = 1.0`, and `x * 1.0` is exact.
+3. Line 1067: the exact sum `x + 0.5` is 2^52 + 1.5, which binary64 can't hold because the ULP is 1. It sits exactly halfway between 2^52 + 1 (odd significand) and 2^52 + 2 (even significand). IEEE round-to-nearest, ties-to-even picks **2^52 + 2**. The spec says Goose's f64 is IEEE (`docs/goose_spec.md:229`).
+4. `as!` truncates toward zero, then wraps modulo 2^64 (`docs/goose_spec.md:1969-1971`). The value is already a whole number, so `scaled = 4503599627370498`.
+5. Line 1068: `iscale = 1`. Line 1069 writes `scaled / 1`. Lines 1070–1073 are skipped.
+
+Output: `4503599627370498`. It's off by one.
+
+### Is i64 range involved?
+No. i64 holds every integer up to 2^63 − 1 ≈ 9.22e18, and 2^52 + 2 is far below that. The cast is in range and exact. The whole error comes from rounding in the f64 addition, before the cast happens.
+
+### Trigger class (worked out from the same arithmetic, not run)
+- **Every odd integer in [2^52, 2^53) with `decimals == 0`** goes up by 1. For an odd n, n + 0.5 is a tie and ties-to-even goes to n + 1.
+- Even integers there are correct: the tie goes back to n.
+- At |x| ≥ 2^53, adding 0.5 is less than half an ULP, so x comes back unchanged and the result is correct.
+- Below 2^52, n + 0.5 is exact and the result is correct.
+- Negative values take the same path after line 1061, so `-4503599627370497.0` gives `-4503599627370498`.
+- With `decimals > 0`, the same thing happens whenever `x * scale` lands on an odd integer in [2^52, 2^53).
+
+### Fixture and checker review
+`fixture.goose` and `check.py` are the only files in that directory outside `evidence/`. I read both.
+
+Expected output of each fixture line, as I worked it out:
+
+| Line | Case | Checker expects | Worked-out output | Result |
+|---|---|---|---|---|
+| 11 | `x as! i64` | 4503599627370497 | 4503599627370497 | pass |
+| 12 | `(x + 0.5) as! i64` | 4503599627370498 | 4503599627370498 (shows the ties-to-even step directly) | pass |
+| 13 | `fixed(x, 0)` | 4503599627370497 | **4503599627370498** | **fail** |
+| 14 | 2^52 | 4503599627370496 | 4503599627370496 (tie goes to even 2^52) | pass |
+| 15 | 2^52 + 2 | 4503599627370498 | 4503599627370498 (tie goes to even 2^52 + 2) | pass |
+| 16 | −(2^52 + 1) | -4503599627370497 | **-4503599627370498** | **fail** |
+| 17 | 3.5 | 4 | 4 | pass |
+| 18 | 0.005, 2 dp | 0.01 | 0.01 (0.005 is stored slightly above 0.005; times 100 rounds to 0.5; plus 0.5 is 1.0; 1/100 = 0, remainder 1 padded to "01") | pass |
+
+The cases test the right thing. Lines 12, 14 and 15 are good controls: they separate the add-then-round step from the formatting and show the even neighbours work. Against current source, `check.py` should exit 1, with lines 13 and 16 failing.
+
+Smaller points about `check.py`, none of which affect the verdict:
+- `subprocess.run` has no timeout.
+- `.decode()` will raise an error on output that isn't valid UTF-8.
+- `source_master` records `git rev-parse master`, not the worktree's HEAD. `stdlib_sha256` does pin the stdlib actually used.
+- `root = here.parents[1]` correctly resolves to the repo root.
+- I didn't confirm the CLI form `<exe> <fixture> -O0 --stdlib <dir>` against the compiler.
+
+### What is confirmed and what isn't
+- **Confirmed, from source plus the IEEE semantics in the spec:** the off-by-one on odd integers in [2^52, 2^53).
+- **Not verified:**
+  - No execution evidence exists. `evidence/` was excluded as instructed and execution is pending.
+  - The argument assumes the backend does strict binary64 adds: SSE2, not x87 80-bit, and no constant folding with different precision. With x87 extended precision the sum would be exact and the output would be correct. At `-O0` on x86-64 this is very unlikely, but it hasn't been run.
+- **Adjacent risks, out of scope and unverified:**
+  - The same idiom turns 0.49999999999999994 into 1.
+  - `x * scale` reaching 2^63 or more wraps under `as!` (line 1067).
+  - `decimals > 18` overflows `scale as i64` (line 1068).
+
+### Impact
+The risk is low in practice. It needs magnitudes of at least 4.5e15 that land on odd integers. But the output is silently wrong, with nothing to signal a problem, and it breaks the documented contract.
+
+### Suggested future fix and test (not done)
+- **Fix:** skip the `+ 0.5` when `x * scale` is already ≥ 2^52, since it's already a whole number. Alternatively, round with `floor` and then compare the remainder against 0.5.
+- **Test:** this fixture as written, plus a 2^53 − 1 case and a `decimals > 0` case that lands on an odd integer in [2^52, 2^53).
+
+### Files not read and evidence missing
+- Not read, as instructed: `evidence/branch_audit.json`, `evidence/build-check.stderr.txt`, `evidence/build-check.stdout.txt`, and the untracked `evidence/build.json`.
+- `/tmp/.../stdout.txt` and `stderr.txt` are empty.
+- I couldn't check that the branch has no product diff against `ad75c5af`, or look at the hunt commit `f536e0b5`, because git commands were out of scope.
