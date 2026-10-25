@@ -46,6 +46,44 @@ Observed output:
 
 The checker exits 1 by design while the bug is present. Optimizer diagnostics report one reassociation for `-O2`. No product fix was made. A later fix should require a real return statement in the then arm and retain support for a valid function tail expression.
 
+## Finding 2 Qualified completion inserts the wrong name
+
+Severity: medium. Location: `src/lsp_features.h:1767` (also lines 1768–1776).
+
+When the cursor is outside a declaration's namespace, `ScopeCompletions` passes `qualify=true` at line 1843. `NamespaceCompletions` builds a label such as `helper::twice`, but passes the bare `leaf` (`twice`) as the insertion text. `Completions::Write` sends that override at line 1742. Selecting the item can insert an unresolved name, or a different declaration with the same bare name.
+
+The focused check uses the existing `test/lsp/complete.goose` fixture. It checks both ordinary scope completion and completion after an explicit namespace prefix:
+
+```sh
+python3 test/bug_hunt_20261025/check_completion.py --goose /home/dev/Projects/goose/build/goose
+```
+
+Observed output:
+
+```text
+label='helper::twice'; expected insertion='helper::twice'; actual='twice'; FAIL
+label='twice'; expected insertion='twice'; actual='twice'; PASS
+```
+
+The check exits 1 while the defect is present. A later fix should use the qualified insertion text when `qualify` is true.
+
+## Finding 3 Call hierarchy can return a stale call graph
+
+Severity: medium. Location: `src/lsp.h:117`.
+
+A `callHierarchy/incomingCalls` or `callHierarchy/outgoingCalls` request after a document change can read the previous analysis. Unlike the supported refreshable features, call hierarchy has no refresh request after the new analysis finishes.
+
+Evidence is a source trace; no test that depends on scheduling was run:
+
+1. Start with an analyzed function `caller` whose body calls `a`. Keep its name and source position fixed.
+2. `textDocument/didChange` changes the body to call `b`. The handler at `src/lsp.h:160` calls `Workspace::Change`. At `src/lsp_workspace.h:208` it stores the new text, and at line 209 it marks the root dirty through `Touch`. The existing analysis is retained.
+3. Process a queued `callHierarchy/outgoingCalls` before `AnalyzeDue`. `Server::Run` at `src/lsp.h:228` handles queued messages and continues; analysis is a separate branch at line 233.
+4. `AsksAboutDocuments` at line 117 returns false because this method neither starts with `textDocument/` nor equals `workspace/symbol`. Thus line 137 does not call `Settle`.
+5. The handler at line 204 calls `OutgoingCalls`. `FnOfItem` at `src/lsp_features.h:1424` calls `Workspace::Locate`, which returns the stored analysis directly at `src/lsp_workspace.h:347`. The loop at `src/lsp_features.h:1504` reads that old analysis's occurrences.
+6. The response still lists `a`; the current document calls `b`. Incoming calls follows the same stale-analysis path at lines 1474–1488.
+
+A later fix should include both call-hierarchy methods in the document-settlement predicate. The source condition and handler path establish this defect without a timing measurement.
+
 ## Review progress
 
 - The baseline worktree was clean.
@@ -57,6 +95,9 @@ The checker exits 1 by design while the bug is present. Optimizer diagnostics re
 ## Confirmed findings
 
 1. High — `src/optimize_reassoc.h:122`: a discarded parameter value is treated as a return. The source trace and focused test above show output changing from `3` at `-O0` to `1` at `-O2`.
+
+2. Medium — `src/lsp_features.h:1767`: a qualified completion inserts its bare name. The focused protocol check returns `twice` for label `helper::twice`.
+3. Medium — `src/lsp.h:117`: call-hierarchy requests skip document settlement. The source trace returns an old callee after a pending edit.
 
 Branch: `hunt/astra-goose-r1`.
 Reviewed source HEAD: `ad75c5af7afdd589a9ba215e9e04ac9b01f24505`.
