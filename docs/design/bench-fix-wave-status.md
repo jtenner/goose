@@ -14,7 +14,7 @@ The artifact contract remains incomplete until finding 10 clears review.
 | --- | --- | --- | --- | --- |
 | 1 | W1 | fix/goose-bench-input-identity | pending | running |
 | 2 | W1 | fix/goose-bench-input-identity | pending | running |
-| 3 | W2 | fix/goose-bench-experiment-isolation | pending | running |
+| 3 | W2 | fix/goose-bench-experiment-isolation | 68256d01cd30990527871aa38a8bb6639d27c7ac | reported fixed; review pending |
 | 4 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
 | 5 | W4 | fix/goose-bench-compatibility-protocol | pending | running |
 | 6 | W4 | fix/goose-bench-compatibility-protocol | pending | running |
@@ -25,7 +25,15 @@ The artifact contract remains incomplete until finding 10 clears review.
 
 ## Worker reports
 
-No reports yet.
+### W2 — finding 3
+
+- Branch: `fix/goose-bench-experiment-isolation`.
+- Head: `68256d01cd30990527871aa38a8bb6639d27c7ac`.
+- Report: new runs replace saved results; reports use saved environment data.
+- Tests reported: 4 isolation tests and 12 migration tests passed. No timing runs.
+- Design: updated `docs/design/bench-migration-stage5.md`.
+- Remaining design note: canonical design file absent; D:619–623 needs environment and row dependency/configuration requirements.
+- Worker reports a clean worktree. Review pending.
 
 Task IDs:
 - W1: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w1-v1`
