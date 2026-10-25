@@ -1,0 +1,21 @@
+source_commit: ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+host: Linux x86_64
+compiler: cc (Debian 14.2.0-19) 14.2.0
+runtime.h_sha256: 482960d66925989a9ccc192700d034a12f3e43d478307a43d458f666d24c687b
+runtime_impl.h_sha256: 717f6d243575fa7e5de8229799cf86c22934dc202a4e6880c699db339b596bf1
+runtime_threads.h_sha256: e40656f42a88c82ed037d408543e57ae60d3069c8a340542fd10bcd63c4f0305
+runtime_ext.h_sha256: f92d8c9b9cfc70c40ab7213beec0d0889d3fa793432482ee63c7c79b47c94d5b
+runtime_os.h_sha256: a4e41e8a40c7d42343dc38b3356ac1ef447bcea7cbe27899de06000fd5983cbb
+harness_sha256: 9a7ee7f67301288738be5678de9ba1c0351054f36bfb6c6a67fcd54ace360ec2
+build: cc -std=c11 -O0 -I <snapshot> test/verify_cr_eof/read_line.c -o <temporary-exe> -lm -ldl -pthread
+build_exit: 0
+executable_sha256: f715c8db16246880af6a78c2dc4a6f364189f9c8c9e823e002fa22948537dead
+CR at EOF: input=b'ab\r'; prefix=b''; expected=['true', '97', '98', '13', 'false']; actual=['true', '97', '98', 'false']; exit=0; FAIL
+CRLF control: input=b'ab\r\n'; prefix=b''; expected=['true', '97', '98', 'false']; actual=['true', '97', '98', 'false']; exit=0; PASS
+LF control: input=b'ab\n'; prefix=b''; expected=['true', '97', '98', 'false']; actual=['true', '97', '98', 'false']; exit=0; PASS
+plain EOF control: input=b'ab'; prefix=b''; expected=['true', '97', '98', 'false']; actual=['true', '97', '98', 'false']; exit=0; PASS
+empty EOF control: input=b''; prefix=b''; expected=['false', 'false']; actual=['false', 'false']; exit=0; PASS
+CR-only EOF: input=b'\r'; prefix=b''; expected=['true', '13', 'false']; actual=['true', 'false']; exit=0; FAIL
+empty CRLF control: input=b'\r\n'; prefix=b''; expected=['true', 'false']; actual=['true', 'false']; exit=0; PASS
+existing CR control: input=b'\n'; prefix=b'x\r'; expected=['true', '120', '13', 'false']; actual=['true', '120', '13', 'false']; exit=0; PASS
+checks: 8; failed: 2
