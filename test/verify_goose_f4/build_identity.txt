@@ -1,0 +1,27 @@
+Baseline/local master: ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+Origin/master: 4d64db59728578ef6c58f85aa40f1b4d7bcc88e6
+Master tree / origin master tree:
+ef0d4f5fe3b7b27558837c606dd08f31d4366a95
+ef0d4f5fe3b7b27558837c606dd08f31d4366a95
+Master src tree / origin master src tree:
+741cbecbd8b0f95e4ab9148161a5af870cb3ca12
+741cbecbd8b0f95e4ab9148161a5af870cb3ca12
+Production input diff from master (must be empty):
+Host:
+Linux x86_64
+Host compiler:
+c++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Configure command:
+cmake -S . -B /tmp/goose-f4-current-build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g0" -DCMAKE_C_FLAGS_DEBUG="-O0 -g0" -DGOOSE_BUILTIN_LIBS=""
+Build command:
+nice -n 10 cmake --build /tmp/goose-f4-current-build --target goose --parallel 1
+Compiler host -O0 is separate from Goose program options -O0 / -O2.
+All compiler and backend objects are built in this private directory.
+Built binary SHA-256: 889e36c52ad2dd1890a07d16d8fb82397ecac566133296e964fcbe02d6986a11
+Configure exit: 0
+Build exit: 0
+Post-build production input diff from master (must be empty):

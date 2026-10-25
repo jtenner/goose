@@ -1,0 +1,12 @@
+command: ['/tmp/goose-f4-current-build/goose', '/home/dev/.t3/worktrees/goose/verify-goose-f4-tre-arg/test/verify_goose_f4/tail_argument.goose', '-O0']
+exit: 0
+stdout: '7\n7\n'
+stderr: 'parsed ok: 2 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n'
+-O0 base case: expected 7; actual 7; PASS
+-O0 argument snapshot: expected 7; actual 7; PASS
+command: ['/tmp/goose-f4-current-build/goose', '/home/dev/.t3/worktrees/goose/verify-goose-f4-tre-arg/test/verify_goose_f4/tail_argument.goose', '-O2']
+exit: 0
+stdout: '7\n10\n'
+stderr: 'parsed ok: 2 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 0 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 1 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n'
+-O2 base case: expected 7; actual 7; PASS
+-O2 argument snapshot: expected 7; actual 10; FAIL

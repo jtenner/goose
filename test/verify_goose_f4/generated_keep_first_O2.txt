@@ -1,0 +1,22 @@
+Generated C SHA-256 (full file): 3be2a940bb90ccdcc831be729c18ec6c57ccccdc2845a456a3b0895369129655
+Exact function excerpt (starts at full file line 1452):
+static int64_t keep_first_g(int64_t x_g, int64_t n_g) {
+    for (;;) {
+        if ((uint8_t)((int64_t)((int64_t)(n_g)) == (int64_t)(0))) {
+            int64_t t2;
+            t2 = x_g;
+            return t2;
+        }
+        {
+            {
+                x_g = gs_add_i64(x_g, 1, gs_file0, 4);
+                n_g = gs_sub_i64((int64_t)(n_g), 1, gs_file0, 4);
+            }
+            goto L1;
+        }
+        L1:;
+    }
+    GS_UNREACHABLE(gs_file0, 1);
+    int64_t t3 = {0};
+    return t3;
+}
