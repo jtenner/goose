@@ -1,0 +1,104 @@
+{
+  "compiler": "/tmp/goose-f6-f32-build/goose",
+  "compiler_sha256": "9b1fec842894c7ba47c957d8e8bd51692b5209cbc2e34a060a38798e8a8ac420",
+  "fixture_sha256": "ba3e963b4c7fca88a083ca675a1ba13ce939b0afafd6db89a5cb7487e8810eb5",
+  "runs": [
+    {
+      "command": [
+        "/tmp/goose-f6-f32-build/goose",
+        "/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/test/bug_verify_20261025_f6/fixtures/f32_cast.goose",
+        "-O0"
+      ],
+      "exit_status": 0,
+      "stdout": "16777217\nfalse\n16777216\ntrue\n16777217\ntrue\n",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 5 folded, 4 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "checks": [
+        {
+          "name": "constant f32 to i64",
+          "expected": "16777216",
+          "actual": "16777217",
+          "pass": false
+        },
+        {
+          "name": "constant f32 to f64",
+          "expected": "true",
+          "actual": "false",
+          "pass": false
+        },
+        {
+          "name": "stored f32 to i64 control",
+          "expected": "16777216",
+          "actual": "16777216",
+          "pass": true
+        },
+        {
+          "name": "stored f32 to f64 control",
+          "expected": "true",
+          "actual": "true",
+          "pass": true
+        },
+        {
+          "name": "f64 to i64 control",
+          "expected": "16777217",
+          "actual": "16777217",
+          "pass": true
+        },
+        {
+          "name": "f64 equality control",
+          "expected": "true",
+          "actual": "true",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "command": [
+        "/tmp/goose-f6-f32-build/goose",
+        "/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/test/bug_verify_20261025_f6/fixtures/f32_cast.goose",
+        "-O2"
+      ],
+      "exit_status": 0,
+      "stdout": "16777217\nfalse\n16777216\ntrue\n16777217\ntrue\n",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 5 folded, 4 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "checks": [
+        {
+          "name": "constant f32 to i64",
+          "expected": "16777216",
+          "actual": "16777217",
+          "pass": false
+        },
+        {
+          "name": "constant f32 to f64",
+          "expected": "true",
+          "actual": "false",
+          "pass": false
+        },
+        {
+          "name": "stored f32 to i64 control",
+          "expected": "16777216",
+          "actual": "16777216",
+          "pass": true
+        },
+        {
+          "name": "stored f32 to f64 control",
+          "expected": "true",
+          "actual": "true",
+          "pass": true
+        },
+        {
+          "name": "f64 to i64 control",
+          "expected": "16777217",
+          "actual": "16777217",
+          "pass": true
+        },
+        {
+          "name": "f64 equality control",
+          "expected": "true",
+          "actual": "true",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "checker_exit_status": 1
+}

@@ -1,0 +1,12 @@
+-O0 constant f32 to i64: expected 16777216; actual 16777217; FAIL
+-O0 constant f32 to f64: expected true; actual false; FAIL
+-O0 stored f32 to i64 control: expected 16777216; actual 16777216; PASS
+-O0 stored f32 to f64 control: expected true; actual true; PASS
+-O0 f64 to i64 control: expected 16777217; actual 16777217; PASS
+-O0 f64 equality control: expected true; actual true; PASS
+-O2 constant f32 to i64: expected 16777216; actual 16777217; FAIL
+-O2 constant f32 to f64: expected true; actual false; FAIL
+-O2 stored f32 to i64 control: expected 16777216; actual 16777216; PASS
+-O2 stored f32 to f64 control: expected true; actual true; PASS
+-O2 f64 to i64 control: expected 16777217; actual 16777217; PASS
+-O2 f64 equality control: expected true; actual true; PASS

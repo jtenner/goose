@@ -1,0 +1,34 @@
+{
+  "source_commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+  "checkout_commit": "7a288202fa5e81bf2b8b530803d66551e7b3da43",
+  "product_diff_against_master": "",
+  "configure_command": [
+    "cmake",
+    "-S",
+    "/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast",
+    "-B",
+    "/tmp/goose-f6-f32-build",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+    "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0",
+    "-DGOOSE_BUILTIN_LIBS="
+  ],
+  "build_command": [
+    "nice",
+    "-n",
+    "10",
+    "cmake",
+    "--build",
+    "/tmp/goose-f6-f32-build",
+    "--target",
+    "goose",
+    "--parallel",
+    "1"
+  ],
+  "host_compiler": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "compiler_sha256": "9b1fec842894c7ba47c957d8e8bd51692b5209cbc2e34a060a38798e8a8ac420",
+  "build_exit_status": 0,
+  "cxx_compile_rule": "/usr/bin/cc -DONE_SOURCE=0 -DTCC_TARGET_X86_64 -I/tmp/goose-f6-f32-build/tcc -isystem /tmp/goose-f6-f32-build/tcc/api -O0 -g0 -std=gnu99 -w -MD -MT CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o -MF CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o.d -o CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/tcc.c\n/usr/bin/cc -DONE_SOURCE=1 -DTCC_TARGET_X86_64 -I/tmp/goose-f6-f32-build/tcc -isystem /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -isystem /tmp/goose-f6-f32-build/tcc/api -O0 -g0 -std=gnu99 -fPIC -w -MD -MT CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o -MF CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o.d -o CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/libtcc.c\n: && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -E rm -f libtcc.a && /usr/bin/ar qc libtcc.a  CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o && /usr/bin/ranlib libtcc.a && :\n: && /usr/bin/cc -O0 -g0 -Wl,--dependency-file=CMakeFiles/tcc_driver.dir/link.d CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o -o tcc/tcc  libtcc.a  -ldl  -lm && :\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/libtcc1.c -o /tmp/goose-f6-f32-build/tcc/obj/libtcc1.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/va_list.c -o /tmp/goose-f6-f32-build/tcc/obj/va_list.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/stdatomic.c -o /tmp/goose-f6-f32-build/tcc/obj/stdatomic.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/atomic.S -o /tmp/goose-f6-f32-build/tcc/obj/atomic.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/builtin.c -o /tmp/goose-f6-f32-build/tcc/obj/builtin.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/alloca.S -o /tmp/goose-f6-f32-build/tcc/obj/alloca.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/alloca-bt.S -o /tmp/goose-f6-f32-build/tcc/obj/alloca-bt.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/dsohandle.c -o /tmp/goose-f6-f32-build/tcc/obj/dsohandle.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -ar rcs /tmp/goose-f6-f32-build/tcclib/libtcc1.a /tmp/goose-f6-f32-build/tcc/obj/libtcc1.o /tmp/goose-f6-f32-build/tcc/obj/va_list.o /tmp/goose-f6-f32-build/tcc/obj/stdatomic.o /tmp/goose-f6-f32-build/tcc/obj/atomic.o /tmp/goose-f6-f32-build/tcc/obj/builtin.o /tmp/goose-f6-f32-build/tcc/obj/alloca.o /tmp/goose-f6-f32-build/tcc/obj/alloca-bt.o /tmp/goose-f6-f32-build/tcc/obj/dsohandle.o\ncd /tmp/goose-f6-f32-build && /tmp/goose-f6-f32-build/tcc/tcc -B/tmp/goose-f6-f32-build/tcclib -I/tmp/goose-f6-f32-build/tcc -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/tinycc/lib/runmain.c -o /tmp/goose-f6-f32-build/tcclib/runmain.o\n/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\\\"/tmp/goose-f6-f32-build/tcclib\\\" -I/home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/third_party/subprocess -I/tmp/goose-f6-f32-build/generated -isystem /tmp/goose-f6-f32-build/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/main.cpp.o -MF CMakeFiles/goose.dir/src/main.cpp.o.d -o CMakeFiles/goose.dir/src/main.cpp.o -c /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast/src/main.cpp\n"
+}

@@ -1,0 +1,158 @@
+diff --git a/src/codegen_nodes.h b/src/codegen_nodes.h
+index 3849c1e1..0165198f 100644
+--- a/src/codegen_nodes.h
++++ b/src/codegen_nodes.h
+@@ -8,10 +8,6 @@
+ 
+ namespace goose {
+ 
+-inline string ConstInitIf::CgX(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const if initializers"); }
+-inline void ConstInitIf::CgAny(CodeGen &cg, const Dst &) { cg.Fail(line, "internal: unexpanded const if initializers"); }
+-inline void ConstInitIf::CgStmt(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const if initializers"); }
+-
+ inline string ConstFor::CgX(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const for"); }
+ inline void ConstFor::CgAny(CodeGen &cg, const Dst &) { cg.Fail(line, "internal: unexpanded const for"); }
+ inline void ConstFor::CgStmt(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const for"); }
+@@ -59,7 +55,6 @@ inline string StrLit::CgX(CodeGen &cg) {
+ }
+ 
+ inline string Ident::CgX(CodeGen &cg) {
+-    if (buildvalue) return cg.GenX(buildvalue);
+     assert(vdef);   // Named-function values never reach runtime.
+     auto x = cg.LoadLoc(cg.VarLoc(vdef), exprtype, line);
+     // A literal parameter (§7.7) is passed at its nominal type and read at
+@@ -418,7 +413,6 @@ inline void Block::CgAny(CodeGen &cg, const Dst &d) {
+ }
+ 
+ inline void IfExpr::CgAny(CodeGen &cg, const Dst &d) {
+-    if (isconst) { cg.GenAny(thenb, d); return; }
+     // Both arms starting with the same bounds check (same array, same index,
+     // nothing before it): one check ahead of the branch, after the
+     // condition, reporting the line of the arm that is taken. The arms'
+@@ -855,16 +849,9 @@ inline void Assign::CgStmt(CodeGen &cg) {
+         cg.L("uint8_t *", p, " = ", lv.s, ";");
+         lv.s = p;
+     } else if (lv.viaref && !lv.lenlv.empty()) {
+-        // Keep the original count owner across RHS rebinding. Its packed
+-        // member is addressable through gs_rhdr, but not through int64_t*.
+-        // A bytes tail can share this count while starting past the header's
+-        // base, so only pin its count here; the data address is used below
+-        // before the RHS runs.
+-        auto hdr = lv.hdr.empty() ? lv.lenhdr : lv.hdr;
+-        assert(!hdr.empty());
+         auto p = cg.T();
+-        cg.L("gs_rhdr *", p, " = &(", hdr, ");");
+-        lv.lenlv = cat(p, "->len");
++        cg.L("int64_t *", p, " = &(", lv.lenlv, ");");
++        lv.lenlv = cat("(*", p, ")");
+     }
+     if (lv.viaref && cg.IsResz(lv.t) && !lv.stk.empty() && !cg.CacheableStk(lv.stk)) {
+         auto s = cg.T();
+diff --git a/src/optimize.h b/src/optimize.h
+index 8888b82f..da6994f0 100644
+--- a/src/optimize.h
++++ b/src/optimize.h
+@@ -221,7 +221,6 @@ struct Optimizer {
+                                 it == IS_U64 && v < 0);
+         } else if (i) r = ast.New<IntLit>(lit->line, i->val, i->text, i->uns);
+         else if (auto f = Is<FltLit>(lit)) r = ast.New<FltLit>(lit->line, f->val, f->text);
+-        else if (auto s = Is<StrLit>(lit)) r = ast.New<StrLit>(lit->line, s->val, s->multiline);
+         else r = ast.New<BoolLit>(lit->line, ((BoolLit *)lit)->val);
+         r->exprtype = usetype ? usetype : lit->exprtype;
+         return r;
+@@ -690,6 +689,8 @@ struct Inliner {
+         // Otherwise every use of the copy lives in the copied tree.
+         nv->captured = keepcaptured && v->captured;
+         vmap[v] = nv;
++        nv->componentowner = Remap(v->componentowner);
++        for (auto &c : nv->components) c = Remap(c);
+         auto fit = o.facts.find(v);
+         if (fit != o.facts.end()) o.facts[nv] = fit->second;
+         return nv;
+@@ -859,8 +860,6 @@ inline Node *IntLit::Cp1(Inliner &inl) const { return Clone1(inl.ast); }
+ inline Node *FltLit::Cp1(Inliner &inl) const { return Clone1(inl.ast); }
+ 
+ // Specialization eliminates every expansion before these passes.
+-inline Node *ConstInitIf::Cp1(Inliner &) const { assert(false); return nullptr; }
+-inline Node *ConstInitIf::Opt(Optimizer &) { assert(false); return nullptr; }
+ inline Node *ConstFor::Cp1(Inliner &) const { assert(false); return nullptr; }
+ inline Node *ConstFor::Opt(Optimizer &) { assert(false); return nullptr; }
+ inline Node *BoolLit::Cp1(Inliner &inl) const { return inl.ast.New<BoolLit>(line, val); }
+@@ -872,7 +871,6 @@ inline Node *SelfRef::Cp1(Inliner &inl) const { return inl.ast.New<SelfRef>(line
+ inline Node *Continue::Cp1(Inliner &inl) const { return inl.ast.New<Continue>(line); }
+ 
+ inline Node *Ident::Cp1(Inliner &inl) const {
+-    if (buildvalue) return inl.o.CloneLit(buildvalue, exprtype);
+     if (vdef) {
+         // A parameter bound to a constant argument substitutes right here.
+         auto it = inl.subst.find(vdef);
+@@ -938,8 +936,6 @@ inline Node *Call::Cp1(Inliner &inl) const {
+     c->builtin = builtin;
+     c->poolcheck = poolcheck;
+     c->qtype = qtype;
+-    c->memory_order = memory_order;
+-    c->failure_order = failure_order;
+     c->shaderblob = shaderblob;
+     c->rettypes = rettypes;
+     c->fmtspecs = fmtspecs;
+@@ -992,8 +988,6 @@ inline Node *IfExpr::Cp1(Inliner &inl) const {
+     auto c = inl.ast.New<IfExpr>(line, inl.Cp(cond), inl.CpBlock(thenb),
+                                  elseb ? inl.Cp(elseb) : nullptr);
+     c->flat = flat;
+-    c->isconst = isconst;
+-    c->selected = selected;
+     return c;
+ }
+ 
+@@ -1105,7 +1099,6 @@ inline Node *Continue::Opt(Optimizer &) { return this; }
+ inline Node *FnDecl::Opt(Optimizer &) { return this; }   // Inert statement.
+ 
+ inline Node *Ident::Opt(Optimizer &o) {
+-    if (buildvalue) return o.CloneLit(buildvalue, exprtype);
+     if (vdef) {
+         auto it = o.consts.find(vdef);
+         if (it != o.consts.end()) {
+diff --git a/src/typecheck_nodes.h b/src/typecheck_nodes.h
+index 30bca394..78ac2865 100644
+--- a/src/typecheck_nodes.h
++++ b/src/typecheck_nodes.h
+@@ -81,13 +81,8 @@ inline Val StrLit::Check(TypeCheck &tc, TypeExpr *expected) {
+     return v;
+ }
+ 
+-inline Val Ident::Check(TypeCheck &tc, TypeExpr *expected) {
++inline Val Ident::Check(TypeCheck &tc, TypeExpr *) {
+     if (!expansionerror.empty()) tc.Error(this, string(expansionerror));
+-    if (auto value = tc.ast.LookupBuildDefinition(name, ns)) {
+-        buildvalue = value->Clone(tc.ast);
+-        buildvalue->line = line;
+-        return tc.CheckV(buildvalue, expected);
+-    }
+     if (auto vd = tc.LookupVar(name, ns, this)) {
+         vdef = vd;
+         tc.RequireAssigned(vd, this);
+@@ -392,6 +387,13 @@ inline Val StructLit::Check(TypeCheck &tc, TypeExpr *expected) {
+         }
+         auto inst = tc.GetStructInst(t);
+         sinst = inst;
++        if (st->isroot) {
++            if (tc.rootinit != this || !tc.rootowner)
++                tc.Error(this, "a root owner must be constructed directly at its declaration");
++            tc.rootowner->type = t;
++            for (size_t i = 0; i < inst->ftypes.size(); i++)
++                if (inst->ftypes[i]) tc.RootComponent(tc.rootowner, t, (int)i);
++        }
+         auto deep = tc.CheckInits(this, st->fields, inst->ftypes, st->name, t);
+         Val v;
+         v.type = t;
+@@ -577,10 +579,6 @@ inline Val RangeExpr::Check(TypeCheck &tc, TypeExpr *) {
+     tc.Error(this, "range expressions are only valid in for headers");
+ }
+ 
+-inline Val ConstInitIf::Check(TypeCheck &tc, TypeExpr *) {
+-    tc.Error(this, "const if initializer fragment is only valid inside a constructor");
+-}
+-
+ inline Val ConstFor::Check(TypeCheck &tc, TypeExpr *) {
+     tc.Error(this, "const for is only valid in statement or constructor initializer lists");
+ }

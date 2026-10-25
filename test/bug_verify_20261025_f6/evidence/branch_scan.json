@@ -1,6 +1,6 @@
 {
   "master": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
-  "remotes_refreshed": true,
+  "method": "Compare frozen branch commit IDs; exclude commits already in master.",
   "unlanded_branches": [
     {
       "branch": "design/goose-bench-command",
@@ -377,7 +377,45 @@
     },
     {
       "branch": "verify/goose-f1-reassoc",
-      "head": "40938e477ac326d309acecf3bb28ae9a395cd286",
+      "head": "864ad2fc26dbf490be8b6c3bf0bec194335c28c5",
+      "same_trace_sections": true,
+      "sections": [
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*CloneLit\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*OptStmt\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*FltLit::Opt\\([^\\n]+",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*AsCast::Opt\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/typecheck_nodes.h",
+          "pattern": "inline Val FltLit::Check\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/codegen_nodes.h",
+          "pattern": "inline string FltLit::CgX\\(.*?\\n}",
+          "equal_to_master": true
+        }
+      ],
+      "changed_source_files": []
+    },
+    {
+      "branch": "verify/goose-f10-process-stdin",
+      "head": "6611dcae9797fe420ba535248971b83c87c0da6c",
       "same_trace_sections": true,
       "sections": [
         {
@@ -415,7 +453,45 @@
     },
     {
       "branch": "verify/goose-f2-completion",
-      "head": "01ea2bc45626258a524ee3a2a67fa9b0f7e5a307",
+      "head": "48751423e81919667667030b181c1c8105868ccd",
+      "same_trace_sections": true,
+      "sections": [
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*CloneLit\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*OptStmt\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*FltLit::Opt\\([^\\n]+",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*AsCast::Opt\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/typecheck_nodes.h",
+          "pattern": "inline Val FltLit::Check\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/codegen_nodes.h",
+          "pattern": "inline string FltLit::CgX\\(.*?\\n}",
+          "equal_to_master": true
+        }
+      ],
+      "changed_source_files": []
+    },
+    {
+      "branch": "verify/goose-f3-call-hierarchy",
+      "head": "504586e466ce69398d90ec6e505e83ec04fe45e1",
       "same_trace_sections": true,
       "sections": [
         {
@@ -453,7 +529,7 @@
     },
     {
       "branch": "verify/goose-f4-tre-arg",
-      "head": "029213ae3377c19c1bd388045c7b2610c358ad25",
+      "head": "4bb7fb903a3645803937587d704176b7e08ef198",
       "same_trace_sections": true,
       "sections": [
         {
@@ -491,7 +567,159 @@
     },
     {
       "branch": "verify/goose-f5-tre-accum",
-      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "head": "90baf1a88cf8b83e3e758c5f599264dfea8bb170",
+      "same_trace_sections": true,
+      "sections": [
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*CloneLit\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*OptStmt\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*FltLit::Opt\\([^\\n]+",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*AsCast::Opt\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/typecheck_nodes.h",
+          "pattern": "inline Val FltLit::Check\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/codegen_nodes.h",
+          "pattern": "inline string FltLit::CgX\\(.*?\\n}",
+          "equal_to_master": true
+        }
+      ],
+      "changed_source_files": []
+    },
+    {
+      "branch": "verify/goose-f6-f32-cast",
+      "head": "7a288202fa5e81bf2b8b530803d66551e7b3da43",
+      "same_trace_sections": true,
+      "sections": [
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*CloneLit\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*OptStmt\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*FltLit::Opt\\([^\\n]+",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*AsCast::Opt\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/typecheck_nodes.h",
+          "pattern": "inline Val FltLit::Check\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/codegen_nodes.h",
+          "pattern": "inline string FltLit::CgX\\(.*?\\n}",
+          "equal_to_master": true
+        }
+      ],
+      "changed_source_files": []
+    },
+    {
+      "branch": "verify/goose-f7-utf8",
+      "head": "7e4dd787534849f3ff9b4a993753b5f692afcc80",
+      "same_trace_sections": true,
+      "sections": [
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*CloneLit\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*OptStmt\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*FltLit::Opt\\([^\\n]+",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*AsCast::Opt\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/typecheck_nodes.h",
+          "pattern": "inline Val FltLit::Check\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/codegen_nodes.h",
+          "pattern": "inline string FltLit::CgX\\(.*?\\n}",
+          "equal_to_master": true
+        }
+      ],
+      "changed_source_files": []
+    },
+    {
+      "branch": "verify/goose-f8-cr-eof",
+      "head": "e5cde68c5959cb2133b72728213af401b067b386",
+      "same_trace_sections": true,
+      "sections": [
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*CloneLit\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*OptStmt\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*FltLit::Opt\\([^\\n]+",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*AsCast::Opt\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/typecheck_nodes.h",
+          "pattern": "inline Val FltLit::Check\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/codegen_nodes.h",
+          "pattern": "inline string FltLit::CgX\\(.*?\\n}",
+          "equal_to_master": true
+        }
+      ],
+      "changed_source_files": []
+    },
+    {
+      "branch": "verify/goose-f9-float-format",
+      "head": "f736de1d54816e0c1d90163645fe925fabfb2530",
       "same_trace_sections": true,
       "sections": [
         {

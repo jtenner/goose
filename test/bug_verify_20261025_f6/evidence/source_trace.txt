@@ -1,0 +1,213 @@
+Source: ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+
+src/typecheck_nodes.h:21-28
+21: inline Val FltLit::Check(TypeCheck &tc, TypeExpr *) {
+22:     Val v;
+23:     v.type = tc.ast.flttypes[FS_F64];
+24:     if (fixedtype) { v.type = fixedtype; return v; }
+25:     v.ck = CK_FLT;
+26:     v.fval = val;
+27:     return v;
+28: }
+
+src/typecheck_exprs.h:967-976
+967:         if (!KeepsRef(v, expected)) v = DecayRef(v);
+968:         auto from = LoadType(v.type);
+969:         auto litfloat = v.litfloat;
+970:         MustFit(v, n, expected);
+971:         NoRelRefCopy(n, expected);
+972:         if (reachable && expected->kind == TY_FLT) {
+973:             if (IsIntT(from)) ToFloat(n, from, expected);
+974:             else if (litfloat && !TypeEq(from, expected)) RetypeFlex(n, expected);
+975:         }
+976:     }
+
+src/typecheck_exprs.h:2190-2210
+2190: // A float of literals and integers (Val::litfloat) takes the float type t
+2191: // its destination or other operand has: each node computing it, down to its
+2192: // literals and the conversions of its integers, and a construct's branches
+2193: // (RetypeBranches). A constant part keeps its own nodes, which the optimizer
+2194: // folds at full precision before the result rounds to t, as a constant at t
+2195: // is anywhere.
+2196: inline void TypeCheck::RetypeFlex(Node *&n, TypeExpr *t) {
+2197:     n->exprtype = t;
+2198:     if (auto b = Is<Binary>(n); b && b->litfloat) {
+2199:         RetypeFlex(b->left, t);
+2200:         RetypeFlex(b->right, t);
+2201:     } else if (auto u = Is<Unary>(n); u && u->litfloat) {
+2202:         RetypeFlex(u->child, t);
+2203:     } else if (auto a = Is<AsCast>(n); a && a->implicit) {
+2204:         a->type = a->totype = t;
+2205:     } else {
+2206:         RetypeBranches(n, t);
+2207:     }
+2208: }
+2209: 
+2210: // An integer computed from constants through a shift (Val::flexint) takes
+
+src/optimize.h:212-229
+212: 
+213:     Node *CloneLit(Node *lit, TypeExpr *usetype) {
+214:         Node *r;
+215:         // A named constant `~c` reads at the width its use adapted it to
+216:         // (Val::notconst), where its value is i64's ~c wrapped.
+217:         auto it = usetype && usetype->kind == TY_INT ? usetype->intstorage : IS_I64;
+218:         if (auto i = Is<IntLit>(lit); i && it != IS_VARINT && !i->uns) {
+219:             auto v = WrapStorage(i->val, it);
+220:             r = ast.New<IntLit>(lit->line, v, v == i->val ? i->text : string_view {},
+221:                                 it == IS_U64 && v < 0);
+222:         } else if (i) r = ast.New<IntLit>(lit->line, i->val, i->text, i->uns);
+223:         else if (auto f = Is<FltLit>(lit)) r = ast.New<FltLit>(lit->line, f->val, f->text);
+224:         else if (auto s = Is<StrLit>(lit)) r = ast.New<StrLit>(lit->line, s->val, s->multiline);
+225:         else r = ast.New<BoolLit>(lit->line, ((BoolLit *)lit)->val);
+226:         r->exprtype = usetype ? usetype : lit->exprtype;
+227:         return r;
+228:     }
+229: 
+
+src/optimize.h:475-489
+475:     Node *OptStmt(Node *n) {
+476:         if (auto vd = Is<VarDecl>(n)) {
+477:             for (auto &i : vd->inits) i = Opt(i);
+478:             if (vd->names.size() == 1 && vd->inits.size() == 1 && vd->defs.size() == 1) {
+479:                 auto d = vd->defs[0];
+480:                 auto lit = AsLiteral(vd->inits[0]);
+481:                 if (lit && Unwritten(facts, d)) {
+482:                     consts[d] = lit;
+483:                     // Uses outside this walk exist only via capture; otherwise
+484:                     // every use gets replaced and the binding is dead.
+485:                     if (!d->captured) return nullptr;
+486:                 }
+487:             }
+488:             return n;
+489:         }
+
+src/optimize.h:596-621
+596:     Optimizer(Ast &_ast, int level) : ast(_ast) {
+597:         switch (level) {
+598:             case 0:  nc = 0;  ncu = 0;  break;
+599:             case 1:  nc = 8;  ncu = 48; break;
+600:             default: nc = 16; ncu = 96; break;
+601:         }
+602:         // Reachability and use counts from the roots.
+603:         ReachRoots();
+604:         // Write/address facts across every live body, before any rewriting.
+605:         for (auto sp : postorder) if (sp->body) Analyze(sp->body);
+606:         ast.ForEachRootTree([&](Node *n) { Analyze(n); });
+607:         // Globals first (fold only), so constant let globals propagate into
+608:         // every body below.
+609:         caninline = false;
+610:         for (auto g : ast.globals) OptGlobal(g);
+611:         // Every reachable specialization, callees before callers.
+612:         caninline = nc > 0;
+613:         for (auto sp : postorder) {
+614:             curspec = sp;
+615:             SetupBaseCase(sp);
+616:             OptBody(sp);
+617:             TailRecurse(sp);
+618:             Scan(sp);
+619:         }
+620:         curspec = nullptr;
+621:         // Globals again, now able to inline into their initializers.
+
+src/optimize.h:1107-1118
+1107: inline Node *Ident::Opt(Optimizer &o) {
+1108:     if (buildvalue) return o.CloneLit(buildvalue, exprtype);
+1109:     if (vdef) {
+1110:         auto it = o.consts.find(vdef);
+1111:         if (it != o.consts.end()) {
+1112:             o.propagated++;
+1113:             return o.CloneLit(it->second, exprtype);
+1114:         }
+1115:     }
+1116:     return this;
+1117: }
+1118: 
+
+src/optimize.h:1293-1334
+1293: inline Node *AsCast::Opt(Optimizer &o) {
+1294:     child = o.Opt(child);
+1295:     auto tt = totype;
+1296:     // A conversion into an index type checks against the array's length at
+1297:     // run time, which no constant settles (§3.11).
+1298:     if (tt->ix) return this;
+1299:     if (auto i = Is<IntLit>(child)) {
+1300:         // Whether the source value's bits read as a u64 above i64.max.
+1301:         auto st = Optimizer::IntTypeOf(child);
+1302:         auto suns = i->val < 0 && (i->uns || (st && st->intstorage == IS_U64));
+1303:         if (tt->kind == TY_INT) {
+1304:             if (unchecked) return o.NewInt(this, WrapStorage(i->val, tt->intstorage));
+1305:             // `as` range-checks in debug: fold only a fitting value.
+1306:             if (FitsIntStorage(i->val, suns, tt->intstorage))
+1307:                 return o.NewInt(this, i->val);
+1308:         } else if (tt->kind == TY_FLT) {
+1309:             if (suns) return this;   // u64-range sources are for the runtime.
+1310:             // Rounded once, straight from the integer, as the C cast does.
+1311:             if (IsF32(tt)) return o.NewFlt(this, (double)(float)i->val);
+1312:             return o.NewFlt(this, (double)i->val);
+1313:         }
+1314:         return this;
+1315:     }
+1316:     if (auto fl = Is<FltLit>(child)) {
+1317:         if (tt->kind == TY_INT) {
+1318:             auto d = fl->val;
+1319:             // In-range is required either way (out-of-range truncation is for
+1320:             // the runtime to define); `as` additionally needs an integral
+1321:             // value that fits the storage exactly.
+1322:             if (d >= -9223372036854775808.0 && d < 9223372036854775808.0) {
+1323:                 auto t = (int64_t)d;
+1324:                 if (unchecked) return o.NewInt(this, WrapStorage(t, tt->intstorage));
+1325:                 if ((double)t == d && FitsIntStorage(t, false, tt->intstorage))
+1326:                     return o.NewInt(this, t);
+1327:             }
+1328:         } else if (tt->kind == TY_FLT) {
+1329:             return o.NewFlt(this, IsF32(tt) ? (double)(float)fl->val : fl->val);
+1330:         }
+1331:         return this;
+1332:     }
+1333:     return this;
+1334: }
+
+src/codegen_nodes.h:28-31
+28: inline string FltLit::CgX(CodeGen &) {
+29:     return CodeGen::FltStr(val, exprtype && exprtype->kind == TY_FLT &&
+30:                                 exprtype->fltstorage == FS_F32);
+31: }
+
+src/codegen_values.h:619-632
+619: inline string CodeGen::FltStr(double v, bool f32) {
+620:     // A folded NaN or infinity has no literal spelling; math.h's macros.
+621:     if (v != v) return "NAN";
+622:     if (std::isinf(v)) return v > 0 ? "INFINITY" : "(-INFINITY)";
+623:     // An f32 constant from halfway between FLT_MAX and 2^128 up rounds to an
+624:     // infinity (§6.3), which C compilers reject as a literal or warn about.
+625:     if (f32 && std::fabs(v) >= std::ldexp(2.0 - std::ldexp(1.0, -24), 127))
+626:         return v > 0 ? "INFINITY" : "(-INFINITY)";
+627:     string s;
+628:     CatOne(s, v);
+629:     if (f32) s += "f";
+630:     return s;
+631: }
+632: 
+
+docs/goose_spec.md:229-236
+229: * `f32 f64` — IEEE floats, likewise usable everywhere. `f32` arithmetic
+230:   stays 32-bit; `f32` widens to `f64` implicitly (§6.3), never the reverse.
+231:   Every integer converts to either float type implicitly, so where a float
+232:   is expected `2` works as well as `2.0`. Float literals adapt to either
+233:   type, and so does an expression whose float-ness comes only from float
+234:   literals and integers: `n * 0.5` computes in 32 bits where an `f32` is
+235:   expected and is an `f64` where nothing asks for a type, as is an untyped
+236:   `let` bound to one (§6.3).
+
+src/main.cpp:1340-1349
+1340:             fprintf(msgs, "roundtrip ok: %d bytes of dump\n", (int)dumped.size());
+1341:         }
+1342:         if (parseonly) return 0;
+1343:         TypeCheckProgram(ast, library, nocgen);
+1344:         // The checker reported the errors it went on past, root by root.
+1345:         if (!ast.errors.empty()) return 1;
+1346:         Optimizer opt(ast, optlevel);
+1347:         if (specs) {
+1348:             string s;
+1349:             opt.DumpSpecs(s);

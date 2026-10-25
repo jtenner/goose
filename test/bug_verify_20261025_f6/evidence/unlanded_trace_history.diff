@@ -1,0 +1,274 @@
+commit 581b361f44478cf3a98209ff52ae3fa0017e4f54
+Author: Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+Date:   Sun Oct 25 00:20:05 2026 +0000
+
+    Execute native benchmark calls through an opaque timed bridge
+
+diff --git a/src/optimize.h b/src/optimize.h
+index 8888b82f..e858d285 100644
+--- a/src/optimize.h
++++ b/src/optimize.h
+@@ -245,7 +245,7 @@ struct Optimizer {
+         auto mainsf = ast.MainFunction();
+         if (mainsf && !mainsf->specs.empty()) Reach(mainsf->specs[0]);
+         for (auto sf : ast.functions)
+-            if ((sf->isthread || sf->isexport) && !sf->specs.empty()) Reach(sf->specs[0]);
++            if ((sf->isthread || sf->isexport || sf->isbench) && !sf->specs.empty()) Reach(sf->specs[0]);
+         ast.ForEachRootTree([&](Node *n) { ReachTree(n); });
+     }
+ 
+@@ -502,7 +502,7 @@ struct Optimizer {
+         info.nest = 0;
+         info.nestedcalls = false;
+         // A simd body inlined into a caller would lose its versions (§7.12).
+-        auto noin = sp->sf->isrec || sp->incycle || sp->sf->isthread || sp->sf->isexport ||
++        auto noin = sp->sf->isrec || sp->incycle || sp->sf->isthread || sp->sf->isexport || sp->sf->isbench ||
+                     sp->sf->issimd || sp->relnamedresult;
+         auto multiret = sp->rets.size() > 1;
+         function<void(Node *, int)> rec = [&](Node *n, int d) {
+
+commit 4e93773b20e43c7d5a716b3f85233a85374ea3bc
+Author: Wouter van Oortmerssen <aardappel@gmail.com>
+Date:   Fri Oct 16 19:39:17 2026 -0700
+
+    compiler: support reference-bearing root fields and formatting
+
+diff --git a/src/typecheck_exprs.h b/src/typecheck_exprs.h
+index 33ac0e91..d20a7fe1 100644
+--- a/src/typecheck_exprs.h
++++ b/src/typecheck_exprs.h
+@@ -3070,6 +3070,7 @@ inline TypeCheck::LitDeep TypeCheck::CheckInits(StructLit *sl, vector<Field> &fi
+                           ? CheckDefaultInit(fi.val, ft, selft, sl, fields[sl->fieldindices[k]])
+                           : CheckValue(fi.val, ft);
+             NoteLitElem(deep, fi.val, fv, ft);
++            if (component && HoldsPlainRef(ft)) NoteHolderBinding(component, fv, fi.val);
+         }
+     }
+     // Check every inverted pair, not just expressions whose numeric position
+@@ -3280,6 +3281,9 @@ inline bool TypeCheck::ExposedLater(VarDef *v) {
+ // everything else of this frame's body, for a `break` everything inside the
+ // loop or `block` it ends, that loop's next iteration included.
+ inline bool TypeCheck::UsedAfter(VarDef *v) {
++    // Components have no source identifier of their own. A later use of
++    // their owner conservatively keeps the component's stored views live.
++    if (v->componentowner && v->type) v = v->componentowner;
+     set<SFunction *> seen;
+     auto vframe = FrameOfScope(Depth(v) - 1);
+     auto mentions = [&](Node *n, int fi) {
+diff --git a/src/typecheck_nodes.h b/src/typecheck_nodes.h
+index 98ac76db..78ac2865 100644
+--- a/src/typecheck_nodes.h
++++ b/src/typecheck_nodes.h
+@@ -390,9 +390,6 @@ inline Val StructLit::Check(TypeCheck &tc, TypeExpr *expected) {
+         if (st->isroot) {
+             if (tc.rootinit != this || !tc.rootowner)
+                 tc.Error(this, "a root owner must be constructed directly at its declaration");
+-            for (auto ft : inst->ftypes)
+-                if (ft && !tc.IsFlat(ft))
+-                    tc.Error(this, "root fields containing references are not implemented yet");
+             tc.rootowner->type = t;
+             for (size_t i = 0; i < inst->ftypes.size(); i++)
+                 if (inst->ftypes[i]) tc.RootComponent(tc.rootowner, t, (int)i);
+
+commit 712eaf9823b00310f8c88230492d845e949102cf
+Author: Wouter van Oortmerssen <aardappel@gmail.com>
+Date:   Fri Oct 16 19:34:19 2026 -0700
+
+    compiler: borrow root owners and preserve component paths across calls
+
+diff --git a/src/typecheck_exprs.h b/src/typecheck_exprs.h
+index 8c4ca14a..33ac0e91 100644
+--- a/src/typecheck_exprs.h
++++ b/src/typecheck_exprs.h
+@@ -653,18 +653,7 @@ inline void TypeCheck::ResolveMemberLValue(LVal &lv, Dot *d) {
+         if (inst->st->isroot) {
+             auto parent = lv.AsRoots();
+             if (step(inst->st->fields, inst->ftypes, true)) {
+-                Roots components;
+-                components.unknown = parent.unknown;
+-                for (auto a : parent.alts) {
+-                    if (!a.exact || !a.root || !a.root->type ||
+-                        (!a.root->isglobal && a.root->ownerspec != CurRealFrame().spec) ||
+-                        !TypeEq(ast.PlainOf(a.root->type), ast.PlainOf(t)))
+-                        Error(d, "root field projection through a parameter, capture or unknown owner "
+-                                 "is not implemented yet");
+-                    a.root = RootComponent(a.root, t, d->fieldidx);
+-                    components.Add(a);
+-                }
+-                lv.TakeAlts(components);
++                lv.TakeAlts(ProjectRoots(parent, t, d->fieldidx));
+                 return;
+             }
+         } else if (step(inst->st->fields, inst->ftypes, FieldsInFrame(d))) return;
+@@ -753,8 +742,6 @@ inline bool TypeCheck::KeepsRef(const Val &v, TypeExpr *dt) {
+ // through the reference, which is not so of an identity comparison's,
+ // index_of's, or one bound to a `const T&`.
+ inline Node *TypeCheck::AutoRef(Node *n, Val &v, bool writes) {
+-    if (ClassOf(v.type) == SC_ROOT)
+-        Error(n, "root owner references are not implemented yet; pass individual fields by reference");
+     if (!Referenceable(n, v)) NoResizableRef(n);
+     if (auto id = Is<Ident>(n); id && id->vdef && writes && v.writable)
+         NoteWritableRef(id->vdef, n);
+@@ -1450,8 +1437,6 @@ inline Val TypeCheck::VoidVal() {
+ inline Val TypeCheck::CheckRefOf(Unary *x) {
+     DestScope ds(*this, Dest {});
+     auto lv = CheckLValue(x->child);
+-    if (ClassOf(lv.type) == SC_ROOT)
+-        Error(x, "root owner references are not implemented yet; pass individual fields by reference");
+     if (lv.var) RequireAssigned(lv.var, x);
+     // A resizable value has a header of its own only as a whole variable or
+     // as a frame object's tail (C.2).
+
+commit 3d678d35b7df72647b2ce461d8c0a209df784071
+Author: Wouter van Oortmerssen <aardappel@gmail.com>
+Date:   Fri Oct 16 16:16:20 2026 -0700
+
+    compiler: support root globals and guard worker transfers
+
+diff --git a/src/typecheck_exprs.h b/src/typecheck_exprs.h
+index 170b3c9b..8c4ca14a 100644
+--- a/src/typecheck_exprs.h
++++ b/src/typecheck_exprs.h
+@@ -657,7 +657,7 @@ inline void TypeCheck::ResolveMemberLValue(LVal &lv, Dot *d) {
+                 components.unknown = parent.unknown;
+                 for (auto a : parent.alts) {
+                     if (!a.exact || !a.root || !a.root->type ||
+-                        a.root->ownerspec != CurRealFrame().spec ||
++                        (!a.root->isglobal && a.root->ownerspec != CurRealFrame().spec) ||
+                         !TypeEq(ast.PlainOf(a.root->type), ast.PlainOf(t)))
+                         Error(d, "root field projection through a parameter, capture or unknown owner "
+                                  "is not implemented yet");
+diff --git a/src/typecheck_nodes.h b/src/typecheck_nodes.h
+index b21a59c0..98ac76db 100644
+--- a/src/typecheck_nodes.h
++++ b/src/typecheck_nodes.h
+@@ -390,8 +390,6 @@ inline Val StructLit::Check(TypeCheck &tc, TypeExpr *expected) {
+         if (st->isroot) {
+             if (tc.rootinit != this || !tc.rootowner)
+                 tc.Error(this, "a root owner must be constructed directly at its declaration");
+-            if (tc.rootowner->isglobal)
+-                tc.Error(this, "root global storage is not implemented yet");
+             for (auto ft : inst->ftypes)
+                 if (ft && !tc.IsFlat(ft))
+                     tc.Error(this, "root fields containing references are not implemented yet");
+
+commit 704214ccfbdf805e5f991542f499591af739f159
+Author: Wouter van Oortmerssen <aardappel@gmail.com>
+Date:   Fri Oct 16 16:07:09 2026 -0700
+
+    compiler: allocate independent components for local root owners
+
+diff --git a/src/optimize.h b/src/optimize.h
+index 1c0260b3..da6994f0 100644
+--- a/src/optimize.h
++++ b/src/optimize.h
+@@ -689,6 +689,8 @@ struct Inliner {
+         // Otherwise every use of the copy lives in the copied tree.
+         nv->captured = keepcaptured && v->captured;
+         vmap[v] = nv;
++        nv->componentowner = Remap(v->componentowner);
++        for (auto &c : nv->components) c = Remap(c);
+         auto fit = o.facts.find(v);
+         if (fit != o.facts.end()) o.facts[nv] = fit->second;
+         return nv;
+diff --git a/src/typecheck_exprs.h b/src/typecheck_exprs.h
+index d700ca12..170b3c9b 100644
+--- a/src/typecheck_exprs.h
++++ b/src/typecheck_exprs.h
+@@ -650,7 +650,24 @@ inline void TypeCheck::ResolveMemberLValue(LVal &lv, Dot *d) {
+     };
+     if (t->kind == TY_STRUCT) {
+         auto inst = GetStructInst(t);
+-        if (step(inst->st->fields, inst->ftypes, FieldsInFrame(d))) return;
++        if (inst->st->isroot) {
++            auto parent = lv.AsRoots();
++            if (step(inst->st->fields, inst->ftypes, true)) {
++                Roots components;
++                components.unknown = parent.unknown;
++                for (auto a : parent.alts) {
++                    if (!a.exact || !a.root || !a.root->type ||
++                        a.root->ownerspec != CurRealFrame().spec ||
++                        !TypeEq(ast.PlainOf(a.root->type), ast.PlainOf(t)))
++                        Error(d, "root field projection through a parameter, capture or unknown owner "
++                                 "is not implemented yet");
++                    a.root = RootComponent(a.root, t, d->fieldidx);
++                    components.Add(a);
++                }
++                lv.TakeAlts(components);
++                return;
++            }
++        } else if (step(inst->st->fields, inst->ftypes, FieldsInFrame(d))) return;
+         if (inst->st->broken) throw Abandoned {};
+         Error(d, cat("struct ", inst->st->name, " has no field ", d->name));
+     }
+@@ -736,6 +753,8 @@ inline bool TypeCheck::KeepsRef(const Val &v, TypeExpr *dt) {
+ // through the reference, which is not so of an identity comparison's,
+ // index_of's, or one bound to a `const T&`.
+ inline Node *TypeCheck::AutoRef(Node *n, Val &v, bool writes) {
++    if (ClassOf(v.type) == SC_ROOT)
++        Error(n, "root owner references are not implemented yet; pass individual fields by reference");
+     if (!Referenceable(n, v)) NoResizableRef(n);
+     if (auto id = Is<Ident>(n); id && id->vdef && writes && v.writable)
+         NoteWritableRef(id->vdef, n);
+@@ -808,7 +827,9 @@ inline bool TypeCheck::FieldsInFrame(Dot *d) {
+     if (!ot) return false;
+     auto pointee = ot->kind == TY_REF;
+     if (pointee) ot = ot->ref->sub;
+-    if (ot->kind != TY_STRUCT || !GetStructInst(ot)->frameobj) return false;
++    if (ot->kind != TY_STRUCT) return false;
++    if (ot->struc->st->isroot) return true;
++    if (!GetStructInst(ot)->frameobj) return false;
+     auto od = Is<Dot>(d->obj);
+     return pointee || !od || FieldsInFrame(od);
+ }
+@@ -1429,6 +1450,8 @@ inline Val TypeCheck::VoidVal() {
+ inline Val TypeCheck::CheckRefOf(Unary *x) {
+     DestScope ds(*this, Dest {});
+     auto lv = CheckLValue(x->child);
++    if (ClassOf(lv.type) == SC_ROOT)
++        Error(x, "root owner references are not implemented yet; pass individual fields by reference");
+     if (lv.var) RequireAssigned(lv.var, x);
+     // A resizable value has a header of its own only as a whole variable or
+     // as a frame object's tail (C.2).
+@@ -1840,6 +1863,8 @@ inline Val TypeCheck::CheckBinaryResult(Binary *b, Val &lv, Val &rv) {
+         v.type = compare ? ast.booltype : IsOpaque(lt) ? lt : rt;
+         return v;
+     }
++    if (ClassOf(lt) == SC_ROOT || ClassOf(rt) == SC_ROOT)
++        Error(b, "root owners do not support value operators; operate on their fields instead");
+     auto numeric = [](TypeExpr *t) { return IsIntT(t) || t->kind == TY_FLT; };
+     if (b->op == T_EQ || b->op == T_NEQ) {
+         Val v;
+@@ -3050,6 +3075,9 @@ inline TypeCheck::LitDeep TypeCheck::CheckInits(StructLit *sl, vector<Field> &fi
+     for (size_t k = 0; k < sl->inits.size(); k++) {
+         auto &fi = sl->inits[k];
+         auto ft = ftypes[sl->fieldindices[k]];
++        auto component = selft->kind == TY_STRUCT && selft->struc->st->isroot
++                             ? RootComponent(rootowner, selft, sl->fieldindices[k]) : nullptr;
++        DestScope ds(*this, component ? Dest(component) : curdst);
+         if (Is<SelfRef>(fi.val)) CheckSelfInit(fi.val, ft, selft);
+         else {
+             SlotScope ss(*this, true);
+diff --git a/src/typecheck_nodes.h b/src/typecheck_nodes.h
+index 7261627c..b21a59c0 100644
+--- a/src/typecheck_nodes.h
++++ b/src/typecheck_nodes.h
+@@ -387,6 +387,18 @@ inline Val StructLit::Check(TypeCheck &tc, TypeExpr *expected) {
+         }
+         auto inst = tc.GetStructInst(t);
+         sinst = inst;
++        if (st->isroot) {
++            if (tc.rootinit != this || !tc.rootowner)
++                tc.Error(this, "a root owner must be constructed directly at its declaration");
++            if (tc.rootowner->isglobal)
++                tc.Error(this, "root global storage is not implemented yet");
++            for (auto ft : inst->ftypes)
++                if (ft && !tc.IsFlat(ft))
++                    tc.Error(this, "root fields containing references are not implemented yet");
++            tc.rootowner->type = t;
++            for (size_t i = 0; i < inst->ftypes.size(); i++)
++                if (inst->ftypes[i]) tc.RootComponent(tc.rootowner, t, (int)i);
++        }
+         auto deep = tc.CheckInits(this, st->fields, inst->ftypes, st->name, t);
+         Val v;
+         v.type = t;
