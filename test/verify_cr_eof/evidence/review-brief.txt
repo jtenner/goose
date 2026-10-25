@@ -1,0 +1,25 @@
+Read-only independent verification of ONE suspected Goose defect: line input removes a carriage return at EOF. Do not edit files or run commands. No PR is in scope. Baseline and current local master: ad75c5af7afdd589a9ba215e9e04ac9b01f24505. Test checkpoint: b8e051a4a4e170e25ae2e6a9950f36f62b6ab8f3. Hunt branch: hunt/astra-goose-r1 at f536e0b5ba832e03d8f90d82d6db1738a68bfa5f. All review inputs are in /tmp/goose-verify-f8-cr-eof-b8e051a4. Read every packet input listed below except the duplicate new-file diff may be cross-checked against the individual files. Inspect the complete scope and list unread evidence or missing source.
+
+Intended behavior: read_line appends input through one newline or EOF, removes a consumed newline and its immediately preceding CR, returns true when a line was read and false at empty EOF. Existing output bytes must remain. Compare the documentation and source comment to this intended behavior; flag any conflict. Verify the focused C harness calls the real source at the named master commit with real builder types/helper, and that the raw outputs support or refute the suspected issue. Check whether the recorded local/remote-tracking ref inventory establishes an existing unlanded fix, and inspect the prior CR-related commit. No remote fetch was done. No full compiler build, suite, benchmark, or timing was requested or performed. Do not infer performance results. The original hunt binary has unknown provenance; the new check compiles source headers from the recorded commit.
+
+Do not assume a verdict. Give your own assessment and any defects in the verification. For findings state severity, file and line, triggering case, source/output evidence, risk, and suggested fix or test (do not implement). Separate confirmed defects from unverified risks. No findings about the test is valid. State coverage limits and unread inputs.
+
+Inputs:
+/tmp/goose-verify-f8-cr-eof-b8e051a4/audit_refs.py
+/tmp/goose-verify-f8-cr-eof-b8e051a4/check_cr_eof.py
+/tmp/goose-verify-f8-cr-eof-b8e051a4/check_stdlib.py
+/tmp/goose-verify-f8-cr-eof-b8e051a4/checkpoint.diff
+/tmp/goose-verify-f8-cr-eof-b8e051a4/docs__stdlib.md
+/tmp/goose-verify-f8-cr-eof-b8e051a4/focused.exit
+/tmp/goose-verify-f8-cr-eof-b8e051a4/focused.stderr
+/tmp/goose-verify-f8-cr-eof-b8e051a4/focused.stdout
+/tmp/goose-verify-f8-cr-eof-b8e051a4/hunt-finding.txt
+/tmp/goose-verify-f8-cr-eof-b8e051a4/prior-cr-commit.diff
+/tmp/goose-verify-f8-cr-eof-b8e051a4/read_line.c
+/tmp/goose-verify-f8-cr-eof-b8e051a4/read_line_eof.goose
+/tmp/goose-verify-f8-cr-eof-b8e051a4/refs.json
+/tmp/goose-verify-f8-cr-eof-b8e051a4/src__runtime__runtime.h
+/tmp/goose-verify-f8-cr-eof-b8e051a4/src__runtime__runtime_ext.h
+/tmp/goose-verify-f8-cr-eof-b8e051a4/src__runtime__runtime_os.h
+/tmp/goose-verify-f8-cr-eof-b8e051a4/stdlib__os.goose
+/tmp/goose-verify-f8-cr-eof-b8e051a4/test__runtime_io.py

@@ -1,0 +1,58 @@
+## Verdict
+
+The defect is real. `gs_os_read_line` at master `ad75c5af` deletes a carriage return (CR) that ends the input when no newline follows it. That breaks the intended behavior and the function's own source comment. I found nothing in the recorded local or remote-tracking refs that already fixes it. The focused check is sound, but its coverage has gaps (listed below).
+
+## Confirmed defect
+
+**F8: line input drops a CR at EOF.** I'd rate it Low–Medium; the hunt said Medium.
+
+- **Where:** `src/runtime/runtime_os.h:424`. The same text is in the embedded copy at `src/runtime_inline.h:4459`, which is generated from `src/runtime/` and is what the compiler actually emits. I checked that copy in the worktree.
+- **When it happens:** the last line of input has no newline and ends in CR. Examples: `ab\r` then EOF, a lone `\r` then EOF, or an old-Mac CR-only file.
+- **Why:** the loop at lines 419–423 stops on either `'\n'` or `EOF`. Line 424 then checks only `len > start && last byte == '\r'` and never checks which one stopped the loop (`c`). So a CR that wasn't followed by a newline is removed anyway.
+- **Output evidence** (`focused.stdout`, built from master's headers):
+  - `ab\r`: expected `true 97 98 13 false`, got `true 97 98 false` (FAIL).
+  - `\r`: expected `true 13 false`, got `true false` (FAIL).
+  - The 6 control cases pass: CRLF, LF, plain EOF, empty EOF, a bare `\r\n`, and a builder that already holds `x\r` followed by an empty line. `focused.exit` is `1`, `focused.stderr` is empty, and the run reports 8 checks with 2 failures.
+- **Risk:** one input byte is silently lost, so byte-exact round-trips fail. It's narrow (only an unterminated final line), but nothing signals it. Separately from F8, a builder that already holds CR is handled correctly; that's the case the prior commit fixed.
+- **Suggested fix (not implemented):** only remove the CR when a newline was consumed: `if (c == '\n' && out.hdr->len > start && …)`. Then regenerate `runtime_inline.h` with `goose --gen-runtime-header`.
+- **Suggested test:** add cases to the `lines` mode in `test/runtime_io.py`. The builder starts as `x\r` and each line is followed by `|`, so:
+  - `b"ab\r"` should give `[6,120,13,97,98,13,124]`. Current code gives `[5,120,13,97,98,124]`.
+  - `b"\r"` should give `[4,120,13,13,124]`.
+
+## Docs and comments compared with the intended behavior
+
+- **`runtime_os.h:413–414`:** "without its newline or a carriage return before it". This matches the intended behavior; the code at line 424 is what disagrees with it.
+- **`docs/stdlib.md:618–619`:** "leaves out a line's `\r` before its newline". Also matches; it doesn't permit removing a CR at EOF.
+- **Wording only (no conflict):**
+  - `docs/stdlib.md:576` and `stdlib/os.goose:33` say "false at end". The intended behavior is false only at *empty* EOF; an unterminated last line returns true.
+  - Neither says that `read_line` *appends* to the builder, while `read_file` is documented as "appends". The rule that existing bytes stay is followed by the code but isn't written down.
+
+## Was the harness valid?
+
+- **Real source:** `check_cr_eof.py:27,33–35` resolves `master` to a commit and runs `git show` on all five headers into a temporary directory. The run recorded commit `ad75c5af…`. No runtime header contains a local `#include "…"`, and `test/verify_cr_eof/` has no header with the same name that could be picked up instead, so the copied headers are self-contained.
+- **Real types and helper:** `read_line.c:2` defines `GS_RUNTIME_OBJECT`, which turns on the real `gs_rhdr` and `gs_rref` (`runtime_ext.h:11–17`). `gs_stack` comes from `runtime.h:810–812`. Prefixes are appended with the real `gs_bld_append` (`runtime_ext.h:22–27`). `stack.top` starts equal to `header.base`, which keeps the "elements top the stack" invariant, and that invariant is asserted after each call (`-O0`, no `NDEBUG`).
+- **Expected values:** every one of the 8 matches the intended behavior.
+- **Hunt finding:** its line numbers (424, 413, `docs:618`) and its expected/actual values are correct.
+
+## Ref inventory and the prior CR commit
+
+- **`refs.json`:** every unmerged local and remote-tracking ref, including `hunt/astra-goose-r1` at `f536e0b5`, has the same `read_line` hash (`ffbf07d6…`) and the same `os.goose` as master. That includes `codex/root-structs`, which does touch `runtime_os.h`. So there is no unlanded fix **within that inventory**. It doesn't rule one out on GitHub, in branches that were never fetched, in tags, or in stashes.
+- **Prior commit `25da1eda`:** it changed the condition from `len > 0` to `len > start`, which fixed a CR that was already in the builder. The EOF case was broken before that commit and still is after it. Its message says runtime_io.py reads `"ab\r"`, but the test data is `b"\nab\r\n"`, so that is CRLF, not CR at EOF. That gap is why the current test suite misses F8.
+
+## Weaknesses in the verification (all Low; none overturns the result)
+
+1. **Harness tests only the `runtime_os.h` copy, not `runtime_inline.h`.** I closed this by reading the inline copy, which is identical.
+2. **`audit_refs.py:29` compares only the `runtime_os.h` function body.** For `codex/root-structs` the inline copy changed and wasn't compared. Tags are left out too (`audit_refs.py:23`).
+3. **Missing cases:**
+   - `a\nb\r` (CR at EOF after an earlier line)
+   - `\r\r\n` (only one CR should go)
+   - a CR in the middle of a line
+   - builder contents checked byte by byte after the call that returns false (only the stack invariant is asserted)
+4. **Harness provenance:** the harness is read from the working tree, not from the commit (`check_cr_eof.py:37`). Its recorded sha256 can't be matched to the committed blob `6d7dbff6` without running a command.
+
+## Limits and what I didn't read
+
+- **Not reproduced:** I ran nothing. None of the SHA-256 values (headers, harness, executable) was recomputed. The results rest on the recorded output plus my reading of the source.
+- **Not tested:** Linux x86_64 with gcc 14.2 only. Windows (binary-mode setup at `runtime_impl.h:1533`), macOS, the JIT, and real compiled Goose programs weren't exercised. `check_stdlib.py` and `read_line_eof.goose` were never run here, and the hunt's raw output isn't in the packet.
+- **Partial packet:** the header files in the packet are line-prefixed excerpts. `runtime_impl.h` and `runtime_threads.h` aren't in the packet at all. `runtime.h` and `runtime_ext.h` are partial, and I filled them in from the worktree. The "binary described above" in `hunt-finding.txt` refers to text that isn't in the packet.
+- **Read:** all 18 inputs. I cross-checked `checkpoint.diff` against the individual files and found them consistent. The worktree's `evidence/focused.stdout` is identical to the packet copy.

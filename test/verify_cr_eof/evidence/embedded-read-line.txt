@@ -1,0 +1,17 @@
+Master ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+The function body in src/runtime_inline.h matches src/runtime/runtime_os.h exactly.
+GS_API uint8_t gs_os_read_line(gs_rref out) {
+    int c = fgetc(stdin);
+    if (c == EOF) return 0;
+    int64_t start = out.hdr->len;
+    while (c != EOF && c != '\n') {
+        uint8_t b = (uint8_t)c;
+        gs_bld_append(out, &b, 1);
+        c = fgetc(stdin);
+    }
+    if (out.hdr->len > start && out.hdr->base[out.hdr->len - 1] == '\r') {
+        out.hdr->len--;
+        out.stk->top--;
+    }
+    return 1;
+}
