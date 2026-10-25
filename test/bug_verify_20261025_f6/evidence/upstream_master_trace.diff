@@ -1,0 +1,850 @@
+diff --git a/src/ast.h b/src/ast.h
+index 54f6799e..403b0eaa 100644
+--- a/src/ast.h
++++ b/src/ast.h
+@@ -37,7 +37,6 @@ struct Line {
+     int line = 0;
+     int fileidx = 0;
+     int col = 0;
+-    bool operator==(const Line &) const = default;
+ };
+ 
+ // Where a diagnostic at a place, or over a node's extent, is.
+@@ -56,7 +55,6 @@ enum TypeKind {
+     TY_INT,         // A sized integer type; intstorage picks the width (§3.1, §3.6).
+     TY_FLT,         // A sized float type; fltstorage picks f32/f64.
+     TY_BOOL,
+-    TY_NATIVE,       // Opaque native capabilities; never integer/byte images.
+     TY_STRUCT,      // A nominal struct, with any generic type arguments.
+     TY_ENUM,        // A nominal ADT; fixed-mode use, or variable-mode T.. (varmode flag, §3.5).
+     TY_GENERIC,     // A generic type parameter name (typecheck validates scope).
+@@ -69,19 +67,6 @@ enum TypeKind {
+     TY_VOID,        // Typecheck-created: the "type" of statements and valueless blocks.
+ };
+ 
+-enum NativeKind { NK_OWNER, NK_VIEW, NK_ACCESS, NK_ATOMIC_U32, NK_ATOMIC_U64, NK_UNSAFE_PTR, NK_COUNT };
+-inline const char *NativeName(int k) {
+-    static const char *names[] = { "SharedOwner", "SharedView", "SharedAccess",
+-                                   "SharedAtomicU32", "SharedAtomicU64", "UnsafePtr" };
+-    return names[k];
+-}
+-
+-inline int NativeKindForName(string_view name) {
+-    for (int k = NK_OWNER; k < NK_COUNT; k++)
+-        if (name == NativeName(k) || name == cat("::", NativeName(k))) return k;
+-    return -1;
+-}
+-
+ enum ArrayKind {
+     A_FIXED,       // T[k]           sizeexpr = k, a constant expression
+     A_VAR,         // T[] / T[u8]    lenstorage = length field storage, -1 = default
+@@ -326,13 +311,10 @@ struct TypeExpr {
+     // sizes name what they name where the alias is declared, at top level,
+     // whatever scope the use is in (TypeCheck::ConstNamesIn).
+     bool aliasuse = false;
+-    // A type in an unselected const-if arm: resolve only when activated.
+-    bool conditional = false;
+     // On a TY_INT: an index or bound type (TypeIndex). Outside the union,
+     // since intstorage is the member a TY_INT uses.
+     TypeIndex *ix = nullptr;
+     union {                          // Active member selected by kind:
+-        NativeKind nativekind;      //   TY_NATIVE
+         IntStorage intstorage;       //   TY_INT
+         FltStorage fltstorage;       //   TY_FLT
+         TypeExpr *sub;               //   TY_SLICE (element type)
+@@ -352,10 +334,6 @@ struct TypeExpr {
+ };
+ 
+ // The views of a type's shape that every pass asks for.
+-inline bool IsSharedSendable(const TypeExpr *t) {
+-    return t->kind == TY_NATIVE && (t->nativekind == NK_VIEW ||
+-           t->nativekind == NK_ATOMIC_U32 || t->nativekind == NK_ATOMIC_U64);
+-}
+ inline bool IsRefOrSlice(const TypeExpr *t) { return t->kind == TY_REF || t->kind == TY_SLICE; }
+ inline bool IsOptional(const TypeExpr *t) { return t->kind == TY_REF && t->ref->optional; }
+ inline bool IsOpaque(const TypeExpr *t) { return t && t->kind == TY_GENERIC && t->named->opaque; }
+@@ -414,10 +392,6 @@ struct Param {
+ };
+ 
+ struct Field {
+-    // Parse-level field fragment; ordinary fields have no condition. Flattened
+-    // before declaration validation, instantiation, layout or reflection.
+-    Node *condition = nullptr;
+-    vector<Field> thenfields, elsefields;
+     string_view name;
+     Line line;                  // Of the name, or of `pad`.
+     string_view doc;            // The comment lines above it (Lexer::doc).
+@@ -846,7 +820,6 @@ enum NodeKind : uint8_t {
+     NK_LoopExpr,
+     NK_ForLoop,
+     NK_ConstFor,
+-    NK_ConstInitIf,
+     NK_Return,
+     NK_Break,
+     NK_Continue,
+@@ -1003,7 +976,6 @@ NODE(Ident)
+                                     // namespace of the declaration this was written in.
+     // Filled by typecheck: exactly one of these.
+     VarDef *vdef = nullptr;         // A variable.
+-    Node *buildvalue = nullptr;     // Compiler-provided literal; never runtime storage.
+     SFunction *fnref = nullptr;     // A named function used as a function value.
+     Ident(Line l, string_view _name, string_view _ns = {}) : Node(l, NKind), name(_name), ns(_ns) {}
+ NODE_END
+@@ -1137,7 +1109,6 @@ NODE(Call)
+     // free_slice/realloc_slice: the slice handed back is not provably the pool's,
+     // so codegen checks at run time that it lies inside the pool (§5.4).
+     bool poolcheck = false;
+-    int memory_order = 0, failure_order = 0; // Validated native atomic constant orders.
+     TypeExpr *qtype = nullptr;  // qlimit<T>: T, which names the queue (§11.2).
+     const string *shaderblob = nullptr;  // embed_shader's compiled blob or embed_file's bytes, in Ast::shaders.
+     Call(Line l, Node *_callee) : Node(l, NKind), callee(_callee) {}
+@@ -1258,8 +1229,6 @@ NODE(Block)
+ NODE_END
+ 
+ NODE(IfExpr)
+-    bool isconst = false;
+-    bool selected = false;       // Specialization clone has discarded the other arm.
+     BCE_WALK
+     Node *cond;
+     Block *thenb;
+@@ -1379,12 +1348,6 @@ NODE(ConstFor)
+     ConstFor(Line l) : Node(l, NKind) {}
+ NODE_END
+ 
+-NODE(ConstInitIf)
+-    Node *cond;
+-    vector<FieldInit> branches[2];   // 0 true, 1 false; source order preserved.
+-    ConstInitIf(Line l, Node *condition) : Node(l, NKind), cond(condition) {}
+-NODE_END
+-
+ NODE(Return)
+     BCE_WALK
+     vector<Node *> vals;
+@@ -1506,7 +1469,6 @@ struct SFunction {
+     // of its cached tops before the call (CodeGen::CollectSpecs, SyncReach).
+     bool readsalltops = false;
+     bool isnested = false;
+-    bool conditional = false;   // Signature is inside a deferred const-if arm.
+     SFunction *outer = nullptr;     // The function a nested one is declared in.
+     Block *body = nullptr;
+     // The body lost a statement to a parse error, or holds an incomplete
+@@ -1539,7 +1501,6 @@ struct SStruct {
+     string_view doc;            // As SFunction::doc.
+     vector<GenericParam> generics;
+     vector<Field> fields;
+-    vector<Field> declfields;   // Original conditional declaration for tooling/dumps.
+     vector<StructInst *> insts;  // Instantiations (typecheck), owned by Ast.
+     // The declaration lost a field to a parse error (Parser::ParseMembers):
+     // its fields are those parsed before the error, and a name it lacks is
+@@ -1558,7 +1519,6 @@ struct SVariant {
+     Line line;                  // Of the name.
+     string_view doc;            // As SFunction::doc.
+     vector<Field> fields;
+-    vector<Field> declfields;
+     bool has_payload = false;   // Distinguishes "Point" from "Point {}".
+ };
+ 
+@@ -1796,7 +1756,6 @@ struct VarDef {
+     // that a reference read out of storage, or a parameter's class, may name
+     // it (TypeCheck::RootCandidates, StoreIntoSlot). Kept as the marks are.
+     bool slotref = false;
+-    bool operator==(const VarDef &) const = default;
+ };
+ 
+ // Lifetime depth of a root (§9.2): a global's or static data's is 0.
+@@ -2065,7 +2024,6 @@ struct StoreEvent {
+     // rooted at the class still names it as the container it was read out
+     // of (RootAlt::from).
+     bool classread = false;
+-    bool operator==(const StoreEvent &) const = default;
+ };
+ 
+ // A shrink, and a reference, slice or holder still used after it that only
+@@ -2237,11 +2195,6 @@ struct FnSpec {
+     // view (VarDef::heldslice/heldholder), including stores made while the
+     // body runs. cls is -1 for every other parameter. Part of the key.
+     vector<RootArg> views;
+-    // A nested function reached after the scope declaring it ended, its
+-    // value having left that block or function value body (§7.5): part of
+-    // the key, since its body may name nothing the scope declared, and one
+-    // checked inside the scope may.
+-    bool escaped = false;
+     // Optional facts in the lexical environment at specialization entry.
+     vector<VarDef *> narrowedenv;
+     // What the body read of the variables outside its activation that it, or
+@@ -2498,8 +2451,6 @@ struct Ast {
+     vector<int> filepkg;                                // Per source, its package.
+ 
+     vector<Node *> allnodes;
+-    // Evaluated conditions retained only for source tooling, never runtime walks.
+-    vector<Node *> constantconditions;
+     vector<TypeExpr *> alltypes;
+     vector<TypeDetail *> typedetails;
+     vector<SFunction *> functions;
+@@ -2512,10 +2463,6 @@ struct Ast {
+ 
+     // Typecheck products (owned here so later phases can rely on them).
+     vector<VarDef *> vardefs;
+-    // Lifetime identities for checker undo journals. Unlike usable registry
+-    // indexes, these include quarantined allocations and are never recycled.
+-    unordered_map<VarDef *, size_t> varserials;
+-    unordered_map<TypeDetail *, size_t> detailserials;
+     vector<StructInst *> structinsts;
+     vector<EnumInst *> enuminsts;
+     vector<FnSpec *> fnspecs;
+@@ -2523,13 +2470,6 @@ struct Ast {
+     // The specializations exemplar checks made (FnSpec::exemplar), which
+     // only the language server reads.
+     vector<FnSpec *> exemplarspecs;
+-    // Products of deferred standalone transactions. Kept alive for pointers
+-    // in discarded checked trees, absent from every usable specialization cache.
+-    vector<FnSpec *> deferredspecs;
+-    vector<StructInst *> deferredstructinsts;
+-    vector<EnumInst *> deferredenuminsts;
+-    vector<VarDef *> deferredvardefs;
+-    vector<TypeExpr *> deferredtypes;
+ 
+     vector<Node *> topdecls;                        // In source/import order.
+     vector<VarDecl *> globals;                      // Initialization order.
+@@ -2550,7 +2490,6 @@ struct Ast {
+     // Declarations, by namespace. Qualified spellings (`ns::name`) are
+     // interned here: the lexer delivers their parts as separate tokens.
+     map<string_view, Namespace> namespaces;
+-    map<string_view, Node *> builddefinitions; // Immutable, local to this compilation.
+     deque<string> interned;
+ 
+     // Shared instances of the primitive types.
+@@ -2575,7 +2514,6 @@ struct Ast {
+     ~Ast() {
+         for (auto n : allnodes) delete n;
+         for (auto t : alltypes) delete t;
+-        for (auto t : deferredtypes) delete t;
+         for (auto d : typedetails) delete d;
+         for (auto f : functions) delete f;
+         for (auto s : structs) delete s;
+@@ -2583,15 +2521,11 @@ struct Ast {
+         for (auto e : enums) delete e;
+         for (auto a : aliases) delete a;
+         for (auto v : vardefs) delete v;
+-        for (auto v : deferredvardefs) delete v;
+         for (auto i : structinsts) delete i;
+         for (auto i : enuminsts) delete i;
+         for (auto sp : fnspecs) delete sp;
+         for (auto sp : fvenvs) delete sp;
+         for (auto sp : exemplarspecs) delete sp;
+-        for (auto sp : deferredspecs) delete sp;
+-        for (auto i : deferredstructinsts) delete i;
+-        for (auto i : deferredenuminsts) delete i;
+     }
+ 
+     TypeExpr *NewType(TypeKind kind, Line line) {
+@@ -2662,7 +2596,6 @@ struct Ast {
+ 
+     template<typename T> T *NewDetail() {
+         auto d = new T();
+-        detailserials.emplace(d, typedetails.size());
+         typedetails.push_back(d);
+         return d;
+     }
+@@ -2752,12 +2685,7 @@ struct Ast {
+         return n;
+     }
+ 
+-    VarDef *NewVarDef() {
+-        auto v = new VarDef();
+-        varserials.emplace(v, varserials.size());
+-        vardefs.push_back(v);
+-        return v;
+-    }
++    VarDef *NewVarDef()       { auto v = new VarDef();     vardefs.push_back(v);     return v; }
+     StructInst *NewStructInst() { auto i = new StructInst(); structinsts.push_back(i); return i; }
+     EnumInst *NewEnumInst()   { auto i = new EnumInst();   enuminsts.push_back(i);   return i; }
+     FnSpec *NewFnSpec() {
+@@ -2855,12 +2783,6 @@ struct Ast {
+         auto p = Lookup(&Namespace::globalmap, name, usens);
+         return p ? *p : nullptr;
+     }
+-    Node *LookupBuildDefinition(string_view name, string_view usens) {
+-        auto ref = SplitName(name, usens);
+-        if (ref.ns != "build") return nullptr;
+-        auto it = builddefinitions.find(ref.leaf);
+-        return it == builddefinitions.end() ? nullptr : it->second;
+-    }
+     // A function name's overload set: that of the first namespace in lookup
+     // order that declares the name at all. Sets never merge across namespaces.
+     const vector<SFunction *> &LookupFunctions(string_view name, string_view usens) {
+diff --git a/src/codegen_nodes.h b/src/codegen_nodes.h
+index 3849c1e1..0165198f 100644
+--- a/src/codegen_nodes.h
++++ b/src/codegen_nodes.h
+@@ -8,10 +8,6 @@
+ 
+ namespace goose {
+ 
+-inline string ConstInitIf::CgX(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const if initializers"); }
+-inline void ConstInitIf::CgAny(CodeGen &cg, const Dst &) { cg.Fail(line, "internal: unexpanded const if initializers"); }
+-inline void ConstInitIf::CgStmt(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const if initializers"); }
+-
+ inline string ConstFor::CgX(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const for"); }
+ inline void ConstFor::CgAny(CodeGen &cg, const Dst &) { cg.Fail(line, "internal: unexpanded const for"); }
+ inline void ConstFor::CgStmt(CodeGen &cg) { cg.Fail(line, "internal: unexpanded const for"); }
+@@ -59,7 +55,6 @@ inline string StrLit::CgX(CodeGen &cg) {
+ }
+ 
+ inline string Ident::CgX(CodeGen &cg) {
+-    if (buildvalue) return cg.GenX(buildvalue);
+     assert(vdef);   // Named-function values never reach runtime.
+     auto x = cg.LoadLoc(cg.VarLoc(vdef), exprtype, line);
+     // A literal parameter (§7.7) is passed at its nominal type and read at
+@@ -418,7 +413,6 @@ inline void Block::CgAny(CodeGen &cg, const Dst &d) {
+ }
+ 
+ inline void IfExpr::CgAny(CodeGen &cg, const Dst &d) {
+-    if (isconst) { cg.GenAny(thenb, d); return; }
+     // Both arms starting with the same bounds check (same array, same index,
+     // nothing before it): one check ahead of the branch, after the
+     // condition, reporting the line of the arm that is taken. The arms'
+@@ -855,16 +849,9 @@ inline void Assign::CgStmt(CodeGen &cg) {
+         cg.L("uint8_t *", p, " = ", lv.s, ";");
+         lv.s = p;
+     } else if (lv.viaref && !lv.lenlv.empty()) {
+-        // Keep the original count owner across RHS rebinding. Its packed
+-        // member is addressable through gs_rhdr, but not through int64_t*.
+-        // A bytes tail can share this count while starting past the header's
+-        // base, so only pin its count here; the data address is used below
+-        // before the RHS runs.
+-        auto hdr = lv.hdr.empty() ? lv.lenhdr : lv.hdr;
+-        assert(!hdr.empty());
+         auto p = cg.T();
+-        cg.L("gs_rhdr *", p, " = &(", hdr, ");");
+-        lv.lenlv = cat(p, "->len");
++        cg.L("int64_t *", p, " = &(", lv.lenlv, ");");
++        lv.lenlv = cat("(*", p, ")");
+     }
+     if (lv.viaref && cg.IsResz(lv.t) && !lv.stk.empty() && !cg.CacheableStk(lv.stk)) {
+         auto s = cg.T();
+diff --git a/src/codegen_values.h b/src/codegen_values.h
+index f2346661..9dfa43c8 100644
+--- a/src/codegen_values.h
++++ b/src/codegen_values.h
+@@ -47,7 +47,6 @@ inline CodeGen::Loc CodeGen::BytesLoc(const string &ptr, TypeExpr *t, const Loc
+     l.t = t;
+     l.stk = from.stk;
+     l.lenlv = from.lenlv;
+-    l.lenhdr = from.lenhdr.empty() ? from.hdr : from.lenhdr;
+     l.fl = from.fl;
+     l.flstk = from.flstk;
+     l.viaref = from.viaref || t->kind == TY_REF;
+@@ -757,7 +756,6 @@ inline void CodeGen::EmitHoistedCheck(Index *ta, Index *ea, const string &c) {
+ inline CodeGen::Loc CodeGen::GenLoc(Node *n) {
+     if (auto it = fillvalues.find(n); it != fillvalues.end()) return it->second;
+     if (auto id = Is<Ident>(n)) {
+-        if (id->buildvalue) return GenLoc(id->buildvalue);
+         assert(id->vdef);
+         return VarLoc(id->vdef);
+     }
+diff --git a/src/optimize.h b/src/optimize.h
+index 8888b82f..1c0260b3 100644
+--- a/src/optimize.h
++++ b/src/optimize.h
+@@ -221,7 +221,6 @@ struct Optimizer {
+                                 it == IS_U64 && v < 0);
+         } else if (i) r = ast.New<IntLit>(lit->line, i->val, i->text, i->uns);
+         else if (auto f = Is<FltLit>(lit)) r = ast.New<FltLit>(lit->line, f->val, f->text);
+-        else if (auto s = Is<StrLit>(lit)) r = ast.New<StrLit>(lit->line, s->val, s->multiline);
+         else r = ast.New<BoolLit>(lit->line, ((BoolLit *)lit)->val);
+         r->exprtype = usetype ? usetype : lit->exprtype;
+         return r;
+@@ -859,8 +858,6 @@ inline Node *IntLit::Cp1(Inliner &inl) const { return Clone1(inl.ast); }
+ inline Node *FltLit::Cp1(Inliner &inl) const { return Clone1(inl.ast); }
+ 
+ // Specialization eliminates every expansion before these passes.
+-inline Node *ConstInitIf::Cp1(Inliner &) const { assert(false); return nullptr; }
+-inline Node *ConstInitIf::Opt(Optimizer &) { assert(false); return nullptr; }
+ inline Node *ConstFor::Cp1(Inliner &) const { assert(false); return nullptr; }
+ inline Node *ConstFor::Opt(Optimizer &) { assert(false); return nullptr; }
+ inline Node *BoolLit::Cp1(Inliner &inl) const { return inl.ast.New<BoolLit>(line, val); }
+@@ -872,7 +869,6 @@ inline Node *SelfRef::Cp1(Inliner &inl) const { return inl.ast.New<SelfRef>(line
+ inline Node *Continue::Cp1(Inliner &inl) const { return inl.ast.New<Continue>(line); }
+ 
+ inline Node *Ident::Cp1(Inliner &inl) const {
+-    if (buildvalue) return inl.o.CloneLit(buildvalue, exprtype);
+     if (vdef) {
+         // A parameter bound to a constant argument substitutes right here.
+         auto it = inl.subst.find(vdef);
+@@ -938,8 +934,6 @@ inline Node *Call::Cp1(Inliner &inl) const {
+     c->builtin = builtin;
+     c->poolcheck = poolcheck;
+     c->qtype = qtype;
+-    c->memory_order = memory_order;
+-    c->failure_order = failure_order;
+     c->shaderblob = shaderblob;
+     c->rettypes = rettypes;
+     c->fmtspecs = fmtspecs;
+@@ -992,8 +986,6 @@ inline Node *IfExpr::Cp1(Inliner &inl) const {
+     auto c = inl.ast.New<IfExpr>(line, inl.Cp(cond), inl.CpBlock(thenb),
+                                  elseb ? inl.Cp(elseb) : nullptr);
+     c->flat = flat;
+-    c->isconst = isconst;
+-    c->selected = selected;
+     return c;
+ }
+ 
+@@ -1105,7 +1097,6 @@ inline Node *Continue::Opt(Optimizer &) { return this; }
+ inline Node *FnDecl::Opt(Optimizer &) { return this; }   // Inert statement.
+ 
+ inline Node *Ident::Opt(Optimizer &o) {
+-    if (buildvalue) return o.CloneLit(buildvalue, exprtype);
+     if (vdef) {
+         auto it = o.consts.find(vdef);
+         if (it != o.consts.end()) {
+diff --git a/src/typecheck_exprs.h b/src/typecheck_exprs.h
+index 4660c834..d700ca12 100644
+--- a/src/typecheck_exprs.h
++++ b/src/typecheck_exprs.h
+@@ -111,9 +111,7 @@ inline TypeCheck::LVal TypeCheck::CheckLValue(Node *n) {
+ // which ends with the comparison, so it may view any temporary.
+ inline TypeCheck::LVal TypeCheck::LValueBase(Node *n, bool cmpview) {
+     DestScope ds(*this, Dest {});
+-    auto id = Is<Ident>(n);
+-    auto build = id && ast.LookupBuildDefinition(id->name, id->ns);
+-    if ((id && !build) || Is<Dot>(n) || Is<Index>(n)) return CheckLValue(n);
++    if (Is<Ident>(n) || Is<Dot>(n) || Is<Index>(n)) return CheckLValue(n);
+     auto v = CheckV(n, nullptr);
+     NoUntypedEmptyArray(v, n, "an index, slice or field of it");
+     if (!cmpview) NoTemporaryLiteral(n, v.type);
+@@ -766,7 +764,7 @@ inline void TypeCheck::SlotRoots(Val &v) {
+     v.writable = v.slot.writable;
+     v.hasslot = false;
+     for (auto &a : v.alts)
+-        if (auto sv = SliceVarOf(a.root)) Writing(sv)->slotref = true;
++        if (auto sv = SliceVarOf(a.root)) sv->slotref = true;
+ }
+ 
+ // The type of the storage lvalue v denotes, or each branch of a construct v
+@@ -1460,7 +1458,7 @@ inline Val TypeCheck::CheckRefOf(Unary *x) {
+         v.writable = v.writable && RefProvOf(lv.var).writable;
+     v.type->cq = !v.writable;   // `&x` of a const value is a `const T&` (§9.5).
+     if (lv.var && v.writable) NoteWritableRef(lv.var, x);
+-    if (auto sv = SliceVarOf(lv.var)) Writing(sv)->slotref = true;
++    if (auto sv = SliceVarOf(lv.var)) sv->slotref = true;
+     return v;
+ }
+ 
+@@ -1473,7 +1471,7 @@ inline Val TypeCheck::CheckRefOf(Unary *x) {
+ // is an error (but for a resize, which is merely unbalanced after the
+ // reference).
+ inline void TypeCheck::NoteWritableRef(VarDef *d, Node *at) {
+-    if (!d->refwrite) Writing(d)->refwrite = at;
++    if (!d->refwrite) d->refwrite = at;
+     if (d->nonneguse)
+         Error(at, cat(d->name, " is bound to a writable reference here, through which it may "
+                       "become negative, while the comparison with a u64 at ",
+@@ -1507,7 +1505,7 @@ inline void TypeCheck::NoteWritableRef(VarDef *d, Node *at) {
+ inline VarDef *TypeCheck::RelyOnNonneg(const Val &v, Node *at) {
+     for (auto d = v.nonnegfrom; d; d = d->nonnegfrom) {
+         if (d->refwrite) return d;
+-        if (!d->nonneguse) Writing(d)->nonneguse = at;
++        if (!d->nonneguse) d->nonneguse = at;
+     }
+     return nullptr;
+ }
+@@ -1526,7 +1524,6 @@ inline void TypeCheck::RelyOnConstant(ConstUse &use, VarDef *d) {
+                           Where(d->refwrite->line), " may change it (§4.4, §11.1); bind that "
+                           "reference to a copy of it, or declare ", d->name, " const"));
+     if (!d->constuse) {
+-        Writing(d);
+         d->constuse = use.at;
+         d->constwhat = use.what;
+     }
+@@ -1580,7 +1577,6 @@ inline void TypeCheck::RelyOnExtent(ConstUse &use, VarDef *d, bool cap) {
+                           "that reference to a copy of it, or give ", d->name, " a type that "
+                           "fixes its ", what));
+     if (!d->extentuse) {
+-        Writing(d);
+         d->extentuse = use.at;
+         d->extentwhat = use.what;
+         d->extentcap = cap;
+@@ -1824,8 +1820,8 @@ inline Val TypeCheck::CheckLogical(Binary *b) {
+             return l.container == k.container && l.base == k.base && l.path == k.path;
+         });
+     });
+-    for (auto kv : b->rightkills) KillNarrow(kv);
+-    for (auto v : mayassign) Writing(v)->maybeassigned = true;
++    for (auto kv : b->rightkills) kv->narrowed = nullptr;
++    for (auto v : mayassign) v->maybeassigned = true;
+     Val v;
+     v.type = ast.booltype;
+     return v;
+@@ -1848,9 +1844,6 @@ inline Val TypeCheck::CheckBinaryResult(Binary *b, Val &lv, Val &rv) {
+     if (b->op == T_EQ || b->op == T_NEQ) {
+         Val v;
+         v.type = ast.booltype;
+-        if (Reaches(lt, [](TypeExpr *t) { return t->kind == TY_NATIVE; }) ||
+-            Reaches(rt, [](TypeExpr *t) { return t->kind == TY_NATIVE; }))
+-            Error(b, "native capabilities cannot be compared");
+         // null tests: the other side must be an optional (an already
+         // narrowed optional variable still counts).
+         if (lv.isnull || rv.isnull) {
+@@ -2609,9 +2602,6 @@ inline int64_t TypeCheck::FillCount(Node *n) {
+ // the name is an error (ConstName).
+ inline bool TypeCheck::ConstIntValue(Node *n, Val &v, bool &literal,
+                                      set<VarDecl *> &visiting, ConstUse *use) {
+-    if (auto id = Is<Ident>(n))
+-        if (auto value = ast.LookupBuildDefinition(id->name, id->ns))
+-            return ConstIntValue(value, v, literal, visiting, use);
+     if (auto i = Is<IntLit>(n)) {
+         v.type = i->fixedtype ? i->fixedtype : ast.inttypes[i->uns ? IS_U64 : IS_I64];
+         v.ck = CK_INT;
+@@ -2745,13 +2735,6 @@ inline bool TypeCheck::ConstIntValue(Node *n, Val &v, bool &literal,
+ // type that gives the global decides (RelyOnExtent).
+ inline bool TypeCheck::ConstExtent(Ident *id, bool cap, int64_t &extent,
+                                    set<VarDecl *> &visiting, ConstUse *use) {
+-    if (auto value = ast.LookupBuildDefinition(id->name, id->ns)) {
+-        if (auto text = Is<StrLit>(value); text && !cap) {
+-            extent = (int64_t)text->val.size();
+-            return true;
+-        }
+-        return false;
+-    }
+     auto g = ast.LookupGlobal(id->name, id->ns);
+     if (!g || g->byref || g->reusable || g->names.size() != 1 || g->inits.size() > 1)
+         return false;
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index cc305929..702a69b6 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -471,7 +471,6 @@ inline Prov TypeCheck::SlotView(const Prov &p, TypeExpr *slice) {
+ // Bound to places at the classes of an activation only, it is a fact for
+ // that activation's loops and rounds, as a rebind is (AddBinding).
+ inline void TypeCheck::BindProv(VarDef *vd, const Prov &p) {
+-    Writing(vd);
+     vd->ref = p;
+     vd->ref.reached = nullptr;
+     if (!vd->type || !CarriesPool(vd->type)) vd->ref.reusable = 0;
+@@ -489,7 +488,6 @@ inline void TypeCheck::BindRefProvenance(VarDef *vd, const Val &v) {
+     if (v.isnull) return;
+     if (v.None()) {
+         if (vd->refrootknown && vd->ref.Unknown()) return;   // As it was.
+-        Writing(vd);
+         vd->ref.SetUnknown();
+         vd->refrootknown = true;
+         NoteFact(vd);
+@@ -568,7 +566,6 @@ inline Prov TypeCheck::RefProvOf(VarDef *vd) {
+ 
+ inline VarDef *TypeCheck::ResetLocal(VarDef *previous) {
+     if (!previous) return ast.NewVarDef();
+-    Writing(previous);
+     // Cached nested specializations capture this identity. Recompute its
+     // checking state, but retain the capture discovered on an earlier pass,
+     // and the marks no pass may lose (a nested function checked once set
+@@ -606,23 +603,16 @@ inline VarDef *TypeCheck::NewVar(string_view name, TypeExpr *type, Line l, bool
+ // Name lookup: current frame's scopes innermost-out, then what the body sees
+ // outside them (free variables of nested fns / function values, §7.5), then
+ // globals, in the namespace order of docs/design/namespaces.md, unless a type
+-// parameter or nested function of the name hides them (§11.1). A nested
+-// function called after the scope declaring one of those ended cannot name
+-// it, which `use`, the node naming it, reports; what the body finds of it
+-// there is part of the body's key (NoteEnvRead).
++// parameter or nested function of the name hides them (§11.1). What a body
++// finds outside its own scopes, at `use`, is part of its key (NoteEnvRead).
+ inline VarDef *TypeCheck::LookupVar(string_view name, string_view ns, Node *use) {
+     auto top = (int)frames.size() - 1;
+     for (auto i = (int)vars.size() - 1; i >= frames[top].varbase; i--)
+         if (vars[i]->name == name) return vars[i];
+     VarDef *found = nullptr;
+-    ForOuterVars(top, [&](VarDef *v, int i, int fi) {
++    ForOuterVars(top, [&](VarDef *v) {
+         if (v->name != name) return false;
+-        if (use && !InScope(v, i)) {
+-            auto fn = frames[fi].sf->name;
+-            Error(use, cat(fn, " names ", v->name, " (bound at ", Where(v->line),
+-                           "), whose scope has ended where ", fn, " is called (§7.5)"));
+-        }
+-        if (!v->captured) Writing(v)->captured = true;
++        v->captured = true;
+         found = v;
+         return true;
+     });
+@@ -684,7 +674,7 @@ inline void TypeCheck::DefaultScopeName(string_view name, Node *at, bool fnonly)
+     if (typeparam(sf)) return;
+     if (fr.defaultsite) {
+         if (!fnonly)
+-            for (auto [v, i] : fr.defaultsite->vars)
++            for (auto v : fr.defaultsite->vars)
+                 if (v->name == name) error(cat(name, ", a local where ", sf->name, " is declared"));
+         for (auto &o : fr.defaultsite->fns)
+             if (o.sf->name == name) error(cat(name, ", a nested function"));
+@@ -693,12 +683,6 @@ inline void TypeCheck::DefaultScopeName(string_view name, Node *at, bool fnonly)
+         if (typeparam(o)) return;
+ }
+ 
+-// Whether the scope a nested function is declared in has ended: its value
+-// left it, and it is called outside.
+-inline bool TypeCheck::ScopeEnded(const DeclSite &d) {
+-    return d.scope >= (int)scopes.size() || scopes[d.scope].serial != d.serial;
+-}
+-
+ // A nested function: visible from here to the end of the scope, checked when
+ // called and specialized per caller (§7.5). Its body names what is in scope
+ // here, whatever the call, as do the sizes in its signature, checked here, and
+@@ -708,15 +692,12 @@ inline bool TypeCheck::ScopeEnded(const DeclSite &d) {
+ // the same parameter types the latest declared at or before this point
+ // wins, then the first after it (LookupLocalFns).
+ inline void TypeCheck::DeclareLocalFn(FnDecl *fd) {
+-    SignatureNames(fd->sf->params, fd->sf->rets, fd->sf->generics);
+     for (auto &p : fd->sf->params)
+         if (p.type) ConstNamesIn(p.type);
+     for (auto t : fd->sf->rets) ConstNamesIn(t);
+     auto top = (int)frames.size() - 1;
+     auto &fr = frames[top];
+     auto &site = declsites.emplace_back();
+-    site.scope = (int)scopes.size() - 1;
+-    site.serial = scopes.back().serial;
+     // Its type parameters hide the variables of their names (§11.1).
+     auto visible = [&](VarDef *v) {
+         for (auto &g : fd->sf->generics)
+@@ -724,9 +705,9 @@ inline void TypeCheck::DeclareLocalFn(FnDecl *fd) {
+         return true;
+     };
+     for (auto i = (int)vars.size() - 1; i >= fr.varbase; i--)
+-        if (visible(vars[i])) site.vars.push_back({ vars[i], i });
+-    ForOuterVars(top, [&](VarDef *v, int i, int) {
+-        if (visible(v)) site.vars.push_back({ v, i });
++        if (visible(vars[i])) site.vars.push_back(vars[i]);
++    ForOuterVars(top, [&](VarDef *v) {
++        if (visible(v)) site.vars.push_back(v);
+         return false;
+     });
+     for (auto bp = blockpos.rbegin(); bp != blockpos.rend() && bp->scopeidx >= fr.scopebase; ++bp) {
+@@ -849,14 +830,13 @@ inline TypeCheck::FlowState TypeCheck::SaveFlow() {
+ inline void TypeCheck::RestoreFlow(const FlowState &f) {
+     for (auto &e : f.locals) {
+         if (!InScope(e.var, e.index)) continue;
+-        Writing(e.var);
+         e.var->assigned = e.state.assigned;
+         e.var->maybeassigned = e.state.maybeassigned;
+         e.var->narrowed = e.state.narrowed;
+     }
+     for (auto g : ast.globals)
+-        for (auto v : g->defs) KillNarrow(v);
+-    for (auto [v, narrowed] : f.globals) Writing(v)->narrowed = narrowed;
++        for (auto v : g->defs) v->narrowed = nullptr;
++    for (auto [v, narrowed] : f.globals) v->narrowed = narrowed;
+     reachable = f.reachable;
+     cur.kills = f.kills;
+ }
+@@ -921,7 +901,7 @@ inline void TypeCheck::NarrowCond(Node *cond, bool sense) {
+         if (!id->vdef) return;
+         auto t = id->vdef->type;
+         if (t && t->kind == TY_REF && t->ref->optional && sense && !id->vdef->narrowed)
+-            Writing(id->vdef)->narrowed = NarrowedRef(t, cond->line);
++            id->vdef->narrowed = NarrowedRef(t, cond->line);
+         return;
+     }
+     if (auto u = Is<Unary>(cond)) {
+@@ -931,7 +911,7 @@ inline void TypeCheck::NarrowCond(Node *cond, bool sense) {
+     if (auto b = Is<Binary>(cond)) {
+         if ((b->op == T_ANDAND && sense) || (b->op == T_OROR && !sense)) {
+             NarrowCond(b->left, sense);
+-            for (auto v : b->rightkills) KillNarrow(v);
++            for (auto v : b->rightkills) v->narrowed = nullptr;
+             NarrowCond(b->right, sense);
+             return;
+         }
+@@ -1321,14 +1301,6 @@ template<typename F> Val TypeCheck::CheckJoin(Node *x, TypeExpr *expected, F che
+ }
+ 
+ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
+-    if (x->isconst) {
+-        SelectConstIf(x);
+-        PathScope ps(*this, argpath == x ? x->thenb : nullptr);
+-        JoinPathScope js(*this, joinpath == x ? x->thenb : nullptr);
+-        auto v = CheckBlockVal(x->thenb, expected, wantvalue, true);
+-        if (!wantvalue) return VoidVal();
+-        return joinpath == x ? v : TempCopy(v);
+-    }
+     auto onpath = argpath == x;
+     auto onjoin = joinpath == x;
+     CheckCond(x->cond);
+@@ -1374,18 +1346,12 @@ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
+     return onjoin ? v : TempCopy(v);
+ }
+ 
+-inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue, bool constbody) {
++inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue) {
+     auto onpath = argpath == b;
+     auto onjoin = joinpath == b;
+     PushScope(b->expansionboundary ? SK_EXPANSION : SK_PLAIN);
+     BlockScope bs(*this, b);
+     CheckStmts(b);
+-    // A selected const-if block has the same tail convention as a function
+-    // body. Decide only now: locals and expansion bindings are in scope,
+-    // and CheckStmts has removed unreachable tails. A typed value context
+-    // still requires a value; inferred void may end in a runtime if/loop.
+-    if (constbody && wantvalue && (!expected || expected->kind == TY_VOID) &&
+-        b->tail && IsValuelessTail(b->tail)) wantvalue = false;
+     Val v = VoidVal();
+     if (b->tail) {
+         if (wantvalue) {
+@@ -1599,9 +1565,8 @@ inline Val TypeCheck::CheckMatch(MatchExpr *m, TypeExpr *expected, bool wantvalu
+             if (auto id = Is<Ident>(u ? u->child : n)) {
+                 ConstName(id, "match pattern");
+                 auto g = ast.LookupGlobal(id->name, id->ns);
+-                if (!g && !ast.LookupBuildDefinition(id->name, id->ns))
+-                    Error(n, cat("unknown constant ", id->name, " in an integer match"));
+-                if (g && g->isvar)
++                if (!g) Error(n, cat("unknown constant ", id->name, " in an integer match"));
++                if (g->isvar)
+                     Error(n, cat("match pattern ", id->name, " names a var global, "
+                                  "not a constant"));
+             }
+@@ -2252,10 +2217,7 @@ inline void TypeCheck::CheckVarDecl(VarDecl *vd, bool global) {
+                                   "elements (§5.4)"));
+             // `= []` leaves the element to what first goes into the pool
+             // (§4.2), which CompletePending judges.
+-            if (IsPendingArray(t)) {
+-                WritingPending(t);
+-                pendingpools[t] = d;
+-            }
++            if (IsPendingArray(t)) pendingpools[t] = d;
+         }
+         if (!global) {
+             CheckCycleInit(d, fi, calls);
+@@ -2619,7 +2581,7 @@ inline void TypeCheck::CheckAssign(Assign *a) {
+             if (!lv.var->refrootknown || lv.var->ref.Unknown()) BindRefProvenance(lv.var, v);
+             else CheckRefRebindRoot(a, lv.var, v);
+         }
+-        Writing(lv.var)->assigned = lv.var->maybeassigned = true;
++        lv.var->assigned = lv.var->maybeassigned = true;
+         KillNarrow(lv.var);
+     }
+ }
+@@ -2668,7 +2630,7 @@ inline void TypeCheck::CheckRebind(Assign *a, LVal &lv) {
+         NoLetReassign(a, lv.var, "rebind", "bound");
+         if (!lv.var->refrootknown || lv.var->ref.Unknown()) BindRefProvenance(lv.var, v);
+         else if (!v.isnull) CheckRefRebindRoot(a, lv.var, v);
+-        Writing(lv.var)->assigned = lv.var->maybeassigned = true;
++        lv.var->assigned = lv.var->maybeassigned = true;
+         // Rebinding an optional settles its nullness — narrowed only when
+         // the new value is provably non-null (a plain reference).
+         if (target->ref->optional) {
+@@ -2767,7 +2729,6 @@ inline bool TypeCheck::RebindSliceVar(Node *at, VarDef *sv, const Val &v, const
+ // the binding changed.
+ inline bool TypeCheck::CheckRefRebindRoot(Node *at, VarDef *vd, const Val &rv,
+                                           const string &via) {
+-    Writing(vd);
+     auto changed = false;
+     if (rv.byteview && !vd->ref.byteview) {
+         vd->ref.byteview = true;
+diff --git a/src/typecheck_nodes.h b/src/typecheck_nodes.h
+index 30bca394..7261627c 100644
+--- a/src/typecheck_nodes.h
++++ b/src/typecheck_nodes.h
+@@ -81,13 +81,8 @@ inline Val StrLit::Check(TypeCheck &tc, TypeExpr *expected) {
+     return v;
+ }
+ 
+-inline Val Ident::Check(TypeCheck &tc, TypeExpr *expected) {
++inline Val Ident::Check(TypeCheck &tc, TypeExpr *) {
+     if (!expansionerror.empty()) tc.Error(this, string(expansionerror));
+-    if (auto value = tc.ast.LookupBuildDefinition(name, ns)) {
+-        buildvalue = value->Clone(tc.ast);
+-        buildvalue->line = line;
+-        return tc.CheckV(buildvalue, expected);
+-    }
+     if (auto vd = tc.LookupVar(name, ns, this)) {
+         vdef = vd;
+         tc.RequireAssigned(vd, this);
+@@ -577,10 +572,6 @@ inline Val RangeExpr::Check(TypeCheck &tc, TypeExpr *) {
+     tc.Error(this, "range expressions are only valid in for headers");
+ }
+ 
+-inline Val ConstInitIf::Check(TypeCheck &tc, TypeExpr *) {
+-    tc.Error(this, "const if initializer fragment is only valid inside a constructor");
+-}
+-
+ inline Val ConstFor::Check(TypeCheck &tc, TypeExpr *) {
+     tc.Error(this, "const for is only valid in statement or constructor initializer lists");
+ }
+diff --git a/src/typecheck_types.h b/src/typecheck_types.h
+index 403564a4..0b86cc50 100644
+--- a/src/typecheck_types.h
++++ b/src/typecheck_types.h
+@@ -67,7 +67,6 @@ template<typename Inst> Inst *Reused(Inst *inst) {
+ inline StructInst *TypeCheck::GetStructInst(TypeExpr *t) {
+     auto st = t->struc->st;
+     if (t->struc->inst) return Reused(t->struc->inst);
+-    Publishing(t->struc);
+     for (auto inst : st->insts)
+         if (TypeArgsEq(inst->args, t->struc->args)) return Reused(t->struc->inst = inst);
+     LimitNestedInsts(t);
+@@ -131,7 +130,6 @@ inline StructInst *TypeCheck::GetStructInst(TypeExpr *t) {
+ inline EnumInst *TypeCheck::GetEnumInst(TypeExpr *t) {
+     auto en = t->enu->en;
+     if (t->enu->inst) return Reused(t->enu->inst);
+-    Publishing(t->enu);
+     for (auto inst : en->insts)
+         if (TypeArgsEq(inst->args, t->enu->args)) return Reused(t->enu->inst = inst);
+     LimitNestedInsts(t);
+@@ -356,7 +354,7 @@ inline SizeClass TypeCheck::ClassOf(TypeExpr *t) {
+ // Flat (§1.1): no references, slices, or relative references at any depth.
+ inline bool TypeCheck::IsFlat(TypeExpr *t) {
+     switch (t->kind) {
+-        case TY_NATIVE: case TY_REF: case TY_SLICE: return false;
++        case TY_REF: case TY_SLICE: return false;
+         case TY_STRUCT: return GetStructInst(t)->flat;
+         case TY_ENUM:   return GetEnumInst(t)->flat;
+         case TY_ARRAY:  return IsFlat(t->arr->sub);
+@@ -418,9 +416,6 @@ inline bool TypeCheck::HoldsPlainRef(TypeExpr *t) {
+ // references do, which is the whole point.
+ inline bool TypeCheck::ImageSafe(TypeExpr *t, string &why) {
+     switch (t->kind) {
+-        case TY_NATIVE:
+-            why = "native capabilities cannot be serialized";
+-            return false;
+         case TY_SLICE:
+             why = cat(TypeStr(t), " is a slice, which is an address");
+             return false;
+@@ -573,7 +568,7 @@ inline TypeExpr *TypeCheck::PendingElemFromSeq(const Val &av, Node *at) {
+ }
+ 
+ inline void TypeCheck::CompletePending(TypeExpr *arrt, TypeExpr *elem, Line l) {
+-    Writing(arrt->arr)->sub = elem;
++    arrt->arr->sub = elem;
+     ValidateType(arrt, l, VT_LOCAL);
+     auto pool = pendingpools.find(arrt);
+     if (pool != pendingpools.end() && ClassOf(elem) != SC_FIXED)
+@@ -606,7 +601,7 @@ inline void TypeCheck::ValidateType(TypeExpr *t, Line l, int pos) {
+             return;
+         }
+         case TY_FLT: return;
+-        case TY_BOOL: case TY_NATIVE: return;
++        case TY_BOOL: return;
+         case TY_VOID:
+             Error(l, "expression has no value here");
+         case TY_FN:
+@@ -942,7 +937,6 @@ inline void TypeCheck::CheckNamedResultUses(FnSpec *spec) {
+             i++;
+             continue;
+         }
+-        RemovingNamedResult(i);
+         namedresultuses.erase(namedresultuses.begin() + (ptrdiff_t)i);
+         if (!found) {
+             named = NamedResultOf(spec);
+@@ -1003,7 +997,6 @@ inline bool TypeCheck::NamedResultKeepsLinks(TypeExpr *t) {
+ // part of the type's identity from the first comparison on.
+ inline void TypeCheck::ResolvePools() {
+     for (auto t : ast.alltypes) {
+-        if (t->conditional) continue;
+         if (t->kind != TY_REF || t->ref->poolname.empty()) continue;
+         auto g = ast.LookupGlobal(t->ref->poolname, t->ref->poolns);
+         if (!g || g->defs.empty())
+@@ -1022,7 +1015,6 @@ inline void TypeCheck::ResolvePools() {
+ // comparison on. Copies of a type share the detail, so each resolves once.
+ inline void TypeCheck::ResolveIndexTypes() {
+     for (auto t : ast.alltypes) {
+-        if (t->conditional) continue;
+         if (t->kind != TY_INT || !t->ix || t->ix->arr) continue;
+         auto g = ast.LookupGlobal(t->ix->name, t->ix->ns);
+         if (!g || g->defs.empty())

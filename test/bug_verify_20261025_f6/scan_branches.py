@@ -14,6 +14,7 @@ evidence = Path(__file__).parent / 'evidence'
 baseline = git('rev-parse', 'master').strip()
 refs = git('for-each-ref', '--format=%(refname:short) %(objectname) %(symref)',
            'refs/heads', 'refs/remotes')
+refs = '\n'.join(line.rstrip() for line in refs.splitlines()) + '\n'
 patterns = {
     'src/optimize.h': [r'Node \*CloneLit\(.*?\n    }',
                        r'Node \*OptStmt\(.*?\n    }',
@@ -24,12 +25,15 @@ patterns = {
 }
 base_sources = {path: git('show', f'{baseline}:{path}') for path in patterns}
 checks = []
+ancestry_checks = []
 for line in refs.splitlines():
     fields = line.split()
     if len(fields) > 2:  # Skip symbolic remote HEAD refs.
         continue
     ref, sha = fields
     ancestry = subprocess.run(['git', 'merge-base', '--is-ancestor', sha, baseline])
+    ancestry_checks.append({'branch': ref, 'head': sha,
+                            'is_ancestor_exit_status': ancestry.returncode})
     if ancestry.returncode == 0:
         continue
     if ancestry.returncode != 1:
@@ -53,6 +57,7 @@ evidence.joinpath('branch_refs.txt').write_text(refs)
 evidence.joinpath('branch_scan.json').write_text(json.dumps({
     'master': baseline,
     'method': 'Compare frozen branch commit IDs; exclude commits already in master.',
+    'ancestry_checks': ancestry_checks,
     'unlanded_branches': checks,
 }, indent=2) + '\n')
 for check in checks:

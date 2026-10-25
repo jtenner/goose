@@ -1,6 +1,213 @@
 {
   "master": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
   "method": "Compare frozen branch commit IDs; exclude commits already in master.",
+  "ancestry_checks": [
+    {
+      "branch": "design/goose-bench-command",
+      "head": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "docs/bench-file-inventory",
+      "head": "a9ca81f07220f0a1a5b40900394326087885bcfc",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "feat/goose-bench-migration",
+      "head": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "feat/goose-bench-runtime",
+      "head": "30c0eb2219f392bfaff0e9650270de575acbdb71",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "feat/goose-bench-statistics",
+      "head": "59e632823a90d99bd8ec941636aad914c7c72208",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "feat/goose-bench-syntax",
+      "head": "b49b04948141448b5429fc6145a30bdf084fd910",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "feat/goose-bench-thermal",
+      "head": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "hunt/astra-goose-r1",
+      "head": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "master",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "verify/goose-f1-reassoc",
+      "head": "864ad2fc26dbf490be8b6c3bf0bec194335c28c5",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f10-process-stdin",
+      "head": "5020abc040094d4b987a8d55d3831941dcee8bf0",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f11-process-quote",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "verify/goose-f11-process-quote-r2",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "verify/goose-f2-completion",
+      "head": "48751423e81919667667030b181c1c8105868ccd",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f3-call-hierarchy",
+      "head": "e5a633fb20be038d55a86afae68c2f6a2a3559bc",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f4-tre-arg",
+      "head": "4bb7fb903a3645803937587d704176b7e08ef198",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f5-tre-accum",
+      "head": "cea5b7dc3372c0b26efe09938a815a73de969d2d",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f6-f32-cast",
+      "head": "db94523232f1f171a37578e3cb3a6b22622625de",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f7-utf8",
+      "head": "7e4dd787534849f3ff9b4a993753b5f692afcc80",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f8-cr-eof",
+      "head": "022046d51be888e1a045b9cd26e89cc80decffe8",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "verify/goose-f9-float-format",
+      "head": "a6f45787b0be71628c725c8f6dd56b31f1a40f62",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "origin/claude/compiler-code-review-012831",
+      "head": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/codex/root-structs",
+      "head": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "origin/feat/const-if",
+      "head": "bfac1885f96e8360e4b2ece9c75b359584bcfa61",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/feat/const-if-fields",
+      "head": "7c2b18d58eab648377c6883f9736d6cd92ebff0c",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/feat/const-if-initializers",
+      "head": "eef11b280f71dc945bf5e601f639139726dc4984",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/feat/native-definitions",
+      "head": "fac70ed118adf9e83d942e098bd10ab39ecba2fb",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/feat/native-jit-examples",
+      "head": "6b055d3108f4ebef995e3b57e30202fce081ce89",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/feat/native-memory-mappings",
+      "head": "ff820088059c32fdc4f22a5763bb83e06a7b61dc",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/feat/native-pointer-interop",
+      "head": "aa73bdaf21185e4099ba921634672eec3db3c0bf",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/feat/native-shared-memory",
+      "head": "e9903158185a6f3b65306af401a79193f0687a83",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/fix/builder-return-alignment",
+      "head": "4ab7e721cb32612a1fd308e99c2b9620af75c7ed",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/fix/const-if-condition-locations",
+      "head": "14ca11a198da1b7293219f0b0985c95dbed38c92",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/fix/native-library-header",
+      "head": "3adc52d7944bf47cd41c495a73e4e0b0746253d1",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/fix/worker-packet-alignment",
+      "head": "5eb6f4687459dbb44ff396bb94896093ac6f25fb",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/integration/native-jit-dependencies-final",
+      "head": "52e02047d2797c5a270a54c6ea5e224ebf604a41",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "origin/master",
+      "head": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "origin/perf/deferred-state-snapshots",
+      "head": "1d71a179ee1cda90095b39d635fa987f7b61e820",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "upstream/claude/compiler-code-review-012831",
+      "head": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "is_ancestor_exit_status": 0
+    },
+    {
+      "branch": "upstream/codex/root-structs",
+      "head": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "is_ancestor_exit_status": 1
+    },
+    {
+      "branch": "upstream/master",
+      "head": "e76d5c9f7f0a17d83c12a405fbb2513094d03985",
+      "is_ancestor_exit_status": 1
+    }
+  ],
   "unlanded_branches": [
     {
       "branch": "design/goose-bench-command",
@@ -415,7 +622,7 @@
     },
     {
       "branch": "verify/goose-f10-process-stdin",
-      "head": "6611dcae9797fe420ba535248971b83c87c0da6c",
+      "head": "5020abc040094d4b987a8d55d3831941dcee8bf0",
       "same_trace_sections": true,
       "sections": [
         {
@@ -491,7 +698,7 @@
     },
     {
       "branch": "verify/goose-f3-call-hierarchy",
-      "head": "504586e466ce69398d90ec6e505e83ec04fe45e1",
+      "head": "e5a633fb20be038d55a86afae68c2f6a2a3559bc",
       "same_trace_sections": true,
       "sections": [
         {
@@ -567,7 +774,7 @@
     },
     {
       "branch": "verify/goose-f5-tre-accum",
-      "head": "90baf1a88cf8b83e3e758c5f599264dfea8bb170",
+      "head": "cea5b7dc3372c0b26efe09938a815a73de969d2d",
       "same_trace_sections": true,
       "sections": [
         {
@@ -605,7 +812,7 @@
     },
     {
       "branch": "verify/goose-f6-f32-cast",
-      "head": "7a288202fa5e81bf2b8b530803d66551e7b3da43",
+      "head": "db94523232f1f171a37578e3cb3a6b22622625de",
       "same_trace_sections": true,
       "sections": [
         {
@@ -681,7 +888,7 @@
     },
     {
       "branch": "verify/goose-f8-cr-eof",
-      "head": "e5cde68c5959cb2133b72728213af401b067b386",
+      "head": "022046d51be888e1a045b9cd26e89cc80decffe8",
       "same_trace_sections": true,
       "sections": [
         {
@@ -719,7 +926,7 @@
     },
     {
       "branch": "verify/goose-f9-float-format",
-      "head": "f736de1d54816e0c1d90163645fe925fabfb2530",
+      "head": "a6f45787b0be71628c725c8f6dd56b31f1a40f62",
       "same_trace_sections": true,
       "sections": [
         {
@@ -917,6 +1124,51 @@
         "src/typecheck_flow.h",
         "src/typecheck_nodes.h",
         "src/typecheck_types.h"
+      ]
+    },
+    {
+      "branch": "upstream/master",
+      "head": "e76d5c9f7f0a17d83c12a405fbb2513094d03985",
+      "same_trace_sections": false,
+      "sections": [
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*CloneLit\\(.*?\\n    }",
+          "equal_to_master": false
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "Node \\*OptStmt\\(.*?\\n    }",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*FltLit::Opt\\([^\\n]+",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/optimize.h",
+          "pattern": "inline Node \\*AsCast::Opt\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/typecheck_nodes.h",
+          "pattern": "inline Val FltLit::Check\\(.*?\\n}",
+          "equal_to_master": true
+        },
+        {
+          "file": "src/codegen_nodes.h",
+          "pattern": "inline string FltLit::CgX\\(.*?\\n}",
+          "equal_to_master": true
+        }
+      ],
+      "changed_source_files": [
+        "src/ast.h",
+        "src/lsp_workspace.h",
+        "src/main.cpp",
+        "src/typecheck.h",
+        "src/typecheck_calls.h",
+        "src/typecheck_flow.h"
       ]
     }
   ]

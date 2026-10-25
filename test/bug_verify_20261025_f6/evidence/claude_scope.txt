@@ -1,0 +1,20 @@
+Read-only review of one Goose compiler behavior. Repository: /home/dev/.t3/worktrees/goose/verify-goose-f6-f32-cast
+Baseline and product source: ad75c5af7afdd589a9ba215e9e04ac9b01f24505. Verification test commit: 7a288202fa5e81bf2b8b530803d66551e7b3da43.
+There is no PR. There are no product edits. Review only float source precision
+through literal checking, constant propagation, and f32-to-i64/f64 cast folding.
+Intended behavior: an explicitly typed f32 binding holds an IEEE binary32 value;
+subsequent casts use that value. A binding declared f64 keeps binary64 precision.
+Inspect docs/goose_spec.md section 3 and section 6.3; relevant source is in
+src/optimize.h (CloneLit, OptStmt, Ident::Opt, AsCast::Opt, constructor),
+src/typecheck_nodes.h (FltLit::Check), src/typecheck_types.h and
+src/typecheck.h (float adaptation), src/codegen_nodes.h (FltLit::CgX),
+src/codegen_values.h (FltStr), src/main.cpp (Optimizer entry).
+Inspect all files under test/bug_verify_20261025_f6, especially the checker,
+fixture, and saved branch comparisons. The test has not yet run. Assess its
+expected values and controls independently. Do not run commands, tests, builds,
+benchmarks, or timing. Do not edit. Use Read,Glob,Grep only.
+Give an assessment with severity, source file and line, triggering case,
+evidence, risk, and a suggested fix or test if a defect exists. Separate
+confirmed source defects from unverified risks. No findings is valid.
+List all reviewed source ranges and all unread files or missing evidence.
+No performance or memory claim is requested. Assess every input in this scope.

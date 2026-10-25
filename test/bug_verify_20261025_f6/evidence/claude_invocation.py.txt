@@ -1,0 +1,7 @@
+from pathlib import Path
+import subprocess
+p=Path('/tmp/goose-f6-f32-review')
+cmd=['claude','-p',(p/'scope.txt').read_text(),'--model','opus','--effort','high','--tools','Read,Glob,Grep','--disallowedTools','mcp__*','--permission-mode','dontAsk','--output-format','text','--add-dir',str(p)]
+with (p/'stdout.txt').open('w') as out, (p/'stderr.txt').open('w') as err:
+    result=subprocess.run(cmd,stdout=out,stderr=err)
+(p/'exit_status.txt').write_text(str(result.returncode)+'\n')

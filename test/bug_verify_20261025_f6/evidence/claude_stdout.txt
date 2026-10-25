@@ -1,0 +1,102 @@
+I found one confirmed source defect (High) plus some weaknesses in the checker and the evidence. I traced the code by reading only: nothing was built, run or edited. The test's expected values are right and the controls are well chosen. When it runs, I expect it to show the bug.
+
+## Confirmed source defect
+
+**F6-1 — High: a constant `f32` binding keeps its unrounded binary64 value through constant propagation.**
+
+- **Where:** `src/optimize.h:223` (`CloneLit` copies `f->val` unchanged), together with `src/optimize.h:481-485` (`OptStmt`), `src/optimize.h:587-589` (`OptGlobal`) and `src/optimize.h:716-718` (`BindArg`). These register the initializer or argument literal as-is. `src/optimize.h:1316-1329` (`AsCast::Opt`) then reads `fl->val` without checking the child's `f32` type.
+- **Root cause in the checker:** when a literal adapts to `f32`, `src/typecheck_exprs.h:1261-1264` (`FitsAt`) only sets `v.type = dt`. It never rounds the value or the `FltLit` node, and `FltLit::Check` (`src/typecheck_nodes.h:21-28`) stores the full double. The codebase rounds elsewhere: `IntToFloat` (`typecheck_exprs.h:2161`), `NumericBinary` (`:2031`, `:2039`) and `typecheck_expansion.h:282,324` all round to `f32`. This path doesn't.
+- **Trace for fixture line 2:** `let x: f32 = 16777217.0;`
+  1. The literal gets type `f32` but keeps `val` = 16777217.0.
+  2. `x` is a scalar that is never written, so `consts[x] = lit` and the declaration is dropped.
+  3. `x as! i64`: `Ident::Opt` (`:1107-1113`) clones the literal, still 16777217.0, typed `f32`.
+  4. `AsCast::Opt` (`:1322-1324`) folds it to **16777217**. IEEE binary32 gives 16777216: 2²⁴+1 is a tie that rounds to the even neighbour, 2²⁴.
+  5. `(x as f64) == 16777216.0`: `:1329` folds the cast to 16777217.0 as `f64`, so `Binary::Opt` (`:1209-1224`) folds the comparison to **false**.
+  6. This happens at every optimization level: the constructor (`:596-629`) runs folding and propagation even at `-O0`.
+- **Same bug without any cast:** `RetypeOperand` (`typecheck_exprs.h:1755`) and `CheckValue` (`:981`) retag a widened `f32` identifier as `f64`, and `CloneLit` uses that use-site type (`:226`). So all of these give the unrounded binary64 value:
+  - `let w: f64 = x;`
+  - `x == wide`
+  - passing `x` to an `f64` parameter
+
+  `FltLit::CgX` then emits `16777217.0` as a double. This is visible at `-O0`.
+- **Other triggers:**
+  - A global `let G: f32 = …` (through `OptGlobal`).
+  - An `f32` parameter bound to a constant argument, at `-O1`/`-O2` (through `BindArg` and `Ident::Cp1` at `:881`).
+  - A checked `x as i64`: the fold at `:1325` accepts 16777217 because it is a whole number.
+  - The chain `let K = 16777217.0; let y: f32 = K;`.
+- **Not affected:**
+  - `f32`/`f32` arithmetic and comparison folds, which round both operands (`:1213-1215`).
+  - Casts to `f32`, which round (`:1311`, `:1329`).
+  - The runtime path for variables that are written: C rounds `16777217.0f` itself.
+- **Risk:** the compiler silently computes a different value than the program describes, contrary to §3.1 and §6.3. A written variable and a constant `let` of the same `f32` value produce different results.
+- **Suggested fix:**
+  - Round in `CloneLit` according to the literal's own type, before it is retagged: if `IsF32(lit->exprtype)`, use `(double)(float)f->val`. That one spot covers `consts`, `subst` and `buildvalue`.
+  - Also make `AsCast::Opt` read the operand at its type: `IsF32(child->exprtype) ? (double)(float)fl->val : fl->val`.
+  - Untyped float `let`s are still right under this fix: their literals are typed `f64`, so they keep the binary64 value §6.3 requires.
+- **Tests to add:**
+  - `let w: f64 = x;` then `w as! i64` → 16777216
+  - `x == wide` → false
+  - a global `f32` case
+  - `fn t(p: f32) -> i64 { return p as! i64; }` with `t(16777217.0)` at `-O2` → 16777216
+  - an `f64` parameter fed `x`
+  - a checked `x as i64`
+  - `let K = 16777217.0; let y: f32 = K;` with `y as! i64` → 16777216, and `K as! i64` → 16777217
+  - add `-O1`: it is the default level for `run` (`main.cpp:1073`)
+
+## Test assessment
+
+- **Expected values are correct:** `16777216, true, 16777216, true, 16777217, true`.
+- **Controls:**
+  - The `stored` control really runs at runtime. `stored += 0.0` is an `Assign`, so its write is counted (`:275-276`) and the variable is never propagated. That line is necessary: `OptStmt` doesn't check `isvar`, so a `var` with no writes would be folded like a `let`. Don't simplify it away.
+  - The `wide` control goes through exactly the same propagate-and-fold path as `x`, differing only in type. That makes it a good control for "the fold path works, only the `f32` rounding is missing".
+- **Output is clean:** with no `-o`, the program runs in-process and progress messages go to stderr (`main.cpp:1258,1276`), so stdout holds only program output. Bools print as `true`/`false`, and float literals are spelled with `.0` (`utils.h:21-25`).
+- **Predicted result (not run):** at both `-O0` and `-O2`, checks 1 and 2 fail (`16777217`, `false`), checks 3–6 pass, and the checker exits 1.
+
+**Checker weaknesses:**
+1. **Medium — exit code 1 is ambiguous.** An uncaught exception also makes Python exit 1, which the checker uses to mean "wrong value". That happens if the compiler file is missing (`compiler.read_bytes()`, `check_f32_cast.py:21`), if `subprocess.run` hits an OS error (`:28`), or if writing the evidence file fails (`:45`). `build.log` stops at `[16/20]` and never shows `goose` being linked, so a missing binary is a real possibility. Fix: wrap these in `try/except` and exit 2.
+2. **Low:** `subprocess.run` has no timeout, so a hang is never classified.
+3. **Low:** the fixture only covers explicit casts on a local. It misses the widening, global, parameter-substitution and checked-`as` triggers above, and `-O1`.
+
+## Unverified risks and missing evidence
+- **Build:** the build log is truncated at `[16/20]` with no link step for `goose`, and there is no binary hash. The checker has not run.
+- **Branch scan:**
+  - The script that produced `branch_scan.json` wasn't saved, so the regex flags are unknown (e.g. whether `.` matches newlines).
+  - The scan leaves out the other places this bug lives: `Ident::Opt`, `Ident::Cp1`, `BindArg`, `OptGlobal`, `Binary::Opt`, `FitsAt`/`CheckValue`/`RetypeOperand` and `FltStr`.
+  - Several refs weren't scanned and nothing shows whether they are already merged into master: `upstream/master` (94cc64da, which differs from master), `origin/claude/compiler-code-review-012831`, `origin/feat/*`, `origin/fix/*`, `origin/integration/*` and `origin/perf/deferred-state-snapshots`.
+  - `origin/codex/root-structs` and `upstream/codex/root-structs` show a different `CloneLit`, but whether it changes this behaviour wasn't analysed.
+  - `remotes_refreshed: true` has no fetch log behind it.
+- **Assumed, not read:**
+  - Runtime codegen for `as!` from float to int, and the runtime's integer printing.
+  - That TinyCC rounds `16777217.0f` correctly. It should, since the value is exact in double.
+- **Adjacent, not assessed (outside scope):** for constant `f32` literal arithmetic, `NumericBinary` (`typecheck_exprs.h:2031`) and `Binary::Opt` (`:1215`) round each operand to `f32`. §6.3 says such constants fold at full precision and round once.
+
+## Reviewed source ranges
+- **`docs/goose_spec.md`:** 214-263 and 1899-1990.
+- **`src/optimize.h`:**
+  - 1-650: helpers, `NewFlt`, `CloneLit`, `Analyze`, `OptStmt`, `OptGlobal`, constructor
+  - 659-724: `Remap`, `BindArg`
+  - 860-888: `Ident::Cp1`
+  - 1090-1394: `Ident::Opt`, `Binary::Opt`, `AsCast::Opt`
+- **`src/typecheck_nodes.h`:** 1-60, 90-134 and 527-574.
+- **`src/typecheck_exprs.h`:** 940-1044, 1245-1265, 1700-1769 and 2130-2208.
+- **`src/typecheck_flow.h`:** 2380-2415.
+- **`src/typecheck.h`:** 2005-2029.
+- **`src/typecheck_expansion.h`:** 270-331.
+- **`src/typecheck_types.h`:** searched only; nothing about float values there.
+- **Codegen:** `src/codegen_nodes.h` 1-60 and `src/codegen_values.h` 605-631.
+- **Other:**
+  - `src/utils.h` 17-31
+  - `src/main.cpp` 1021-1100, 1186-1276 and 1325-1359
+  - `src/ast.h` 970-984, plus searches for `IsF32` (line 392) and `Assign`/`IncDec`
+- **All 8 files under `test/bug_verify_20261025_f6/`:**
+  - `SCOPE.md`
+  - `check_f32_cast.py`
+  - `fixtures/f32_cast.goose`
+  - `evidence/branch_refs.txt`, `branch_scan.json`, `build_identity.json`, `configure.log`, `build.log`
+
+## Unread
+- **`src/typecheck.h`:** everything outside 2005-2029.
+- **`src/typecheck_exprs.h`:** the rest, including the start of `FitsAt`, `NumericBinary` 2020-2045 (searched only), `RetypeBranches`, and the cast-warning code (`NoteCast`/`JudgeCastAt`).
+- **`src/utils.h`:** line 32 onward.
+- **`src/optimize.h`:** `Assign::Opt`.
+- **Other files:** `src/optimize_basecase.h`, `src/optimize_reassoc.h`, `src/optimize_tre.h`, `src/optimize_loops.h`, `src/bce.h`, `src/clone.h` (searched only), runtime print code, and AsCast codegen.

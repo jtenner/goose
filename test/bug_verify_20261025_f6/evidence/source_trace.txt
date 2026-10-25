@@ -211,3 +211,19 @@ src/main.cpp:1340-1349
 1347:         if (specs) {
 1348:             string s;
 1349:             opt.DumpSpecs(s);
+
+src/typecheck_exprs.h:1253-1266
+1253:             // Every integer converts to either float type (§6.3).
+1254:             if (t->kind == TY_INT) {
+1255:                 IntToFloat(v, dt);
+1256:                 return true;
+1257:             }
+1258:             if (t->kind != TY_FLT) return false;
+1259:             // A float taking its type from its literals adapts to f32; f32
+1260:             // widens to f64.
+1261:             if (IsF32(dt)) { if (!LitFloat(v)) return false; }
+1262:             else if (!IsF32(t)) return false;
+1263:             if (v.unsized) RecordLitAdapt(v, dt, fitnode ? fitnode->line : Line {});
+1264:             v.type = dt;
+1265:             return true;
+1266:         case TY_ARRAY: {
