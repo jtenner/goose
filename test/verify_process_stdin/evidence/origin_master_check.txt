@@ -1,0 +1,22 @@
+origin/master: 4d64db59728578ef6c58f85aa40f1b4d7bcc88e6
+source: /tmp/goose-origin-stdin-47ej9s8h
+SHA256 ee9f5aae2abcd0e35bb34d986b421553299958e092220967736d8bf0c9bc8a5e src/process.cpp
+SHA256 a36e982d95221607baf39cba18456a7b166de39db62db42ae2ab8f30559d9d8d src/process.h
+SHA256 e6926bf8550fd3f566f7918f04731d6db5aff6a093354440b41db095d5fddc91 src/includes.h
+SHA256 adb917ff0376de7ed747d766ea687b7ddab625b8e513c06515069be50515de1d src/utils.h
+SHA256 daa73670f5b9efeb96f7f4befb4544cef3b4a29ef46d381eee84f7c6ad511713 src/progress.h
+SHA256 978b492b3da0485ea6c0dab89b6ca8c71a523c85638de88fe9297249b25c5ea1 third_party/subprocess/subprocess.h
+c++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+BUILD c++ -std=c++20 -O0 -g0 -I/tmp/goose-origin-stdin-47ej9s8h/src -I/tmp/goose-origin-stdin-47ej9s8h/third_party/subprocess /home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/test/verify_process_stdin/check.cpp /tmp/goose-origin-stdin-47ej9s8h/src/process.cpp -ldl -o /tmp/goose-stdin-check-cng9kqti/check -Wl,--wrap=pipe2 -Wl,--wrap=pipe -Wl,--wrap=posix_spawnp -Wl,--wrap=posix_spawn -Wl,--wrap=fork -Wl,--wrap=read -Wl,--wrap=waitpid
+BUILD PASS
+spawn: intercepted; no child started
+first stdout read: stdin writer OPEN; output descriptor BLOCKING
+read: intercepted; return synthetic EOF without reading a pipe
+join wait: intercepted; stdin writer CLOSED
+control: real join closes stdin before intercepted wait: PASS
+unused stdin closed before blocking output read: FAIL (defect present)
+CHECK EXIT 1
