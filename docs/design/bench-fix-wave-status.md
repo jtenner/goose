@@ -20,8 +20,8 @@ The artifact contract remains incomplete until finding 10 clears review.
 | 6 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
 | 7 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
 | 8 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
-| 9 | W5 | fix/goose-bench-evidence-completeness | pending | running |
-| 10 | W5 | fix/goose-bench-evidence-completeness | pending | running |
+| 9 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | reported fixed; review pending |
+| 10 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | reported fixed; review pending |
 
 ## Worker reports
 
@@ -44,6 +44,16 @@ The artifact contract remains incomplete until finding 10 clears review.
 - Documentation: updated `docs/goose_spec.md`.
 - Remaining design note: document D absent; D:255–270 needs the index-result rejection rule.
 - Worker reports a clean worktree. Review pending.
+
+### W5 — findings 9 and 10
+
+- Branch: `fix/goose-bench-evidence-completeness`.
+- Head: `76f3d10f5e1a89d13ba828b387c249533f4c450f`.
+- Checkpoints: `5b6fc324`, `76f3d10f`.
+- Report: failed calls retain thermal readings, maximum temperature, and poll gap; timestamps are absolute when the child timer origin is unknown. Checksum encoding writes every component before returning the finite flag.
+- Checks reported: compiler build, 16 thermal scenarios plus monitor checks, report tests, six checksum cases, and diff checks passed. Both defects reproduced with the original code.
+- Documentation: updated `docs/bench_artifacts.md` for timestamps and complete checksums. No assigned gaps reported.
+- No benchmark or timing runs. Worker reports a clean worktree. Review pending.
 
 Task IDs:
 - W1: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w1-v1`
