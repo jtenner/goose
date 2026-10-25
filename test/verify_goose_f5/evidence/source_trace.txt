@@ -18,7 +18,7 @@ docs/goose_spec.md:190-205
  204: reference or slice retains its address or view, not a snapshot of its
  205: contents. Indexing and slicing sample the receiver's region and length
 
-docs/goose_spec.md:2337-2375
+docs/goose_spec.md:2337-2360
 2337: ### 7.3 Return values and result placement
 2338: 
 2339: **Normal completion.** The checker infers whether each function
@@ -43,21 +43,6 @@ docs/goose_spec.md:2337-2375
 2358: returns; it does not skip a continuation merely because the recursive
 2359: callee has not yet been checked.
 2360: 
-2361: Fixed-size returns use registers/native stack or a caller-owned data-stack
-2362: slot for large values (C.3). A variable or resizable return value is
-2363: **constructed directly in its destination**
-2364: (§4.3); the callee is compiled knowing the destination stack (statically or
-2365: as a hidden argument), writes element data there, and returns the value's
-2366: metadata (lengths) outside the element run. Where a result is first built
-2367: with its packed value header, the header is removed in place under §4.3's
-2368: relocation exception (Appendix C.3):
-2369: 
-2370: * `let x = f();` — a fresh stack region (statically assigned to `x`).
-2371: * `v.push(f());` / `v.append(f());` — the top of `v`'s stack; the push is a
-2372:   no-op on return beyond `v.len` adjustment (the data is already in place).
-2373: * `g(f())` — the argument slot of `g` (its statically reserved stack).
-2374: * `x = f();` (resizable `x`) — `x`'s stack, replacing its contents, which
-2375:   `f` may therefore not use (§4.4).
 
 src/optimize.h:594-620
  594:     // Driver: constructing the Optimizer runs the whole pass.
@@ -88,7 +73,7 @@ src/optimize.h:594-620
  619:         }
  620:         curspec = nullptr;
 
-src/optimize_tre.h:187-225
+src/optimize_tre.h:187-220
  187:     bool Rebinds(Call *c, vector<pair<VarDef *, Node *>> &out) {
  188:         auto an = c->ValueArgNodes();
  189:         if (an.size() != sp->params.size()) return false;
@@ -123,11 +108,6 @@ src/optimize_tre.h:187-225
  218:         }
  219:         return false;
  220:     }
- 221: 
- 222:     Node *AccRef(Line ln) {
- 223:         auto id = ast.New<Ident>(ln, acc->name);
- 224:         id->vdef = acc;
- 225:         id->exprtype = rt;
 
 src/optimize_tre.h:280-328
  280: 
@@ -180,7 +160,7 @@ src/optimize_tre.h:280-328
  327: 
  328:     void RwSlot(Node *&slot) {
 
-src/optimize_tre.h:330-378
+src/optimize_tre.h:330-377
  330:             auto it = tails.find(r);
  331:             if (it != tails.end()) slot = Step(r, it->second);
  332:         }
@@ -229,9 +209,8 @@ src/optimize_tre.h:330-378
  375:         }
  376:         RunChildren(n, [&](Node *ch) { FoldReturns(ch); });
  377:     }
- 378: 
 
-src/optimize_tre.h:389-405
+src/optimize_tre.h:389-402
  389:     bool Applicable(Node *n, bool &selfcalls) {
  390:         if (!n) return true;
  391:         auto ok = true;
@@ -246,9 +225,6 @@ src/optimize_tre.h:389-405
  400:         }
  401:         RunChildren(n, [&](Node *ch) { ok = ok && Applicable(ch, selfcalls); });
  402:         return ok;
- 403:     }
- 404: 
- 405:     // Candidate tail returns. Only those the loop's own `continue` can reach:
 
 src/optimize_tre.h:428-449
  428:     void Run() {
@@ -274,25 +250,28 @@ src/optimize_tre.h:428-449
  448:             if (Rebinds(tl.call, rb)) cands.push_back({ r, tl });
  449:         }
 
-src/optimize_tre.h:486-498
+src/optimize_tre.h:478-489
+ 478:         if (haveop) {
+ 479:             acc = ast.NewVarDef();
+ 480:             acc->name = "acc";
+ 481:             acc->type = rt;
+ 482:             acc->line = sp->sf->line;
+ 483:             acc->isvar = true;
+ 484:             acc->assigned = true;
+ 485:             acc->ownerspec = sp;
  486:             facts[acc].writes = 1;   // Never a propagation candidate.
  487:         }
  488:         RwWalk(sp->body);
  489:         if (acc) FoldReturns(sp->body);
- 490:         // `var acc = <identity>; loop { <body> }`.
- 491:         auto ln = sp->body->line;
- 492:         auto inner = ast.New<Block>(ln);
- 493:         inner->stmts = std::move(sp->body->stmts);
- 494:         inner->exprtype = ast.voidtype;
- 495:         if (sp->body->tail) inner->stmts.push_back(sp->body->tail);
- 496:         if (inner->stmts.empty() || !Diverges(inner->stmts.back())) {
- 497:             // Falling off the end would repeat the body; the original reached
- 498:             // the function's own unreachable epilogue, so leave for it.
 
-src/optimize_tre.h:530-537
- 530: }  // namespace goose
+src/optimize_tre.h:524-528
+ 524: inline void Optimizer::TailRecurse(FnSpec *sp) {
+ 525:     if (!nc) return;   // Off at -O0, like inlining.
+ 526:     TailRecursion tre { ast, sp, facts, tailloops };
+ 527:     tre.Run();
+ 528: }
 
-src/codegen_nodes.h:1216-1245
+src/codegen_nodes.h:1216-1236
 1216: inline void Return::CgStmt(CodeGen &cg) {
 1217:     // Exiting an inlined body?
 1218:     for (auto i = (int)cg.cscopes.size() - 1; i >= 0; i--) {
@@ -314,12 +293,16 @@ src/codegen_nodes.h:1216-1245
 1234:     }
 1235:     cg.GenFromReturn(this);
 1236: }
-1237: 
-1238: inline void Break::CgStmt(CodeGen &cg) { cg.GenBreakPath(val); }
-1239: inline void Continue::CgStmt(CodeGen &cg) {
-1240:     auto si = -1;
-1241:     for (auto i = (int)cg.cscopes.size() - 1; i >= 0; i--) {
-1242:         if (cg.cscopes[i].kind == CodeGen::SC_LOOP) { si = i; break; }
-1243:         if (cg.cscopes[i].kind == CodeGen::SC_FN) break;
-1244:     }
-1245:     assert(si >= 0);
+
+src/typecheck_calls.h:3640-3650
+3640:         if (tf < 0) Error(r, "cannot resolve the enclosing function of this value");
+3641:     } else {
+3642:         tf = (int)frames.size() - 1;
+3643:         if (!frames[tf].sf) Error(r, "return outside of a function");
+3644:     }
+3645:     auto tspec = frames[tf].spec;
+3646:     r->target = frames[tf].sf;
+3647:     r->targetspec = tspec;
+3648:     for (auto i = tf + 1; i < (int)frames.size(); i++) AddNeed(frames[i].spec, tspec);
+3649:     // Values.
+3650:     vector<Val> vals;

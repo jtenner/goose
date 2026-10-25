@@ -1,0 +1,12 @@
+$ git log --all --not master --oneline -- src/optimize*.h
+581b361f Execute native benchmark calls through an opaque timed bridge
+704214cc compiler: allocate independent components for local root owners
+exit 0
+
+$ git rev-parse master
+ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+exit 0
+
+$ git diff --exit-code master -- src cmake CMakeLists.txt third_party
+exit 0
+

@@ -1,0 +1,90 @@
+**Verdict: CONFIRMED.** The accumulator transformation gives wrong results whenever a `return` inside a tail self-call's argument exits the frame. I traced this by reading source only; nothing was compiled or run.
+
+## Finding: the accumulator absorbs an operand that the original program discards
+
+**Severity: High.** At `-O1` and above the program silently returns a wrong value, with no diagnostic. The trigger is narrow, but nothing in the pass guards against it.
+
+**Where:**
+- `src/optimize_tre.h:286-290`: `Step` emits `acc op= E` before the parameter rebindings that evaluate the call's arguments (`:313-319`).
+- `src/optimize_tre.h:361-377`: `FoldReturns` then rewrites every `return X` aimed at this function into `return acc op X`, including one nested inside an argument.
+- `src/optimize_tre.h:210-212`: `Classify` accepts `E op self(args)` without checking whether `args` contains a `return` to `sp->sf`.
+- The comment at `:358-360` only covers a return inside the operand `E`. It doesn't cover the arguments, which run *after* `E` has been folded in.
+
+**Trigger:** a tail return `E op self(..., { ...return X...; ... }, ...)` where `op` is one of `+ * & | ^`, the result is an integer, and the parameter can be rebound (a scalar that isn't captured).
+
+### Expected outputs (§2, `goose_spec.md:198`; §7.3)
+Evaluation is left to right, so `10` is evaluated, then the argument block. A `return 100` there targets `leave_arg` itself: `CheckReturn` sets the target to the innermost frame (`typecheck_calls.h:3641-3646`). That return exits the current frame, so the pending `10 +` is abandoned.
+
+| call | derivation | expected |
+|---|---|---|
+| `leave_arg(0)` | `n == 0` → `return 0` | **0** |
+| `leave_arg(1)` | arg block: `n == 1` → `return 100` | **100** |
+| `leave_arg(2)` | `10 + leave_arg(1)` | **110** |
+| `leave_arg(3)` | `10 + leave_arg(2)` | **120** |
+
+### What the optimizer does to the fixture
+1. `SetupBaseCase` runs on the original body and doesn't apply:
+   - `SetupLeading` fails because `stmts[0]` is the `let`, not an `if` (`optimize_basecase.h:159-160`).
+   - `SetupGuarded` gives up at the `return` statement, which holds the self-call (`:219`).
+2. `OptBody` drops the unused literal `let` (`optimize.h:476-486`). Nothing else changes:
+   - The argument block keeps a statement, so `Block::Opt` doesn't collapse it (`:1360`).
+   - `TryReassoc` returns null because the body has no loops (`optimize_reassoc.h:134`).
+   - Recursive specializations aren't inlined.
+3. In `Run`:
+   - `Applicable` passes.
+   - `return 10 + leave_arg(blk)` is classified as a tail with `e = 10` and `op = +`.
+   - `Rebinds` gives `[(n, blk)]`, and `n` is an `i64` (`Rebindable`, `:99`).
+   - `return 0` and `return 100` aren't tails (`Classify` returns false).
+   - The accumulator starts at `acc = 0`.
+4. `FoldReturns` turns `return 0` into `return acc` (it equals the identity) and `return 100` into `return acc + 100`. `Diverges` holds because the step block ends in `continue`, so no `break` is added.
+
+The resulting body:
+```
+var acc = 0;
+loop {
+  if n == 0 { return acc; }
+  { acc += 10;
+    n = { if n == 1 { return acc + 100; } n - 1 };
+    continue; }
+}
+```
+
+| call | trace | transformed | expected |
+|---|---|---|---|
+| `leave_arg(0)` | `return acc` (0) | 0 | 0 ✓ |
+| `leave_arg(1)` | acc = 10, then `return 10 + 100` | **110** | 100 ✗ |
+| `leave_arg(2)` | acc = 10, n = 1; acc = 20, then `return 20 + 100` | **120** | 110 ✗ |
+| `leave_arg(3)` | acc reaches 30, then `return 130` | **130** | 120 ✗ |
+
+The transformed results are off by exactly one `E`: the operand of the frame whose argument returned.
+
+**Risk:** the program computes a wrong value with no warning, and only with optimization on (`-O0` skips this pass, `optimize_tre.h:525`). Two cases follow from the same `Step` order but weren't traced through the fixture:
+- the `self(args) op E` form with a pure `E` (`:215-217`);
+- the multi-parameter temporaries path (`:294-311`).
+
+A pure tail `return self({return X})` with no operand doesn't have the bug, because nothing is folded before the arguments.
+
+### Suggested tests (no fix written)
+- **The fixture itself:** expect `0 100 110 120` at `-O1` and `-O2`, and check the same output at `-O0`.
+- **Multiplication:** `return 2 * f({ if n == 1 { return 5; } n - 1 })` should give `f(1..3) = 5, 10, 20`. My derivation of the transformed code gives `10, 20, 40`.
+- **Right-operand form:** `return f({...return 100...}) + 10`.
+- **Two parameters, so the temporaries path runs**, with the returning block in the second argument.
+
+## Unverified risks
+- I didn't inspect codegen for a block containing a `return` on the right-hand side of an assignment. The conclusion rests on the semantics of the rewritten tree, not on the generated C.
+- I didn't trace the `print` formatting.
+- I didn't check whether a checker rule rejects the fixture. I found none in what I read, and §7.3 "Exits" explicitly allows returns from inside values being built.
+
+## Evidence read
+- `src/optimize_tre.h`: the whole file.
+- `src/optimize.h`: 560-635 (driver), 120-169, 343-502, 1157-1486.
+- `docs/goose_spec.md`: 185-209 and §7.3 (2337-2417).
+- `/tmp/goose-f5-review-xu5q_mcr/fixture.goose`.
+- `src/optimize_basecase.h`: the whole file.
+- `src/ast.h`: 1150-1179.
+- `src/typecheck_calls.h`: 3600-3659.
+- Grep hits in `src/optimize_reassoc.h` (lines 133-141 and 203-206) and `src/clone.h`, used for locations only.
+
+**Unread requested inputs:** none.
+
+**Limits:** I used Read, Glob and Grep only: no build, no run, no prebuilt binary. I didn't read the parser, `Analyze`/`VarFacts`, `RunChildren`/`Children`, codegen, or §6.2/§7.8/§7.9 in full. I didn't read any hunt notes or other reviewers' findings.
