@@ -1604,6 +1604,8 @@ struct CodeGen {
     void EmitExports();
     string MainCall();
     void EmitMain();
+    void EmitBench();
+    bool benchmark = false;
 
     // ------------------------------------------------------------------
     // Identical functions (codegen_merge.h). Specializations that differ
@@ -1637,9 +1639,10 @@ struct CodeGen {
     // A function the extern support declares gets no prototype here.
     CodeGen(Ast &_ast, string_view runtime_ext_text, const vector<string> &headers,
             bool _norfcheck = false, bool _library = false, bool _sharedlibrary = false,
-            int64_t _maxstacks = 0, bool _noelide = false)
+            int64_t _maxstacks = 0, bool _noelide = false, bool _benchmark = false)
         : ast(_ast), library(_library), sharedlibrary(_sharedlibrary),
           norfcheck(_norfcheck), noelide(_noelide), maxstacks(_maxstacks) {
+        benchmark = _benchmark;
         for (auto t : ast.alltypes)
             if (t->kind == TY_REF && t->ref->pool) poolglobals.insert(t->ref->pool);
         ComputeRelRootMax();
@@ -1668,7 +1671,8 @@ struct CodeGen {
         for (size_t i = 0; i < renderqueue.size(); i++) EmitRenderFn(renderqueue[i]);
         EmitProgramInit();
         EmitExports();
-        if (!library) EmitMain();
+        if (benchmark) EmitBench();
+        else if (!library) EmitMain();
         MergeSpecs();
         if (usesthreads) predefs = "#define GS_NEED_THREADS 1\n";
         // The instance block: with workers each thread reaches its own
