@@ -1,0 +1,10 @@
+Independently review one bounded process stdin question. No PR is in scope.
+Repository: /home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin
+Local master and reviewed baseline: ad75c5af7afdd589a9ba215e9e04ac9b01f24505
+Verification checkpoint: dea3247918d1e955b7fe72b9068ee7a27de0df99
+Fetched origin/master: 4d64db59728578ef6c58f85aa40f1b4d7bcc88e6
+Source files are identical across these refs for process.cpp, process.h and subprocess.h.
+Intended behavior: RunProcess supplies no input. A child that needs stdin EOF before it produces output should be able to finish. Judge whether the implementation permits this. Check all ownership paths needed to prove or disprove a wait cycle; do not assume that async mode is nonblocking. Inspect relevant callers for reachability.
+Scope: all of src/process.cpp and src/process.h, relevant sections of third_party/subprocess/subprocess.h, src/build.h Run and src/toolchain.h ToolVersion. Also inspect the full focused checker and runner in test/verify_process_stdin/check.cpp and run_check.py. Their purpose is to build the real process.cpp with ELF wrappers that prevent child execution and record descriptor state. Decide if this is valid supporting evidence and state its limits. Read diff.patch. Do not read REPORT.md or the hunt report: form your own conclusion.
+Do not edit, run commands, build, execute a child, run a hang test, run any suite, benchmark, or timing test. Only Read, Glob, Grep tools are allowed. No credential changes. Do not delegate.
+Return a clear source assessment. For each confirmed defect: severity, file and line, triggering case, evidence, risk, suggested fix or test. Separate unverified risks; no findings is valid. List all unread files or required evidence and any denied reads. No performance or memory claim is requested.

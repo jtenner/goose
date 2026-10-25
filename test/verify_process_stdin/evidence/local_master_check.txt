@@ -10,7 +10,7 @@ Copyright (C) 2024 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-BUILD c++ -std=c++20 -O0 -g0 -I/home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/src -I/home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/third_party/subprocess /home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/test/verify_process_stdin/check.cpp /home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/src/process.cpp -ldl -o /tmp/goose-stdin-check-7e6eadan/check -Wl,--wrap=pipe2 -Wl,--wrap=pipe -Wl,--wrap=posix_spawnp -Wl,--wrap=posix_spawn -Wl,--wrap=fork -Wl,--wrap=read -Wl,--wrap=waitpid
+BUILD c++ -std=c++20 -O0 -g0 -I/home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/src -I/home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/third_party/subprocess /home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/test/verify_process_stdin/check.cpp /home/dev/.t3/worktrees/goose/verify-goose-f10-process-stdin/src/process.cpp -ldl -o /tmp/goose-stdin-check-6slj1xjd/check -Wl,--wrap=pipe2 -Wl,--wrap=pipe -Wl,--wrap=posix_spawnp -Wl,--wrap=posix_spawn -Wl,--wrap=fork -Wl,--wrap=kill -Wl,--wrap=read -Wl,--wrap=waitpid
 BUILD PASS
 spawn: intercepted; no child started
 first stdout read: stdin writer OPEN; output descriptor BLOCKING

@@ -81,8 +81,10 @@ The runner compiles the real `src/process.cpp` and vendored subprocess library
 with GCC 14.2.0 at `-O0`. It does not build the full compiler. Linux ELF link
 wrappers replace process creation, pipe reads, and process waits. Real pipes,
 `fdopen`, the library cleanup, and `fcntl` checks record descriptor state.
-The fork wrapper refuses that backend. Progress functions are test stubs; no
-progress thread is started. No child, blocking pipe read, or real process wait
+The fork wrapper refuses that backend. The kill wrapper refuses all signals,
+including library error cleanup for the fake process ID. The checker requires
+open standard descriptors and checks pipe identity with fstat. Progress
+functions are test stubs; no progress thread is started. No child, blocking pipe read, or real process wait
 occurs. The original product source is not edited.
 
 At the first output read the checker records whether the stdin writer is open
@@ -115,10 +117,35 @@ actions, so their effect is established by source inspection.
 
 ## Checkpoints and limits
 
-Checkpoint `dea32479` stores the test and initial branch audit. The next
-checkpoint stores the two build results and this source assessment. An
-independent read-only Claude Code review is in progress; its result will be
-recorded separately after completion.
+Checkpoint `dea32479` stores the test and initial branch audit. Checkpoint
+`6611dcae` stores the initial two build results and source assessment. The final
+checkpoint stores the review record, test guards, and repeated build results.
+`evidence/process_history.txt` records the process source history across refs.
+
+Claude Code completed an independent source review from this repository root
+with normal authentication, model `opus`, effort `high`, tools `Read,Glob,Grep`,
+disallowed tools `mcp__*`, and permission mode `dontAsk`. No shell, edits, tests,
+or child execution were allowed. Its exit status is 0 and its stdout contains
+a source assessment, not just a completion message. It confirms the stdin wait
+cycle and accepts the checker as supporting evidence for the parent descriptor
+state. I checked its pipe, async flag, and join claims against source.
+
+The reviewer found that library failure cleanup could call real kill on the
+fake PID. Source at `subprocess.h:1845` confirms that hazard. The final checker
+blocks kill, checks standard descriptors, and compares pipe identity. Both
+focused builds were repeated after these test-only changes and gave the same
+result. No product fix was made.
+
+The review read process.cpp and process.h, relevant POSIX and Windows subprocess
+paths, caller paths, and the focused checker. It did not independently execute
+the check, validate branch identities, or inspect the raw build outputs. Some
+Windows type declarations and unrelated support headers were not read. The
+raw review lists all reported limits. No reads were denied and no authentication
+failure occurred. The original packet and stdout/stderr/exit status were saved
+under the path in `evidence/claude_packet_path.txt`; copies are committed in
+`evidence/claude_review/`. Its diff is the original checkpoint packet; the report
+in that diff was a scope record before test results, not a prior verdict.
+No second review of the small test guard changes was requested or claimed.
 
 Verification only: no product fix, hang test, full suite, benchmark, or timing
 test. No performance or memory claim is made. The focused native check covers

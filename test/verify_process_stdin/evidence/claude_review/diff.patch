@@ -1,0 +1,281 @@
+diff --git a/test/verify_process_stdin/REPORT.md b/test/verify_process_stdin/REPORT.md
+new file mode 100644
+index 00000000..aee7e347
+--- /dev/null
++++ b/test/verify_process_stdin/REPORT.md
+@@ -0,0 +1,22 @@
++# Process stdin verification
++
++Scope: finding 10 in `hunt/astra-goose-r1:BUG_HUNT_REPORT.md`.
++Hunt source: `ad75c5af7afdd589a9ba215e9e04ac9b01f24505`.
++Hunt report branch tip: `f536e0b5ba832e03d8f90d82d6db1738a68bfa5f`.
++
++Verification only. No product changes, child execution, hang tests, full suite,
++benchmarks, or timing tests. The old prebuilt Goose binary is not used.
++
++Checkpoint 1 records the branch audit and the focused checker before execution.
++`evidence/branch_audit.txt` records fetched local and remote branch tips and the
++three process source blobs. Branches with different source require review.
++
++The checker builds the real `src/process.cpp` and vendored subprocess library.
++Linux ELF link wrappers replace process creation, pipe reads, and process waits.
++Real pipes and `fcntl` checks record whether the stdin writer is open at the
++first stdout read and closed before the later join wait. A synthetic EOF allows
++join to run; it is not a result from a child. A failing check exits 1 when an open
++stdin writer and a blocking output descriptor are both found at the first read.
++The join close is the control. No child is created by this check.
++
++Run: `python3 test/verify_process_stdin/run_check.py`.
+diff --git a/test/verify_process_stdin/audit_branches.py b/test/verify_process_stdin/audit_branches.py
+new file mode 100644
+index 00000000..0c6f0b16
+--- /dev/null
++++ b/test/verify_process_stdin/audit_branches.py
+@@ -0,0 +1,32 @@
++#!/usr/bin/env python3
++"""Record process-source identity on all fetched branch tips. No builds."""
++import subprocess
++
++
++def git(*args):
++    return subprocess.check_output(['git', *args], text=True).strip()
++
++
++paths = ['src/process.cpp', 'src/process.h', 'third_party/subprocess/subprocess.h']
++base = git('rev-parse', 'master')
++print('local master:', base, flush=True)
++print('origin/master:', git('rev-parse', 'origin/master'), flush=True)
++print('hunt:', git('rev-parse', 'hunt/astra-goose-r1'), flush=True)
++base_tree = git('ls-tree', base, '--', *paths)
++print('master source blobs:\n' + base_tree, flush=True)
++refs = git('for-each-ref', '--format=%(refname) %(objectname)',
++           'refs/heads', 'refs/remotes').splitlines()
++for row in refs:
++    ref, sha = row.split()
++    if ref.endswith('/HEAD'):
++        continue
++    landed = subprocess.run(['git', 'merge-base', '--is-ancestor', sha, base],
++                            check=False).returncode
++    if landed not in (0, 1):
++        raise SystemExit('merge-base failed for ' + ref)
++    tree = git('ls-tree', sha, '--', *paths)
++    print(('LANDED' if landed == 0 else 'UNLANDED'), ref, sha,
++          'ALL THREE BLOBS SAME' if tree == base_tree else 'SOURCE DIFFERS', flush=True)
++    if tree != base_tree:
++        print(tree, flush=True)
++        print(git('diff', base, sha, '--', *paths), flush=True)
+diff --git a/test/verify_process_stdin/check.cpp b/test/verify_process_stdin/check.cpp
+new file mode 100644
+index 00000000..45172f1e
+--- /dev/null
++++ b/test/verify_process_stdin/check.cpp
+@@ -0,0 +1,114 @@
++// Linux ELF focused check. Build the real process.cpp and subprocess.h.
++// Link wrappers below never spawn a child, read a pipe, or wait for a process.
++#include "includes.h"
++#include "process.h"
++#include "progress.h"
++#include <fcntl.h>
++#include <spawn.h>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++namespace {
++int pipe_count = 0;
++int stdin_writer = -1;
++int stdout_reader = -1;
++int spawn_calls = 0;
++int read_calls = 0;
++int wait_calls = 0;
++bool open_at_read = false;
++bool blocking_at_read = false;
++bool closed_at_wait = false;
++constexpr pid_t fake_pid = 123456;
++
++void require(bool condition, const char *message) {
++    if (!condition) {
++        fprintf(stderr, "HARNESS ERROR: %s\n", message);
++        _Exit(2);
++    }
++}
++
++void record_pipe(int fds[2]) {
++    ++pipe_count;
++    if (pipe_count == 1) stdin_writer = fds[1];
++    if (pipe_count == 2) stdout_reader = fds[0];
++    require(pipe_count <= 2, "unexpected extra pipe");
++}
++}
++
++extern "C" int __real_pipe2(int[2], int);
++extern "C" int __real_pipe(int[2]);
++extern "C" int __wrap_pipe2(int fds[2], int flags) {
++    int result = __real_pipe2(fds, flags);
++    if (result == 0) record_pipe(fds);
++    return result;
++}
++extern "C" int __wrap_pipe(int fds[2]) {
++    int result = __real_pipe(fds);
++    if (result == 0) record_pipe(fds);
++    return result;
++}
++extern "C" int __wrap_posix_spawnp(pid_t *pid, const char *,
++        const posix_spawn_file_actions_t *, const posix_spawnattr_t *,
++        char *const[], char *const[]) {
++    require(++spawn_calls == 1 && pipe_count == 2, "unexpected spawn path");
++    *pid = fake_pid;
++    puts("spawn: intercepted; no child started");
++    return 0;
++}
++extern "C" int __wrap_posix_spawn(pid_t *pid, const char *path,
++        const posix_spawn_file_actions_t *actions, const posix_spawnattr_t *attr,
++        char *const argv[], char *const env[]) {
++    return __wrap_posix_spawnp(pid, path, actions, attr, argv, env);
++}
++// Refuse the other backend, even if the platform configuration changes.
++extern "C" pid_t __wrap_fork() {
++    require(false, "fork backend is outside this check");
++    return -1;
++}
++extern "C" ssize_t __wrap_read(int fd, void *, size_t) {
++    require(++read_calls == 1 && fd == stdout_reader, "unexpected read");
++    open_at_read = fcntl(stdin_writer, F_GETFD) != -1;
++    int flags = fcntl(fd, F_GETFL);
++    require(flags != -1, "stdout descriptor missing");
++    blocking_at_read = (flags & O_NONBLOCK) == 0;
++    printf("first stdout read: stdin writer %s; output descriptor %s\n",
++           open_at_read ? "OPEN" : "CLOSED",
++           blocking_at_read ? "BLOCKING" : "NONBLOCKING");
++    // Artificial EOF lets the wrapper reach join. This is not a child result.
++    puts("read: intercepted; return synthetic EOF without reading a pipe");
++    return 0;
++}
++extern "C" pid_t __wrap_waitpid(pid_t pid, int *status, int options) {
++    require(++wait_calls == 1 && pid == fake_pid && options == 0,
++            "unexpected wait");
++    errno = 0;
++    closed_at_wait = fcntl(stdin_writer, F_GETFD) == -1 && errno == EBADF;
++    *status = 0;
++    printf("join wait: intercepted; stdin writer %s\n",
++           closed_at_wait ? "CLOSED" : "OPEN");
++    return pid;
++}
++
++// Progress does not affect pipe ownership. Do not start a progress thread.
++namespace goose {
++ProgressStep::ProgressStep(const string &, bool) {}
++ProgressStep::~ProgressStep() {}
++void ProgressOutput(const char *, size_t) {}
++}
++
++int main() {
++    auto result = goose::RunProcess({"not-a-real-child"});
++    require(spawn_calls == 1 && read_calls == 1 && wait_calls == 1,
++            "required path was not covered");
++    require(result.started && result.code == 0 && result.output.empty(),
++            "unexpected synthetic result");
++    require(closed_at_wait, "join did not close stdin before wait");
++    puts("control: real join closes stdin before intercepted wait: PASS");
++    if (open_at_read && blocking_at_read) {
++        puts("unused stdin closed before blocking output read: FAIL (defect present)");
++        return 1;
++    }
++    puts("unused stdin closed before blocking output read: PASS");
++    return 0;
++}
+diff --git a/test/verify_process_stdin/evidence/branch_audit.txt b/test/verify_process_stdin/evidence/branch_audit.txt
+new file mode 100644
+index 00000000..c02c786e
+--- /dev/null
++++ b/test/verify_process_stdin/evidence/branch_audit.txt
+@@ -0,0 +1,48 @@
++local master: ad75c5af7afdd589a9ba215e9e04ac9b01f24505
++origin/master: 4d64db59728578ef6c58f85aa40f1b4d7bcc88e6
++hunt: f536e0b5ba832e03d8f90d82d6db1738a68bfa5f
++master source blobs:
++100644 blob 9d32185624c9fd1539fb5452a12b7e2c5d8d6d35	src/process.cpp
++100644 blob c51429242e7cbf986850484600f998c14cd3cd01	src/process.h
++100644 blob b312912bdf4c9c93e32f0834f70130ca9d302abb	third_party/subprocess/subprocess.h
++UNLANDED refs/heads/design/goose-bench-command b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a ALL THREE BLOBS SAME
++UNLANDED refs/heads/docs/bench-file-inventory a9ca81f07220f0a1a5b40900394326087885bcfc ALL THREE BLOBS SAME
++UNLANDED refs/heads/feat/goose-bench-migration b2dfb157710bb2a969d5f0ec22ea66122b3a4699 ALL THREE BLOBS SAME
++UNLANDED refs/heads/feat/goose-bench-runtime 30c0eb2219f392bfaff0e9650270de575acbdb71 ALL THREE BLOBS SAME
++UNLANDED refs/heads/feat/goose-bench-statistics 59e632823a90d99bd8ec941636aad914c7c72208 ALL THREE BLOBS SAME
++UNLANDED refs/heads/feat/goose-bench-syntax b49b04948141448b5429fc6145a30bdf084fd910 ALL THREE BLOBS SAME
++UNLANDED refs/heads/feat/goose-bench-thermal f911a7b1964770ca6ae715a4ed304992e5599d5c ALL THREE BLOBS SAME
++UNLANDED refs/heads/hunt/astra-goose-r1 f536e0b5ba832e03d8f90d82d6db1738a68bfa5f ALL THREE BLOBS SAME
++LANDED refs/heads/master ad75c5af7afdd589a9ba215e9e04ac9b01f24505 ALL THREE BLOBS SAME
++UNLANDED refs/heads/verify/goose-f1-reassoc 40938e477ac326d309acecf3bb28ae9a395cd286 ALL THREE BLOBS SAME
++LANDED refs/heads/verify/goose-f10-process-stdin ad75c5af7afdd589a9ba215e9e04ac9b01f24505 ALL THREE BLOBS SAME
++LANDED refs/heads/verify/goose-f11-process-quote ad75c5af7afdd589a9ba215e9e04ac9b01f24505 ALL THREE BLOBS SAME
++LANDED refs/heads/verify/goose-f11-process-quote-r2 ad75c5af7afdd589a9ba215e9e04ac9b01f24505 ALL THREE BLOBS SAME
++UNLANDED refs/heads/verify/goose-f2-completion 01ea2bc45626258a524ee3a2a67fa9b0f7e5a307 ALL THREE BLOBS SAME
++LANDED refs/heads/verify/goose-f3-call-hierarchy ad75c5af7afdd589a9ba215e9e04ac9b01f24505 ALL THREE BLOBS SAME
++UNLANDED refs/heads/verify/goose-f4-tre-arg 029213ae3377c19c1bd388045c7b2610c358ad25 ALL THREE BLOBS SAME
++UNLANDED refs/heads/verify/goose-f5-tre-accum 175bc0b6426440cf0377fce3c6301c4564ae115b ALL THREE BLOBS SAME
++UNLANDED refs/heads/verify/goose-f6-f32-cast 7a288202fa5e81bf2b8b530803d66551e7b3da43 ALL THREE BLOBS SAME
++UNLANDED refs/heads/verify/goose-f7-utf8 53e5ce71412a18b71f96075f9f5a46c0a92e565c ALL THREE BLOBS SAME
++UNLANDED refs/heads/verify/goose-f8-cr-eof b8e051a4a4e170e25ae2e6a9950f36f62b6ab8f3 ALL THREE BLOBS SAME
++LANDED refs/heads/verify/goose-f9-float-format ad75c5af7afdd589a9ba215e9e04ac9b01f24505 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/claude/compiler-code-review-012831 f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a ALL THREE BLOBS SAME
++UNLANDED refs/remotes/origin/codex/root-structs 5a60f67560dcb46bc4a34a7405c4f68068cb3d56 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/const-if bfac1885f96e8360e4b2ece9c75b359584bcfa61 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/const-if-fields 7c2b18d58eab648377c6883f9736d6cd92ebff0c ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/const-if-initializers eef11b280f71dc945bf5e601f639139726dc4984 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/native-definitions fac70ed118adf9e83d942e098bd10ab39ecba2fb ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/native-jit-examples 6b055d3108f4ebef995e3b57e30202fce081ce89 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/native-memory-mappings ff820088059c32fdc4f22a5763bb83e06a7b61dc ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/native-pointer-interop aa73bdaf21185e4099ba921634672eec3db3c0bf ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/feat/native-shared-memory e9903158185a6f3b65306af401a79193f0687a83 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/fix/builder-return-alignment 4ab7e721cb32612a1fd308e99c2b9620af75c7ed ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/fix/const-if-condition-locations 14ca11a198da1b7293219f0b0985c95dbed38c92 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/fix/native-library-header 3adc52d7944bf47cd41c495a73e4e0b0746253d1 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/fix/worker-packet-alignment 5eb6f4687459dbb44ff396bb94896093ac6f25fb ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/integration/native-jit-dependencies-final 52e02047d2797c5a270a54c6ea5e224ebf604a41 ALL THREE BLOBS SAME
++UNLANDED refs/remotes/origin/master 4d64db59728578ef6c58f85aa40f1b4d7bcc88e6 ALL THREE BLOBS SAME
++LANDED refs/remotes/origin/perf/deferred-state-snapshots 1d71a179ee1cda90095b39d635fa987f7b61e820 ALL THREE BLOBS SAME
++LANDED refs/remotes/upstream/claude/compiler-code-review-012831 f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a ALL THREE BLOBS SAME
++UNLANDED refs/remotes/upstream/codex/root-structs 5a60f67560dcb46bc4a34a7405c4f68068cb3d56 ALL THREE BLOBS SAME
++LANDED refs/remotes/upstream/master 94cc64daeabcae6f072dc1fe2b864acda5a001bc ALL THREE BLOBS SAME
+diff --git a/test/verify_process_stdin/run_check.py b/test/verify_process_stdin/run_check.py
+new file mode 100644
+index 00000000..2ee6ff1d
+--- /dev/null
++++ b/test/verify_process_stdin/run_check.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env python3
++"""Compile only process.cpp and a no-child harness. Exit 1 means bug present."""
++import argparse
++import hashlib
++import os
++from pathlib import Path
++import shlex
++import subprocess
++import tempfile
++
++parser = argparse.ArgumentParser(description=__doc__)
++parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[2])
++args = parser.parse_args()
++root = args.source.resolve()
++harness = Path(__file__).resolve().with_name('check.cpp')
++print('source:', root, flush=True)
++for name in ['src/process.cpp', 'src/process.h', 'src/includes.h', 'src/utils.h',
++             'src/progress.h', 'third_party/subprocess/subprocess.h']:
++    data = (root / name).read_bytes()
++    print('SHA256', hashlib.sha256(data).hexdigest(), name, flush=True)
++compiler = shlex.split(os.environ.get('CXX', 'c++'))
++subprocess.run([*compiler, '--version'], check=True)
++with tempfile.TemporaryDirectory(prefix='goose-stdin-check-') as tmp:
++    binary = str(Path(tmp) / 'check')
++    cmd = [*compiler, '-std=c++20', '-O0', '-g0', '-I' + str(root / 'src'),
++           '-I' + str(root / 'third_party/subprocess'), str(harness),
++           str(root / 'src/process.cpp'), '-ldl', '-o', binary]
++    for symbol in ['pipe2', 'pipe', 'posix_spawnp', 'posix_spawn', 'fork', 'read', 'waitpid']:
++        cmd.append('-Wl,--wrap=' + symbol)
++    print('BUILD', shlex.join(cmd), flush=True)
++    subprocess.run(cmd, check=True)
++    print('BUILD PASS', flush=True)
++    result = subprocess.run([binary], check=False)
++    print('CHECK EXIT', result.returncode, flush=True)
++    raise SystemExit(result.returncode)

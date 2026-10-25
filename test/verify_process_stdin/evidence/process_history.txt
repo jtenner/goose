@@ -1,0 +1,9 @@
+4894e112142b66700be81db405a63b7d06a3a427 Say why a tool cannot start on Windows; skip directories on POSIX PATH
+db497e351230a3096e7b714c9a9c3182a9cc8660 Find builtin packages and the macOS SDK where a release puts them
+1e3efa4a758db9bbe3e12297c289545007f1dde2 One C toolchain per goose build and goose run
+64cdbd68c8a2e6180c852cd1270bf1020edd9df8 Show progress while a build fetches and compiles
+4f23f22629a34d971adbd8c10017d203ab6bb2fa Fix concurrent runtime cache builds
+3285e95c1a222946a19c4c468a670eb64cb670ff Build a program's own C from its sidecar, for a build and for the JIT
+2ee1c68df2edd4cf3e91a856224ed94276af30c6 Add goose build: an executable from a program in one command
+edc48ff6fce5c02d0f566f3a3750f967e67ae01d Find the C toolchain, cmake and git: goose toolchain
+51a87e44e7a02fab4c4494fa2bbf3903f1a7be73 Add the run, check and version verbs and a process runner

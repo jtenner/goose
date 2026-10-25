@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory(prefix='goose-stdin-check-') as tmp:
     cmd = [*compiler, '-std=c++20', '-O0', '-g0', '-I' + str(root / 'src'),
            '-I' + str(root / 'third_party/subprocess'), str(harness),
            str(root / 'src/process.cpp'), '-ldl', '-o', binary]
-    for symbol in ['pipe2', 'pipe', 'posix_spawnp', 'posix_spawn', 'fork', 'read', 'waitpid']:
+    for symbol in ['pipe2', 'pipe', 'posix_spawnp', 'posix_spawn', 'fork', 'kill', 'read', 'waitpid']:
         cmd.append('-Wl,--wrap=' + symbol)
     print('BUILD', shlex.join(cmd), flush=True)
     subprocess.run(cmd, check=True)

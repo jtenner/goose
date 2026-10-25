@@ -1,0 +1,74 @@
+Source reads are done (process.cpp/h, subprocess.h POSIX and Windows paths, callers, and the checker). Writing up the assessment.
+
+# Can a `RunProcess` child that waits for stdin EOF finish?
+
+**No.** The source has a wait cycle on both the POSIX and Windows paths. I found it by reading the code only: nothing was built or run.
+
+## Confirmed defect
+
+**F10: unused stdin writer stays open during the blocking output loop, so a child that waits for stdin EOF deadlocks**
+
+- **Severity:** Medium. It is a permanent hang with no timeout, but no current in-tree caller is known to start a child that reads stdin (see the risks section).
+- **Location:** `src/process.cpp:42-68`. The writer is created at `third_party/subprocess/subprocess.h:1758` (POSIX) and `:1000` (Windows). It is only closed at `:1939-1942` / `:1913-1916` (join) or `:1969` (destroy).
+- **Triggering case:** any argv whose program reads stdin until EOF before it writes or exits, for example `cat`, `cc -x c -`, or a tool that falls back to stdin when it is given no file.
+
+**Evidence, following each holder of the stdin pipe:**
+
+1. **Parent, writer end:** `subprocess_create_ex` always creates a stdin pipe (`subprocess.h:1418`). It stores the write end as `stdin_file` (`:1758`). `RunProcess` never calls `subprocess_stdin()` and never closes it.
+2. **Child, writer end:** the child does not hold the writer. `pipe2(O_CLOEXEC)` sets close-on-exec (`:787`), there is an explicit `addclose(stdinfd[1])` (`:1624`), and the fork backend closes it at `:1508-1510`. So the parent is the only holder.
+3. **Sibling children:** they don't inherit the writer either. It is close-on-exec on POSIX. On Windows it is non-inheritable (`:988`) and spawning uses an explicit handle list (`:1249-1277`).
+4. **The parent's read blocks:**
+   - On POSIX, `O_NONBLOCK` is set only when `async_no_wait` is on (`:1779-1783`). Goose passes `enable_async` without `_no_wait` (`process.cpp:42-44`), so `subprocess_read_stdout` calls `read()` on a blocking descriptor (`:2077-2078`).
+   - On Windows, the overlapped `ReadFile` is followed by `GetOverlappedResult(..., wait=1)` while the read is pending (`:2057-2061`). That also blocks.
+   - So "async" here means the output can be read incrementally. It does not mean the read is nonblocking.
+5. **The cycle:**
+   - The child waits for stdin EOF, which needs the parent to close the writer.
+   - The parent closes the writer only in `subprocess_join`, which runs only after the loop at `process.cpp:60-66` sees `n == 0`.
+   - That needs stdout EOF, which needs the child to exit or close stdout.
+   - The child never does either, so it's a closed cycle. Nothing in the code breaks it: there is no timeout, no `subprocess_terminate`, and no `alive` polling.
+
+**Reachability:** every Goose process launch goes through this function:
+- `build.h:93` (`Run`: compile, link, archive)
+- `toolchain.h:162` (`ToolVersion`, from `FindTool`/`DescribeToolchain`)
+- `toolchain.h:207, 237, 322` (vswhere, the vcvars `cmd.exe /c`, `DriverKind`)
+- `packages.h:230` (`RunGit`)
+
+**Risk:** Goose hangs forever under a `ProgressStep` with no diagnostic. It contradicts the intended behaviour ("supplies no input").
+
+**Suggested fix:** right after a successful `subprocess_create_ex` in `RunProcess`, close and null out the writer before the loop. On POSIX:
+```cpp
+if (auto in = subprocess_stdin(&p)) { fclose(in); p.stdin_file = nullptr; }
+```
+Join and destroy both null-check `stdin_file`, so they stay safe. On Windows, `p.hStdInput` (the parent's copy of the *read* end) has no effect on EOF and can be left alone. A more invasive alternative is to give the child `/dev/null` / `NUL` as stdin.
+
+**Suggested test:** a regression test that runs a child reading stdin to EOF, e.g. `sh -c 'cat >/dev/null; echo done'`, under an external watchdog. Expect `started && code == 0 && output == "done\n"`. Separately, the focused checker below should flip from exit 1 to exit 0.
+
+## The focused checker (`check.cpp`, `run_check.py`)
+
+**It is valid supporting evidence for the parent-side preconditions on Linux with the posix_spawn backend.** It compiles the real `process.cpp` and `subprocess.h`. At the first stdout read it records two facts:
+- whether the stdin writer is still open (`F_GETFD`);
+- whether the output descriptor is blocking (`F_GETFL & O_NONBLOCK`).
+
+The join close, checked at `waitpid` for `EBADF`, works as a positive control. That rules out "the descriptor was never tracked". Wrapping `fork` to fail keeps the other backend out. It also checks that each wrapped path ran exactly once (one read, one wait). The wrapper signatures match `progress.h:21-33`.
+
+**Limits:**
+- It proves that the writer is open and the read is blocking. The deadlock itself is an inference from POSIX pipe semantics, not something observed. It never shows a child blocking.
+- Child-side ownership (the child not holding the writer) comes from my source reading, not the checker. The wrapped `posix_spawnp` cannot inspect the opaque file actions.
+- It covers Linux/ELF with GNU `ld --wrap` only. It says nothing about Windows (I confirmed that path by source only), the fork backend, or macOS.
+- The descriptor is identified by number. `record_pipe` captures fds before `subprocess_fds_above_std` could move them (`subprocess.h:788`). If the runner starts with fd 0–2 closed, the recorded numbers could be stale. Under normal use, `F_GETFD` on a number also can't tell a reused fd from the original. Comparing `fstat` inodes would make this stronger.
+- **Harness hazard:** `kill` is not wrapped. If `fdopen` failed after the fake spawn, cleanup would call a real `kill(123456, 9)` (`subprocess.h:1844-1846`). That path is unlikely, but wrapping `kill` would close it.
+- The exit codes mean: 1 = preconditions present, 2 = harness error, 0 = fixed. The build itself is unverified, since I didn't compile it.
+
+## Unverified risks (not findings)
+
+- **No in-tree trigger is known.** `cc --version`, `cl` with no args, compiles, and links normally don't read stdin. `git` prompts through `/dev/tty` or askpass rather than stdin. Unknown cases include a user-configured `CC` wrapper, cmake-driven builds, and grandchildren that inherit the stdin pipe. I didn't trace every `Run` argv in `build.h` or the cmake package paths.
+- A related hang: a grandchild that inherits stdout and outlives the child would also block the read loop. That's a separate issue, outside this question.
+- The `pipe()` fallback (only on `ENOSYS`, `subprocess.h:797-815`) has a window before `FD_CLOEXEC` is set where a concurrent spawn could inherit the writer. That's negligible on current kernels.
+
+## Unread files and evidence
+
+- **Not read, as instructed:** `REPORT.md` (only seen as content inside `diff.patch`) and the hunt report.
+- **Not read, outside the listed scope:** the untracked `test/verify_process_stdin/evidence/*.txt` / `*.exit` files, including any recorded checker output. I didn't verify that the checker builds or what exit code it gives.
+- **Not read:** `src/includes.h`, `src/utils.h`, all of `src/progress.h` beyond a grep for its declarations, `subprocess.h` lines 360–540 (Windows type declarations), and `audit_branches.py` beyond its content in the diff.
+- **Not verified independently:** that the source blobs are identical across refs, which `branch_audit.txt` claims.
+- No reads were denied.
