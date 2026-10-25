@@ -28,6 +28,11 @@ using std::string; using std::vector;
 #endif
 namespace goose {
 #ifdef __linux__
+BenchLock::BenchLock() {
+    fd = open("/tmp/goose-shared-native-benchmark.lock", O_CREAT | O_RDWR | O_CLOEXEC, 0600);
+    if (fd >= 0 && flock(fd, LOCK_EX | LOCK_NB)) { close(fd); fd = -1; }
+}
+BenchLock::~BenchLock() { if (fd >= 0) close(fd); }
 string BenchDirectory() {
     char path[] = "/tmp/goose-bench-XXXXXX";
     if (!mkdtemp(path)) throw std::runtime_error("cannot create benchmark artifact directory");
@@ -168,6 +173,7 @@ struct Hwmon {
 struct Child {
     int fd = -1;
     pid_t pid = -1;
+    pid_t pgid = -1; // Group ownership survives reaping the direct child.
     string out, err, log_prefix;
     int logs[2] { -1, -1 };
     FILE *files[2] { nullptr, nullptr };
@@ -192,7 +198,12 @@ struct Child {
             // cannot starve the control channel or its timeout.
             for (int turn = 0; turn < 32; ++turn) {
                 auto n = read(logs[i], buffer, sizeof buffer);
-                if (n <= 0) break;
+                if (n == 0) { close(logs[i]); logs[i] = -1; break; }
+                if (n < 0) {
+                    if (errno == EINTR) continue;
+                    if (errno != EAGAIN && errno != EWOULDBLOCK) log_failed = true;
+                    break;
+                }
                 auto keep = std::min((size_t)n, 1048576 - retained[i]);
                 if (keep && fwrite(buffer, 1, keep, files[i]) != keep) log_failed = true;
                 retained[i] += keep;
@@ -201,15 +212,19 @@ struct Child {
             }
         }
     }
+    void stopGroup() {
+        if (pgid > 0) { kill(-pgid, SIGKILL); pgid = -1; }
+    }
     ~Child() {
         if (fd >= 0) close(fd);
+        stopGroup();
         drain();
         for (int i = 0; i < 2; ++i) {
             if (logs[i] >= 0) close(logs[i]);
             if (files[i]) fclose(files[i]);
         }
         if (pid > 0) {
-            kill(-pid, SIGKILL); int status = 0; rusage usage {};
+            int status = 0; rusage usage {};
             pid_t result; do { result = wait4(pid, &status, 0, &usage); } while (result < 0 && errno == EINTR);
             if (result > 0) reaped(status, usage);
         }
@@ -269,6 +284,7 @@ struct Child {
         close(output[1]); close(errors[1]);
         close(pair[1]); fd = pair[0];
         if (pid < 0) throw std::runtime_error("cannot launch benchmark child");
+        pgid = pid;
         setpgid(pid, pid);
         if (line("setup", timeout) != "READY") throw std::runtime_error("invalid benchmark readiness response");
     }
@@ -290,7 +306,7 @@ struct Child {
             drain();
             rusage usage {};
             auto r = wait4(pid, &status, WNOHANG, &usage);
-            if (r == pid) { reaped(status, usage); pid = -1; return WIFEXITED(status) && WEXITSTATUS(status) == 0; }
+            if (r == pid) { reaped(status, usage); pid = -1; stopGroup(); return WIFEXITED(status) && WEXITSTATUS(status) == 0; }
             if (r < 0 && errno != EINTR) return false;
             if (ThermalNow() >= deadline) throw std::runtime_error("benchmark teardown timeout");
             poll(nullptr, 0, 10);
@@ -298,16 +314,14 @@ struct Child {
     }
 };
 }
-int RunBenchmarks(const vector<BenchProgram> &programs, bool fresh, int warmups, int samples, const BenchThermalOptions &options, BenchThermalSource *source, BenchReport *report) {
-    int lock = open("/tmp/goose-shared-native-benchmark.lock", O_CREAT | O_RDWR | O_CLOEXEC, 0600);
-    if (lock < 0 || flock(lock, LOCK_EX | LOCK_NB)) {
-        if (lock >= 0) close(lock);
+int RunBenchmarks(const vector<BenchProgram> &programs, bool fresh, int warmups, int samples, const BenchThermalOptions &options, BenchThermalSource *source, BenchReport *report, const BenchLock *held_lock) {
+    std::optional<BenchLock> lock;
+    if (!held_lock) held_lock = &lock.emplace();
+    if (!*held_lock) {
         fprintf(stderr, "bench: shared-native benchmark lock unavailable or occupied\n");
         if (report) report->error = {"lock", "shared-native benchmark lock unavailable or occupied"};
         return 2;
     }
-    struct Unlock { int fd; ~Unlock() { close(fd); } } unlock { lock };
-
     struct Signals {
         struct sigaction oldint {}, oldterm {};
         Signals() {
@@ -432,7 +446,9 @@ int RunBenchmarks(const vector<BenchProgram> &programs, bool fresh, int warmups,
     }
 }
 #else
+BenchLock::BenchLock() = default;
+BenchLock::~BenchLock() = default;
 string BenchDirectory() { throw std::runtime_error("benchmark execution currently requires Linux"); }
-int RunBenchmarks(const vector<BenchProgram> &, bool, int, int, const BenchThermalOptions &, BenchThermalSource *, BenchReport *) { return 2; }
+int RunBenchmarks(const vector<BenchProgram> &, bool, int, int, const BenchThermalOptions &, BenchThermalSource *, BenchReport *, const BenchLock *) { return 2; }
 #endif
 }
