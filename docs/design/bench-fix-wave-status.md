@@ -15,11 +15,11 @@ The artifact contract remains incomplete until finding 10 clears review.
 | 1 | W1 | fix/goose-bench-input-identity | pending | running |
 | 2 | W1 | fix/goose-bench-input-identity | pending | running |
 | 3 | W2 | fix/goose-bench-experiment-isolation | 68256d01cd30990527871aa38a8bb6639d27c7ac | reported fixed; review pending |
-| 4 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
+| 4 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | reported fixed; review pending |
 | 5 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
 | 6 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
-| 7 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
-| 8 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
+| 7 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | reported fixed; review pending |
+| 8 | W3 | fix/goose-bench-supervisor-lifecycle | 1a10b603bd427acf6397780b00f6d42e801274f7 | reported fixed; review pending |
 | 9 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | reported fixed; review pending |
 | 10 | W5 | fix/goose-bench-evidence-completeness | 76f3d10f5e1a89d13ba828b387c249533f4c450f | reported fixed; review pending |
 
@@ -54,6 +54,17 @@ The artifact contract remains incomplete until finding 10 clears review.
 - Checks reported: compiler build, 16 thermal scenarios plus monitor checks, report tests, six checksum cases, and diff checks passed. Both defects reproduced with the original code.
 - Documentation: updated `docs/bench_artifacts.md` for timestamps and complete checksums. No assigned gaps reported.
 - No benchmark or timing runs. Worker reports a clean worktree. Review pending.
+
+### W3 — findings 4, 7, and 8
+
+- Branch: `fix/goose-bench-supervisor-lifecycle`.
+- Head: `1a10b603bd427acf6397780b00f6d42e801274f7` (three checkpoint commits).
+- Report: lock acquired before compilation; log readers closed at EOF; process-group ownership retained through teardown.
+- Checks reported: Debug build and lifecycle checks passed (compiler blocking, EOF versus no-data, helper cleanup, lock release).
+- Thermal tests: 10 scenarios passed; mismatch output-count assertion failed. Worker confirmed the same failure at baseline `b2dfb157`. This is a validation limit for final review.
+- Documentation: updated stage 5 document with lock lifetime and required blocks.
+- Source access gap: worker could not access review thread `mcp:c782c063`; used assigned findings from the brief.
+- No benchmark runs, extra reviews, or PRs. Worker reports a clean worktree. Review pending.
 
 Task IDs:
 - W1: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w1-v1`
