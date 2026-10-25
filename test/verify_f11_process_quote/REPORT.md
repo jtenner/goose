@@ -57,8 +57,8 @@ C++ 14.2.0 on Linux. No prebuilt Goose executable is used.
 
 The driver formats `set --` plus each test argument. `/bin/sh` (dash) reads
 that text in a temporary directory that contains only `a.c` and `b.c`.
-The shell then prints its positional arguments with NUL separators.
-The checker compares these arguments with the original literal input.
+The shell then prints its argument count and positional arguments with NUL
+separators. The checker compares both with the original literal input.
 
 | Literal input | Printed text | Shell arguments | Result |
 | --- | --- | --- | --- |
@@ -72,6 +72,37 @@ The checker compares these arguments with the original literal input.
 The checker exits **1**, as intended while the defect is present. All three
 controls pass. All three literal wildcard cases fail. Raw stdout, empty
 stderr, and exit status are saved under `evidence/current-master.*.txt`.
+The final checker gives test or build errors exit code 2. Small checker
+controls confirm that zero arguments differ from one empty argument and
+that a missing compiler produces exit 2. Their results are saved in
+`evidence/checker-validation.json`.
+
+## Independent Claude Code review
+
+Claude Code ran from the repository root with normal authentication, model
+`opus`, effort `high`, tools `Read,Glob,Grep`, disallowed tools `mcp__*`, and
+permission mode `dontAsk`. Only the review packet directory was added for
+external reads. No credentials or authentication settings were changed.
+
+Claude returned exit 0 and a complete assessment. It read the full process
+source and header, the relevant build caller, the checker and driver,
+the initial branch evidence, and the raw test results. No required read was
+denied. It independently confirmed the low-severity wildcard defect.
+It relied on the saved branch audit and run evidence; it did not run commands.
+Optional support headers were not read. Its full report lists coverage.
+
+The review also found that the initial empty-argument control could accept
+a lost argument, because `printf` emits an empty field even with no arguments.
+The parent verified this concern and added the explicit count check above.
+The parent also gave test errors a distinct exit code. After these test-only
+changes, the same six cases were run again: three controls pass and all three
+wildcard cases fail. Claude reviewed the initial checker at `d2b87ff2` and
+the run saved at `78e7a76b`; the parent checked the final checker changes.
+
+The brief, exact launch arguments, stdout, empty stderr, exit status, and
+original reviewed run are preserved in `evidence/claude-review/`. The packet
+was first stored at `/tmp/goose-f11-claude-review-z4afmshw`, outside product
+source. Other quoting questions in the review are outside this verification.
 
 ## Scope and checkpoints
 
@@ -83,5 +114,6 @@ claim is made.
 
 - `d2b87ff2`: focused checker, driver, and branch audit.
 - `78e7a76b`: current-master build and shell results.
+- `4ed98cfe`: source trace, verdict, and full history evidence.
 - The final head commit is reported in the handoff. A report cannot contain
   the hash of its own commit.

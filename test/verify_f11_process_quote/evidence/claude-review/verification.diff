@@ -1,0 +1,352 @@
+commit d2b87ff2dc1cfd28bae645fd95f16e8ec0b3d882
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Sun Oct 25 12:09:51 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Sun Oct 25 12:09:51 2026 +0000
+
+    test: add focused command text round-trip checker and branch audit
+
+diff --git a/test/verify_f11_process_quote/check.py b/test/verify_f11_process_quote/check.py
+new file mode 100644
+index 00000000..60f8fcb4
+--- /dev/null
++++ b/test/verify_f11_process_quote/check.py
+@@ -0,0 +1,95 @@
++#!/usr/bin/env python3
++"""Build the real command formatter and check its POSIX shell round trip.
++
++Exit 1 means the shell changed at least one argument. No compiler binary
++from an unknown build is used. All build and shell files are temporary.
++"""
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import shlex
++import subprocess
++import sys
++import tempfile
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--ref", default="origin/master")
++    parser.add_argument("--cxx", default="c++")
++    args = parser.parse_args()
++    root = Path(__file__).resolve().parents[2]
++
++    def git(*words):
++        return subprocess.check_output(["git", "-C", str(root), *words])
++
++    commit = git("rev-parse", args.ref + "^{commit}").decode().strip()
++    print("source_commit=" + commit, flush=True)
++    print("platform=" + sys.platform, flush=True)
++    print("shell=" + os.path.realpath("/bin/sh"), flush=True)
++    print(subprocess.check_output([args.cxx, "--version"], text=True).splitlines()[0],
++          flush=True)
++
++    with tempfile.TemporaryDirectory(prefix="goose-f11-") as tmp:
++        work = Path(tmp)
++        source = work / "source"
++        source.mkdir()
++        for name in ("includes.h", "utils.h", "process.h", "process.cpp",
++                     "progress.h", "progress.cpp"):
++            data = git("show", commit + ":src/" + name)
++            (source / name).write_bytes(data)
++            print("sha256 src/" + name + "=" + hashlib.sha256(data).hexdigest(),
++                  flush=True)
++        vendor = git("show", commit + ":third_party/subprocess/subprocess.h")
++        (source / "subprocess.h").write_bytes(vendor)
++        print("sha256 third_party/subprocess/subprocess.h=" +
++              hashlib.sha256(vendor).hexdigest(), flush=True)
++        driver = Path(__file__).with_name("driver.cpp")
++        print("sha256 driver.cpp=" + hashlib.sha256(driver.read_bytes()).hexdigest(),
++              flush=True)
++        binary = work / "formatter"
++        command = [args.cxx, "-std=c++20", "-O0", "-I", str(source), str(driver),
++                   str(source / "process.cpp"), str(source / "progress.cpp"),
++                   "-pthread", "-ldl", "-o", str(binary)]
++        print("build=" + shlex.join(command), flush=True)
++        subprocess.run(command, check=True)
++        print("build_exit=0", flush=True)
++        print("sha256 formatter=" + hashlib.sha256(binary.read_bytes()).hexdigest(),
++              flush=True)
++
++        fixtures = work / "fixtures"
++        fixtures.mkdir()
++        for name in ("a.c", "b.c"):
++            (fixtures / name).touch()
++        print('fixture_files=["a.c", "b.c"]', flush=True)
++        # set records positional arguments without calling a tool. printf
++        # emits NUL separators so empty arguments stay visible to the checker.
++        # The formatter receives the fixed command words and literal input.
++        cases = ("plain.c", "two words.c", "", "*.c", "?.c", "[ab].c")
++        failures = 0
++        for value in cases:
++            printed = subprocess.check_output(
++                [str(binary), "set", "--", value], text=True)
++            shell = subprocess.run(
++                ["/bin/sh", "-c", printed + '\nprintf \'%s\\0\' "$@"'],
++                cwd=fixtures, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
++                capture_output=True, check=True)
++            if shell.stderr:
++                raise RuntimeError(shell.stderr.decode())
++            if not shell.stdout.endswith(b"\0"):
++                raise RuntimeError("Missing argument separator")
++            actual = [part.decode() for part in shell.stdout[:-1].split(b"\0")]
++            passed = actual == [value]
++            failures += not passed
++            print(json.dumps({"input": [value], "printed": printed,
++                              "actual": actual, "result": "PASS" if passed else "FAIL"}),
++                  flush=True)
++        print(f"round_trip_failures={failures}/{len(cases)}", flush=True)
++        return int(failures != 0)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/test/verify_f11_process_quote/driver.cpp b/test/verify_f11_process_quote/driver.cpp
+new file mode 100644
+index 00000000..79b8e32a
+--- /dev/null
++++ b/test/verify_f11_process_quote/driver.cpp
+@@ -0,0 +1,11 @@
++#include "includes.h"
++#include "process.h"
++
++// Call the production formatter. Do not copy its quoting logic into the test.
++int main(int argc, char **argv) {
++    goose::vector<goose::string> args;
++    for (int i = 1; i < argc; ++i) args.emplace_back(argv[i]);
++    auto text = goose::CommandLineText(args);
++    fwrite(text.data(), 1, text.size(), stdout);
++    return 0;
++}
+diff --git a/test/verify_f11_process_quote/evidence/branch-audit.json b/test/verify_f11_process_quote/evidence/branch-audit.json
+new file mode 100644
+index 00000000..5cf78baf
+--- /dev/null
++++ b/test/verify_f11_process_quote/evidence/branch-audit.json
+@@ -0,0 +1,220 @@
++{
++  "local_master": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
++  "origin_master": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
++  "upstream_master": "e76d5c9f7f0a17d83c12a405fbb2513094d03985",
++  "refs": [
++    {
++      "ref": "refs/heads/design/goose-bench-command",
++      "commit": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/docs/bench-file-inventory",
++      "commit": "a9ca81f07220f0a1a5b40900394326087885bcfc",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/feat/goose-bench-migration",
++      "commit": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/feat/goose-bench-runtime",
++      "commit": "30c0eb2219f392bfaff0e9650270de575acbdb71",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/feat/goose-bench-statistics",
++      "commit": "59e632823a90d99bd8ec941636aad914c7c72208",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/feat/goose-bench-syntax",
++      "commit": "b49b04948141448b5429fc6145a30bdf084fd910",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/feat/goose-bench-thermal",
++      "commit": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/hunt/astra-goose-r1",
++      "commit": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/master",
++      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f1-reassoc",
++      "commit": "864ad2fc26dbf490be8b6c3bf0bec194335c28c5",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f10-process-stdin",
++      "commit": "5020abc040094d4b987a8d55d3831941dcee8bf0",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f11-process-quote",
++      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f11-process-quote-r2",
++      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f2-completion",
++      "commit": "48751423e81919667667030b181c1c8105868ccd",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f3-call-hierarchy",
++      "commit": "50441d3275e2556337d9d96354ba734a3050519b",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f4-tre-arg",
++      "commit": "4bb7fb903a3645803937587d704176b7e08ef198",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f5-tre-accum",
++      "commit": "cea5b7dc3372c0b26efe09938a815a73de969d2d",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f6-f32-cast",
++      "commit": "a874fe6c7b541205457ab3500033e96297ac8a04",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f7-utf8",
++      "commit": "7e4dd787534849f3ff9b4a993753b5f692afcc80",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f8-cr-eof",
++      "commit": "022046d51be888e1a045b9cd26e89cc80decffe8",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/heads/verify/goose-f9-float-format",
++      "commit": "a6f45787b0be71628c725c8f6dd56b31f1a40f62",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/HEAD",
++      "commit": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/claude/compiler-code-review-012831",
++      "commit": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/codex/root-structs",
++      "commit": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/const-if",
++      "commit": "bfac1885f96e8360e4b2ece9c75b359584bcfa61",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/const-if-fields",
++      "commit": "7c2b18d58eab648377c6883f9736d6cd92ebff0c",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/const-if-initializers",
++      "commit": "eef11b280f71dc945bf5e601f639139726dc4984",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/native-definitions",
++      "commit": "fac70ed118adf9e83d942e098bd10ab39ecba2fb",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/native-jit-examples",
++      "commit": "6b055d3108f4ebef995e3b57e30202fce081ce89",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/native-memory-mappings",
++      "commit": "ff820088059c32fdc4f22a5763bb83e06a7b61dc",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/native-pointer-interop",
++      "commit": "aa73bdaf21185e4099ba921634672eec3db3c0bf",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/feat/native-shared-memory",
++      "commit": "e9903158185a6f3b65306af401a79193f0687a83",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/fix/builder-return-alignment",
++      "commit": "4ab7e721cb32612a1fd308e99c2b9620af75c7ed",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/fix/const-if-condition-locations",
++      "commit": "14ca11a198da1b7293219f0b0985c95dbed38c92",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/fix/native-library-header",
++      "commit": "3adc52d7944bf47cd41c495a73e4e0b0746253d1",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/fix/worker-packet-alignment",
++      "commit": "5eb6f4687459dbb44ff396bb94896093ac6f25fb",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/integration/native-jit-dependencies-final",
++      "commit": "52e02047d2797c5a270a54c6ea5e224ebf604a41",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/master",
++      "commit": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/origin/perf/deferred-state-snapshots",
++      "commit": "1d71a179ee1cda90095b39d635fa987f7b61e820",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/upstream/claude/compiler-code-review-012831",
++      "commit": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/upstream/codex/root-structs",
++      "commit": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    },
++    {
++      "ref": "refs/remotes/upstream/master",
++      "commit": "e76d5c9f7f0a17d83c12a405fbb2513094d03985",
++      "formatter_sha256": "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c"
++    }
++  ],
++  "formatter_versions": {
++    "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c": "string CommandLineText(const vector<string> &argv) {\n    string s;\n    for (auto &a : argv) {\n        if (!s.empty()) s += ' ';\n        if (!a.empty() && a.find_first_of(\" \\t\\\"'&|<>^();$`\\\\\") == string::npos) {\n            s += a;\n            continue;\n        }\n        // Backslashes stand, as Windows paths are full of them and only a\n        // quote needs the escape on either platform's reading.\n        s += '\"';\n        for (auto c : a) {\n            if (c == '\"') s += '\\\\';\n            s += c;\n        }\n        s += '\"';\n    }\n    return s;\n}"
++  }
++}

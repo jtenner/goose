@@ -1,0 +1,23 @@
+{
+  "python_syntax": "PASS",
+  "argument_count_controls": [
+    {
+      "setup": "set --",
+      "expected_hex": "3000",
+      "actual_hex": "3000",
+      "result": "PASS"
+    },
+    {
+      "setup": "set -- \"\"",
+      "expected_hex": "310000",
+      "actual_hex": "310000",
+      "result": "PASS"
+    }
+  ],
+  "missing_compiler_control": {
+    "exit": 2,
+    "stdout": "source_commit=4d64db59728578ef6c58f85aa40f1b4d7bcc88e6\nplatform=linux\nshell=/usr/bin/dash\n",
+    "stderr": "checker_error: [Errno 2] No such file or directory: '/nonexistent-goose-f11-cxx'\n",
+    "result": "PASS"
+  }
+}

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the real command formatter and check its POSIX shell round trip.
 
-Exit 1 means the shell changed at least one argument. No compiler binary
+Exit 1 means the shell changed at least one argument; exit 2 means a test
+or build error. No compiler binary
 from an unknown build is used. All build and shell files are temporary.
 """
 
@@ -65,8 +66,9 @@ def main():
         for name in ("a.c", "b.c"):
             (fixtures / name).touch()
         print('fixture_files=["a.c", "b.c"]', flush=True)
-        # set records positional arguments without calling a tool. printf
-        # emits NUL separators so empty arguments stay visible to the checker.
+        # set records positional arguments without calling a tool. Print
+        # the count first: printf alone cannot tell zero arguments from one
+        # empty argument. NUL separators preserve each argument's contents.
         # The formatter receives the fixed command words and literal input.
         cases = ("plain.c", "two words.c", "", "*.c", "?.c", "[ab].c")
         failures = 0
@@ -74,22 +76,32 @@ def main():
             printed = subprocess.check_output(
                 [str(binary), "set", "--", value], text=True)
             shell = subprocess.run(
-                ["/bin/sh", "-c", printed + '\nprintf \'%s\\0\' "$@"'],
+                ["/bin/sh", "-c", printed +
+                 '\nprintf \'%s\\0\' "$#"\nif [ "$#" -gt 0 ]; then printf \'%s\\0\' "$@"; fi'],
                 cwd=fixtures, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
                 capture_output=True, check=True)
             if shell.stderr:
                 raise RuntimeError(shell.stderr.decode())
             if not shell.stdout.endswith(b"\0"):
                 raise RuntimeError("Missing argument separator")
-            actual = [part.decode() for part in shell.stdout[:-1].split(b"\0")]
-            passed = actual == [value]
+            parts = shell.stdout[:-1].split(b"\0")
+            count = int(parts[0])
+            actual = [part.decode() for part in parts[1:]]
+            if count != len(actual):
+                raise RuntimeError("Argument count does not match shell output")
+            passed = count == 1 and actual == [value]
             failures += not passed
             print(json.dumps({"input": [value], "printed": printed,
-                              "actual": actual, "result": "PASS" if passed else "FAIL"}),
+                              "actual_count": count, "actual": actual,
+                              "result": "PASS" if passed else "FAIL"}),
                   flush=True)
         print(f"round_trip_failures={failures}/{len(cases)}", flush=True)
         return int(failures != 0)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, subprocess.CalledProcessError, RuntimeError, ValueError) as error:
+        print("checker_error: " + str(error), file=sys.stderr)
+        sys.exit(2)

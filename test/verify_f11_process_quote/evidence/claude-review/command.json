@@ -1,0 +1,20 @@
+[
+  "claude",
+  "-p",
+  "Read /tmp/goose-f11-claude-review-z4afmshw/brief.txt and perform that independent read-only review. The repository path is /home/dev/.t3/worktrees/goose/verify-goose-f11-process-quote-r2. All required source and evidence paths are in the brief.",
+  "--model",
+  "opus",
+  "--effort",
+  "high",
+  "--tools",
+  "Read,Glob,Grep",
+  "--disallowedTools",
+  "mcp__*",
+  "--permission-mode",
+  "dontAsk",
+  "--output-format",
+  "text",
+  "--add-dir",
+  "/tmp/goose-f11-claude-review-z4afmshw",
+  "/home/dev/.t3/worktrees/goose/verify-goose-f11-process-quote-r2"
+]

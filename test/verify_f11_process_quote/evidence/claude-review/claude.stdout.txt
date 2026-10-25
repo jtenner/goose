@@ -1,0 +1,56 @@
+# F11 review: wildcard round trip in `CommandLineText`
+
+**Verdict: the defect is real.** On current master, an argument that contains `*`, `?` or `[` is printed without quotes. A POSIX shell expands it into file names, so the printed line does not read back as the same argv. That breaks the contract at `src/process.h:58-60`. The test evidence agrees with the code. The real build is not affected, because the formatter output is only used for display.
+
+## Confirmed defect
+
+**F11 — Wildcard characters are printed unquoted. Severity: Low.**
+- **Where:** `src/process.cpp:240`. The set of characters that trigger quoting is `" \t\"'&|<>^();$`\\"`. It does not include `*`, `?` or `[`.
+- **Triggering case:** an argument like `*.c`, `?.c` or `[ab].c`, read by `sh` in a folder where that pattern matches files. The code prints it as-is (line 241), for example `set -- *.c`. The shell then expands it.
+- **Evidence:**
+  - Reading the code alone shows this. Line 240 sends any argument without a listed character down the "print as-is" path.
+  - `evidence/current-master.stdout.txt:20-22` shows all three wildcard inputs coming back as `["a.c", "b.c"]` and marked FAIL. The control cases on lines 17-19 pass. The summary is `round_trip_failures=3/6`, the exit file says `1`, and stderr is empty. The run used `source_commit=4d64db59…` with dash as `/bin/sh`.
+  - `baseline-to-current-process.diff` is empty. So the baseline `ad75c5af` and current `4d64db59` have the same code.
+  - `branch-audit.json` stores the formatter text for its hash `190ef298…`. That text matches current-master `process.cpp:236-254` exactly. Every ref listed has the same hash, so no listed branch has a fix.
+- **Risk:** This affects display only. `build.h:87` prints the line for `-v` and `--dry-run`, and `build.h:98` prints it in the failure message. The actual run (`build.h:93` → `RunProcess`, `process.cpp:46`) passes argv straight to the program, with no shell. The risk is a user copying the printed command into a shell. If an argument is a path or package flag containing `*`, `?` or `[` that matches files, the shell gets different arguments. For example, a project folder named `proj[1]` passes through `CompileObject`/`Link` (`build.h:115-177`). If nothing matches, POSIX `sh` leaves the word alone, so the bug stays hidden. zsh's default `nomatch` setting, or bash with `failglob`, turns the no-match case into an error.
+- **Suggested fix:** add `*?[` to the set at `process.cpp:240`. Those arguments then go through the double-quote branch, and the shell does not expand wildcards inside double quotes, so this is enough for wildcards. On Windows cmd, extra quotes around `*` do no harm.
+- **Suggested test:**
+  - Keep the three wildcard cases with matching fixture files.
+  - Add a no-match case.
+  - Add one test with several arguments.
+  - Check the argument count as well as the values (see C1).
+
+## Can the checker mislead? (unverified risks in the test, not in production)
+
+- **C1 — Low. `check.py:77, 84`: a missing argument and an empty argument look the same.** With no arguments, `printf '%s\0' "$@"` still prints a single `\0`. That gives `actual == [""]`. If the formatter ever dropped an empty argument (printing `set -- `), the `""` case would still PASS. It is correct today: line 19 shows `printed` = `set -- ""`. But the check alone would not catch that regression. **Fix:** print `$#` first, or check the count separately.
+- **C2 — Low. `check.py:91, 95`: exit code 1 has more than one meaning.** Exit 1 means "round-trip failure". But an uncaught Python exception also exits with 1, for example a failed `git show`, a build failure from `check=True`, or the `RuntimeError` on lines 81/83. Someone looking only at the exit file could be misled. In this run the stdout summary and empty stderr rule that out. **Fix:** catch errors and exit with 2.
+- **C3 — Info. Where the evidence comes from.**
+  - The script that produced `branch-audit.json` is not committed. It is unclear what text was hashed into `formatter_sha256`, and the audit cannot be reproduced from the branch. I checked only that the embedded function text matches current master.
+  - `driver.cpp` is read from the working tree, not from the ref (`check.py:50`). That is fine here, since the driver only calls the production function and copies none of its logic.
+  - I cannot confirm the sha256 values in stdout because I ran nothing.
+- **C4 — Info. Coverage of the test.** It covers POSIX `sh` (dash) only, one argument at a time, in a fixed folder. It shows nothing about bash or zsh options, or about Windows shells. That is enough to confirm this defect, but not to prove a fix is complete.
+
+## Outside this scope (noted, not assessed)
+
+The double-quote branch does not escape `$` or backtick. Other characters are also not quoted: `~`, `#`, `{`, `!` and newline. These are separate quoting issues and the brief excludes them. A full fix for F11 would probably touch the same line, so they may be worth a separate check.
+
+## Files inspected
+
+- `current-master/src/process.cpp`: all of it
+- `current-master/src/process.h`: all of it
+- `current-master/src/build.h`: the caller at lines 79-180 only, not the whole file
+- `baseline-to-current-process.diff` (empty)
+- `verification.diff`: all of it
+- Worktree `test/verify_f11_process_quote/`:
+  - `check.py`, `driver.cpp`
+  - `evidence/branch-audit.json`: lines 1-12 and 170-220 directly. The full content was read through `verification.diff`, and the line count and ending match.
+  - `evidence/current-master.stdout.txt`, `evidence/current-master.stderr.txt` (empty), `evidence/current-master.exit.txt`
+
+## Not read, and limits
+
+- **Support headers not read** (optional): `utils.h`, `includes.h`, `progress.h/.cpp`, `subprocess.h`. The argv path through `subprocess_create_ex` is assumed from the comments and the call site.
+- **Not opened:** `claude.stdout.txt`, `claude.stderr.txt` and `command.json` in the review folder. They are not required, and they may be other review output, which the brief excludes.
+- **Not read:** `BUG_HUNT_REPORT.md`, as instructed.
+- **Nothing run:** no tests or tools, so all hashes and outputs are taken from the recorded files.
+- **Branch coverage:** branches other than current master were not checked directly. I relied on the audit for them.
+- **No read was denied.**
