@@ -1,0 +1,60 @@
+{
+  "master_commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+  "build_checkout_commit": "01ea2bc45626258a524ee3a2a67fa9b0f7e5a307",
+  "build_checkout_tree": "dcf7b06c36e5e33396648f37ed34ab8b91f1a437",
+  "source_equals_master_for": [
+    "src",
+    "stdlib",
+    "third_party",
+    "cmake",
+    "CMakeLists.txt",
+    "test/lsp"
+  ],
+  "product_source_diff_empty": true,
+  "source_lsp_features_sha256": "d3210047619cb5605fdb3b1e5f99badb1d9e7aa5e271f92bde4929c29a5fc991",
+  "binary": "/home/dev/.t3/worktrees/goose/verify-goose-f2-completion/build-verify-f2/goose",
+  "binary_sha256": "ecc1b46656a9f199ccf33a2c740a5a048b2cb5c1e65db7060ba667024dc349c0",
+  "configure_command": [
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "build-verify-f2",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+    "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0",
+    "-DGOOSE_BUILTIN_LIBS="
+  ],
+  "build_command": [
+    "cmake",
+    "--build",
+    "build-verify-f2",
+    "--target",
+    "goose",
+    "--parallel",
+    "1"
+  ],
+  "build_exit": 0,
+  "cmake_settings": [
+    "CMAKE_BUILD_TYPE:STRING=Debug",
+    "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_DEBUG:STRING=-O0 -g0",
+    "CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc",
+    "CMAKE_C_FLAGS_DEBUG:STRING=-O0 -g0",
+    "GOOSE_BUILTIN_LIBS:STRING=",
+    "CMAKE_HOME_DIRECTORY:INTERNAL=/home/dev/.t3/worktrees/goose/verify-goose-f2-completion"
+  ],
+  "compiler_version": "c++ (Debian 14.2.0-19) 14.2.0",
+  "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+  "checker_original": "089ed115e7a126cff09eb81426b4517bfe36a059",
+  "checker_copy": "089ed115e7a126cff09eb81426b4517bfe36a059",
+  "check_command": [
+    "python3",
+    "test/verify_f2_completion/check_completion.py",
+    "--goose",
+    "/home/dev/.t3/worktrees/goose/verify-goose-f2-completion/build-verify-f2/goose"
+  ],
+  "check_exit": 1
+}
