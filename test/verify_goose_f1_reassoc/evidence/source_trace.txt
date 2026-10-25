@@ -1,0 +1,143 @@
+Source: current master ad75c5af7afdd589a9ba215e9e04ac9b01f24505. Production source is unchanged.
+
+src/typecheck_flow.h:2181-2208
+2181 // ------------------------------------------------------------------
+2182 // Statements.
+2183 
+2184 // An expression in statement position: control constructs want no value;
+2185 // other values are computed and discarded. Like any statement, it is no
+2186 // part of a value being returned (CheckStmt).
+2187 inline void TypeCheck::CheckStmtExpr(Node *n) {
+2188     DestScope ds(*this, Dest {});
+2189     FlagScope rs(inreturn, false);
+2190     NodeScope ns(*this, n);
+2191     if (auto x = Is<IfExpr>(n)) { CheckIf(x, nullptr, false); n->exprtype = ast.voidtype; return; }
+2192     if (auto x = Is<Block>(n)) {
+2193         CheckBlockVal(x, nullptr, false);
+2194         n->exprtype = ast.voidtype;
+2195         return;
+2196     }
+2197     if (auto x = Is<MatchExpr>(n)) { CheckMatch(x, nullptr, false); n->exprtype = ast.voidtype; return; }
+2198     if (auto x = Is<EarlyBlock>(n)) { CheckEarlyBlock(x, nullptr, false); n->exprtype = ast.voidtype; return; }
+2199     if (auto x = Is<LoopExpr>(n)) { CheckLoop(x, nullptr, false); n->exprtype = ast.voidtype; return; }
+2200     NoUntypedEmptyArray(CheckValue(n, nullptr), n, "a statement");
+2201 }
+2202 
+2203 inline void TypeCheck::CheckVarDecl(VarDecl *vd, bool global) {
+2204     TypeExpr *ann = nullptr;
+2205     if (vd->type) {
+2206         ConstNamesIn(vd->type);
+2207         ann = DeclType(vd->type, Subst(vd->type));
+2208         ValidateType(ann, vd->line, global ? VT_GLOBAL : VT_LOCAL);
+
+src/optimize.h:1248-1260
+1248     return this;
+1249 }
+1250 
+1251 inline Node *Call::Opt(Optimizer &o) {
+1252     // Before the arguments: a chain of min or max calls is still calls.
+1253     if (auto r = o.TryReassoc(this)) return r;
+1254     // A member builtin works on its receiver where it stands (bytes_of
+1255     // returns a view of it), and print, str and format render an argument
+1256     // where it stands around the user format overloads they run.
+1257     auto recv = builtin >= 0 && (builtindefs[builtin].flags & BF_MEMBER);
+1258     auto d = Is<Dot>(callee);
+1259     if (d) d->obj = Optimizer::Hooked(this, 0) ? o.OptRendered(d->obj)
+1260                     : recv                     ? o.OptViewed(d->obj)
+
+src/optimize_reassoc.h:93-149
+  93         return found;
+  94     }
+  95 
+  96     // The parameter an Ident or a `return` of one names.
+  97     static VarDef *Returned(Node *n) {
+  98         if (auto r = Is<Return>(n); r && r->vals.size() == 1) n = r->vals[0];
+  99         auto id = Is<Ident>(n);
+ 100         return id ? id->vdef : nullptr;
+ 101     }
+ 102 
+ 103     // Whether K is a min or a max of two integers: its body is
+ 104     // `if x < y { return x or y; } return the other;`.
+ 105     static bool MinMaxShaped(FnSpec *K) {
+ 106         if (!K->body || K->params.size() != 2 || K->rets.size() != 1) return false;
+ 107         auto t = K->params[0]->type;
+ 108         if (!t || t->kind != TY_INT || !Optimizer::SameType(t, K->params[1]->type) ||
+ 109             !Optimizer::SameType(t, K->rets[0]))
+ 110             return false;
+ 111         auto &st = K->body->stmts;
+ 112         Node *last = K->body->tail;
+ 113         if (st.size() == 2 && !last) last = st[1];
+ 114         else if (st.size() != 1 || !last) return false;
+ 115         auto ife = Is<IfExpr>(st[0]);
+ 116         if (!ife || ife->elseb || ife->thenb->stmts.size() != 1 || ife->thenb->tail) return false;
+ 117         auto cmp = Is<Binary>(ife->cond);
+ 118         if (!cmp || cmp->op != T_LT) return false;
+ 119         auto x = Returned(cmp->left), y = Returned(cmp->right);
+ 120         auto p = K->params[0], q = K->params[1];
+ 121         if (!((x == p && y == q) || (x == q && y == p))) return false;
+ 122         auto taken = Returned(ife->thenb->stmts[0]), other = Returned(last);
+ 123         return (taken == x && other == y) || (taken == y && other == x);
+ 124     }
+ 125 
+ 126     // A call of K in a chain: a plain two-argument call of it.
+ 127     static bool Link(Node *n, FnSpec *K) {
+ 128         auto c = Is<Call>(n);
+ 129         return c && c->spec == K && c->builtin < 0 && c->dispatch.empty() && !c->fvbody &&
+ 130                Is<Ident>(c->callee) && c->args.size() == 2;
+ 131     }
+ 132 
+ 133     Node *Try(Call *c) {
+ 134         if (!o.caninline || !o.curspec || o.loopnodes.empty()) return nullptr;
+ 135         auto K = c->spec;
+ 136         if (!K || !Link(c, K) || !MinMaxShaped(K)) return nullptr;
+ 137         // The operands in evaluation order, each with the number of calls
+ 138         // between it and the result, and the calls of the chain.
+ 139         vector<pair<Node *, int>> ops;
+ 140         vector<Call *> calls;
+ 141         function<void(Node *, int)> flatten = [&](Node *n, int depth) {
+ 142             if (!Link(n, K)) { ops.push_back({ n, depth }); return; }
+ 143             auto cc = Is<Call>(n);
+ 144             calls.push_back(cc);
+ 145             for (auto a : cc->args) flatten(a, depth + 1);
+ 146         };
+ 147         flatten(c, 0);
+ 148         if (ops.size() < 3) return nullptr;
+ 149         auto &carried = Carried(o.loopnodes.back());
+
+src/optimize_reassoc.h:181-208
+ 181             auto id = ast.New<Ident>(n->line, nv->name);
+ 182             id->vdef = nv;
+ 183             id->exprtype = nv->type;
+ 184             refs.push_back(id);
+ 185         }
+ 186         // The chain's own calls, regrouped: each takes what the ones before
+ 187         // it combined and the next operand.
+ 188         vector<size_t> order = ns;
+ 189         order.insert(order.end(), cs.begin(), cs.end());
+ 190         Node *acc = refs[order[0]];
+ 191         for (size_t k = 1; k < order.size(); k++) {
+ 192             auto cc = calls[k - 1];
+ 193             cc->args = { acc, refs[order[k]] };
+ 194             acc = cc;
+ 195         }
+ 196         blk->tail = acc;
+ 197         blk->exprtype = c->exprtype;
+ 198         o.reassociated++;
+ 199         return o.Opt(blk);
+ 200     }
+ 201 };
+ 202 
+ 203 inline Node *Optimizer::TryReassoc(Call *c) {
+ 204     if (!reassoc) reassoc = make_unique<Reassociator>(*this);
+ 205     return reassoc->Try(c);
+ 206 }
+ 207 
+ 208 }  // namespace goose
+
+Derivation for the fixture:
+1. select_right(x, y) discards x when x < y and then returns y in every case.
+2. The nested source call with x = 1 therefore returns 3.
+3. MinMaxShaped reads the then-arm bare Ident with Returned; it gets parameter x without requiring Return. The final return supplies parameter y, so this function passes the min/max shape check.
+4. Try sees operands [x, 2, 3]. The loop writes x, which is declared outside it, so the carried operand is x. Non-carried operands are [2, 3]. Its depth (2) exceeds the carried operand count (1), so the rewrite applies.
+5. The rewrite order is [2, 3, x]. The loop becomes equivalent to select_right(select_right(2, 3), x), with x captured before the calls. This returns 1.
+6. A function that always returns its second argument is not commutative. Min/max reassociation is not valid for this function.

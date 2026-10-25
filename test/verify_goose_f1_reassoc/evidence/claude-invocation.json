@@ -1,0 +1,26 @@
+{
+  "command": [
+    "claude",
+    "-p",
+    "<contents of claude-scope.txt>",
+    "--model",
+    "opus",
+    "--effort",
+    "high",
+    "--tools",
+    "Read,Glob,Grep",
+    "--disallowedTools",
+    "mcp__*",
+    "--permission-mode",
+    "dontAsk",
+    "--output-format",
+    "text",
+    "--add-dir",
+    "/tmp/goose-f1-reassoc-review",
+    "/home/dev/.t3/worktrees/goose/verify-goose-f1-reassoc"
+  ],
+  "version": "2.1.301 (Claude Code)",
+  "result": "No review. Session usage limit reached.",
+  "exit_status": 1,
+  "authentication": "Normal authentication. No credential changes or bypass."
+}

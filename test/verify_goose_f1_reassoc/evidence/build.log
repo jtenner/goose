@@ -1,0 +1,25 @@
+[  5%] Building C object CMakeFiles/goose_shaderc.dir/src/shaderc.c.o
+[ 10%] Linking C static library libgoose_shaderc.a
+[ 10%] Built target goose_shaderc
+[ 15%] Building C object CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o
+[ 20%] Linking C static library libtcc.a
+[ 20%] Built target libtcc
+[ 25%] Building C object CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o
+[ 30%] Linking C executable tcc/tcc
+[ 30%] Built target tcc_driver
+[ 35%] tcc lib/dsohandle.c
+[ 40%] tcc lib/libtcc1.c
+[ 45%] tcc lib/va_list.c
+[ 50%] tcc lib/stdatomic.c
+[ 55%] tcc lib/atomic.S
+[ 60%] tcc lib/builtin.c
+[ 65%] tcc lib/alloca.S
+[ 70%] tcc lib/alloca-bt.S
+[ 75%] tcc -ar libtcc1.a
+[ 80%] tcc lib/runmain.c
+[ 80%] Built target tcc_runtime
+[ 85%] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o
+[ 90%] Building CXX object CMakeFiles/goose.dir/src/process.cpp.o
+[ 95%] Building CXX object CMakeFiles/goose.dir/src/progress.cpp.o
+[100%] Linking CXX executable goose
+[100%] Built target goose

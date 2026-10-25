@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "test/verify_goose_f1_reassoc/check_reassoc.py",
+    "--goose",
+    "/tmp/goose-f1-reassoc-build/goose"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/verify-goose-f1-reassoc",
+  "exit_status": 1,
+  "expected_checker_exit_while_bug_present": 1,
+  "production_diff_from_master": ""
+}
