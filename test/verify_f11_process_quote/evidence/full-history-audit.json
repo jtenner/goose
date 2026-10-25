@@ -1,0 +1,690 @@
+{
+  "refs": [
+    {
+      "ref": "refs/heads/design/goose-bench-command",
+      "commit": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/docs/bench-file-inventory",
+      "commit": "a9ca81f07220f0a1a5b40900394326087885bcfc",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-migration",
+      "commit": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-runtime",
+      "commit": "30c0eb2219f392bfaff0e9650270de575acbdb71",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-statistics",
+      "commit": "59e632823a90d99bd8ec941636aad914c7c72208",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-syntax",
+      "commit": "b49b04948141448b5429fc6145a30bdf084fd910",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-thermal",
+      "commit": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f1-reassoc-discard",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f10-process-stdin",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f2-completion-name",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f3-call-hierarchy-stale",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f4-tre-arg",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f5-tre-accum",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f6-f32-cast",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f7-utf8",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f8-cr-eof",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/fix/goose-f9-float-format",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/hunt/astra-goose-r1",
+      "commit": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/master",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f1-reassoc",
+      "commit": "864ad2fc26dbf490be8b6c3bf0bec194335c28c5",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f10-process-stdin",
+      "commit": "5020abc040094d4b987a8d55d3831941dcee8bf0",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f11-process-quote",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f11-process-quote-r2",
+      "commit": "78e7a76bd2903fe49c3560a32f6926bd8195c62f",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f2-completion",
+      "commit": "48751423e81919667667030b181c1c8105868ccd",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f3-call-hierarchy",
+      "commit": "50441d3275e2556337d9d96354ba734a3050519b",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f4-tre-arg",
+      "commit": "4bb7fb903a3645803937587d704176b7e08ef198",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f5-tre-accum",
+      "commit": "cea5b7dc3372c0b26efe09938a815a73de969d2d",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f6-f32-cast",
+      "commit": "a874fe6c7b541205457ab3500033e96297ac8a04",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f7-utf8",
+      "commit": "7e4dd787534849f3ff9b4a993753b5f692afcc80",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f8-cr-eof",
+      "commit": "022046d51be888e1a045b9cd26e89cc80decffe8",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f9-float-format",
+      "commit": "a6f45787b0be71628c725c8f6dd56b31f1a40f62",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "commit": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/claude/compiler-code-review-012831",
+      "commit": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/codex/root-structs",
+      "commit": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if",
+      "commit": "bfac1885f96e8360e4b2ece9c75b359584bcfa61",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if-fields",
+      "commit": "7c2b18d58eab648377c6883f9736d6cd92ebff0c",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if-initializers",
+      "commit": "eef11b280f71dc945bf5e601f639139726dc4984",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-definitions",
+      "commit": "fac70ed118adf9e83d942e098bd10ab39ecba2fb",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-jit-examples",
+      "commit": "6b055d3108f4ebef995e3b57e30202fce081ce89",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-memory-mappings",
+      "commit": "ff820088059c32fdc4f22a5763bb83e06a7b61dc",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-pointer-interop",
+      "commit": "aa73bdaf21185e4099ba921634672eec3db3c0bf",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-shared-memory",
+      "commit": "e9903158185a6f3b65306af401a79193f0687a83",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/builder-return-alignment",
+      "commit": "4ab7e721cb32612a1fd308e99c2b9620af75c7ed",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/const-if-condition-locations",
+      "commit": "14ca11a198da1b7293219f0b0985c95dbed38c92",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/native-library-header",
+      "commit": "3adc52d7944bf47cd41c495a73e4e0b0746253d1",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/worker-packet-alignment",
+      "commit": "5eb6f4687459dbb44ff396bb94896093ac6f25fb",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/integration/native-jit-dependencies-final",
+      "commit": "52e02047d2797c5a270a54c6ea5e224ebf604a41",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/master",
+      "commit": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/origin/perf/deferred-state-snapshots",
+      "commit": "1d71a179ee1cda90095b39d635fa987f7b61e820",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/upstream/claude/compiler-code-review-012831",
+      "commit": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/upstream/codex/root-structs",
+      "commit": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/remotes/upstream/master",
+      "commit": "e76d5c9f7f0a17d83c12a405fbb2513094d03985",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/M2M0OWJmMDRiYjQ5MTZlYTI0Mzc1NjczYzhhMWVjYmY/ordinal/0",
+      "commit": "ca96a1df0faac28f0e4830c19cc9dbb661013b97",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/M2M0OWJmMDRiYjQ5MTZlYTI0Mzc1NjczYzhhMWVjYmY/ordinal/1",
+      "commit": "5a3842f18c13b0960bb2962060bc97b1df2cfb8b",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/M2M0OWJmMDRiYjQ5MTZlYTI0Mzc1NjczYzhhMWVjYmY/ordinal/2",
+      "commit": "f5cc771aa46c5c11bccbb88a66ffc3aeb6a4e885",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MDE1MzE3YmY1Yzg3MDQ2NjUzZDJjOGQ0NzQwMTNiZGQ/ordinal/0",
+      "commit": "ae59930adf3b5e24d4e0cc5b60257e823c788f34",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MDE1MzE3YmY1Yzg3MDQ2NjUzZDJjOGQ0NzQwMTNiZGQ/ordinal/1",
+      "commit": "3483b525ef107659b57ee45262f6178136a8c8f9",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MDE1MzE3YmY1Yzg3MDQ2NjUzZDJjOGQ0NzQwMTNiZGQ/ordinal/2",
+      "commit": "296c0cb6a5db0af6121bc957f8b5ce32844781b3",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MDliZGZkYzI4ZDdlNzhkZGExZDM4NTg5ZGU2ZTc2OTg/ordinal/2",
+      "commit": "ca0e67859e1e6262ab02912960c64b8446ac2932",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MGI3YjkzYWM2YmFjNzcwMGIxYjc0M2ZmYzhkYTBiYTk/ordinal/0",
+      "commit": "f280b6425f5a2d13de36f584eb04612104875bbf",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MTQzZWYwMTkwZTFjMmM2ZjAwYWQyOTU2ZGY5ZmNmMWE/ordinal/0",
+      "commit": "796f41a504334762e187af06b30b65303eada1fc",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MTY2ZGEwZTAwOTU0NTY3MmRjOGIxYmRmMTJhM2Y0Mjg/ordinal/0",
+      "commit": "715b2eb846c17865b5dc80c6aece5a25fefcb0f2",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MTY2ZGEwZTAwOTU0NTY3MmRjOGIxYmRmMTJhM2Y0Mjg/ordinal/1",
+      "commit": "841c3f90f73857651fd4d828676bdd8f5c2f05de",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MTY2ZGEwZTAwOTU0NTY3MmRjOGIxYmRmMTJhM2Y0Mjg/ordinal/2",
+      "commit": "686b227ca0790910cc17690f89c93793769f8a43",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MTZmZDBhZmVlYjJlYTE1YjgyZTY5NGE1MDNiYzEzOTg/ordinal/0",
+      "commit": "3e2b4d71c56bd0492ac14b85c6845faec833b593",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MTZmZDBhZmVlYjJlYTE1YjgyZTY5NGE1MDNiYzEzOTg/ordinal/1",
+      "commit": "163ff4089719e0905ff8f1da392a4314e712e169",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MWVlMzE2OTRmM2RiNjc0MTA2OTQ4ODczODhlOTBlMTY/ordinal/0",
+      "commit": "c51ef80270f3e6f5d1c733a97c76a6dc7cf03bfc",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MWVlMzE2OTRmM2RiNjc0MTA2OTQ4ODczODhlOTBlMTY/ordinal/1",
+      "commit": "7da6d94ffad5a8559944d3fae40b33491e300f3f",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MjFjZWRhYjMzNDQyM2FiZGMwYjYxODg2YmI4Nzk1ZTk/ordinal/0",
+      "commit": "1b95e0c2e15d1586e7953d5c15b5775d4a3c2029",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MjFjZWRhYjMzNDQyM2FiZGMwYjYxODg2YmI4Nzk1ZTk/ordinal/1",
+      "commit": "472b0efdc3bbe42e9ac9206e8fcf38c46072006d",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MjFjZWRhYjMzNDQyM2FiZGMwYjYxODg2YmI4Nzk1ZTk/ordinal/2",
+      "commit": "b0474c47b4992a268b04c58466e4ec8e80dfeb42",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MjRmOGVhNWYxMDA2ZDdmYzgyNjMyOGM2YjVlNTdkNmY/ordinal/0",
+      "commit": "f32a8b0cb7732e5efb30a693fb7f5c515a3f67a1",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/MzEyMTdhNjViYmYyODM3OWEyYzhhYTcyMTc1Y2M4N2E/ordinal/1",
+      "commit": "0dfea4bd3c3015dbf0c75e38af889dd5c020ed97",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NGIzZTA3MjUyYWUzNTE2Mzk3YTc0MmQwYjViMDQxYzA/ordinal/0",
+      "commit": "e28fca6ff155ecaec6c8b8b808a195b883a615ca",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NGIzZTA3MjUyYWUzNTE2Mzk3YTc0MmQwYjViMDQxYzA/ordinal/1",
+      "commit": "e5e17ff71decc32b8eeb4e9e649ffccdcc9418b9",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NGIzZTA3MjUyYWUzNTE2Mzk3YTc0MmQwYjViMDQxYzA/ordinal/2",
+      "commit": "cce0c0519ae5b9fd08707ac98ce54a2bd6440e55",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NGMzNTUyYTYzN2UzODEyMmU2ZGNkNDM3Yzg3MDQ4NjE/ordinal/0",
+      "commit": "67fd579798e5a175c3750f6ddf03370944cd32d2",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NTMzYjBlMmQ4YWU3NjhiNzgzZGE1M2ZkNjBkMTA2NGM/ordinal/0",
+      "commit": "b2e33e9ab7bea029db5c8c986de33414510544ca",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NTMzYjBlMmQ4YWU3NjhiNzgzZGE1M2ZkNjBkMTA2NGM/ordinal/1",
+      "commit": "2594662b5e95ec0fe541c7fd5a22624426817a52",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NmNjOTAwOTUzMzc2NzU2MDBiNDAyMzAwZmIzYmJiYWY/ordinal/1",
+      "commit": "e5758d1352c0194c5913ed153823876c078968ca",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NmViYmE1ZmQyMDI1YzVkM2E3NzVlM2RiMzE0YzhlOTc/ordinal/0",
+      "commit": "1ccd244790cb6c7ccfbb5a25e57c7f40f8ed3d84",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/NmViYmE1ZmQyMDI1YzVkM2E3NzVlM2RiMzE0YzhlOTc/ordinal/1",
+      "commit": "ac108da684caeeda3b35170df20282094963f952",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ODJmMWU3NjNiNTk2ZWMzZjBlZDI0Mjk1Y2ZiOWY0Yjk/ordinal/0",
+      "commit": "2eb6b57c69f8426180c92caa8793ce8899a3e969",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/OGI2OWNmODZkYTU3ZTBiZmY5NzVlM2Q5NmZlYTY3Mjc/ordinal/0",
+      "commit": "585759d3625a730b45505b5119961293b21a16d3",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/OTE1MDNlZmEwNGE1ZDdmMzA5Y2FiZDI0NTMyZDdlMDY/ordinal/0",
+      "commit": "4963d8b64b72f4dea755e8650766ff57352c399f",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/OTE1MDNlZmEwNGE1ZDdmMzA5Y2FiZDI0NTMyZDdlMDY/ordinal/1",
+      "commit": "1dfa63ae6a78a31f02d11b110f90c6054460294c",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YTEyYTgyMzY3OWE1MDkwZTcxMjZiOWE5MzAzOWRhZTM/ordinal/1",
+      "commit": "5bfd795e68063ec3b8d164918d83e4f6384e2fba",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YTFmYWZhNzNiZDdiY2ViYzQwMjc3NGI0MjhlMGQ3ZmI/ordinal/0",
+      "commit": "234b37326af4df4e78ddb192c2b04da22e1e09f0",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YTUzNmQyODgzZDhkNjAxZWRlNzBhZDNkMDU1MDU5ZTA/ordinal/0",
+      "commit": "d0d908b942dc5f2ff6f60a98a15bf4bb2df3ec2d",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YTUzNmQyODgzZDhkNjAxZWRlNzBhZDNkMDU1MDU5ZTA/ordinal/1",
+      "commit": "b11e8494e98a9565499999290004d362fb47d070",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YThiNTg5OGUxMmFhMGE5ODEzNTEyNGY0NWRmYjMxYjQ/ordinal/0",
+      "commit": "e2f8cf3d04ba9ac2ca4c7527797627f5e97efc2e",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YThiNTg5OGUxMmFhMGE5ODEzNTEyNGY0NWRmYjMxYjQ/ordinal/1",
+      "commit": "0cde47380cfb6d782db338ac1e7b84453ac666b0",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YThiNTg5OGUxMmFhMGE5ODEzNTEyNGY0NWRmYjMxYjQ/ordinal/2",
+      "commit": "47693a5d795f224d325c73df07fe01baef0a2720",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YTliOTExMmE1YTdiY2Y2M2M1MGFiNjdlMmEwZjExYjc/ordinal/0",
+      "commit": "022a59fe16c90ded6656ded7a440cb48ed91be2c",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YTliOTExMmE1YTdiY2Y2M2M1MGFiNjdlMmEwZjExYjc/ordinal/1",
+      "commit": "dc13c8e649f0930076d9279e2c719334bef5e5de",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YjIyNDZiYjc3NTcwY2QxYjFiOWYzMjk2NTgwZTRmYzQ/ordinal/0",
+      "commit": "65b8fc73e89d73044aa0e1158349056bc22d166a",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YjU5MjQ3NzdiMmYxZmM4Yjc4NzU2ZWNmMWQ3M2IyNDQ/ordinal/0",
+      "commit": "8286be2074864c000ba9796cc1a74b4941333f47",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YjU5MjQ3NzdiMmYxZmM4Yjc4NzU2ZWNmMWQ3M2IyNDQ/ordinal/1",
+      "commit": "54d0f75eb968dab98b107fb20cbfca60699ef9c9",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YmMwZGRmNmQyMDdlNWFlNzE3MzEzMzU0Yzk4NTVkMjE/ordinal/0",
+      "commit": "d5f2aac1534f2deef943d64191e1913a2d723bce",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YmMwZGRmNmQyMDdlNWFlNzE3MzEzMzU0Yzk4NTVkMjE/ordinal/1",
+      "commit": "b09f760a16847a52e5b890a826a9b921925f173a",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YzA0OTQ3OWYzMjdhMTU2YmRlNTkxYTMxOWMzYmI0N2Y/ordinal/0",
+      "commit": "18f759dacd49870b9d6a8e662a5838094a0d1c91",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YzA0OTQ3OWYzMjdhMTU2YmRlNTkxYTMxOWMzYmI0N2Y/ordinal/1",
+      "commit": "488fd979968114535057179aff055f2413e132f5",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YzA0OTQ3OWYzMjdhMTU2YmRlNTkxYTMxOWMzYmI0N2Y/ordinal/2",
+      "commit": "f11571beb6ef0877e2c324d9f7168533c5ede09b",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/YzNmNGM1NjI0YmQwMGU3MWU0NmM4OGFmNmI4ZTk1ZDA/ordinal/0",
+      "commit": "82c9950cbfcafddb32104d709f594e702fe71fc9",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZDQ3YzIzMTZmYWVhM2U4MWE4ZTczNTEyMzJmYTllNjM/ordinal/0",
+      "commit": "6600e4ae5652ad8c8e0b66119bbc7e706d07b807",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZTA5ODc2OGFlNTY4NGVlZDU3NDQ1OTA0MTZmODRiMGU/ordinal/0",
+      "commit": "2e5a48b2f14b9fc66d6825194ffb387f5cd2aa0a",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZTk3NzA0ODg5ZGY0YWIwOTA1NTkzNTYyYzgwMWEwN2Q/ordinal/0",
+      "commit": "52d26723ad4bbb7994ea531c0dcd16f6b241353f",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZTk3NzA0ODg5ZGY0YWIwOTA1NTkzNTYyYzgwMWEwN2Q/ordinal/1",
+      "commit": "496b0856a29a45c7f039c920057641faf428b2cf",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZTk3NzA0ODg5ZGY0YWIwOTA1NTkzNTYyYzgwMWEwN2Q/ordinal/2",
+      "commit": "f6f28c7359c5a5adac0074fbeb781c9794854799",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZWE0OGZjMjBiNGMyN2ZiNWJjZTQ3YjIwNTJmODQ4NjA/ordinal/0",
+      "commit": "0e80b4467cc7f729b7f3b78d8f51e8e7f0dffef7",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZWE0OGZjMjBiNGMyN2ZiNWJjZTQ3YjIwNTJmODQ4NjA/ordinal/1",
+      "commit": "5d3f7778fe9592765d5d8c9d2d0e9adc885c6219",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZWE0OGZjMjBiNGMyN2ZiNWJjZTQ3YjIwNTJmODQ4NjA/ordinal/2",
+      "commit": "f74b4e948865ad840ac7242260952f1c325bec55",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZWI2MDY0ZDkzY2NkNTg4ZTI3NjZjZTAxYTdkN2NmZTA/ordinal/0",
+      "commit": "7741c80e49f4cbb8e4fa7ee56716e5c1e286f985",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZWNhZWQ4MjgyNjdiMmNhNTExMTFkMGJkNDEyZGE5MGY/ordinal/0",
+      "commit": "3d48df7b6755ad781dc822d8420443a61c3c7007",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZjM0M2Y1MWMzM2NiOTNjM2JlMWY0OTQ3MjFmMDUzNzI/ordinal/0",
+      "commit": "67936899ca1e1cab3b5e4b41a68ed7b264d78082",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZjM0M2Y1MWMzM2NiOTNjM2JlMWY0OTQ3MjFmMDUzNzI/ordinal/1",
+      "commit": "cf7f9f485f321b5f751dbd52e655f57810815fc6",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZjM0M2Y1MWMzM2NiOTNjM2JlMWY0OTQ3MjFmMDUzNzI/ordinal/2",
+      "commit": "f6a7707bbb010d3140da84dd4d8d0be3670c9ca4",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZjU0NDFhOTc5ZTM1NWZhMzliNTcyMDNmMzQ0ZDczODI/ordinal/0",
+      "commit": "2bef8d3ae66cb9d35186cd508a2157b978375e7c",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZjgzYjY4YTU2NTk5ZTk5YzM5YjNiZjE4YzdlNjZjMGU/ordinal/0",
+      "commit": "cb605f99687d0489b3517ce32104e4eafcd93ff8",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZjgzYjY4YTU2NTk5ZTk5YzM5YjNiZjE4YzdlNjZjMGU/ordinal/1",
+      "commit": "705e130740490c27ad3fce2d5ec3bc9babb8c289",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/t3/orchestration-v2/checkpoints/ZjgzYjY4YTU2NTk5ZTk5YzM5YjNiZjE4YzdlNjZjMGU/ordinal/2",
+      "commit": "e7493deeaf928f4eaaaaa78cd4dbaaf5e137c88a",
+      "process_cpp_blob": "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35"
+    },
+    {
+      "ref": "refs/tags/v2026.0",
+      "commit": "8989bdfa5d4e61def292a3d9c10f7a5ac42aa68e",
+      "process_cpp_blob": "23cafa0d5b94562609039e4b6d05f4256b5336ed"
+    },
+    {
+      "ref": "refs/tags/v2026.1",
+      "commit": "f86f608d7fb4c4b9bb8998d026fc283f7582819e",
+      "process_cpp_blob": "23cafa0d5b94562609039e4b6d05f4256b5336ed"
+    },
+    {
+      "ref": "refs/tags/v2026.2",
+      "commit": "7ad96d6d47f979bb9bcc3d51f610d65efba8335e",
+      "process_cpp_blob": "23cafa0d5b94562609039e4b6d05f4256b5336ed"
+    },
+    {
+      "ref": "refs/tags/v2026.3",
+      "commit": "acc6310a83df7a322d3f8264a808f675348c4260",
+      "process_cpp_blob": "23cafa0d5b94562609039e4b6d05f4256b5336ed"
+    }
+  ],
+  "file_history_commits": [
+    "4894e112142b66700be81db405a63b7d06a3a427",
+    "db497e351230a3096e7b714c9a9c3182a9cc8660",
+    "1e3efa4a758db9bbe3e12297c289545007f1dde2",
+    "64cdbd68c8a2e6180c852cd1270bf1020edd9df8",
+    "4f23f22629a34d971adbd8c10017d203ab6bb2fa",
+    "3285e95c1a222946a19c4c468a670eb64cb670ff",
+    "2ee1c68df2edd4cf3e91a856224ed94276af30c6",
+    "edc48ff6fce5c02d0f566f3a3750f967e67ae01d",
+    "51a87e44e7a02fab4c4494fa2bbf3903f1a7be73"
+  ],
+  "process_cpp_blobs": {
+    "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35": [
+      "4894e112142b66700be81db405a63b7d06a3a427"
+    ],
+    "23cafa0d5b94562609039e4b6d05f4256b5336ed": [
+      "db497e351230a3096e7b714c9a9c3182a9cc8660"
+    ],
+    "54f971e8db85af24cd021bbaaf09aaaefc661a1d": [
+      "1e3efa4a758db9bbe3e12297c289545007f1dde2"
+    ],
+    "228b565175d3d1736f55d67d9dd8ae727e761373": [
+      "64cdbd68c8a2e6180c852cd1270bf1020edd9df8"
+    ],
+    "d78807f049c30f24e192ed73aadc02d7afed0d7f": [
+      "4f23f22629a34d971adbd8c10017d203ab6bb2fa"
+    ],
+    "436aabdab0b3eb39f0f1d91b47ad2f3c7ba32c11": [
+      "3285e95c1a222946a19c4c468a670eb64cb670ff"
+    ],
+    "bfd5afc36310139516e8ede12526af00eb5c1a52": [
+      "2ee1c68df2edd4cf3e91a856224ed94276af30c6"
+    ],
+    "270a0a2217c5eca285654e6937beb067f2a8fd00": [
+      "edc48ff6fce5c02d0f566f3a3750f967e67ae01d"
+    ],
+    "adf70cc1513905ca288b10b428160ebdc2b529ea": [
+      "51a87e44e7a02fab4c4494fa2bbf3903f1a7be73"
+    ]
+  },
+  "formatter_versions": {
+    "190ef2987aa9ec3c9997948cb6982fef40a829d0d87d2e3a07f89488a4244b2c": {
+      "source": "string CommandLineText(const vector<string> &argv) {\n    string s;\n    for (auto &a : argv) {\n        if (!s.empty()) s += ' ';\n        if (!a.empty() && a.find_first_of(\" \\t\\\"'&|<>^();$`\\\\\") == string::npos) {\n            s += a;\n            continue;\n        }\n        // Backslashes stand, as Windows paths are full of them and only a\n        // quote needs the escape on either platform's reading.\n        s += '\"';\n        for (auto c : a) {\n            if (c == '\"') s += '\\\\';\n            s += c;\n        }\n        s += '\"';\n    }\n    return s;\n}",
+      "blobs": [
+        "9d32185624c9fd1539fb5452a12b7e2c5d8d6d35",
+        "23cafa0d5b94562609039e4b6d05f4256b5336ed",
+        "54f971e8db85af24cd021bbaaf09aaaefc661a1d",
+        "228b565175d3d1736f55d67d9dd8ae727e761373",
+        "d78807f049c30f24e192ed73aadc02d7afed0d7f",
+        "436aabdab0b3eb39f0f1d91b47ad2f3c7ba32c11",
+        "bfd5afc36310139516e8ede12526af00eb5c1a52"
+      ]
+    },
+    "e9f23f02ef38862e2eb20612f07110252a231f2597460a35f87b3c07f416d6aa": {
+      "source": "string CommandLineText(const vector<string> &argv) {\n    string s;\n    for (auto &a : argv) {\n        if (!s.empty()) s += ' ';\n        if (!a.empty() && a.find_first_of(\" \\t\\\"'&|<>^();$`\\\\\") == string::npos) {\n            s += a;\n            continue;\n        }\n        s += '\"';\n        for (auto c : a) {\n            if (c == '\"' || c == '\\\\') s += '\\\\';\n            s += c;\n        }\n        s += '\"';\n    }\n    return s;\n}",
+      "blobs": [
+        "270a0a2217c5eca285654e6937beb067f2a8fd00",
+        "adf70cc1513905ca288b10b428160ebdc2b529ea"
+      ]
+    }
+  }
+}

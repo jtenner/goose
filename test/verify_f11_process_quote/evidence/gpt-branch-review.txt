@@ -1,0 +1,21 @@
+No local or fetched remote branch fixes Finding 11. No fix commit was found in the history of the audited refs.
+
+- Checked all **104 refs**: 21 local branches, 20 remote branches, `origin/HEAD`, 4 tags, and 58 T3 checkpoints.
+- All local and remote branch tips have the baseline `src/process.cpp` blob: `9d32185624c9fd1539fb5452a12b7e2c5d8d6d35`.
+- The four tags have one older blob. It has the same wildcard defect.
+- Full file history contains nine distinct `process.cpp` versions and two `CommandLineText` versions. Both function versions omit wildcard characters from the quote check.
+
+At [process.cpp:240](/home/dev/.t3/worktrees/goose/verify-goose-f11-process-quote-r2/src/process.cpp:240), the quote check omits `*`, `?`, and `[`. Thus `*.c`, `?.c`, and `[ab].c` pass to `s += a` without quotes. This conflicts with the shell argument contract at [process.h:58](/home/dev/.t3/worktrees/goose/verify-goose-f11-process-quote-r2/src/process.h:58).
+
+The omission first appears in `51a87e44e7a02fab4c4494fa2bbf3903f1a7be73`. The later function change, `2ee1c68df2edd4cf3e91a856224ed94276af30c6`, changes backslash handling only.
+
+Audit commands and results:
+
+- `git for-each-ref --format='%(refname) %(objectname)'` — listed all refs.
+- Python used `git rev-parse <ref>:src/process.cpp` and `git cat-file -p <blob>` — grouped and read every distinct ref-tip version.
+- `git log --all --full-history --format='%H %s' -- src/process.cpp src/process.h` — listed relevant history.
+- `git log --all --full-history -m --format='%H %s' -p -G 'if \(c ==' -- src/process.cpp` — confirmed the two function versions.
+- `git diff ad75c5af7afdd589a9ba215e9e04ac9b01f24505 origin/master -- src/process.cpp src/process.h` — empty.
+- The same diff against `upstream/master` — empty.
+
+Scope limits: used the supplied fetched refs; no new fetch, build, shell reproduction, tests, or benchmarks. No edits, commits, messages, or further agents. Three untracked `test/verify_f11_process_quote/evidence/current-master.*.txt` files appeared during the audit; I did not create or read them.
