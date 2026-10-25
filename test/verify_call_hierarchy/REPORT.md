@@ -25,6 +25,14 @@ Stored `origin/master` is `4d64db59728578ef6c58f85aa40f1b4d7bcc88e6`.
 Its five LSP files are identical to local `master`. The executable check used
 local `master`, not the full `origin/master` tree. No fetch was performed; the
 branch result covers the stored references, not unpublished or unfetched work.
+This thread did not fetch. Another task later updated `upstream/master` from
+`94cc64daeabcae6f072dc1fe2b864acda5a001bc` to
+`e76d5c9f7f0a17d83c12a405fbb2513094d03985`. Its added LSP change raises the
+analyzer's optimization level from 1 to 2. It changes none of the settlement,
+retained-analysis, or call-hierarchy paths. Source indexes are built before
+that optimizer call. This third LSP source version also has no covering fix.
+See the [final audit](evidence/final-branch-audit.txt) and
+[added upstream diff](evidence/upstream-refresh-lsp.diff).
 
 ## Source trace
 
@@ -121,8 +129,8 @@ byte. All recorded hashes match the current files, including the executable.
 A test-local Git attribute preserves the protocol's exact CRLF frame headers.
 The staged protocol file was compared with the captured bytes. See the
 [integrity record](evidence/integrity-check.txt). No additional execution was
-needed for these metadata corrections. The final branch-reference check found
-only the same two reviewed LSP source versions.
+needed for these metadata corrections. The final branch-reference check
+included the additional upstream source version described above.
 
 Two initial test-wrapper configure attempts failed because of the source-root
 assumption in the compiler's build files. The test now uses a CMake project

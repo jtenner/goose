@@ -1,0 +1,7 @@
+Initial audit: 42 refs, two LSP source versions.
+Final audit: 42 refs, 3 LSP source versions.
+upstream/master moved from 94cc64daeabcae6f072dc1fe2b864acda5a001bc to e76d5c9f7f0a17d83c12a405fbb2513094d03985 during another task's fetch.
+This thread did not run a fetch. The added LSP change raises Optimizer from level 1 to level 2.
+Analysis indexes are built before this optimizer invocation. Document dirty state, settlement,
+stored analysis lookup, queued-message handling, and both call-hierarchy handlers remain unchanged.
+The new source version is not a covering fix. No covering fix was found.
