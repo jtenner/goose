@@ -1,0 +1,401 @@
+{
+  "master": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+  "hunt": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+  "scope": "All local and remote-tracking refs in this repository. No remote fetch. No uncommitted changes in other worktrees were reviewed.",
+  "refs": [
+    {
+      "ref": "refs/heads/design/goose-bench-command",
+      "head": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/docs/bench-file-inventory",
+      "head": "a9ca81f07220f0a1a5b40900394326087885bcfc",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-migration",
+      "head": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": [
+        "src/ast.h",
+        "src/bench.cpp",
+        "src/bench.h",
+        "src/bench_report.cpp",
+        "src/bench_report.h",
+        "src/bench_results.h",
+        "src/bench_thermal.h",
+        "src/codegen.h",
+        "src/codegen_emit.h",
+        "src/codegen_stacks.h",
+        "src/dump.h",
+        "src/gfx.h",
+        "src/main.cpp",
+        "src/optimize.h",
+        "src/parser.h",
+        "src/typecheck.h",
+        "src/typecheck_builtins.h"
+      ]
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-runtime",
+      "head": "30c0eb2219f392bfaff0e9650270de575acbdb71",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": [
+        "src/ast.h",
+        "src/bench.cpp",
+        "src/bench.h",
+        "src/bench_results.h",
+        "src/codegen.h",
+        "src/codegen_emit.h",
+        "src/codegen_stacks.h",
+        "src/dump.h",
+        "src/main.cpp",
+        "src/optimize.h",
+        "src/parser.h",
+        "src/typecheck.h"
+      ]
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-statistics",
+      "head": "59e632823a90d99bd8ec941636aad914c7c72208",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": [
+        "src/ast.h",
+        "src/bench.cpp",
+        "src/bench.h",
+        "src/bench_report.cpp",
+        "src/bench_report.h",
+        "src/bench_results.h",
+        "src/bench_thermal.h",
+        "src/codegen.h",
+        "src/codegen_emit.h",
+        "src/codegen_stacks.h",
+        "src/dump.h",
+        "src/gfx.h",
+        "src/main.cpp",
+        "src/optimize.h",
+        "src/parser.h",
+        "src/typecheck.h",
+        "src/typecheck_builtins.h"
+      ]
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-syntax",
+      "head": "b49b04948141448b5429fc6145a30bdf084fd910",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": [
+        "src/ast.h",
+        "src/dump.h",
+        "src/main.cpp",
+        "src/parser.h",
+        "src/typecheck.h"
+      ]
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-thermal",
+      "head": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": [
+        "src/ast.h",
+        "src/bench.cpp",
+        "src/bench.h",
+        "src/bench_results.h",
+        "src/bench_thermal.h",
+        "src/codegen.h",
+        "src/codegen_emit.h",
+        "src/codegen_stacks.h",
+        "src/dump.h",
+        "src/main.cpp",
+        "src/optimize.h",
+        "src/parser.h",
+        "src/typecheck.h"
+      ]
+    },
+    {
+      "ref": "refs/heads/hunt/astra-goose-r1",
+      "head": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/master",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f1-reassoc",
+      "head": "40938e477ac326d309acecf3bb28ae9a395cd286",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/verify/goose-f10-process-stdin",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f11-process-quote",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f11-process-quote-r2",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f2-completion",
+      "head": "01ea2bc45626258a524ee3a2a67fa9b0f7e5a307",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/verify/goose-f3-call-hierarchy",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/heads/verify/goose-f4-tre-arg",
+      "head": "029213ae3377c19c1bd388045c7b2610c358ad25",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/verify/goose-f5-tre-accum",
+      "head": "175bc0b6426440cf0377fce3c6301c4564ae115b",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/verify/goose-f6-f32-cast",
+      "head": "7a288202fa5e81bf2b8b530803d66551e7b3da43",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/verify/goose-f7-utf8",
+      "head": "53e5ce71412a18b71f96075f9f5a46c0a92e565c",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/verify/goose-f8-cr-eof",
+      "head": "b8e051a4a4e170e25ae2e6a9950f36f62b6ab8f3",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/heads/verify/goose-f9-float-format",
+      "head": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "head": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/remotes/origin/claude/compiler-code-review-012831",
+      "head": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "58a6699a5ea70174bcd144d6ca15762b8fc2b85ca280562a1610c6903fe2901b"
+    },
+    {
+      "ref": "refs/remotes/origin/codex/root-structs",
+      "head": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": [
+        "src/ast.h",
+        "src/bce.h",
+        "src/builtins.h",
+        "src/clone.h",
+        "src/codegen.h",
+        "src/codegen_builtins.h",
+        "src/codegen_emit.h",
+        "src/codegen_frames.h",
+        "src/codegen_stmts.h",
+        "src/codegen_types.h",
+        "src/codegen_values.h",
+        "src/dump.h",
+        "src/optimize.h",
+        "src/parser.h",
+        "src/runtime/runtime.h",
+        "src/runtime/runtime_impl.h",
+        "src/runtime_inline.h",
+        "src/typecheck.h",
+        "src/typecheck_builtins.h",
+        "src/typecheck_calls.h",
+        "src/typecheck_exprs.h",
+        "src/typecheck_flow.h",
+        "src/typecheck_nodes.h",
+        "src/typecheck_types.h",
+        "stdlib/slice_pool.goose",
+        "stdlib/slot_pool.goose"
+      ]
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if",
+      "head": "bfac1885f96e8360e4b2ece9c75b359584bcfa61",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if-fields",
+      "head": "7c2b18d58eab648377c6883f9736d6cd92ebff0c",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if-initializers",
+      "head": "eef11b280f71dc945bf5e601f639139726dc4984",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-definitions",
+      "head": "fac70ed118adf9e83d942e098bd10ab39ecba2fb",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-jit-examples",
+      "head": "6b055d3108f4ebef995e3b57e30202fce081ce89",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-memory-mappings",
+      "head": "ff820088059c32fdc4f22a5763bb83e06a7b61dc",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-pointer-interop",
+      "head": "aa73bdaf21185e4099ba921634672eec3db3c0bf",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-shared-memory",
+      "head": "e9903158185a6f3b65306af401a79193f0687a83",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/builder-return-alignment",
+      "head": "4ab7e721cb32612a1fd308e99c2b9620af75c7ed",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/const-if-condition-locations",
+      "head": "14ca11a198da1b7293219f0b0985c95dbed38c92",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/native-library-header",
+      "head": "3adc52d7944bf47cd41c495a73e4e0b0746253d1",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/fix/worker-packet-alignment",
+      "head": "5eb6f4687459dbb44ff396bb94896093ac6f25fb",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/integration/native-jit-dependencies-final",
+      "head": "52e02047d2797c5a270a54c6ea5e224ebf604a41",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/origin/master",
+      "head": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": []
+    },
+    {
+      "ref": "refs/remotes/origin/perf/deferred-state-snapshots",
+      "head": "1d71a179ee1cda90095b39d635fa987f7b61e820",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    },
+    {
+      "ref": "refs/remotes/upstream/claude/compiler-code-review-012831",
+      "head": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "58a6699a5ea70174bcd144d6ca15762b8fc2b85ca280562a1610c6903fe2901b"
+    },
+    {
+      "ref": "refs/remotes/upstream/codex/root-structs",
+      "head": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "not_ancestor_of_master": true,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff",
+      "product_changes": [
+        "src/ast.h",
+        "src/bce.h",
+        "src/builtins.h",
+        "src/clone.h",
+        "src/codegen.h",
+        "src/codegen_builtins.h",
+        "src/codegen_emit.h",
+        "src/codegen_frames.h",
+        "src/codegen_stmts.h",
+        "src/codegen_types.h",
+        "src/codegen_values.h",
+        "src/dump.h",
+        "src/optimize.h",
+        "src/parser.h",
+        "src/runtime/runtime.h",
+        "src/runtime/runtime_impl.h",
+        "src/runtime_inline.h",
+        "src/typecheck.h",
+        "src/typecheck_builtins.h",
+        "src/typecheck_calls.h",
+        "src/typecheck_exprs.h",
+        "src/typecheck_flow.h",
+        "src/typecheck_nodes.h",
+        "src/typecheck_types.h",
+        "stdlib/slice_pool.goose",
+        "stdlib/slot_pool.goose"
+      ]
+    },
+    {
+      "ref": "refs/remotes/upstream/master",
+      "head": "94cc64daeabcae6f072dc1fe2b864acda5a001bc",
+      "not_ancestor_of_master": false,
+      "stdlib_sha256": "2243c2ef52ba5045b275eea35252d09f36544987c6884f4a8d35579fa6f781ff"
+    }
+  ]
+}
