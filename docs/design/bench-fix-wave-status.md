@@ -16,8 +16,8 @@ The artifact contract remains incomplete until finding 10 clears review.
 | 2 | W1 | fix/goose-bench-input-identity | pending | running |
 | 3 | W2 | fix/goose-bench-experiment-isolation | 68256d01cd30990527871aa38a8bb6639d27c7ac | reported fixed; review pending |
 | 4 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
-| 5 | W4 | fix/goose-bench-compatibility-protocol | pending | running |
-| 6 | W4 | fix/goose-bench-compatibility-protocol | pending | running |
+| 5 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
+| 6 | W4 | fix/goose-bench-compatibility-protocol | 0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 | reported fixed; review pending |
 | 7 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
 | 8 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
 | 9 | W5 | fix/goose-bench-evidence-completeness | pending | running |
@@ -33,6 +33,16 @@ The artifact contract remains incomplete until finding 10 clears review.
 - Tests reported: 4 isolation tests and 12 migration tests passed. No timing runs.
 - Design: updated `docs/design/bench-migration-stage5.md`.
 - Remaining design note: canonical design file absent; D:619–623 needs environment and row dependency/configuration requirements.
+- Worker reports a clean worktree. Review pending.
+
+### W4 — findings 5 and 6
+
+- Branch: `fix/goose-bench-compatibility-protocol`.
+- Head: `0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060` (two checkpoint commits).
+- Report: benchmark code generation roots apply only to bench; semantic validation stays active for all commands. Type checking rejects index-qualified results (`in` and `upto`).
+- Tests reported: 43 declaration checks, 17 compatibility checks, Python syntax checks, and compiler build passed. Both regressions failed on the baseline as expected.
+- Documentation: updated `docs/goose_spec.md`.
+- Remaining design note: document D absent; D:255–270 needs the index-result rejection rule.
 - Worker reports a clean worktree. Review pending.
 
 Task IDs:
