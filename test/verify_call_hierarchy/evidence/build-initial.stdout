@@ -1,0 +1,36 @@
+[1/20] Building C object CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o
+[2/20] Linking C static library libtcc.a
+[3/20] Building C object CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o
+[4/20] Linking C executable tcc/tcc
+[5/20] tcc lib/alloca-bt.S
+[6/20] tcc lib/alloca.S
+[7/20] tcc lib/atomic.S
+[8/20] tcc lib/builtin.c
+[9/20] tcc lib/dsohandle.c
+[10/20] tcc lib/libtcc1.c
+[11/20] tcc lib/stdatomic.c
+[12/20] tcc lib/va_list.c
+[13/20] Building C object CMakeFiles/goose_shaderc.dir/src/shaderc.c.o
+[14/20] tcc -ar libtcc1.a
+[15/20] tcc lib/runmain.c
+[16/20] Linking C static library libgoose_shaderc.a
+[17/20] Building CXX object CMakeFiles/goose.dir/src/process.cpp.o
+[18/20] Building CXX object CMakeFiles/goose.dir/src/progress.cpp.o
+[19/20] Building CXX object CMakeFiles/goose.dir/test/verify_call_hierarchy/driver.cpp.o
+FAILED: [code=1] CMakeFiles/goose.dir/test/verify_call_hierarchy/driver.cpp.o 
+/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\"/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/build-verify-call-hierarchy-root/tcclib\" -I/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/third_party/subprocess -I/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/build-verify-call-hierarchy-root/generated -isystem /home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/build-verify-call-hierarchy-root/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/test/verify_call_hierarchy/driver.cpp.o -MF CMakeFiles/goose.dir/test/verify_call_hierarchy/driver.cpp.o.d -o CMakeFiles/goose.dir/test/verify_call_hierarchy/driver.cpp.o -c /home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cpp
+/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cpp: In function ‘int main(int, char**)’:
+/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cpp:81:48: error: reference to ‘Document’ is ambiguous
+   81 |         Handle(server, "textDocument/didOpen", Document(uri, before));
+      |                                                ^~~~~~~~
+In file included from /home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/../../src/main.cpp:56,
+                 from /home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cpp:3:
+/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/../../src/lsp_workspace.h:17:8: note: candidates are: ‘struct goose::Document’
+   17 | struct Document {
+      |        ^~~~~~~~
+/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cpp:28:15: note:                 ‘std::string Document(const std::string&, const std::string&)’
+   28 | static string Document(const string &uri, const string &text) {
+      |               ^~~~~~~~
+/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cpp: At global scope:
+/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cpp:28:15: warning: ‘std::string Document(const std::string&, const std::string&)’ defined but not used [-Wunused-function]
+ninja: build stopped: subcommand failed.

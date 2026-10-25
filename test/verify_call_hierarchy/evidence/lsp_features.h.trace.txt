@@ -18,7 +18,7 @@ src/lsp_features.h
 1430:     auto target = DefinitionOf(loc, *occ);
 1431:     return target.Known() ? FnAtPlace(*loc.an, fns, target) : nullptr;
 1432: }
-1433: 
+1433:
 1434: // Calls grouped by the function at their other end, in the order first met:
 1435: // each with the ranges of the callee's name in the caller. The function is
 1436: // one of an analysis's, which the analyses of the other programs reaching
@@ -42,7 +42,7 @@ src/lsp_features.h
 1488:     WriteCallGroups(j, groups, "from");
 1489:     return true;
 1490: }
-1491: 
+1491:
 1492: // callHierarchy/outgoingCalls: the functions the item's function calls, its
 1493: // nested functions' calls left to them, by callee; the ranges are in the
 1494: // item's file.
@@ -63,4 +63,4 @@ src/lsp_features.h
 1509:     WriteCallGroups(j, groups, "to");
 1510:     return true;
 1511: }
-1512: 
+1512:

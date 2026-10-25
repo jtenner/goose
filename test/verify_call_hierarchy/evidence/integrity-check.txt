@@ -1,0 +1,16 @@
+All listed SHA-256 values match the final files.
+driver.cpp, check.py, and driver.cmake match e5a633fb20be038d55a86afae68c2f6a2a3559bc byte for byte.
+Product source diff from local master is empty.
+The Git index preserves the exact captured RPC bytes, including CRLF frame headers.
+
+ca8526b79f4ed628e7186a860c5de5462200d5702822e7f4e5be2980650588d6  src/main.cpp
+c30fdbfea7bac680d039174fafade1e5f11b06d6ccdc38fc153df47b8d4e87af  src/lsp.h
+9cde81ba2c4bdd4a308a9e8730d7e8fd5692fb12057093f614ff907ea449fac5  src/lsp_analysis.h
+d3210047619cb5605fdb3b1e5f99badb1d9e7aa5e271f92bde4929c29a5fc991  src/lsp_features.h
+c128245e44b661c004fe9d8d05c03a220ff27a66a29d6ae9d0ab46dbf8b5866a  src/lsp_rpc.h
+bad978d853ee31b3bb0a3aafe4228567b59a1ddf331206ce2b2db54ca80a1ade  src/lsp_workspace.h
+aa3d323f219634114f49250054fd519e65e03dcbafcd79ad2fcbf76da91a544a  test/verify_call_hierarchy/driver.cpp
+5d62869bcff832d046521bdb93fde27b5f44b17f87f7caed1e6be71da4ba74e3  test/verify_call_hierarchy/check.py
+35f07990400c15bdd36e0921628a05446213216d6238e55d6f825ca648e5eedb  test/verify_call_hierarchy/driver.cmake
+ac3be65e47018f25fb4b9c145d8d8afb8cb51e99f349c6d71ef35dade2235840  build-verify-call-hierarchy-root/goose
+19e9573a7aa5238c822ee0200638a1431cb2c5004b0e7d0920749b1c9b2ab0a1  test/verify_call_hierarchy/evidence/rpc.stdout

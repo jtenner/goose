@@ -7,12 +7,12 @@ src/lsp_rpc.h
 150:         queue.pop_front();
 151:         return true;
 152:     }
-153: 
+153:
 154:     bool IsCancelled(const string &id) {
 155:         lock_guard<mutex> lock(m);
 156:         return cancelled.erase(id) > 0;
 157:     }
-158: 
+158:
 159:     // A message to the client, on stdout, which the worker alone writes.
 160:     void Send(const string &body) {
 161:         fprintf(stdout, "Content-Length: %zu\r\n\r\n", body.size());
@@ -20,9 +20,9 @@ src/lsp_rpc.h
 163:         fflush(stdout);
 164:     }
 165: };
-166: 
+166:
 167: // --- paths and URIs ---------------------------------------------------------
-168: 
+168:
 169: // The path a `file:` URI names, with forward slashes and its escapes
 170: // decoded: `file:///c%3A/dir/a.goose` is `c:/dir/a.goose`, and
 171: // `file:///home/a.goose` is `/home/a.goose`.

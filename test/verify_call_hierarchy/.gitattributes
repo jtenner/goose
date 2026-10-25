@@ -1,0 +1,5 @@
+# Preserve the exact Content-Length frames in the captured protocol stream.
+evidence/rpc.stdout -text
+# Captured terminal output can contain spaces and blank lines from the tools.
+evidence/*.stdout -whitespace
+evidence/*.stderr -whitespace

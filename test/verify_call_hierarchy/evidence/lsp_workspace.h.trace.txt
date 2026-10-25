@@ -2,26 +2,26 @@ src/lsp_workspace.h
 
 182:         RootOpenFiles();
 183:     }
-184: 
+184:
 185:     void Dirty(Root &r, int delayms) {
 186:         r.dirty = true;
 187:         r.due = chrono::steady_clock::now() + chrono::milliseconds(delayms);
 188:     }
-189: 
+189:
 190:     // A file changed: every root reaching it is analyzed again; an open
 191:     // file no root reaches becomes a root of its own.
 192:     void Touch(const string &key) {
 193:         for (auto &r : roots) if (r->Reaches(key)) Dirty(*r, DEBOUNCE_MS);
 194:         RootOpenFiles();
 195:     }
-196: 
+196:
 197:     void Open(const string &uri, const string &text) {
 198:         auto path = PathOfUri(uri);
 199:         auto key = PathKey(path);
 200:         open[key] = Document { CanonicalPath(path), text };
 201:         Touch(key);
 202:     }
-203: 
+203:
 204:     void Change(const string &uri, const string &text) {
 205:         auto key = PathKey(PathOfUri(uri));
 206:         auto it = open.find(key);
@@ -36,7 +36,7 @@ src/lsp_workspace.h
 235:             if (r->dirty && (!next || r->due < next->due)) next = r.get();
 236:         return next;
 237:     }
-238: 
+238:
 239:     // Analyzes the dirty root due first, if its time has come.
 240:     bool AnalyzeDue() {
 241:         auto next = FirstDue();
@@ -44,7 +44,7 @@ src/lsp_workspace.h
 243:         Analyze(*next);
 244:         return true;
 245:     }
-246: 
+246:
 247:     // Analyzes every dirty root now, its debounce not waited out, so that a
 248:     // request is answered from the documents as they stand when it arrives
 249:     // rather than from the analysis before their last change, or from none
@@ -53,7 +53,7 @@ src/lsp_workspace.h
 252:     void Settle() {
 253:         while (auto next = FirstDue()) Analyze(*next, false);
 254:     }
-255: 
+255:
 
 310:         }
 311:         r.dirty = false;
@@ -72,7 +72,7 @@ src/lsp_workspace.h
 324:         }
 325:         PruneUnreached();
 326:     }
-327: 
+327:
 328:     // A request of the server's without parameters; the reply is ignored.
 329:     void Request(const string &method) {
 330:         JsonOut j;
@@ -90,6 +90,6 @@ src/lsp_workspace.h
 350:             }
 351:         return false;
 352:     }
-353: 
+353:
 354:     // --- diagnostics -----------------------------------------------------
-355: 
+355:

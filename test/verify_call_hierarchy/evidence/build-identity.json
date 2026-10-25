@@ -1,0 +1,27 @@
+{
+  "branch": "verify/goose-f3-call-hierarchy",
+  "test_checkpoint": "e5a633fb20be038d55a86afae68c2f6a2a3559bc",
+  "master": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+  "origin_master": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+  "source_diff_from_master": "",
+  "lsp_diff_origin_master": "",
+  "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+  "cmake": "cmake version 4.4.4",
+  "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+  "system": "Linux 6.12.113+deb13-amd64 x86_64",
+  "sha256": {
+    "src/main.cpp": "ca8526b79f4ed628e7186a860c5de5462200d5702822e7f4e5be2980650588d6",
+    "src/lsp.h": "c30fdbfea7bac680d039174fafade1e5f11b06d6ccdc38fc153df47b8d4e87af",
+    "src/lsp_analysis.h": "9cde81ba2c4bdd4a308a9e8730d7e8fd5692fb12057093f614ff907ea449fac5",
+    "src/lsp_features.h": "d3210047619cb5605fdb3b1e5f99badb1d9e7aa5e271f92bde4929c29a5fc991",
+    "src/lsp_rpc.h": "c128245e44b661c004fe9d8d05c03a220ff27a66a29d6ae9d0ab46dbf8b5866a",
+    "src/lsp_workspace.h": "bad978d853ee31b3bb0a3aafe4228567b59a1ddf331206ce2b2db54ca80a1ade",
+    "test/verify_call_hierarchy/driver.cpp": "aa3d323f219634114f49250054fd519e65e03dcbafcd79ad2fcbf76da91a544a",
+    "test/verify_call_hierarchy/check.py": "5d62869bcff832d046521bdb93fde27b5f44b17f87f7caed1e6be71da4ba74e3",
+    "test/verify_call_hierarchy/driver.cmake": "35f07990400c15bdd36e0921628a05446213216d6238e55d6f825ca648e5eedb",
+    "build-verify-call-hierarchy-root/goose": "ac3be65e47018f25fb4b9c145d8d8afb8cb51e99f349c6d71ef35dade2235840",
+    "test/verify_call_hierarchy/evidence/rpc.stdout": "19e9573a7aa5238c822ee0200638a1431cb2c5004b0e7d0920749b1c9b2ab0a1"
+  },
+  "source_state": "Product files match master. Test files include the corrections recorded in the evidence checkpoint.",
+  "initial_test_checkpoint": "504586e466ce69398d90ec6e505e83ec04fe45e1"
+}

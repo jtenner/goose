@@ -12,7 +12,7 @@ src/lsp.h
 121:                        ws.refreshes.end();
 122:         return true;
 123:     }
-124: 
+124:
 125:     // Handles one message; false once the client said to exit.
 126:     bool Handle(const Message &m) {
 127:         auto params = m.Params();

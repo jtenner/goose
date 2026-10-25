@@ -1,0 +1,40 @@
+**Verdict: yes, the run supports Finding 3.** On unchanged product source, saved-item `callHierarchy/outgoingCalls` and `callHierarchy/incomingCalls` answer from the analysis made before the change, not from the changed buffer. A later document request refreshes the analysis, and the same saved items then return the current call graph.
+
+**Raw execution evidence**
+- The exit codes are consistent: configure 0, build 0, driver 0, check 1. `check.stderr` is empty.
+- `check.stdout:3`: after the change, the three calls returned `[['a'], ['caller'], []]`, which is exactly the old graph. The expected graph was `[['b'], [], ['caller']]`.
+- `check.stdout:4` (the control) shows the current graph after the refresh. The before-change control also passed.
+- `driver.stderr:1-2`: right after the hierarchy requests, `dirty=1; retained_analysis=1`. After `prepareCallHierarchy` id 9, both are 0.
+- In `messages.json`, replies 1–12 are all present and none is an error. There are exactly two `publishDiagnostics`, both empty. One comes before id 2 and one between ids 8 and 9, so no analysis ran during ids 6–8.
+- `rpc.stdout` matches `messages.json`: same temp directory (`goose-f3-h4qdnet7`), and the Content-Length values I spot-checked are correct (ids 5 and 11).
+
+**Source and build connection**
+- `compile-commands.json:16-18` compiles this worktree's `test/verify_call_hierarchy/driver.cpp` at `-O0 -g0`, and there is no `src/main.cpp` entry. That matches what `driver.cmake:4-7` does.
+- `driver.cpp:3` pulls in `src/main.cpp` textually, so the LSP headers are compiled inside the driver's translation unit. `build.stdout` shows that unit rebuilt and relinked in this run.
+- `build-identity.json` records an empty product diff from master `ad75c5af` and empty LSP diff from `origin/master`. `check.command` runs the same `build-verify-call-hierarchy-root/goose` path the build produced.
+
+**Request order and controls, checked against source**
+- `src/lsp.h:117`: `AsksAboutDocuments` only covers methods starting with `textDocument/`, plus `workspace/symbol`. So `callHierarchy/*` requests never call `Settle` (`src/lsp.h:137`).
+- `src/lsp_rpc.h:145`: `wait_until` with a predicate returns a message that is already queued, even when its deadline has passed. So the back-to-back handler calls are an order the real `Run` loop can execute (`src/lsp.h:228`).
+- `FnOfItem` (`src/lsp_features.h:1417-1431`) finds the item again in whatever analysis `ws.Locate` currently holds. With function names and positions fixed, that rules out a stale or invalid item as the cause.
+
+**Corrected error handling**
+- `check.py:88-92` catches `Exception` and exits 2. `SystemExit` derives from `BaseException`, so the real exit 0 or 1 still passes through.
+- A failure in the driver (exit 2, a crash signal, or a timeout) gives exit 2 (`check.py:45-48`). A `null` result from a failed lookup (`src/lsp.h:31`) also gives exit 2, through `check.py:63`.
+- A mix of old and new results gives exit 2 (`check.py:84`).
+- Exit 1 is only reachable when the controls pass and all three results match the old graph.
+
+**Remaining false-positive risks**
+1. **Low.** `build-identity.json:3` names `test_checkpoint` as `504586e4`, not the evidence commit `e5a633fb`. With read-only tools I could not confirm that the recorded hashes of `check.py`, `driver.cpp`, `driver.cmake` (lines 19–21) and the binary (line 22) match the final files. If they were recorded before the final test edits, the run might not be from the final checker.
+   - Trigger: test files edited after hashing.
+   - Suggested adjustment: record the identity at the evidence commit, or have `check.py` hash `--driver` and write it into the evidence itself.
+2. **Low.** In the working tree, `rpc.stdout` is modified relative to `e5a633fb`, and there is a new untracked `test/verify_call_hierarchy/.gitattributes`. Most likely this is only line-ending handling, since `messages.json` is unmodified and has the same temp directory. But the committed copy and the working copy differ, so what I read is not the checkpoint copy.
+   - Suggested adjustment: commit the `.gitattributes` (marking `rpc.stdout` as binary) and re-record `rpc.stdout`, or record a sha256 of it in `check.stdout`.
+3. **Informational, scope only, not a false positive.** The driver calls `Server::Handle` directly. It proves the stale answer happens when these requests are queued before the debounce runs out; it does not exercise stdin framing or a particular client's timing. `README.md:36-38` already says this.
+   - Optional adjustment: one more run that sends the same messages through stdin to the real `goose lsp`.
+
+**Unread inputs**
+- In scope but not requested: `configure.stdout`, `configure.stderr`, `build.stderr`.
+- Earlier runs and review files: all `configure-initial.*`, `configure-second.*`, `build-initial.*`, `review-source.*`, `branch-*`, `unlanded-*`, `source-identity.txt`, `review-packet-path.txt`.
+- Skipped as unrelated local changes: the four `*.trace.txt` files and `.gitattributes`.
+- I did not hash any files (that needs a shell).
