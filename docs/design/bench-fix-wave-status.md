@@ -1,0 +1,39 @@
+# Goose bench fix wave
+
+Baseline: `b2dfb157710bb2a969d5f0ec22ea66122b3a4699`.
+Source: Astra design review `mcp:c782c063`, verdict BLOCK.
+Coordinator: Sol, medium reasoning. Five workers: Sol, high reasoning.
+Final reviewer: one Astra, high reasoning, after all five reports.
+
+No worker may enter the migration worktree or change `bench/native_results.py`.
+No merges into `feat/goose-bench-migration`. No benchmark or timing runs.
+Stage 5 expansion is blocked until findings 1–9 clear review.
+The artifact contract remains incomplete until finding 10 clears review.
+
+| Finding | Worker | Branch | Head | State |
+| --- | --- | --- | --- | --- |
+| 1 | W1 | fix/goose-bench-input-identity | pending | running |
+| 2 | W1 | fix/goose-bench-input-identity | pending | running |
+| 3 | W2 | fix/goose-bench-experiment-isolation | pending | running |
+| 4 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
+| 5 | W4 | fix/goose-bench-compatibility-protocol | pending | running |
+| 6 | W4 | fix/goose-bench-compatibility-protocol | pending | running |
+| 7 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
+| 8 | W3 | fix/goose-bench-supervisor-lifecycle | pending | running |
+| 9 | W5 | fix/goose-bench-evidence-completeness | pending | running |
+| 10 | W5 | fix/goose-bench-evidence-completeness | pending | running |
+
+## Worker reports
+
+No reports yet.
+
+Task IDs:
+- W1: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w1-v1`
+- W2: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w2-v1`
+- W3: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w3-v1`
+- W4: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w4-v1`
+- W5: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-w5-v1`
+
+## Review
+
+Pending five worker reports. No fixes are merged on the coordinator branch.
