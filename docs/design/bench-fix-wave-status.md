@@ -85,4 +85,8 @@ Task IDs:
 
 ## Review
 
-All five workers reported. Astra review is ready to start. No fixes are merged on the coordinator branch. Worker tests are reported results, not independent verification. Cross-branch integration has not been tested.
+All five workers reported. The single Astra reviewer is running on `gpt-6-astra` with high reasoning. No fixes are merged on the coordinator branch. Worker tests are reported results, not independent verification. Cross-branch integration has not been tested.
+
+Reviewer task: `node:delegated-task:command%3Amcp%3A1b8f836a-0faf-40e1-b6aa-38e668e623fe%3Adelegate-task%3Agoose-bench-wave-astra-review-v1`.
+
+All five branch heads matched the reports before review launch. Review is read-only.
