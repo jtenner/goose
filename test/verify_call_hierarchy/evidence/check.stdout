@@ -1,0 +1,5 @@
+Order: outgoing(caller), incoming(a), incoming(b)
+Initial buffer calls a(): [['a'], ['caller'], []]
+Changed buffer calls b(): [['a'], ['caller'], []]; expected [['b'], [], ['caller']]
+After document settlement: [['b'], [], ['caller']]
+CONFIRMED: both call-hierarchy methods returned the old graph

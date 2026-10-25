@@ -25,7 +25,7 @@ static void Handle(Server &server, const string &method, const string &params, i
     Require(server.Handle(m), "Handle unexpectedly stopped");
 }
 
-static string Document(const string &uri, const string &text) {
+static string OpenParams(const string &uri, const string &text) {
     JsonOut j;
     j.BeginObject();
     j.Key("textDocument");
@@ -78,7 +78,7 @@ int main(int argc, char **argv) {
                              "fn b() -> i64 { 2 }\n"
                              "fn caller() -> i64 { b() }\n";
         Handle(server, "initialize", "{\"capabilities\":{}}", 1);
-        Handle(server, "textDocument/didOpen", Document(uri, before));
+        Handle(server, "textDocument/didOpen", OpenParams(uri, before));
         // This real document request must establish the initial analysis.
         Handle(server, "textDocument/prepareCallHierarchy", Position(uri, 2), 2);
         auto root = server.ws.FindRoot(PathKey(argv[2]));

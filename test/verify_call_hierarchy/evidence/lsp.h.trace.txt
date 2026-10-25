@@ -1,0 +1,64 @@
+src/lsp.h
+
+112:     // Whether a request asks about the documents and waits for the analysis
+113:     // their changes have made due: all but the lenses, semantic tokens and
+114:     // inlay hints of a client that takes their refresh, which are answered
+115:     // from the analysis there is and asked for again once the next is done.
+116:     bool AsksAboutDocuments(const string &method) {
+117:         if (method.rfind("textDocument/", 0) != 0 && method != "workspace/symbol") return false;
+118:         for (auto feature : { "codeLens", "semanticTokens", "inlayHint" })
+119:             if (method.rfind(cat("textDocument/", feature), 0) == 0)
+120:                 return find(ws.refreshes.begin(), ws.refreshes.end(), cat("workspace/", feature, "/refresh")) ==
+121:                        ws.refreshes.end();
+122:         return true;
+123:     }
+124: 
+125:     // Handles one message; false once the client said to exit.
+126:     bool Handle(const Message &m) {
+127:         auto params = m.Params();
+128:         static const Json none;
+129:         auto &p = params ? *params : none;
+130:         auto &method = m.method;
+131:         // A reply to a request of the server's needs nothing.
+132:         if (method.empty()) return true;
+133:         if (!m.id.empty() && rpc.IsCancelled(m.id)) {
+134:             RespondError(m, -32800, "the request was cancelled");
+135:             return true;
+136:         }
+137:         if (!m.id.empty() && AsksAboutDocuments(method)) ws.Settle();
+138:         if (method == "initialize") {
+139:             auto options = p.Get("initializationOptions");
+140:             ws.Configure(options);
+
+157:         } else if (method == "textDocument/didOpen") {
+158:             auto td = p.Get("textDocument");
+159:             if (td) ws.Open(JsonStr(td->Get("uri")), JsonStr(td->Get("text")));
+160:         } else if (method == "textDocument/didChange") {
+161:             auto td = p.Get("textDocument");
+162:             auto changes = p.Get("contentChanges");
+163:             if (td && changes && changes->kind == Json::ARRAY && !changes->arr.empty())
+164:                 ws.Change(JsonStr(td->Get("uri")), JsonStr(changes->arr.back().Get("text")));
+165:         } else if (method == "textDocument/didClose") {
+166:             if (auto td = p.Get("textDocument")) ws.Close(JsonStr(td->Get("uri")));
+
+197:             if (Rename(ws, p, edit, error)) Respond(m, [&](JsonOut &j) { j.Raw(edit.s); return true; });
+198:             else RespondError(m, -32803, error);
+199:         } else if (method == "textDocument/prepareCallHierarchy") {
+200:             Respond(m, [&](JsonOut &j) { return PrepareCallHierarchy(ws, p, j); });
+201:         } else if (method == "callHierarchy/incomingCalls") {
+202:             Respond(m, [&](JsonOut &j) { return IncomingCalls(ws, p, j); });
+203:         } else if (method == "callHierarchy/outgoingCalls") {
+204:             Respond(m, [&](JsonOut &j) { return OutgoingCalls(ws, p, j); });
+205:         } else if (method == "textDocument/inlayHint") {
+
+224:         thread reader([this] { rpc.ReadAll(stdin); });
+225:         reader.detach();
+226:         for (;;) {
+227:             Message m;
+228:             if (rpc.Pop(m, ws.NextDue())) {
+229:                 if (m.exit || !Handle(m)) return shutdown ? 0 : 1;
+230:                 continue;
+231:             }
+232:             rpc.cancel.store(false, memory_order_relaxed);
+233:             ws.AnalyzeDue();
+234:         }

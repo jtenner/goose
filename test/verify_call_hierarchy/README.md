@@ -8,12 +8,13 @@ reader thread and uses no sleep, timing assertion, or benchmark.
 Build and run from the repository root:
 
 ```sh
-cmake -S test/verify_call_hierarchy -B build-verify-call-hierarchy -G Ninja \
+cmake -S . -B build-verify-call-hierarchy-root -G Ninja \
+  -DCMAKE_PROJECT_goose_INCLUDE="$PWD/test/verify_call_hierarchy/driver.cmake" \
   -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS_DEBUG='-O0 -g0' \
   -DCMAKE_CXX_FLAGS_DEBUG='-O0 -g0' -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-cmake --build build-verify-call-hierarchy --target goose --parallel 1
+cmake --build build-verify-call-hierarchy-root --target goose --parallel 1
 python3 test/verify_call_hierarchy/check.py \
-  --driver build-verify-call-hierarchy/goose/goose \
+  --driver build-verify-call-hierarchy-root/goose \
   --evidence test/verify_call_hierarchy/evidence
 ```
 

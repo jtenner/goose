@@ -1,0 +1,1 @@
+cmake -S . -B build-verify-call-hierarchy-root -G Ninja -DCMAKE_PROJECT_goose_INCLUDE=/home/dev/.t3/worktrees/goose/verify-goose-f3-call-hierarchy/test/verify_call_hierarchy/driver.cmake -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0" "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON

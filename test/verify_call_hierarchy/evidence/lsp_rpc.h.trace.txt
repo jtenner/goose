@@ -1,0 +1,41 @@
+src/lsp_rpc.h
+
+146:         } else {
+147:             cv.wait(lock, [&] { return !queue.empty(); });
+148:         }
+149:         out = std::move(queue.front());
+150:         queue.pop_front();
+151:         return true;
+152:     }
+153: 
+154:     bool IsCancelled(const string &id) {
+155:         lock_guard<mutex> lock(m);
+156:         return cancelled.erase(id) > 0;
+157:     }
+158: 
+159:     // A message to the client, on stdout, which the worker alone writes.
+160:     void Send(const string &body) {
+161:         fprintf(stdout, "Content-Length: %zu\r\n\r\n", body.size());
+162:         fwrite(body.data(), 1, body.size(), stdout);
+163:         fflush(stdout);
+164:     }
+165: };
+166: 
+167: // --- paths and URIs ---------------------------------------------------------
+168: 
+169: // The path a `file:` URI names, with forward slashes and its escapes
+170: // decoded: `file:///c%3A/dir/a.goose` is `c:/dir/a.goose`, and
+171: // `file:///home/a.goose` is `/home/a.goose`.
+172: inline string PathOfUri(const string &uri) {
+173:     if (uri.rfind("file://", 0) != 0) return uri;
+174:     auto p = uri.substr(7);
+175:     auto hex = [](char c) {
+176:         return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10
+177:              : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1;
+178:     };
+179:     string out;
+180:     for (size_t i = 0; i < p.size(); i++) {
+181:         if (p[i] == '%' && i + 2 < p.size() && hex(p[i + 1]) >= 0 && hex(p[i + 2]) >= 0) {
+182:             out += (char)(hex(p[i + 1]) * 16 + hex(p[i + 2]));
+183:             i += 2;
+184:         } else {

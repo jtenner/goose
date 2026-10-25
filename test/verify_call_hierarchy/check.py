@@ -87,6 +87,6 @@ def main():
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+    except Exception as error:
         print(f"INCONCLUSIVE: {error}")
         raise SystemExit(2)

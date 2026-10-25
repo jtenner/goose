@@ -1,0 +1,178 @@
+diff --git a/src/lsp.h b/src/lsp.h
+index ae66e5e6..005064f2 100644
+--- a/src/lsp.h
++++ b/src/lsp.h
+@@ -238,7 +238,6 @@ struct Server {
+ // `goose lsp [--stdlib dir]`, or `goose lsp --probe`.
+ inline int RunLsp(const string &exe, const vector<string> &args) {
+     string stdlib;
+-    vector<string> builddefines;
+     for (size_t i = 0; i < args.size(); i++) {
+         if (args[i] == "--probe") {
+             printf("goose lsp %s\n", LSP_VERSION);
+@@ -248,10 +247,6 @@ inline int RunLsp(const string &exe, const vector<string> &args) {
+             stdlib = args[++i];
+             continue;
+         }
+-        if (args[i] == "--define" && i + 1 < args.size()) {
+-            builddefines.push_back(args[++i]);
+-            continue;
+-        }
+         // The one transport there is, which clients (vscode-languageclient
+         // among them) name when they start a server on stdio.
+         if (args[i] == "--stdio") continue;
+@@ -263,15 +258,6 @@ inline int RunLsp(const string &exe, const vector<string> &args) {
+     // error at its import.
+     package_nofetch = true;
+     Server server(exe, stdlib);
+-    // Validate before the protocol loop, then give every fresh analysis its own symbols.
+-    try {
+-        Ast config;
+-        AddBuildDefinitions(config, builddefines);
+-    } catch (CompileError &e) {
+-        fprintf(stderr, "%s\n", e.msg.c_str());
+-        return 1;
+-    }
+-    server.ws.builddefines = std::move(builddefines);
+     auto code = server.Run();
+     // The reader thread is still blocked in fgetc on stdin, holding the
+     // stream's lock, which glibc's exit waits for while it closes the
+diff --git a/src/lsp_analysis.h b/src/lsp_analysis.h
+index 2675d2c1..54515531 100644
+--- a/src/lsp_analysis.h
++++ b/src/lsp_analysis.h
+@@ -347,21 +347,13 @@ struct Analysis {
+                     if (end >= (int64_t)o.len) add(o, fileidx, end - (int64_t)o.len);
+                 }
+             } else if (auto sl = Is<StructLit>(n)) {
+-                function<void(const vector<FieldInit> &)> inits = [&](const vector<FieldInit> &entries) {
+-                    for (size_t i = 0; i < entries.size(); i++) {
+-                        auto &entry = entries[i];
+-                        if (!entry.name.empty()) {
+-                            auto o = decl(Occurrence::INIT);
+-                            o.node = n;
+-                            o.index = (int)i;
+-                            view(o, fileidx, entry.name);
+-                        }
+-                        if (auto ci = Is<ConstInitIf>(entry.val))
+-                            for (auto &branch : ci->branches) inits(branch);
+-                        if (auto cf = Is<ConstFor>(entry.val)) inits(cf->inits);
+-                    }
+-                };
+-                inits(sl->inits);
++                for (size_t i = 0; i < sl->inits.size(); i++) {
++                    if (sl->inits[i].name.empty()) continue;
++                    auto o = decl(Occurrence::INIT);
++                    o.node = n;
++                    o.index = (int)i;
++                    view(o, fileidx, sl->inits[i].name);
++                }
+             } else if (auto vd = Is<VarDecl>(n)) {
+                 if (!vd->isglobal && !vd->results)
+                     for (size_t i = 0; i < vd->names.size(); i++) {
+@@ -431,16 +423,11 @@ struct Analysis {
+             if (sf->body) visit(sf->body, false);
+             for (auto &p : sf->params) if (p.defaultval) visit(p.defaultval, false);
+         }
+-        function<void(const vector<Field> &)> fieldsource = [&](const vector<Field> &fields) {
+-            for (auto &f : fields) {
+-                if (f.condition) visit(f.condition, false);
+-                fieldsource(f.thenfields); fieldsource(f.elsefields);
+-                if (f.defaultval) visit(f.defaultval, false);
+-            }
+-        };
+-        for (auto st : a.structs) fieldsource(st->declfields.empty() ? st->fields : st->declfields);
++        for (auto st : a.structs)
++            for (auto &f : st->fields) if (f.defaultval) visit(f.defaultval, false);
+         for (auto en : a.enums)
+-            for (auto &v : en->variants) fieldsource(v.declfields.empty() ? v.fields : v.declfields);
++            for (auto &v : en->variants)
++                for (auto &f : v.fields) if (f.defaultval) visit(f.defaultval, false);
+         for (auto g : a.globals) {
+             for (auto init : g->inits) visit(init, false);
+         }
+@@ -523,7 +510,6 @@ struct Analysis {
+             n->Children(mark);
+         };
+         for (auto sp : a.fnspecs) if (sp->body) mark(sp->body);
+-        for (auto condition : a.constantconditions) mark(condition);
+         for (auto g : a.globals) {
+             for (auto init : g->inits) mark(init);
+             for (size_t i = 0; i < g->defs.size() && i < g->names.size(); i++) {
+diff --git a/src/lsp_features.h b/src/lsp_features.h
+index 9a8ac194..c25393c1 100644
+--- a/src/lsp_features.h
++++ b/src/lsp_features.h
+@@ -432,15 +432,6 @@ inline HoverText HoverIdent(const Located &loc, const Occurrence &occ) {
+     auto &an = *loc.an;
+     auto &ast = *an.ast;
+     auto id = Is<Ident>(occ.node);
+-    if (auto value = ast.LookupBuildDefinition(id->name, id->ns)) {
+-        auto type = Is<BoolLit>(value) ? string("bool") : Is<StrLit>(value) ? string("const u8[:]")
+-                  : TypeText(Is<IntLit>(value)->fixedtype);
+-        string literal;
+-        value->Dump(literal, 0);
+-        h.header = cat("const ", id->name, ": ", type, " = ", literal);
+-        h.doc = "Compiler-provided --define value. Read-only; no source declaration.";
+-        return h;
+-    }
+     if (auto v = PatternVariantOf(an, occ)) {
+         h.header = VariantHeader(EnumOfVariant(ast, v), v);
+         h.doc = DocText(v->doc);
+@@ -984,10 +975,6 @@ inline int SemanticTokenOf(const Located &loc, const Occurrence &occ, int &modif
+         case Occurrence::IDENT: {
+             auto id = Is<Ident>(occ.node);
+             if (PatternVariantOf(an, occ)) return ST_ENUMMEMBER;
+-            if (ast.LookupBuildDefinition(id->name, id->ns)) {
+-                modifiers = SM_READONLY | SM_DEFAULTLIBRARY;
+-                return ST_VARIABLE;
+-            }
+             if (auto ci = ResolvedIdent(an, occ)) {
+                 if (ci->fnref) return ST_FUNCTION;
+                 modifiers = readonly(ci->vdef->isvar);
+@@ -1841,12 +1828,6 @@ inline void ScopeCompletions(const Located &loc, size_t offset, Completions &out
+     auto filens = enclosing.empty() ? NamespaceOfFile(ast, f.fileidx) : enclosing[0]->ns;
+     for (auto &[nsname, ns] : ast.namespaces)
+         NamespaceCompletions(nsname, ns, !nsname.empty() && nsname != filens, out);
+-    if (!ast.builddefinitions.empty()) out.Add("build", CK_MODULE, 1, "compiler definitions");
+-    for (auto &[name, value] : ast.builddefinitions) {
+-        string literal;
+-        value->Dump(literal, 0);
+-        out.Add(cat("build::", name), CK_CONSTANT, 1, cat("compiler constant = ", literal));
+-    }
+     for (auto &b : builtindefs)
+         if (!(b.flags & BF_PROPERTY)) out.Add(b.name, CK_FUNCTION, 2, "builtin");
+     for (int t = T_IMPORT; t <= T_TF64; t++) out.Add(TName((TType)t), CK_KEYWORD, 3);
+@@ -1931,12 +1912,6 @@ inline bool Completion(Workspace &ws, const Json &params, JsonOut &j) {
+         auto nsstart = nsend;
+         while (nsstart > 0 && IsIdentCont(text[nsstart - 1])) nsstart--;
+         auto nsname = text.substr(nsstart, nsend - nsstart);
+-        if (nsname == "build")
+-            for (auto &[name, value] : loc.an->ast->builddefinitions) {
+-                string literal;
+-                value->Dump(literal, 0);
+-                out.Add(name, CK_CONSTANT, 1, cat("compiler constant = ", literal));
+-            }
+         if (auto ns = loc.an->ast->FindNS(nsname)) NamespaceCompletions(nsname, *ns, false, out);
+     } else {
+         ScopeCompletions(loc, offset, out);
+diff --git a/src/lsp_workspace.h b/src/lsp_workspace.h
+index d300f0f6..404e00d7 100644
+--- a/src/lsp_workspace.h
++++ b/src/lsp_workspace.h
+@@ -48,7 +48,6 @@ struct Workspace {
+     Transport &rpc;
+     string exe;
+     vector<string> stdlibdirs;
+-    vector<string> builddefines;
+     map<string, Document> open;     // By PathKey.
+     vector<unique_ptr<Root>> roots;
+     // The commands the client runs itself, which code lenses may name: the
+@@ -277,7 +276,6 @@ struct Workspace {
+                 // The parser and the checker go on past the errors they
+                 // recover from, which the sink collects; the passes after
+                 // the check want a program without any.
+-                AddBuildDefinitions(ast, builddefines);
+                 ParseProgram(ast, r.path, stdlibdirs, DirOf(exe), sources);
+                 ResolveTypeNames(ast);
+                 an->parsed = true;

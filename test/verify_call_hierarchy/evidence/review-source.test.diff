@@ -1,0 +1,295 @@
+diff --git a/test/verify_call_hierarchy/CMakeLists.txt b/test/verify_call_hierarchy/CMakeLists.txt
+new file mode 100644
+index 00000000..3da1fe70
+--- /dev/null
++++ b/test/verify_call_hierarchy/CMakeLists.txt
+@@ -0,0 +1,10 @@
++cmake_minimum_required(VERSION 3.27)
++project(verify_call_hierarchy C CXX)
++
++# Use the compiler's normal dependencies and flags. Replace only its entry
++# translation unit with a driver that includes that same source unchanged.
++add_subdirectory(../.. goose)
++get_target_property(driver_sources goose SOURCES)
++list(REMOVE_ITEM driver_sources src/main.cpp)
++set_property(TARGET goose PROPERTY SOURCES ${driver_sources}
++    "${CMAKE_CURRENT_SOURCE_DIR}/driver.cpp")
+diff --git a/test/verify_call_hierarchy/README.md b/test/verify_call_hierarchy/README.md
+new file mode 100644
+index 00000000..ad3e9a75
+--- /dev/null
++++ b/test/verify_call_hierarchy/README.md
+@@ -0,0 +1,37 @@
++# Call hierarchy verification
++
++This check uses unchanged compiler source and its normal dependencies. The
++driver includes `src/main.cpp` with its command-line entry point renamed.
++It calls the real request handlers in a fixed order. It starts no transport
++reader thread and uses no sleep, timing assertion, or benchmark.
++
++Build and run from the repository root:
++
++```sh
++cmake -S test/verify_call_hierarchy -B build-verify-call-hierarchy -G Ninja \
++  -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS_DEBUG='-O0 -g0' \
++  -DCMAKE_CXX_FLAGS_DEBUG='-O0 -g0' -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
++cmake --build build-verify-call-hierarchy --target goose --parallel 1
++python3 test/verify_call_hierarchy/check.py \
++  --driver build-verify-call-hierarchy/goose/goose \
++  --evidence test/verify_call_hierarchy/evidence
++```
++
++Exit 1 means the bug is present. Exit 0 means that all responses used the
++current call graph. Exit 2 means that setup or a control failed. The 60-second
++subprocess timeout is a hang guard; it is not a performance measurement.
++
++The sequence is valid when messages are queued together. `Transport::Pop`
++returns a queued message even when analysis is due. `Server::Run` continues
++after each handled message. Thus no analysis runs between these adjacent
++handler calls unless the request itself calls `Workspace::Settle`.
++
++The test keeps all function names and positions fixed. It saves real prepared
++items before the edit and reuses them. Both source versions must analyze
++without diagnostics. A later document request must replace the analysis and
++produce the current graph with the same saved items. This control rules out
++bad source, invalid item positions, and a stale item as alternative causes.
++
++The check does not drive stdin framing or test a client-specific request
++schedule. It establishes one possible queued-message order through the real
++handlers. The source trace establishes that the server can execute that order.
+diff --git a/test/verify_call_hierarchy/check.py b/test/verify_call_hierarchy/check.py
+new file mode 100644
+index 00000000..82169fca
+--- /dev/null
++++ b/test/verify_call_hierarchy/check.py
+@@ -0,0 +1,92 @@
++#!/usr/bin/env python3
++"""Check Finding 3 with a fixed sequence of real Server::Handle calls.
++
++Exit 1 means stale results were found. Exit 2 means the check is inconclusive.
++"""
++import argparse
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++
++
++def messages(data):
++    result = []
++    while data:
++        header, sep, rest = data.partition(b"\r\n\r\n")
++        if not sep:
++            raise ValueError("incomplete RPC header")
++        headers = dict(line.split(b":", 1) for line in header.split(b"\r\n"))
++        length = int(headers[b"Content-Length"])
++        if len(rest) < length:
++            raise ValueError("incomplete RPC body")
++        result.append(json.loads(rest[:length]))
++        data = rest[length:]
++    return result
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--driver", required=True, type=Path)
++    parser.add_argument("--evidence", required=True, type=Path)
++    args = parser.parse_args()
++    repo = Path(__file__).resolve().parents[2]
++    args.evidence.mkdir(parents=True, exist_ok=True)
++    with tempfile.TemporaryDirectory(prefix="goose-f3-") as temp:
++        fixture = Path(temp) / "calls.goose"
++        # Disk and the first buffer agree. Only didChange changes the buffer.
++        fixture.write_text("fn a() -> i64 { 1 }\nfn b() -> i64 { 2 }\n"
++                           "fn caller() -> i64 { a() }\n", encoding="utf-8")
++        run = subprocess.run([str(args.driver.resolve()), str(repo / "stdlib"), str(fixture)],
++                             capture_output=True, check=False, timeout=60)
++    (args.evidence / "rpc.stdout").write_bytes(run.stdout)
++    (args.evidence / "driver.stderr").write_bytes(run.stderr)
++    (args.evidence / "driver.exit").write_text(f"{run.returncode}\n")
++    if run.returncode:
++        print(f"INCONCLUSIVE: driver exit {run.returncode}")
++        print(run.stderr.decode(errors="replace"))
++        return 2
++    all_messages = messages(run.stdout)
++    (args.evidence / "messages.json").write_text(json.dumps(all_messages, indent=2) + "\n")
++    replies = {m["id"]: m for m in all_messages if "id" in m}
++    if set(replies) != set(range(1, 13)) or any("error" in m for m in replies.values()):
++        raise ValueError("missing, unexpected, or failed RPC response")
++    diagnostics = [m for m in all_messages if m.get("method") == "textDocument/publishDiagnostics"]
++    if len(diagnostics) != 2 or any(m["params"]["diagnostics"] for m in diagnostics):
++        raise ValueError("expected two successful analyses without diagnostics")
++    for rid in (2, 9):
++        if [item["name"] for item in replies[rid]["result"]] != ["caller"]:
++            raise ValueError("prepareCallHierarchy did not return caller")
++
++    def names(rid, key):
++        calls = replies[rid]["result"]
++        if not isinstance(calls, list) or any(not call.get("fromRanges") for call in calls):
++            raise ValueError("invalid call groups")
++        return [call[key]["name"] for call in calls]
++
++    initial = [names(3, "to"), names(4, "from"), names(5, "from")]
++    changed = [names(6, "to"), names(7, "from"), names(8, "from")]
++    settled = [names(10, "to"), names(11, "from"), names(12, "from")]
++    old = [["a"], ["caller"], []]
++    fresh = [["b"], [], ["caller"]]
++    print("Order: outgoing(caller), incoming(a), incoming(b)")
++    print(f"Initial buffer calls a(): {initial}")
++    print(f"Changed buffer calls b(): {changed}; expected {fresh}")
++    print(f"After document settlement: {settled}")
++    if initial != old or settled != fresh:
++        raise ValueError("initial or settled control failed")
++    if changed == old:
++        print("CONFIRMED: both call-hierarchy methods returned the old graph")
++        return 1
++    if changed == fresh:
++        print("REFUTED: both call-hierarchy methods returned the current graph")
++        return 0
++    raise ValueError("unexpected mixed call graph")
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main())
++    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
++        print(f"INCONCLUSIVE: {error}")
++        raise SystemExit(2)
+diff --git a/test/verify_call_hierarchy/driver.cpp b/test/verify_call_hierarchy/driver.cpp
+new file mode 100644
+index 00000000..504984b9
+--- /dev/null
++++ b/test/verify_call_hierarchy/driver.cpp
+@@ -0,0 +1,132 @@
++// Focused Finding 3 checker. No source substitutions, sleeps, or reader thread.
++#define main goose_original_main
++#include "../../src/main.cpp"
++#undef main
++
++using namespace goose;
++
++static void Require(bool condition, const char *message) {
++    if (!condition) throw runtime_error(message);
++}
++
++static void Handle(Server &server, const string &method, const string &params, int id = 0) {
++    JsonOut j;
++    j.BeginObject();
++    j.Member("jsonrpc", "2.0");
++    j.Member("method", method);
++    if (id) j.Member("id", id);
++    j.Key("params");
++    j.Raw(params);
++    j.EndObject();
++    Message m;
++    m.json = ParseJson(j.s);
++    m.method = method;
++    if (id) m.id = to_string(id);
++    Require(server.Handle(m), "Handle unexpectedly stopped");
++}
++
++static string Document(const string &uri, const string &text) {
++    JsonOut j;
++    j.BeginObject();
++    j.Key("textDocument");
++    j.BeginObject();
++    j.Member("uri", uri);
++    j.Member("languageId", "goose");
++    j.Member("version", 1);
++    j.Member("text", text);
++    j.EndObject();
++    j.EndObject();
++    return j.s;
++}
++
++static string Position(const string &uri, int line) {
++    JsonOut j;
++    j.BeginObject();
++    j.Key("textDocument");
++    j.BeginObject();
++    j.Member("uri", uri);
++    j.EndObject();
++    j.Key("position");
++    j.BeginObject();
++    j.Member("line", line);
++    j.Member("character", 3);
++    j.EndObject();
++    j.EndObject();
++    return j.s;
++}
++
++static string Item(Server &server, const string &uri, int line) {
++    JsonOut prepared;
++    Require(PrepareCallHierarchy(server.ws, ParseJson(Position(uri, line)), prepared),
++            "cannot prepare item");
++    auto items = ParseJson(prepared.s);
++    Require(items.kind == Json::ARRAY && items.arr.size() == 1, "expected one prepared item");
++    // Keep the actual serialized item, without inventing its fields.
++    return "{\"item\":" + prepared.s.substr(1, prepared.s.size() - 2) + "}";
++}
++
++int main(int argc, char **argv) {
++    try {
++        Require(argc == 3, "usage: checker STDLIB FIXTURE");
++        package_nofetch = true;
++        Server server(ExePath(argv[0]), argv[1]);
++        const auto uri = UriOfPath(CanonicalPath(argv[2]));
++        const string before = "fn a() -> i64 { 1 }\n"
++                              "fn b() -> i64 { 2 }\n"
++                              "fn caller() -> i64 { a() }\n";
++        const string after = "fn a() -> i64 { 1 }\n"
++                             "fn b() -> i64 { 2 }\n"
++                             "fn caller() -> i64 { b() }\n";
++        Handle(server, "initialize", "{\"capabilities\":{}}", 1);
++        Handle(server, "textDocument/didOpen", Document(uri, before));
++        // This real document request must establish the initial analysis.
++        Handle(server, "textDocument/prepareCallHierarchy", Position(uri, 2), 2);
++        auto root = server.ws.FindRoot(PathKey(argv[2]));
++        Require(root && root->analysis && !root->dirty, "initial analysis is absent or dirty");
++        auto old = root->analysis.get();
++        const auto caller = Item(server, uri, 2);
++        const auto a = Item(server, uri, 0);
++        const auto b = Item(server, uri, 1);
++        Handle(server, "callHierarchy/outgoingCalls", caller, 3);
++        Handle(server, "callHierarchy/incomingCalls", a, 4);
++        Handle(server, "callHierarchy/incomingCalls", b, 5);
++
++        JsonOut change;
++        change.BeginObject();
++        change.Key("textDocument");
++        change.BeginObject();
++        change.Member("uri", uri);
++        change.Member("version", 2);
++        change.EndObject();
++        change.Key("contentChanges");
++        change.BeginArray();
++        change.BeginObject();
++        change.Member("text", after);
++        change.EndObject();
++        change.EndArray();
++        change.EndObject();
++        Handle(server, "textDocument/didChange", change.s);
++        Require(root->dirty && root->analysis.get() == old, "change did not retain dirty analysis");
++        Require(server.ws.open.at(PathKey(argv[2])).text == after, "buffer did not change");
++        // These are adjacent queued-message handler calls, before AnalyzeDue.
++        // They neither depend on the debounce duration nor measure it.
++        Handle(server, "callHierarchy/outgoingCalls", caller, 6);
++        Handle(server, "callHierarchy/incomingCalls", a, 7);
++        Handle(server, "callHierarchy/incomingCalls", b, 8);
++        fprintf(stderr, "after hierarchy requests: dirty=%d; retained_analysis=%d\n",
++                root->dirty, root->analysis.get() == old);
++
++        // A supported document request provides a fresh-analysis control.
++        Handle(server, "textDocument/prepareCallHierarchy", Position(uri, 2), 9);
++        Require(!root->dirty && root->analysis.get() != old, "control did not replace analysis");
++        Handle(server, "callHierarchy/outgoingCalls", caller, 10);
++        Handle(server, "callHierarchy/incomingCalls", a, 11);
++        Handle(server, "callHierarchy/incomingCalls", b, 12);
++        fprintf(stderr, "after document request: dirty=%d; retained_analysis=%d\n",
++                root->dirty, root->analysis.get() == old);
++        return 0;
++    } catch (const exception &e) {
++        fprintf(stderr, "checker setup failed: %s\n", e.what());
++        return 2;
++    }
++}

@@ -1,0 +1,95 @@
+src/lsp_workspace.h
+
+182:         RootOpenFiles();
+183:     }
+184: 
+185:     void Dirty(Root &r, int delayms) {
+186:         r.dirty = true;
+187:         r.due = chrono::steady_clock::now() + chrono::milliseconds(delayms);
+188:     }
+189: 
+190:     // A file changed: every root reaching it is analyzed again; an open
+191:     // file no root reaches becomes a root of its own.
+192:     void Touch(const string &key) {
+193:         for (auto &r : roots) if (r->Reaches(key)) Dirty(*r, DEBOUNCE_MS);
+194:         RootOpenFiles();
+195:     }
+196: 
+197:     void Open(const string &uri, const string &text) {
+198:         auto path = PathOfUri(uri);
+199:         auto key = PathKey(path);
+200:         open[key] = Document { CanonicalPath(path), text };
+201:         Touch(key);
+202:     }
+203: 
+204:     void Change(const string &uri, const string &text) {
+205:         auto key = PathKey(PathOfUri(uri));
+206:         auto it = open.find(key);
+207:         if (it == open.end()) return;
+208:         it->second.text = text;
+209:         Touch(key);
+210:     }
+
+232:     Root *FirstDue() {
+233:         Root *next = nullptr;
+234:         for (auto &r : roots)
+235:             if (r->dirty && (!next || r->due < next->due)) next = r.get();
+236:         return next;
+237:     }
+238: 
+239:     // Analyzes the dirty root due first, if its time has come.
+240:     bool AnalyzeDue() {
+241:         auto next = FirstDue();
+242:         if (!next || next->due > chrono::steady_clock::now()) return false;
+243:         Analyze(*next);
+244:         return true;
+245:     }
+246: 
+247:     // Analyzes every dirty root now, its debounce not waited out, so that a
+248:     // request is answered from the documents as they stand when it arrives
+249:     // rather than from the analysis before their last change, or from none
+250:     // yet. A change arriving after the request cancels none of these: the
+251:     // request asks about the text before it.
+252:     void Settle() {
+253:         while (auto next = FirstDue()) Analyze(*next, false);
+254:     }
+255: 
+
+310:         }
+311:         r.dirty = false;
+312:         r.files.clear();
+313:         for (auto &[path, text] : ast.sources) r.files.insert(PathKey(path));
+314:         if (!an->indexed) an->IndexFiles();
+315:         Publish(r, *an);
+316:         if (an->parsed || !r.analysis) {
+317:             if (!an->built) an->Build();
+318:             Reap(std::move(r.analysis));
+319:             r.analysis = std::move(an);
+320:             // An editor asks for lenses, semantic tokens and inlay hints as
+321:             // a file opens or changes, which may be before the analysis
+322:             // answering it, and asks again only when told to.
+323:             for (auto &method : refreshes) Request(method);
+324:         }
+325:         PruneUnreached();
+326:     }
+327: 
+328:     // A request of the server's without parameters; the reply is ignored.
+329:     void Request(const string &method) {
+330:         JsonOut j;
+331:         j.BeginObject();
+
+341:     bool Locate(const string &key, Analysis *&an, int &fileidx) {
+342:         for (auto configured : { true, false })
+343:             for (auto &r : roots) {
+344:                 if (r->configured != configured || !r->analysis) continue;
+345:                 auto f = r->analysis->FileOf(key);
+346:                 if (f < 0) continue;
+347:                 an = r->analysis.get();
+348:                 fileidx = f;
+349:                 return true;
+350:             }
+351:         return false;
+352:     }
+353: 
+354:     // --- diagnostics -----------------------------------------------------
+355: 

@@ -1,0 +1,62 @@
+**Verdict: the defect is confirmed from the source.** After `didChange`, `callHierarchy/incomingCalls` and `callHierarchy/outgoingCalls` answer from the previous analysis. The checker's design can support either CONFIRMED or REFUTED, but I did not build or run it and read no run output. So this verdict comes from the source alone, not from a test run.
+
+## Confirmed defect
+
+**D1: Call hierarchy reads the previous analysis after an edit. Severity: Medium** (wrong navigation results; no crash or memory-safety issue found).
+
+- **Where:**
+  - `src/lsp.h:116-123`: `AsksAboutDocuments` only matches `textDocument/*` and `workspace/symbol`.
+  - `src/lsp.h:137`: so `Settle()` is skipped for `callHierarchy/*`.
+  - `src/lsp.h:201-204`: the handlers are then called directly.
+- **Trigger:** `didChange`, then `incomingCalls` or `outgoingCalls` before the background analysis runs.
+- **Evidence:**
+  - `Change` → `Touch` → `Dirty` only marks the root dirty and sets a due time (`lsp_workspace.h:185-210`). The old `r->analysis` is kept.
+  - `FnOfItem` → `ws.Locate` returns `r->analysis` without checking `dirty` (`lsp_features.h:1424`, `lsp_workspace.h:341-352`). `ReferencesTo` also reads every root's current analysis (`lsp_features.h:1179-1181`).
+  - The old analysis holds its own copy of the text (`main.cpp:257-269`). It answers consistently, but for the old text.
+  - The comment at `lsp.h:112-115` says every document query except lenses, semantic tokens and inlay hints waits for analysis. Call hierarchy has no refresh request in LSP 3.17. So the code goes against the stated intent.
+- **Alternate paths checked:**
+  - **Background analysis:** `Run` calls `AnalyzeDue` only when `Pop` times out on an empty queue (`lsp.h:228-233`).
+  - **Queued messages win:** `Pop` returns a queued message even when its deadline has passed, because the predicate is checked first (`lsp_rpc.h:145`). This holds even if `DEBOUNCE_MS` were 0.
+  - **Cancellation:** a cancelled background analysis leaves the root dirty and keeps the old analysis (`lsp_workspace.h:308-309`). This only lengthens the stale window.
+  - **Request cancellation:** `IsCancelled` returns an error, never a stale answer.
+  - **Settle:** runs uncancellable analyses, but is never reached for these two methods.
+- **Risk:** Real clients usually send `prepareCallHierarchy` first, which does settle. The stale case is an edit made after prepare, such as expanding nodes in a call-hierarchy tree that stays open.
+- **Verification:** run the checker as written. Expect exit 1 and a `CONFIRMED` line.
+
+## Checker assessment
+
+**Can it happen in production?** Yes. Calling the real `Server::Handle` back to back matches the worker's order whenever `didChange` and the following requests are queued together, or the requests arrive before the analysis is due. The source supports this with no timing or debounce assumption. The driver matches `RunLsp` setup (`package_nofetch`, `Server` construction; no build defines, `SetBinaryStdio` does nothing on Linux). Renaming `main` is safe: the only code token `main` is at `main.cpp:1730`.
+
+**Prepared items and controls are sound:**
+- Function names and positions are the same in both versions, so `FnOfItem` resolves each item the same way in either analysis.
+- Ids 3–5 show the old graph comes from the old analysis.
+- Id 9 plus the check at `driver.cpp:121` shows the analysis was replaced.
+- Ids 10–12 show the same items give the new graph.
+- A `null` result is not mistaken for an empty list (`check.py:63`).
+- A mixed result is reported as inconclusive.
+- No refresh capabilities are declared, so the server sends no requests whose ids could clash with reply ids.
+
+**Test issues found (none changes the verdict):**
+
+1. **Low: `check.py:87-92`.** An uncaught exception (such as `AttributeError` from `call.get` on output that is not a dict) makes Python exit with 1, the same code as CONFIRMED. That is a possible false positive if someone reads only the exit code. Suggestion: catch `Exception`, or require the printed `CONFIRMED` line as well.
+2. **Info: `check.py:51`.** Every message with an `id` is treated as a reply, including server-sent requests. It is not triggered today, and it fails safely (inconclusive).
+3. **Info: `driver.cpp:58-66`.** The items come from calling `PrepareCallHierarchy` directly, not from an RPC reply, while the README says "real prepared items". It is the same function on the same fresh analysis, so the items are valid. Optionally, also compare the caller item with the result of reply id 2.
+4. **Unverified: `check.py:55`.** The check expects exactly two diagnostics messages with no diagnostics in them. That assumes no stdlib prelude file joins `ast.sources` and no unused-function warnings appear. If wrong, the result is INCONCLUSIVE, not a false verdict.
+5. **Info.** The driver's stderr `retained_analysis` line is not checked by `check.py`. The verdict rests on response content, which the controls cover.
+6. **Scope gap.** Only one open-file root is tested. A REFUTED result would only rule out this case, not configured roots, several roots, or edits arriving via `didClose` or watched files.
+
+## Unverified risks (not the reported defect)
+
+- **R1.** When an analysis fails before resolution, the root is marked clean and the old analysis is kept (`lsp_workspace.h:311,316`). That is stale for every feature, even after `Settle`. The `Root` comment describes this as intended.
+- **R2.** After settling, an item prepared before an edit that moves code is looked up by its old position in the new text. It could name a different function or return null. The checker avoids this on purpose by keeping positions fixed.
+- **R3.** `didChangeWatchedFiles` (`Touch` on a file that isn't open) leaves call hierarchy stale through the same path as D1.
+
+## Unread or partly read evidence
+
+- **Not read:** `test/verify_call_hierarchy/evidence/` (untracked; no run output read); packet files `prompt.txt`, `claude.stdout`, `claude.stderr`; `docs/design/language_server.md`.
+- **Read in part:**
+  - `lsp_features.h` lines 1-80, 370-389, 710-769, 1160-1209, 1340-1539
+  - `lsp_analysis.h` lines 60-229
+  - `main.cpp` lines 180-279, 1018-1062, 1630-1741
+- **Searched only, not read:** root `CMakeLists.txt` (its `src/main.cpp` entry matches `REMOVE_ITEM`), `typecheck.h` (the `nomain` path allows a fixture with no `main`), `utils.h`, `ast.h`.
+- **Read in full:** `lsp.h`, `lsp_workspace.h`, `lsp_rpc.h`, all four test files, and `test.diff`, which matches the four test files.
