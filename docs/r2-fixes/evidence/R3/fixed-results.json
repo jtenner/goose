@@ -1,0 +1,151 @@
+{
+  "phase": "fixed",
+  "checks": 11,
+  "failures": 0,
+  "binary_sha256": "4147403fe66e1baa9b0d5d4ac8dd5d615ad5073d251010db20abdde865087cdd",
+  "cases": [
+    {
+      "case": "test/typing/block_untyped_reference.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_untyped_reference.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-000-block_untyped_reference.stdout",
+      "stderr": "fixed-000-block_untyped_reference.stderr"
+    },
+    {
+      "case": "test/typing/block_untyped_reference.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_untyped_reference.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-001-block_untyped_reference.stdout",
+      "stderr": "fixed-001-block_untyped_reference.stderr"
+    },
+    {
+      "case": "test/typing/block_it_reference.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_it_reference.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-002-block_it_reference.stdout",
+      "stderr": "fixed-002-block_it_reference.stderr"
+    },
+    {
+      "case": "test/typing/block_it_reference.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_it_reference.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-003-block_it_reference.stdout",
+      "stderr": "fixed-003-block_it_reference.stderr"
+    },
+    {
+      "case": "test/typing/block_mixed_reference.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_mixed_reference.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-004-block_mixed_reference.stdout",
+      "stderr": "fixed-004-block_mixed_reference.stderr"
+    },
+    {
+      "case": "test/typing/block_mixed_reference.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_mixed_reference.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-005-block_mixed_reference.stdout",
+      "stderr": "fixed-005-block_mixed_reference.stderr"
+    },
+    {
+      "case": "test/typing/block_reference_controls.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_reference_controls.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-006-block_reference_controls.stdout",
+      "stderr": "fixed-006-block_reference_controls.stderr"
+    },
+    {
+      "case": "test/typing/block_reference_controls.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/typing/block_reference_controls.goose"
+      ],
+      "status": 0,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-007-block_reference_controls.stdout",
+      "stderr": "fixed-007-block_reference_controls.stderr"
+    },
+    {
+      "case": "test/errors_tc/block_untyped_reference_const.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "--check",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/errors_tc/block_untyped_reference_const.goose"
+      ],
+      "status": 1,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-008-block_untyped_reference_const.stdout",
+      "stderr": "fixed-008-block_untyped_reference_const.stderr"
+    },
+    {
+      "case": "test/errors_tc/block_untyped_reference_branch.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "--check",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/errors_tc/block_untyped_reference_branch.goose"
+      ],
+      "status": 1,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-009-block_untyped_reference_branch.stdout",
+      "stderr": "fixed-009-block_untyped_reference_branch.stderr"
+    },
+    {
+      "case": "test/errors_tc/block_typed_reference_copy.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "--check",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/errors_tc/block_typed_reference_copy.goose"
+      ],
+      "status": 1,
+      "desired_behavior": true,
+      "assertion_passed": true,
+      "stdout": "fixed-010-block_typed_reference_copy.stdout",
+      "stderr": "fixed-010-block_typed_reference_copy.stderr"
+    }
+  ]
+}

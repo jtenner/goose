@@ -1,4 +1,6 @@
 // runtime-debug: lexical returns and loop rechecks keep each expansion's bindings.
+// warning: redundant &: v.data is passed by reference without it
+// warning: redundant &: v.tail is passed by reference without it
 struct Point { x: i64, y: i64 }
 struct Dynamic { count: varint, data: u8[], tail: i64[] }
 struct Growing { tag: i64, tail: i64[>..] }

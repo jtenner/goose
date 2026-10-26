@@ -59,12 +59,15 @@ def run(exe, phase, area=False):
             passed = (result.returncode == 1 and result.stdout == "" and
                       "xs is not fixed-size and is not copied implicitly" in result.stderr)
         stem = f"{phase}-{index:03d}-{path.stem}"
-        (OUT / f"{stem}.stdout").write_text(result.stdout)
-        (OUT / f"{stem}.stderr").write_text(result.stderr)
+        if not area:
+            (OUT / f"{stem}.stdout").write_text(result.stdout)
+            (OUT / f"{stem}.stderr").write_text(result.stderr)
         records.append({"case": str(path.relative_to(ROOT)), "argv": argv,
                         "status": result.returncode, "desired_behavior": desired,
                         "assertion_passed": passed, "stdout": f"{stem}.stdout",
                         "stderr": f"{stem}.stderr"})
+        if area:
+            records[-1].update(stdout_text=result.stdout, stderr_text=result.stderr)
         if not passed:
             print("FAIL", path.name, flags, "status", result.returncode)
             print(result.stdout, result.stderr)
