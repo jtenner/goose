@@ -8,7 +8,7 @@
  1190   fixed by the first `push`, `append`, `format` or whole assignment into it
  1191   (a string literal pushed into one makes it a `u8[][>..]`). `T` must be
  1192   fixed before the local is otherwise used or its scope ends. The `[v; n]`
- 1367 
+ 1367
  1368 `let` forbids only assigning that name or field as a whole. The *contents*
  1369 of a `let` array or struct are as writable as their type says
  1370 (`let xs = [1, 2, 3]; xs[0] = 9;` is fine), and so is what a reference to it

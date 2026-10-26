@@ -7,4 +7,3 @@ Severity: medium. Source: `src/typecheck_builtins.h:516` and `:521`, followed by
 Reproduce: `python3 test/bug_hunt_r2/types_exprs/check_rechecks.py --goose build-hunt-r2/goose`. Both pending-array fixtures fail with the specific diagnostic. Both explicitly typed `i64[>..]` controls pass and print `[1]2`, the expected output for the failing cases too.
 
 Fix brief: retain inferred element metadata without committing argument effects before the final argument check. Preserve receiver growth and argument order. This is a third entry point in the repeated-check family, separate from R1 and R2.
-
