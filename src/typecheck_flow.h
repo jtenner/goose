@@ -1831,6 +1831,7 @@ inline void TypeCheck::CheckWhile(While *x) {
         CheckLoopBody(x->body);
     });
     RestoreFlow(exit);
+    NarrowCond(x->cond, false);
     JoinBreakFlow(sc, true);
 }
 
