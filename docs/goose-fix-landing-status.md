@@ -19,7 +19,7 @@ T3 Codex delegation failed before task creation (provider unavailable; app-serve
 | F3 | `fix/goose-f3-call-hierarchy-stale` | `3591b067` | VERIFIED; LANDED | `fa3cda44de40781fe12822269d7e15579a1c570e` | Confirmed origin/master `fa3cda44de40781fe12822269d7e15579a1c570e` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F3/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F3`. Performance deferred. |
 | F4 | `fix/goose-f4-tre-arg` | `af4b7e12` | VERIFIED; LANDED | `08431b93ee30e8f1407a797bc17899f2d9f71f94` | Confirmed origin/master `08431b93ee30e8f1407a797bc17899f2d9f71f94` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F4/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F4`. Performance deferred. |
 | F5 | `fix/goose-f5-tre-accum` | `a754fbec` | VERIFIED; LANDED | `c9243c9b1acc0da2d42573964f4e641318eaf1f8` | Confirmed origin/master `c9243c9b1acc0da2d42573964f4e641318eaf1f8` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F5/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F5`. Performance deferred. |
-| F6 | `fix/goose-f6-f32-cast` | `4b8c8606` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F6/report.md` |
+| F6 | `fix/goose-f6-f32-cast` | `4b8c8606` | VERIFIED; LANDED | `34db3863d986d7a287e60527581c32584c951a3b` | Confirmed origin/master `34db3863d986d7a287e60527581c32584c951a3b` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F6/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F6`. Performance deferred. |
 | F7 | `fix/goose-f7-utf8` | `1ba8dd2f` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F7/report.md` |
 | F8 | `fix/goose-f8-cr-eof` | `bae69079` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F8/report.md` |
 | F9 | `fix/goose-f9-float-format` | `9077bc54` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F9/report.md` |
@@ -35,3 +35,9 @@ Landing checks use the rebased source and a compiler rebuilt from its exact comm
 Performance measurements are deferred by the user. Hot paths are identified in each worker report. Claude review is excluded by the current standing order and is not a gate or evidence for any verdict.
 
 Evidence root: `/tmp/goose-fix-landing-evidence/`; rebased build/test/push records: `/tmp/goose-fix-landing-evidence/landing/`.
+
+## Performance scope and combined checks
+
+Performance tuning is deferred by the user. F1, F4, F5, and F6 change compiler optimization paths. F7 changes the UTF-8 decoding loop; F8 changes completed-line input handling; F9 changes fixed-decimal formatting. F2 and F3 change LSP request paths. F10 changes process setup, and F11 changes printed command formatting. Each worker report describes shared callers and allocation effects; no speed or memory gain is claimed.
+
+F5 was tested after F4 landed. The F5 abandoned-accumulator checks and the F4 argument-snapshot checks both passed on the same rebuilt F5 compiler before its push. Combined records are under `landing/F5/combined-f4.*` in the evidence root.
