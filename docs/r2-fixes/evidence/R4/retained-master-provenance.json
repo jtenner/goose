@@ -1,0 +1,60 @@
+{
+  "path": "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose",
+  "exists": true,
+  "sha256": "57821e18c938f120d6175fddb7c594af8817a89f6c5b0f85ed045cd257926ae3",
+  "expected_sha256": "57821e18c938f120d6175fddb7c594af8817a89f6c5b0f85ed045cd257926ae3",
+  "hash_matches": true,
+  "configuration": [
+    "CMAKE_BUILD_TYPE:STRING=Debug",
+    "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_DEBUG:STRING=-O0 -g0",
+    "CMAKE_C_FLAGS_DEBUG:STRING=-O0 -g0",
+    "GOOSE_BUILTIN_LIBS:STRING="
+  ],
+  "product_revision": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "retained_report_commit": "2010ad53b7f903e5b872b9b3c7b6dd1787223963",
+  "source_verification": [
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_status": 0,
+      "stdout": "2010ad53b7f903e5b872b9b3c7b6dd1787223963\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083",
+        "diff",
+        "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+        "--",
+        "src",
+        "cmake",
+        "CMakeLists.txt",
+        "third_party",
+        "stdlib",
+        "scripts",
+        "test/run_tests.py",
+        "test/bench_declarations.py",
+        "test/bench_runtime.py",
+        "test/bench_checksums.py",
+        "test/bench_thermal.py",
+        "test/bench_thermal.cpp",
+        "test/bench_compatibility.py",
+        "test/bench_report.py",
+        "test/bench_report.cpp"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "local_suite_sha256": "1aa071ec456b1968d6158e6f2c73e7935dd118ebd50b8c4b774d81c683ff4816",
+  "retained_suite_sha256": "1aa071ec456b1968d6158e6f2c73e7935dd118ebd50b8c4b774d81c683ff4816"
+}

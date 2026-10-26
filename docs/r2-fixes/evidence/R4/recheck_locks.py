@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 
 repo = Path(__file__).resolve().parents[4]
@@ -32,7 +33,7 @@ def collect(statements):
 
 collect(main.body)
 assert {node.name for node in definitions} == names
-exe = repo / "build/goose"
+exe = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else repo / "build/goose"
 os.environ["GOOSE_HOME"] = str(repo / "build/goose-home")
 os.environ["GOOSE_GFX_HEADLESS"] = "1"
 runner = suite.Runner(exe, 1, True)
@@ -67,6 +68,10 @@ for record in records:
         ok = ok and "shared-native benchmark lock unavailable or occupied" in (
             evidence / record["stderr"]).read_text()
 result = {"suite_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+          "compiler": str(exe), "cwd": str(Path.cwd()),
+          "environment": {"clang": shutil.which("clang"), "gcc": shutil.which("gcc"),
+                          "GOOSE_HOME": os.environ["GOOSE_HOME"],
+                          "GOOSE_GFX_HEADLESS": os.environ["GOOSE_GFX_HEADLESS"]},
           "compiler_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(),
           "functions": [ast.get_source_segment(source.read_text(), node) for node in definitions],
           "expected_failures": expected, "observed_failures": failures,
