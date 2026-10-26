@@ -1,6 +1,6 @@
 # Goose correctness hunt, round 2
 
-Status: in progress. A finding is counted only after a focused reproduction confirms it.
+Status: complete. Twelve verified findings: one high severity and eleven medium severity. Every finding has a focused reproduction; no suspicion is counted.
 
 Source baseline: `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf` on `hunt/astra-goose-r2`.
 
@@ -203,4 +203,22 @@ Fix brief: accumulate qualifiers across the entire alias chain, or resolve each 
 
 ## Coverage and limits
 
-Review is in progress. A checked path is not a claim that its whole subsystem is free of bugs.
+This is a bounded correctness review. The following coverage does not establish that an entire subsystem is free of bugs.
+
+- Calls and types: read `type_queries.h` in full; call resolution, generic inference, dispatch, return checks, static block calls, selected type instantiation helpers, and alias resolution. R3/R4/R11/R12 were confirmed. Applicable-overload counting follows the explicit case-dispatch rule. Multi-result tail forwarding is not required outside explicit `return`, so that lead was dropped. Generic parameter renaming and direct block-literal adaptation remain unverified and are not findings.
+- Expressions and builtins: numeric unification, unary operators, shifts, scalar conversions, array/struct literals, equality, builtin dispatch, formatting and embedded-input checking, and elementwise typing. R1/R2/R10 were confirmed. No separate scalar defect was found. Much reference-provenance code remains outside this ordinary-semantics review.
+- Flow and expansion: the complete expansion checker plus branch joins, match coverage, loop binding, break/continue, return checking, constant bounds, and unreachable-statement handling. R6/R7/R8 were confirmed. Selected match coverage, typed range bounds, and expansion-constant paths yielded no additional confirmed defect.
+- Aggregate C generation: value locations and loads, reference decay, array adaptation, construction routing, call-result and ADT adaptation, defaults, fill capture, and equality. R9 was confirmed. Slice members with variable-size elements correctly compare address and length. Reversed effectful named initializers and zero-length array fields are expressly rejected. Resizable enum copy/dispatch restrictions are explicit backend limits, not new findings.
+- Control-flow C generation: scalar and argument evaluation order, conditional/match/loop destinations, assignment snapshots, loop binders, break/continue/return routing, extern and normal calls, dispatch, and long-distance return checks. The focused control-flow fixture passes at `-O0` and `-O2`. Typed multi-result bindings and void-return forwarding leads are rejected by existing checks before the suspected code path. Layout conversion and stack restoration were not reviewed end to end.
+- TinyCC and JIT: all of `src/jit.h`; x86-64 argument/return classification; selected floating comparisons/conversions and unsigned helpers. R5 was confirmed. Independent scalar reference checks matched both JIT and host-compiled generated C at `-O0` and `-O2`: 1,852 integer result rows, 1,176 floating comparison/control rows, and 56 floating-to-integer conversion rows. These fixed, small programs cover selected boundaries, NaN, infinity, signed zero, comparisons, casts, division, remainder, and shifts. They are functional checks, not measurements or full-suite runs.
+
+Only Linux x86-64 was executed. No Windows, macOS, ARM, or other architecture result is claimed. No untrusted-byte verifier audit or exploit work was performed. All eleven round 1 fix areas and all benchmark tooling stayed excluded. No product behavior changed, so there is no implementation performance delta to measure. No benchmark, timing, allocation, or memory-footprint claim is made.
+
+## Saved evidence and checkpoints
+
+- `test/bug_hunt_r2/evidence.json` records final commands, compiler identity, script hashes, stdout, stderr, and exit status for all six finding checkers. Each checker exits 1 because its documented defects remain. All documented controls pass.
+- `test/bug_hunt_r2/coverage.json` records passing scalar and control-flow coverage. Replay harnesses are in `test/bug_hunt_r2/coverage/`; full scalar scratch logs remain under `/tmp/goose-r2-tinycc`.
+- Product source was compared with `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf` and has no changes. A final build check reported `ninja: no work to do`; the executable hash remained unchanged.
+- Scope checkpoint: `47d15573`. First five findings: `8436f42f`. Nine findings: `31e9ce47`. All twelve findings: `5092f8ad`. The final report/evidence commit follows these checkpoints; use `git log -1 --format=%H -- docs/hunt-astra-goose-r2.md` for its full ID.
+
+Only this report and `test/bug_hunt_r2/` are changed from the baseline. No product fix, pull request, or merge was made.

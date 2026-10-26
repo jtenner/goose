@@ -1,0 +1,87 @@
+{
+  "source_baseline": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+  "test_checkpoint": "5092f8ad208bbe69c1140a812ce5f2d05860ebca",
+  "compiler": "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose",
+  "compiler_sha256": "89782b6b17b5e8229b6daf2211ad7a6d9365541a3a3ed3bc22a84a289eca07cc",
+  "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+  "checks": [
+    {
+      "script": "types_exprs/check_rechecks.py",
+      "script_sha256": "24aa5418640fa27ff8841aed2fffce4736643924d140bf2c6c8556f07effb9c2",
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/check_rechecks.py",
+        "--goose",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose"
+      ],
+      "exit": 1,
+      "stdout": "equality_recheck.goose: exit=1; expected='false\\n2\\n'; actual=''; FAIL\nspecific repeat-assignment diagnostic: True\nequality_same_type.goose: exit=0; expected='true\\n2\\n'; actual='true\\n2\\n'; PASS\nequality_bound_rhs.goose: exit=0; expected='false\\n2\\n'; actual='false\\n2\\n'; PASS\nstruct_infer_recheck.goose: exit=1; expected='12\\n'; actual=''; FAIL\nspecific repeat-assignment diagnostic: True\nstruct_explicit_type.goose: exit=0; expected='12\\n'; actual='12\\n'; PASS\npending_push_recheck.goose: exit=1; expected='[1]2\\n'; actual=''; FAIL\nspecific repeat-assignment diagnostic: True\ntyped_push_control.goose: exit=0; expected='[1]2\\n'; actual='[1]2\\n'; PASS\npending_append_recheck.goose: exit=1; expected='[1]2\\n'; actual=''; FAIL\nspecific repeat-assignment diagnostic: True\ntyped_append_control.goose: exit=0; expected='[1]2\\n'; actual='[1]2\\n'; PASS\n",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/equality_recheck.goose:3: error: cannot assign to let x (\u00a74.4)\n    print([1] == (block { x = 2; [1, 2] }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/equality_recheck.goose:1\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose:4: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose:2\nparsed ok: 1 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/pending_push_recheck.goose:4: error: cannot assign to let x (\u00a74.4)\n    out.push((block { x = 2; 1 }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/pending_push_recheck.goose:1\nparsed ok: 1 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/pending_append_recheck.goose:4: error: cannot assign to let x (\u00a74.4)\n    out.append((block { x = 2; [1] }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_exprs/pending_append_recheck.goose:1\n"
+    },
+    {
+      "script": "types_calls/check.py",
+      "script_sha256": "9b49376ffbc7f12b791c5ecbe5866e3e47c13ec4061e3b2d9655fd71c3d6a673",
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/check.py",
+        "--goose",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose"
+      ],
+      "exit": 1,
+      "stdout": "block_untyped: expected '3', exit 1, stdout '': FAIL\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_untyped.goose:3: error: xs is not fixed-size and is not copied implicitly (\u00a74.1): pass copy(xs) for a copy, or bind it by reference\n    F(xs);\n  in fn invoke<F = {block at /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_untyped.goose:6:22}>() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_untyped.goose:6\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_untyped.goose:6\nblock_typed: expected '3', exit 0, stdout '3': PASS\nnamed_untyped: expected '3', exit 0, stdout '3': PASS\nblock_generic_slice: expected '2', exit 1, stdout '': FAIL\nparsed ok: 3 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_generic_slice.goose:5: error: branches have mismatched types: i64[2] vs i64[3]\n    F(if c { a } else { b });\n  in fn invoke<F = {block at /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_generic_slice.goose:8:20}>(i64[:]) instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_generic_slice.goose:8\n  in fn run(i64[:]) instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_generic_slice.goose:13\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/block_generic_slice.goose:10\nblock_concrete_slice: expected '2', exit 0, stdout '2': PASS\n",
+      "stderr": ""
+    },
+    {
+      "script": "types_calls/check_alias_const.py",
+      "script_sha256": "df7072393d9ca0ef2a1bd47e82f7b163a7deecb1233bc75a9b0a512b48cd0ed3",
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/types_calls/check_alias_const.py",
+        "--goose",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose"
+      ],
+      "exit": 1,
+      "stdout": "alias_const_enum: expected const-write rejection, exit 0: FAIL\nparsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/1 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwritten_const_enum: expected const-write rejection, exit 1: PASS\nalias_const_enum_nomode: expected const-write rejection, exit 1: PASS\ngeneric_const_enum: expected const-write rejection, exit 0: FAIL\nparsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 0 struct/1 enum instance(s); optimized -O1: 1 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\ngeneric_written_const_enum: expected const-write rejection, exit 1: PASS\nalias_const_chain_forward: expected const-write rejection, exit 0: FAIL\nparsed ok: 5 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nalias_const_chain_reverse: expected const-write rejection, exit 1: PASS\nalias_const_chain_direct: expected const-write rejection, exit 1: PASS\n",
+      "stderr": ""
+    },
+    {
+      "script": "type_flow/check.py",
+      "script_sha256": "7c02b47b39f96efa839f9dd06a55a4a9f24a7132fc378fefc2b057d0f9b10c90",
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/check.py",
+        "--goose",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose"
+      ],
+      "exit": 1,
+      "stdout": "while_false_exit: expected accept; actual reject; FAIL\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/while_false_exit.goose:3: error: expected a value of type i64, got i64?\n    return n;\n  in fn get(i64?) instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/while_false_exit.goose:5\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/while_false_exit.goose:5\nwhile_false_equality: expected accept; actual reject; FAIL\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/while_false_equality.goose:3: error: expected a value of type i64, got i64?\n    return n;\n  in fn get(i64?) instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/while_false_equality.goose:5\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/while_false_equality.goose:5\nif_false_exit_control: expected accept; actual accept; PASS\nwhile_break_negative_control: expected reject; actual reject; PASS\nbreak_loop_return: expected accept; actual reject; FAIL\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_loop_return.goose:1: error: function get can fall off the end without returning value(s)\nfn get() -> i64 {\n  in fn get() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_loop_return.goose:4\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_loop_return.goose:4\nbreak_block_return: expected accept; actual reject; FAIL\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_block_return.goose:1: error: function get can fall off the end without returning value(s)\nfn get() -> i64 {\n  in fn get() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_block_return.goose:4\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_block_return.goose:4\nbreak_unreachable_suffix: expected accept; actual reject; FAIL\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_unreachable_suffix.goose:3: error: unknown function: unknown\n    unknown();\n  in fn get() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_unreachable_suffix.goose:5\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/break_unreachable_suffix.goose:5\nloop_return_control: expected accept; actual accept; PASS\nu64_branch_argument: expected accept; actual reject; FAIL\nparsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/u64_branch_argument.goose:4: error: branches have mismatched types: u64 vs i64\n    accept(if c { 18446744073709551615 } else { 1 });\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/type_flow/u64_branch_argument.goose:2\nu64_branch_binding_control: expected accept; actual accept; PASS\nu64_unsigned_argument_control: expected accept; actual accept; PASS\n",
+      "stderr": ""
+    },
+    {
+      "script": "tinycc/check_mixed_abi.py",
+      "script_sha256": "65405f3f6217961b4bc54fde74f5a31ab52436473f514e0ce38562e9e38020f9",
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/tinycc/check_mixed_abi.py",
+        "--goose",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose"
+      ],
+      "exit": 1,
+      "stdout": "argument expected: ['1', '1', '1']\nargument JIT -O0: ['1', '1', '0']\nargument native -O0: ['1', '1', '1']\nargument JIT -O2: ['1', '1', '0']\nargument native -O2: ['1', '1', '1']\nreturn expected: ['true', 'true']\nreturn JIT -O0: ['true', 'false']\nreturn native -O0: ['true', 'true']\nreturn JIT -O2: ['true', 'false']\nreturn native -O2: ['true', 'true']\n",
+      "stderr": ""
+    },
+    {
+      "script": "codegen_values/check_relative_equality.py",
+      "script_sha256": "df8873a1409124bdd3d097b997ce5a7f5ac91503f4f796e9df3ba8c1fc56fb52",
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/test/bug_hunt_r2/codegen_values/check_relative_equality.py",
+        "--goose",
+        "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose"
+      ],
+      "exit": 1,
+      "stdout": "-O0: exit 0; FAIL\n  expected: ['same_target true', 'same_records true', 'different_target false', 'different_records false', 'same_null true', 'self true']\n  actual:   ['same_target true', 'same_records false', 'different_target false', 'different_records true', 'same_null true', 'self true']\n-O2: exit 0; FAIL\n  expected: ['same_target true', 'same_records true', 'different_target false', 'different_records false', 'same_null true', 'self true']\n  actual:   ['same_target true', 'same_records false', 'different_target false', 'different_records true', 'same_null true', 'self true']\n",
+      "stderr": ""
+    }
+  ]
+}

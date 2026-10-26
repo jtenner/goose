@@ -1,0 +1,120 @@
+{
+  "compiler_sha256": "89782b6b17b5e8229b6daf2211ad7a6d9365541a3a3ed3bc22a84a289eca07cc",
+  "scalar_cases": [
+    {
+      "name": "integer",
+      "rows": 1852,
+      "expected_sha256": "c206c995d055093186e2c6684ba42fe76ad7edffe2df9d81039723c35c534119",
+      "runs": [
+        {
+          "backend": "jit",
+          "optimization": "-O0",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "native",
+          "optimization": "-O0",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "jit",
+          "optimization": "-O2",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "native",
+          "optimization": "-O2",
+          "exit": 0,
+          "matches_reference": true
+        }
+      ]
+    },
+    {
+      "name": "float_conditions",
+      "rows": 1176,
+      "expected_sha256": "468a250dec5f03c6e371025ef45657882253043e8e7bd200b5fcd012f0ef19ba",
+      "runs": [
+        {
+          "backend": "jit",
+          "optimization": "-O0",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "native",
+          "optimization": "-O0",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "jit",
+          "optimization": "-O2",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "native",
+          "optimization": "-O2",
+          "exit": 0,
+          "matches_reference": true
+        }
+      ]
+    },
+    {
+      "name": "float_casts",
+      "rows": 56,
+      "expected_sha256": "49beed4859f364d55cd2148e18d18adae9dc6fe30ae6e061212a8484d8c43755",
+      "runs": [
+        {
+          "backend": "jit",
+          "optimization": "-O0",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "native",
+          "optimization": "-O0",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "jit",
+          "optimization": "-O2",
+          "exit": 0,
+          "matches_reference": true
+        },
+        {
+          "backend": "native",
+          "optimization": "-O2",
+          "exit": 0,
+          "matches_reference": true
+        }
+      ]
+    }
+  ],
+  "control_flow": {
+    "compiler": "/home/dev/.t3/worktrees/goose/hunt-astra-goose-r2/build-hunt-r2/goose",
+    "sha256": "89782b6b17b5e8229b6daf2211ad7a6d9365541a3a3ed3bc22a84a289eca07cc",
+    "records": [
+      {
+        "optimization": "-O0",
+        "exit": 0,
+        "stdout": "12\n4 0\n2\n1\n",
+        "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\ntypechecked ok: 3 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+        "expected": "12\n4 0\n2\n1\n",
+        "passed": true
+      },
+      {
+        "optimization": "-O2",
+        "exit": 0,
+        "stdout": "12\n4 0\n2\n1\n",
+        "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\ntypechecked ok: 3 specialization(s), 0 struct/0 enum instance(s); optimized -O2: 2 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+        "expected": "12\n4 0\n2\n1\n",
+        "passed": true
+      }
+    ]
+  }
+}
