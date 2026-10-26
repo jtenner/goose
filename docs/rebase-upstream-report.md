@@ -18,12 +18,11 @@
 
 ## Gate
 
-Phase 2 has not started. Master is unchanged by this task.
-The initial landing status on `coordinate/goose-fix-landing` reports F1–F11
-in progress. The short thread ID `mcp:78c3887d` returned `thread_not_found`;
-the full thread ID is `mcp:78c3887d-2ff5-4e85-b7cc-972ab9d31510`.
-Its run is still active; its final report has not arrived. Phase 2 requires the final landing report
-and status file, plus a pushed backup of the final master head.
+Phase 1 ran only on the scratch branch while the landing thread worked.
+The initial short thread ID returned `thread_not_found`; the full ID was found
+as `mcp:78c3887d-2ff5-4e85-b7cc-972ab9d31510`. Its completed run and final report,
+plus the committed landing status, cleared the gate before any master change.
+Phase 2 is now complete. The exact heads and validation are recorded below.
 
 ## Conflicts and decisions
 
@@ -164,15 +163,61 @@ F1–F11 fixes landed and master/origin agreed.
   call-hierarchy analysis-readiness check and upstream's formatting exemption.
   Formatting reads current text; call-hierarchy queries need current analysis.
 - Applied the two tested repairs as `cee64a37` and `54cb8342`.
-- Candidate final master: `54cb8342bcaaacb4382e78cfeea47a8faa526b1b` (full identity recorded below).
+- Final master: `54cb8342bcaaacb4382e78cfeea47a8faa526b1b`.
 - Final build: Debug with all builtin packages and `GOOSE_BUILD_LSP_TESTS=ON`,
   in `build-upstream-rebase`. Copied the existing fetched package caches into
   that build directory; physics `8eec2739fc75016c2e19ff633e668d20260c4e1a`,
   gfx/audio/UI `6cfa3dec2ef2a6cb19ee71548b38151094e947bd`.
 - All six final embedded runtime files match their source headers.
-- Final-master build, full suite, samples, and standalone regressions: running.
-- Master push: pending successful validation. Only a force-with-lease push is
-  authorized; a rejection will stop this task.
+- Final-master build: passed, exit 0. Binary version:
+  `v2026.3-403-g54cb8342`, runtime `cbc7bf48175d`.
+- Full baseline suite: passed, exit 0 (`tests.log`). This includes 1,298
+  parse/roundtrip/type checks, 648 generated-C checks, 142 debug-runtime checks,
+  736 TinyCC checks, 1,854 type-error checks, all native-example acceptance,
+  bootstrap, language-reference and LSP checks, and 62 sample checks.
+- CTest: `lsp_call_hierarchy` passed (`ctest.log`).
+- Formatter golden/CLI checks, including the new regression: passed (`format.log`).
+- Standalone process EOF/output regression: passed (`process-test.log`).
+- All six POSIX shell-quoting cases: passed (`quote-test.log`).
+- Pointer matrix: 297 checks plus 580 alias-effect checks passed under GCC/Clang
+  and ASan/UBSan (`unsafe.log`).
+- All seven recorded build/test exit files contain zero. The compiler and LSP
+  test binary hashes matched their saved build records after testing. Master's
+  tracked source and working tree stayed clean and unchanged during validation.
+- Expected skips are the same as Phase 1: 45 unsupported fixture JIT runs, two
+  unsupported sample JIT runs, Windows commit-limit, and unavailable transparent
+  huge pages. Native paths passed. No native Windows or macOS run is claimed.
+- Master push accepted with the explicit lease:
+  `git push --force-with-lease=refs/heads/master:d4dd45a53c4311b97c3a5d55af60ff73ad98fedf origin refs/heads/master:refs/heads/master`.
+- Local master, origin/master and the advertised remote master all equal
+  `54cb8342bcaaacb4382e78cfeea47a8faa526b1b`. The advertised backup still equals
+  `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf`.
+- Comparison of advertised origin heads before and after the push found no
+  changes to any other existing branch. Those feature branches remain on
+  their pre-rebase bases; this task did not restack them.
 
 Phase 2 logs are under `/tmp/goose-upstream-rebase-evidence/phase2`.
-Origin feature branches will stay unchanged and remain on their pre-rebase base.
+Origin feature branches are unchanged and remain on their pre-rebase bases.
+
+## Decision points for Joshua
+
+1. Keep upstream's default `-O2` for runs as well as builds. The old fork run
+   default was `-O1`; the inline budgets therefore change. Performance is not
+   benchmarked here, and no speed or memory improvement is claimed.
+2. Keep upstream's removal of the unreachable nested-function escape check,
+   while retaining the fork's journaled capture write and deferred-state rules.
+3. Keep fork native definitions, native/JIT work, shared and raw capabilities,
+   bench tooling, and all const-if forms. Keep later fork repairs when older
+   integration merges contain earlier versions.
+4. Accept upstream's test audit. None of its 202 removed files had fork changes.
+   Add the two rebase repairs for conditional-field formatting and completion
+   test isolation; both have failure evidence from the old behavior.
+5. Keep F3's call-hierarchy freshness rule together with upstream's formatting
+   exemption. Formatting uses editor text; call hierarchy uses current analysis.
+6. Preserve the merge-based integration history while letting Git coalesce
+   redundant patch series and merges. The full pre-rebase history remains in
+   the pushed backup. Existing origin feature branches have not been rebased.
+
+This report is committed on `rebase/goose-upstream-preview`. Final master is
+exactly the head that passed validation and was pushed; report updates stay on
+this report branch.
