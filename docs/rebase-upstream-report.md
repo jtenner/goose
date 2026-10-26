@@ -148,5 +148,31 @@ No benchmark timing result is claimed.
 
 ## Phase 2
 
-Phase 1 passed. Phase 2 is waiting for the landing gate. Origin feature branches will stay unchanged;
-after Phase 2 they will still use the pre-rebase base.
+The landing gate cleared at 2026-10-26 05:50:49 UTC. Thread
+`mcp:78c3887d-2ff5-4e85-b7cc-972ab9d31510` is complete. Its final report and
+status file at `coordinate/goose-fix-landing` commit `7bd9ae00` confirm all
+F1–F11 fixes landed and master/origin agreed.
+
+- Pre-rebase master: `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf`.
+- Backup: `backup/master-pre-upstream-rebase-2026-10-26`, created in the main
+  checkout, pushed and verified at that exact head before starting the rebase.
+- Main checkout: `/home/dev/Projects/goose`.
+- Rebase target: frozen upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`.
+- Used `--rebase-merges --no-update-refs`. Phase 1 conflict resolutions were
+  reused. Other branches were not rewritten.
+- One new conflict, in F3 (`fa3cda44`, `src/lsp.h`): keep both the new
+  call-hierarchy analysis-readiness check and upstream's formatting exemption.
+  Formatting reads current text; call-hierarchy queries need current analysis.
+- Applied the two tested repairs as `cee64a37` and `54cb8342`.
+- Candidate final master: `54cb8342bcaaacb4382e78cfeea47a8faa526b1b` (full identity recorded below).
+- Final build: Debug with all builtin packages and `GOOSE_BUILD_LSP_TESTS=ON`,
+  in `build-upstream-rebase`. Copied the existing fetched package caches into
+  that build directory; physics `8eec2739fc75016c2e19ff633e668d20260c4e1a`,
+  gfx/audio/UI `6cfa3dec2ef2a6cb19ee71548b38151094e947bd`.
+- All six final embedded runtime files match their source headers.
+- Final-master build, full suite, samples, and standalone regressions: running.
+- Master push: pending successful validation. Only a force-with-lease push is
+  authorized; a rejection will stop this task.
+
+Phase 2 logs are under `/tmp/goose-upstream-rebase-evidence/phase2`.
+Origin feature branches will stay unchanged and remain on their pre-rebase base.
