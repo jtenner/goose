@@ -1,0 +1,73 @@
+{
+  "worktree": "/home/dev/.t3/worktrees/goose/t3-4fea4c89",
+  "active": {
+    "wrapper_pid": 2752187,
+    "child_pid": 2752200,
+    "command": [
+      "mise",
+      "exec",
+      "clang@23.1.3",
+      "--",
+      "python3",
+      "-u",
+      "test/run_tests.py",
+      "--exe",
+      "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+      "-j",
+      "1"
+    ],
+    "environment": {
+      "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+    }
+  },
+  "owned_before": {
+    "2752200": {
+      "ppid": 2752187,
+      "state": "T",
+      "command": "/usr/bin/python3 -u test/run_tests.py --exe /home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose -j 1"
+    },
+    "2961201": {
+      "ppid": 2961195,
+      "state": "S",
+      "command": "c++ -std=c++20 -O0 /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_report.cpp /home/dev/.t3/worktrees/goose/t3-4fea4c89/src/bench_report.cpp -o /tmp/goose-report-test-ct0ir_9k/driver"
+    },
+    "2961202": {
+      "ppid": 2961201,
+      "state": "R",
+      "command": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1plus -quiet -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_report.cpp -quiet -dumpdir /tmp/goose-report-test-ct0ir_9k/driver- -dumpbase bench_report.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -O0 -std=c++20 -foffload-options=-l_GCC_m -fasynchronous-unwind-tables -o /tmp/ccEQJuhS.s"
+    },
+    "2961195": {
+      "ppid": 2752200,
+      "state": "S",
+      "command": "/usr/bin/python3 /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_report.py /home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose"
+    }
+  },
+  "signals": [
+    [
+      2752200,
+      "SIGSTOP"
+    ],
+    [
+      2961202,
+      "SIGTERM"
+    ],
+    [
+      2961201,
+      "SIGTERM"
+    ],
+    [
+      2961195,
+      "SIGTERM"
+    ],
+    [
+      2752200,
+      "SIGTERM"
+    ],
+    [
+      2752200,
+      "SIGCONT"
+    ]
+  ],
+  "queued_heavy_work": "NONE",
+  "state": "COMPARISON HOLD; no restart until explicit COMPARISON WINDOW CLOSED"
+}
