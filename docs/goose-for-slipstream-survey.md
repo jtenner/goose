@@ -10,7 +10,7 @@ Only proposal 8 depends on keeping Redline. Seven proposals remain useful if Sta
 2. **Compiler builtin `size_of<T>()` for fixed-size Goose types — small; engine.** Replace duplicated record widths in budget and ABI planning: 15 fact-pool cases and 13 validation-table widths.
 3. **Bounded file-handle operations in `os` — medium; both.** Add `File`, `open_read`, `open_write`, `file_size`, `read_at`, `write_at`, and `close`. Preserve streaming input and positional output. There are 27 input-adapter calls in eight files and five optimizer-output calls in one file.
 4. **Block-scoped `defer` — medium; engine, with optimizer use.** Restore callback state and release normally scoped resources. Six callback wrappers illustrate the need; fatal and contained-abort cleanup need separate rules.
-5. **Extend `binary` with streaming, width-checked LEB and complete fixed-width codecs — medium; both.** Consolidate codecs used by validation, native compilation, and Redline. Existing unsigned slice parsing is not a full replacement.
+5. **Extend `binary` with streaming, width-checked LEB and little-endian codecs — medium; both.** Consolidate codecs used by validation, native compilation, and Redline. Existing unsigned slice parsing is not a full replacement.
 6. **Compiler/runtime `thread_poll` and `thread_wait_any` — medium; engine.** Replace the collector's one-supervisor-per-helper workaround. This is one implementation site, multiplied by up to seven helper supervisors per Store.
 7. **Opt-in data-stack capacity, preparation, and trim accounting — large; engine.** Move stack ownership facts into Goose instead of duplicating them in native adapters. The fact pipeline has 46 `fact_prepare` calls in ten files.
 8. **Goose-owned Wasm target through generated C and checked data stacks — large; binary optimizer.** Enable the parked optimizer-under-Node plan. Checked native growth alone is estimated at 10–20 engineering days; the complete first port is much larger.
@@ -31,6 +31,7 @@ The order is unchanged. The Wasm target is not required for Slipstream to execut
 
 - Goose baseline: `54cb8342bcaaacb4382e78cfeea47a8faa526b1b`.
 - Slipstream baseline: `748ebe9b45bda5bbb658b371d5c38f41e2164e83`.
+- Survey date: 2026-10-26.
 - Survey branch: `survey/goose-for-slipstream`.
 - Slipstream is read-only evidence. Local changes to `experiment.md` and the untracked `experiment-results.md` are outside the survey.
 - No `AGENTS.md` was found in the Goose worktree, main checkout, or parent paths. The supplied project rules apply. Slipstream's `AGENTS.md` requires low memory use, streaming validation, a reusable 64 KiB input buffer, compact indexes, and no file-access C library calls.
@@ -87,9 +88,9 @@ There are **two repeated width planners**:
 
 These are 28 planner entries, not 28 independent algorithms. The maintenance cost is that a field change can require a second edit in a distant accounting table. `tests/fact_build_layout.goose:16` constructs a one-element `FactValue` array and checks `bytes_of(values).len` against the manual function. That is useful existing protection.
 
-**What Goose already provides.** `bytes_of(array).len` measures the element bytes of an existing array. It can already replace some ad hoc runtime size measurements, and the test uses it correctly. `const for ... in fields<T>` exposes names and accessors, but not layout metadata (`docs/design/const_for.md:150`). The compiler already computes fixed sizes in `CodeGen::FixedSize` (`src/codegen_types.h:298`); there is no public type-size builtin in `src/builtins.h`. The proposal adds a compile-time, no-instance query, not the ability to inspect bytes for the first time.
+**What Goose already provides.** `bytes_of(array).len` measures the element bytes of an existing array. It can already replace some ad hoc runtime size measurements, and the test uses it correctly. `const for ... in fields<T>` exposes names and accessors, but not layout metadata (`docs/design/const_for.md:150`). The compiler already computes fixed sizes in `CodeGen::FixedSize` (`src/codegen_types.h:298`); there is no public type-size builtin in `src/builtins.h`. The proposal adds a compile-time, no-instance query, not the ability to inspect bytes for the first time. For default-constructible records, a small library helper around a one-element array is an immediate alternative. Check whether that helper removes the actual maintenance pain before adding a builtin.
 
-**Benefit and downside.** Admission and reports can derive widths from the actual specialized type. Keep explicit ABI checks: `validation/context.c:14` checks 120-byte metadata, `:15` checks a 42-byte signature, and `:16` checks the native context and plan. `size_of<GooseType>()` cannot prove a foreign C layout. The 240-byte native `Context` header must remain a foreign ABI contract. Reject variable-size types and layout-dependent specialization cycles. Do not turn this into unrestricted field-pointer arithmetic or a general reflection project.
+**Benefit and downside.** Admission and reports can derive widths from the actual specialized type. Keep explicit ABI checks: `validation/context.c:14` checks 120-byte metadata, `:15` checks a 42-byte signature, and `:16` checks the native context and plan. `size_of<GooseType>()` cannot prove a foreign C layout. The 240-byte native `Context` header must remain a foreign ABI contract. The result is target-specific, not a portable wire-format promise. Reject variable-size types and layout-dependent specialization cycles. Do not turn this into unrestricted field-pointer arithmetic or a general reflection project.
 
 **Performance gate.** The query must fold to a constant, with no value construction or runtime call. Verify all supported fact-build configurations and affected native ABI variants. Compare emitted constants with the existing byte-length tests. No runtime speed gain is assumed.
 
@@ -137,7 +138,7 @@ A broader indicator is **86 `cleanup_*` name occurrences on 72 lines in 15 files
 
 ## 5. Streaming binary codecs
 
-**Scope: both. Size: medium. Proposed change: extend standard-library `binary` with `read_uleb32`, `read_uleb64`, `read_sleb`, `skip_sleb`, `write_uleb`, `write_sleb`, `uleb_size`, and `sleb_size`, plus the missing fixed-width reads and writes.** Use specialization-time reader/writer callbacks or equivalent static dispatch. Preserve a bounded source and do not allocate an intermediate module buffer. Names here describe the proposed public API, not existing functions.
+**Scope: both. Size: medium. Proposed change: extend standard-library `binary` with `read_uleb32`, `read_uleb64`, `read_sleb`, `skip_sleb`, `write_uleb`, `write_sleb`, `uleb_size`, and `sleb_size`, plus `binary::read_u64le`, `write_u16le`, `write_u32le`, and `write_u64le`, with streaming overloads for little-endian reads.** Use specialization-time reader/writer callbacks or equivalent static dispatch. Preserve a bounded source and do not allocate an intermediate module buffer. Names here describe the proposed public API, not existing functions.
 
 There are **12 relevant LEB helper definitions in four files**:
 
@@ -330,3 +331,11 @@ for label, pattern in patterns.items():
     # To inspect every matching location, uncomment:
     # print(sites)
 ```
+
+## Validation and limits
+
+The count script above was extracted from this report and executed against the pinned Slipstream commit. Its output reproduced the occurrence, line, file, and engine-only counts. Helper-definition counts, the two width planners, and the six callback wrappers were checked against their source. Source references were checked against the named revisions. `git diff --check` passed.
+
+Only `docs/goose-for-slipstream-survey.md` changes from the Goose baseline. Slipstream was read only; its pre-existing local experiment files were not changed. Checkpoints record the scope, ranked lists, and detailed evidence.
+
+No compiler feature was implemented. No benchmark, native runtime test, or Wasm build was run for this survey. There is no behavior change to measure. The performance gates above describe work required before an implementation lands; historical probe results are labeled separately. Source counts establish maintenance reach, not execution frequency, defect counts, speed gains, or proven memory savings.
