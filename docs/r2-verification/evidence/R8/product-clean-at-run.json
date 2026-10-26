@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "master",
+    "--",
+    "src",
+    "third_party",
+    "cmake",
+    "CMakeLists.txt",
+    "stdlib"
+  ],
+  "exit_status": 0
+}

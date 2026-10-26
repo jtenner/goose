@@ -1,0 +1,6 @@
+00899ffc20237046e8ddb185cc4ebac5144033cf Let a constant shifted by a non-constant count adapt as the constant does
+04ec483664f14cccc8ebfb660b81910595fe1054 Let a conditional of literals adapt to its destination as a literal does
+92edff6dbbbdf07ec224201cc36f1c4188bd5528 Join branches that are arrays and slices of one element type as a slice
+3166d6d25afb5e119d0fe5b4914f492c21a88d1d References and shrinks: .= declarations, .== identity, Rust precedence, grow-only shrinks wherever safe
+22cce4dc59c86d20ec861224557d4aeedd612486 Split the typechecker and codegen into per-concern headers
+3167842e0d1afca2e1ad5aacc824b7bbbe0d5cb2 Typecheck

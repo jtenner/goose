@@ -1,0 +1,179 @@
+src/typecheck_flow.h
+954: // Merges the values of two branches (for roots: the deeper — i.e. more
+955: // conservative — root wins; writability must hold in both). A call merges
+956: // the roots its callee's returns give the same way (CallResult).
+957: inline Val TypeCheck::MergeVals(const Val &a, bool areach, const Val &b, bool breach, Node *at,
+958:                                 bool wantvalue) {
+959:     if (!areach) return b;
+960:     if (!breach) return a;
+961:     Val v;
+962:     // Branches that are all integer constants are one of them, a constant
+963:     // of no committed type yet (Val::litint); floats of literals and the
+964:     // integers beside them a float of literals (Val::litfloat). Either kind
+965:     // of branch beside one of a type of its own adapts to that type, as it
+966:     // would at any typed destination (§3.1, §6.3, §6.4): an integer constant
+967:     // to an integer type it fits, a float of literals to a float's width.
+968:     // The branches' nodes take the type the construct settles on
+969:     // (RetypeBranches).
+970:     auto isint = [&](const Val &x) { return x.type && IsIntT(LoadType(x.type)); };
+971:     auto intlit = [&](const Val &x) {
+972:         return x.unsized || x.ck == CK_INT || x.litint;
+973:     };
+974:     auto fltlit = [&](const Val &x) { return LitFloat(x) || isint(x); };
+975:     auto adapt = [&](const Val &c, const Val &o) {
+976:         if (!o.type || !c.type || TypeEq(c.type, o.type)) return false;
+977:         if (o.type->kind == TY_FLT) {
+978:             if (!LitFloat(c) || LitFloat(o)) return false;
+979:             if (IsF32(o.type)) RelyOnNamed(c, at);
+980:             return true;
+981:         }
+982:         if (o.type->kind != TY_INT || !isint(c) || intlit(o)) return false;
+983:         if (c.unsized) {
+984:             // A literal parameter adapts to the other branch like a
+985:             // constant (§7.7).
+986:             RecordLitAdapt(c, ast.NoIndex(o.type), at->line);
+987:             return true;
+988:         }
+989:         if (!ConstsFit(c, o.type->intstorage)) return false;
+990:         RelyOnNamed(c, at);
+991:         return true;
+992:     };
+993:     // A [] does not adapt to another branch's type as a constant does: only
+994:     // a destination gives it an element type, and the branches were checked
+995:     // at that type where there is one.
+996:     if (a.type && b.type && IsUntypedEmptyArray(a.type) != IsUntypedEmptyArray(b.type) &&
+997:         wantvalue)
+998:         Error(at, "cannot infer the element type of []: a [] branch takes none from the other "
+999:                   "branches (§6.4)");
+1000:     int64_t alo, ahi, blo, bhi;
+1001:     if (IntConsts(a, alo, ahi) && IntConsts(b, blo, bhi)) {
+1002:         // The construct no longer says which named constants it holds.
+1003:         RelyOnNamed(a, at);
+1004:         RelyOnNamed(b, at);
+1005:         v.type = TypeEq(a.type, b.type) ? a.type : ast.inttypes[IS_I64];
+1006:         v.litint = true;
+1007:         v.litlo = std::min(alo, blo);
+1008:         v.lithi = std::max(ahi, bhi);
+1009:         v.nonneg = v.litlo >= 0;
+1010:     } else if (fltlit(a) && fltlit(b) && (LitFloat(a) || LitFloat(b))) {
+1011:         v.type = !LitFloat(a) ? b.type : !LitFloat(b) ? a.type
+1012:                                         : UnifyBranch(a.type, b.type, at, wantvalue);
+1013:         v.litfloat = true;
+1014:         if (a.constfrom && b.constfrom) RelyOnNamed(b, at);
+1015:         v.constfrom = a.constfrom ? a.constfrom : b.constfrom;
+1016:     } else if (adapt(a, b)) {
+1017:         // A constant adapts to the number an index type holds (§3.11).
+1018:         v.type = ast.NoIndex(b.type);
+1019:     } else if (adapt(b, a)) {
+1020:         v.type = ast.NoIndex(a.type);
+1021:     } else {
+1022:         v.type = UnifyBranch(a.type, b.type, at, wantvalue);
+1023:     }
+
+src/typecheck.h
+2010:     // The integer constants a value may be, lo to hi: a constant's value, or
+2011:     // a construct's constants (Val::litint). A u64 constant above i64.max is
+2012:     // left to the rules for constants alone.
+2013:     static bool IntConsts(const Val &v, int64_t &lo, int64_t &hi) {
+2014:         if (v.ck == CK_INT && !v.uns) { lo = hi = v.ival; return true; }
+2015:         if (v.litint) { lo = v.litlo; hi = v.lithi; return true; }
+2016:         return false;
+2017:     }
+2018:     static bool ConstsFit(const Val &v, IntStorage s) {
+2019:         int64_t lo, hi;
+2020:         return IntConsts(v, lo, hi) && FitsIntStorage(lo, false, s) && FitsIntStorage(hi, false, s);
+2021:     }
+
+src/typecheck_calls.h
+331: // Phase 1 checks arguments bottom-up for resolution; phase 2 re-checks
+332: // each against its concrete parameter type (adapting literals etc.).
+333: inline Val TypeCheck::ResolveCall(Call *c, vector<SFunction *> &cands, FnSpec *env,
+334:                                   string_view name, Val *preval, Node *&prenode, bool entryreach,
+335:                                   bool *nomatch, TypeExpr *expected) {
+336:     vector<Node *> argnodes;
+337:     vector<Val> argvals;
+338:     argnodes.reserve(c->args.size() + 1);
+339:     argvals.reserve(c->args.size() + 1);
+340:     if (prenode) {
+341:         auto v = *preval;
+342:         RefArg(prenode, v);
+343:         argnodes.push_back(prenode);
+344:         argvals.push_back(std::move(v));
+345:     }
+346:     {
+347:         Discovering discovering(*this, c);
+348:         for (auto &a : c->args) {
+349:             Val v;
+350:             {
+351:                 PathScope ps(*this, a);
+352:                 v = CheckV(a, nullptr);
+353:             }
+354:             // A pending array (`var out = []`) is completed by the builtin
+355:             // sharing this name (push, append, alloc_index, alloc_ref,
+356:             // format), never by user code.
+357:             if (nomatch && IsPendingArray(v.type)) {
+358:                 *nomatch = true;
+359:                 return Val {};
+360:             }
+361:             RequireComplete(v.type, a->line);
+362:             RefArg(a, v);
+363:             argnodes.push_back(a);
+364:             a->exprtype = v.type;
+365:             argvals.push_back(std::move(v));
+366:         }
+
+src/typecheck_exprs.h
+1392: inline TypeExpr *TypeCheck::UnifyBranch(TypeExpr *a, TypeExpr *b, Node *at, bool wantvalue) {
+1393:     if (!a) return b;
+1394:     if (!b) return a;
+1395:     if (TypeEq(a, b)) return a;
+1396:     if (TopConstEq(a, b)) return a->cq ? a : b;   // Read-only in one branch: in both.
+1397:     if (a->kind == TY_INT && b->kind == TY_INT && (a->ix || b->ix)) {
+1398:         // Index or bound types of one array join at the wider width, as a
+1399:         // bound if either is one; anything else joins as the plain
+1400:         // integers they are (§3.11).
+1401:         if (a->ix && b->ix && a->ix->arr == b->ix->arr) {
+1402:             auto upto = a->ix->upto || b->ix->upto;
+1403:             if (ImplicitInt(a->intstorage, b->intstorage))
+1404:                 return ast.IndexTypeOf(b->intstorage, b->ix->arr, upto, at->line);
+1405:             if (ImplicitInt(b->intstorage, a->intstorage))
+1406:                 return ast.IndexTypeOf(a->intstorage, a->ix->arr, upto, at->line);
+1407:         }
+1408:         return UnifyBranch(ast.NoIndex(a), ast.NoIndex(b), at, wantvalue);
+1409:     }
+1410:     if (a->kind == TY_INT && b->kind == TY_INT) {
+1411:         if (ImplicitInt(a->intstorage, b->intstorage)) return b;
+1412:         if (ImplicitInt(b->intstorage, a->intstorage)) return a;
+1413:     }
+1414:     if (a->kind == TY_FLT && b->kind == TY_FLT) return ast.flttypes[FS_F64];
+1415:     // An integer branch converts to the other's float type (§6.3).
+1416:     if (a->kind == TY_INT && b->kind == TY_FLT) return b;
+1417:     if (a->kind == TY_FLT && b->kind == TY_INT) return a;
+1418:     if (!wantvalue) return ast.voidtype;
+1419:     Error(at, cat("branches have mismatched types: ", TypeStr(a), " vs ", TypeStr(b)));
+1420: }
+1421: 
+1422: inline Val TypeCheck::VoidVal() {
+1423:     Val v;
+1424:     v.type = ast.voidtype;
+
+docs/goose_spec.md
+2189: (`if c { x } else { 0.62 }` is an `f32` for an `x: f32`). An integer branch
+2190: beside a float one converts to the float's type (§6.3):
+2191: `if c { n } else { 0.5 }` is an `f64` for an integer `n`. A `[]` branch
+2192: adapts to no other branch: it takes an element type only from a destination
+2193: (§4.2).
+2194: 
+2195: A construct whose branches are all literals is itself literal-like wherever
+2196: it meets a type, as at a typed destination:
+2197: 
+2198: * integer constants adapt to any integer type every one of them fits
+2199:   (`g(if c { 1 } else { 2 })` passes an `i32` to `fn g(x: i32)`, and
+2200:   `(if c { 200 } else { 100 }) + b` is a `u8` add for a `b: u8`), and are an
+2201:   `i64` where nothing gives them a type;
+2202: * float literals, and floats of literals and the integers among them, adapt
+2203:   to either float width (`k(if c { 0.5 } else { 0.25 })` passes an `f32` to
+2204:   `fn k(x: f32)`), and are an `f64` where nothing gives them a type;
+2205: * branches that are all `[]` take the array type they meet
+2206:   (`h(if c { [] } else { [] })` passes an `i64[]` to `fn h(x: i64[])`), and
+2207:   are an error where nothing gives them one.

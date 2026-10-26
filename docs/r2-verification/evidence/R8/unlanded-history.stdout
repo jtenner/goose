@@ -1,0 +1,39 @@
+47966a8c89e38942d7e5bc4aa53b4e67bd9464d3 perf: journal deferred analysis mutations instead of copying whole state
+da4c0a49873c7814ab596d7b0115803e19aef307 test: bound deferred transaction work across growing unused roots
+38857da03a8f0191aed8bc58e3c2833af8d27c8f Merge verified fork dependencies; retain reviewed integration resolutions
+0e02ad5c30827644f3a83ad42307be51ce04b490 feat: select const if constructor initializer fragments
+f4490758a78fb22d73d6dd478170223253bb7bfc feat: support const if in struct field declarations
+9bfea227c82a81b35d3d8097b1b790b4d9760ac1 feat: add native const if specialization-time branching
+a39cc454c4aba4f87b9a0d51248d92dcf55e1466 fix: propagate native definitions through constants, inlining, and editor analysis
+9499e11e72485914aba8a330fa57ff7265f86b78 feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+aa69ae79f6499b6cd37d61d901dd3ee40e376f51 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 Reject index-qualified benchmark checksum results
+b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence
+4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests
+96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots
+41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state
+755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots
+e9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions
+a8d3baa1174d92f0d60299b1cc3812d6c2c55571 fix: rollback persistent variable proofs and speculative type products
+a4656bb0c04b412b5f92edbc19a46e0ef21a72a6 fix: rollback persistent variable proofs and speculative type products
+4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments
+151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations
+3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching
+8167d1b3c1e3041d194a6fd2407b731d5bee2920 fix: quarantine deferred specialization transactions and retry export roots
+d895a886ce80bd055588b996cb606dd526db6785 fix: quarantine deferred specialization transactions and retry export roots
+4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+fb9dc8ca0e0f962f6883fcb4319575b79798d5a1 feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+64a57b403e7e8a8f02f64ee52c0b14c32bb9ad13 Merge reviewed shared memory and mapping layers for final integration
+7e8ddb5ac20078c15676690b09a7cce2dd3c894f feat: select const if constructor initializer fragments
+837706f136158dd3664e26bfc398938034528813 feat: support const if in struct field declarations
+10b7482f00b3e87ceb4a395d0be0858f37b6a795 feat: add native const if specialization-time branching
+01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+dbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis
+5e3062d225eedb7568d16e777bf96cd9c18efe33 Allow global root array fields in relative-reference and index types
+1b13a35728441ec46ef7b1ab37f1a97b75622d5b compiler: complete root component lifetime and control-flow checks
+3faaa5e6651e7409c59507d42584bfc9643f2f72 codegen: cache root parameter component tops and lengths
+712eaf9823b00310f8c88230492d845e949102cf compiler: borrow root owners and preserve component paths across calls
+3d678d35b7df72647b2ce461d8c0a209df784071 compiler: support root globals and guard worker transfers
+704214ccfbdf805e5f991542f499591af739f159 compiler: allocate independent components for local root owners
+24adcb60a0762d34ecbb81d08160f73879f9cdf3 compiler: classify root owners and reject nested storage
+df2b437def5b68deddd535c22e0bea03b8595550 compiler: add root struct frontend foundation

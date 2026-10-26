@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "master",
+    "--",
+    "src",
+    "third_party",
+    "cmake",
+    "CMakeLists.txt",
+    "stdlib"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-0be2ce8d",
+  "exit_status": 0
+}

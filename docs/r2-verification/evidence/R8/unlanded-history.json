@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "log",
+    "--all",
+    "--not",
+    "master",
+    "--format=%H %s",
+    "--",
+    "src/typecheck_flow.h",
+    "src/typecheck.h",
+    "src/typecheck_calls.h"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-0be2ce8d",
+  "exit_status": 0
+}

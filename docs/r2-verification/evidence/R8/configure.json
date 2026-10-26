@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "build-r2-verify",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DGOOSE_BUILTIN_LIBS=",
+    "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+    "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-0be2ce8d",
+  "exit_status": 0
+}

@@ -1,0 +1,20 @@
+{
+  "name": "u64_branch_argument",
+  "mode": "check",
+  "command": [
+    "/home/dev/.t3/worktrees/goose/t3-0be2ce8d/build-r2-verify/goose",
+    "check",
+    "/home/dev/.t3/worktrees/goose/t3-0be2ce8d/test/r2_verification/R8/fixtures/u64_branch_argument.goose",
+    "-O0"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-0be2ce8d",
+  "fixture_sha256": "e17c99dfe15be7e05f397662c44d419864afcf9301181d3651af796065c4ee42",
+  "expected_exit_status": 0,
+  "expected_stdout": "",
+  "stderr_policy": "Allow normal compiler status; retain all stderr.",
+  "exit_status": 1,
+  "stdout": "",
+  "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-0be2ce8d/test/r2_verification/R8/fixtures/u64_branch_argument.goose:4: error: branches have mismatched types: u64 vs i64\n    accept(if c { 18446744073709551615 } else { 1 });\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-0be2ce8d/test/r2_verification/R8/fixtures/u64_branch_argument.goose:2\n",
+  "passed": false,
+  "finding_diagnostic": true
+}

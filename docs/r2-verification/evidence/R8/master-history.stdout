@@ -1,0 +1,359 @@
+44d4b6eaf3bbad8941f7b3d485efa42302c7a7e7 Reject index-qualified benchmark checksum results
+fd5aa008fce6e2e040d2aedd93248bdcbf17edef Cover declaration recovery and preserve nested helper independence
+9782a58b0b50aa87ab8fc36ed1c2170ac01b2457 Preserve and check benchmark metadata in the subset compiler and bootstrap tests
+844357a8c008e5b2d341dc3ac2fbb4debc99855c Add contextual benchmark declarations and checked scalar entry roots
+da661163d9477bd53405ed743b695ddf6152850e perf: journal deferred analysis mutations instead of copying whole state
+c4822acaacf9948ad311b427e79ca4a503397ad1 test: bound deferred transaction work across growing unused roots
+61c195f020fd92b1ee683658f6a4578edcb6ab1c Merge verified fork dependencies; retain reviewed integration resolutions
+0dfd07ef4876b743bed79433dad9c0fad8df563f feat: select const if constructor initializer fragments
+e98d55c93bdf08cd60180ac85199cb06e86097f5 feat: support const if in struct field declarations
+1eb97616ef60b5160d2dba9c34839797e0b57f24 feat: add native const if specialization-time branching
+efc05e1b6fb96e4e7088330b2bf25029e2840345 fix: propagate native definitions through constants, inlining, and editor analysis
+fe97cac2dceebb63748859c0d53f5d8c05bd7590 feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+997c85ec802c59bd771b3b19381fc40640631bc2 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+2e2bedef5b980bf013cac5aaa0095bfea64e5569 Resolve UFCS calls in the receiver type's namespace first
+e76d5c9f7f0a17d83c12a405fbb2513094d03985 Remove the unreachable check of a nested function called after its scope
+bd251f755e5ac7157c60b820f820d38dfc09a3c7 Dynamic externs: extern blocks bound from a shared library by name (#59)
+308f225e8cca6b7717fc9aefb773446821042eb5 Preserve receiving roots through function result construction
+6765858c3c769a41bb4b9bb5818bfc173f14efde Recognize fresh relative-reference results from blocks
+a17e84d880e6c8f6edcd6f15966005e88567c7d1 Preserve known holder contents across reference calls
+213a7e5eba19d2e187cf2906d2c51ee5e5dfc6c3 Name the relative-reference tests and share the walker over them
+cfcba74b1d5f5dec34cfae9e9751a5ddca8bcfd9 Share the checker's same-ADT, accessor-owner, is-generic and frame-walk rules
+23fdb9013d8271ff93e03866a1206cf0399a1c6e Say in the builtin table what each builtin grows and shrinks
+9becf3c375afe9b64a4dc168cce0d03d81715faf Drop the never-read Call::fvtarget and fix RootArg::exact's comment
+a31d409746fc7e031127e9ea6d74a4c26c9fd044 Remove typechecker code nothing reaches
+7cf6f0b8a88bb247fa9f49bbe8f30158f4620dbe Adapt a named ~c constant to a match scrutinee's and a const for's width
+b7ae1c7fcf2e9a6cf8044d96e6b692d354aed412 Report every item's error in the whole-program fixups
+e0a4630a653f115079a98a618d5b828120564aad Refuse every call of a thread_fn, and a spawn of an overloaded one
+12d069deb485fa115bec25786759da14cd8ee4be Keep a return-from target from needing itself through a block's frame
+905f933f10bd1409201550846d939ba304e638a6 Finish a dispatched call through the steps a resolved one takes
+1a4393558226b056d113e49c888f40c91a25ac8b Check where calls into a recursive cycle from blocks and defaults land
+c6a8b9b026897f8026734b106a99cf2a5e90daea Require a fixed-size element of a pool declared with = []
+28ff2c547bb00dc660e33c461361d55abb2225a0 Leave later roots no half-built instances, specs or trial state
+6c714b154d18080b499c3c1aa2f8024faaecd0a2 Look at an enum's other variants after meeting one as a variant type
+bf11b03c888a36abddc2805b1f23d7ebe973d3d6 Fix four compiler crashes on empty enums, binders, recursion, --stacks
+1639fe1e47a19668f340b12cbefde96ced5ff045 Adapt `~c` only from a named constant, and rely on one a break passes
+72da615cb6745247a41175f3958deba74a11a1ed Build and store a pool-allocated element as a pushed one is
+d24ca2dac8202306e7050b5a865c2b03109193c8 Check anew a cycle member the cycle's last round did not reach
+82d0d682b5a1c4f64c0db0f9dfadf63153d5478a Map a function value's return through the calls it leaves
+b71d0b045145e98bfa3ad319e98d3b202a716271 Apply the grow-shrink rules to an array in a variant type's payload
+8511ae34bdc9aabf77baaab80b4d659ea87835e2 Classify generated match arms when inferring valueless tails
+32329b89a45c5c306fc0f6ba3ed959828ac3f236 Keep concrete ADT ownership of generated variant patterns
+017772a2ee840f529d394b8add0cf7161559f1ea const for over enum variants and their payloads (const_for.md §10) (#53)
+448efe7021f7e6a2357d20c717f1aa9c8798b2f2 Let a variant without references store anywhere when passed as its enum (#44)
+1f6e29883d3b604d07b35aa47c99348245bb2d59 Language server: exemplar instantiation of uncalled generic functions
+ba0b0a4f391f790eff4e12cbfc1260825cda12db Recover inside declarations and from failed imports
+56884ecacd03871b35e021c94783af2fb0740d1e Check every root past the errors of the others
+af4eb8cfb4f24673139c1cdfeb28df5c563a3d46 Recover from parse errors per statement and declaration
+e934b16f87da53ae51bad50c3da9f09cef74d421 Add goose lsp, a language server
+a6e2cfd642e2e97c79aa824564c4670ccd728933 Record columns and ends in the AST, and diagnostics as data
+ce1adbe1fe2824c27bb7150c8c36729445d3eab3 Add thread_spawn_contained, whose aborts end only that worker (#38)
+f475d4384cd79c0423bcb7c2a0a4846701e78535 Keep a holder emptied across a call that cannot write into it
+2991e81277aab4f9e50936ec0753c980ad869d80 Bound a callee's shrink through a struct argument by what the struct holds
+99b3ce2ff805233a51cb52fae7329256b810a7fa Let a holder emptied by a whole assignment hold nothing until its next store
+217f408c88b007abc95b7e7f24e67d0f353833d6 Map a callee's store only onto storage that can hold its pointee
+6b48102e4ae66fb6ef763db70a0a9b1da5db616a Give a shrunk parameter class the array type its call's record names
+dcabd0c1f840b701d21af9de718be644b50b20f4 Add index types (u32 in a) and checkfree functions
+7e9b36e2e5098d82437eb5de6796050c375773bd Implement const for specialization-time expansion
+46356c26a94f0e1723b3b61ad56b93a7da70878f Let a value under construction see growths of resizables of other types
+f21573a7e31dc17c253fc8520ffb031827568f40 Bind a function value's holder parameter to what its argument holds
+c0e2297afa03d13bd2f35aff679ca90fd7c5e527 Map a callee's classes out of the references its body rebinds outside it
+d643162515bb024bf7d60747470da92d915dc3a6 Assign a call's results to places that exist: a, b = f();
+861b7a9f8088746f059237e4933765daec1b1eca Let workers read let globals that refer only to static data
+8fc1b738204c7904372641820d954fd25c9b06cc feat: vscode extension polish (#25)
+5c83a5af7ba4eded44d8128a94e60b5d2ca9da94 Trim small per-call costs in the checker
+2ba80c1bb607a8a1bb7b826d3b700ccaab0293fe Share array-element reach across a struct's types
+8ad29b5e9dda3d8979a3e0920a6412b1a8d66fc1 Copy checked values with fewer and cheaper copies
+fee060c4fbe25f589719ea32daa542ebc9a72522 Remember CanContain and ReachesThroughRefs for complete types
+1aa2647d73a1247b57c462fa1188b783e8eb24c7 Hand out field runs as spans over the instances
+5d4e5ef20d32880405d8cd36bec6d12fc0241719 Keep checked values by node in an open-addressing map
+a3c797b530ab5f298beec56b11ec066bfbd7f698 Snapshot flow state without heap churn
+e6afd8e8f752f1825df6d235db157373463e7923 Keep a value's roots in place with small_vector
+32f8ff8776011daddcff84ab2bedb2eda967f89b Infer call completion and skip unreachable statements
+c24bb338e9b32fa537b644ad58e85c848f81e668 Cache array reachability for completed type graphs
+2a30e5ebf14451339f017a43d02c3fe763bb5d63 Avoid allocating AST types for loaded-type comparisons
+d7b739ffbfea1e2cc01bad9f9af8940ca088eee3 Make gfx, audio and ui one builtin package, in place
+9a3c810337bd9edd6bca5e2067fbd9296d8da05b Make physics the first builtin package, in place
+0936860688b66a5c2673744c5c9811263d8e51e8 Add embed_file: a file's bytes read at compile time into static data
+de24a15659248fce28a1d5bdc8a6375bea322a0a Reject copies of self-relative links out of reference results and temporaries
+967f9bf9d5f170ccb93ffcf1cdad77a92fa6d311 Count a path into a rebuilt array only for what the right-hand side reads
+b5cee24dbb125b7b1b862a8020b498c4207f62f0 Judge a grow-shrink array's reach by the types that can lie in it
+2dec3451773c2509582d81e7ab0f0b8001ac1ad1 Root a reference read back out of a local holder only where its type can lie
+8457e8d5981af9a74f9b8a46c9581ab43740a676 Let a whole assignment's right-hand side read references that cannot reach the array
+4a9d6163fb0a87f7e3a2ff93077556383fa6b44e Judge what a struct holds beside its tail when the tail shrinks through it
+4d6f9427ae90e8b8251e013d744ab47fdd582d0c Assign a grow-only array whole through a reference where a clear would shrink it
+b5be6ab577f6bcb1775108f09b4d2646e896d3a8 Rely on a global's initializer-given .len only where its type does not fix it
+92b40c415c2f1a82bb025b7b84679250705a9def Allow a global's fixed .len and .cap in compile-time sizes
+6ecbb881c7a6355a8ac28431f948ca437182e1f5 Give type-parameter locals and parameters the plain reference for links
+fe4be789705f906d85da8ca983847294464d5373 Let a cycle store what a parameter was given read through its context
+cca9da8bb7cc9037a7d65dd914c69ea77cfb44d1 Take a copy out of a local holder to hold what was stored into it
+38970bb6a1ae03744480c35283602a4a94876b94 Warn where a return keeps a returned local off the result's destination
+7062b3bbd991fbf4149d9b2a4fef293975a13922 Name both roots when a rebind changes scope depth
+70ddb638bafdeab5ad48fbc178d6e9df90c3db13 Allow values with self-relative references to arrive without a copy
+219588adb603d52f32660d39c1e2571544af79e7 End a shrink's liveness scan at a return or break right after it
+6f35097d21bb88362f6042ccd686f6fc86c7c04a Check uncalled functions with pool references for pool element parameters
+4d2e402e775587a9ae9a03e40cd04d6ca4b38858 Root popped, captured and loop-bound references where their elements point
+e02a475ffe5c8a8f8320bb5743031534add1130c Move reference elements themselves in std's reordering functions
+f4302a8967f16d973867f49861d2777ba490224b Let nested functions of one name overload
+e934ac80937603685506313a3a5683b91ea129fa Pass an overloaded function as a function value
+3666cd577ec128b400db77a10c14a49df868046e Let a call reach the functions past a global variable of their name
+dbf72cc00d428fbce21632c52802120bc5bd01f7 Negate float and signed integer aggregates with unary minus
+78a532f08be36325b4cbf759314f52c194e48efc Forbid live non-fixed-size temporaries at calls into a recursive cycle
+35368105e3d50341b79a4cb873cc0261e82dfa42 Allow safe named initializer reordering without staging copies
+6d5a8bfd3d729cce60fff3397c346ac02c31ac37 Suggest owned results for mixed string branches
+9ddd83ce45816dd95d624c3f5a35fb50167f1d6d Reduce typechecker stack usage for deep call chains
+111750142f0ef3eecc4d4a90ef9212da92fb67fe Infer f32 computation context through nested generic calls
+6b26b757e9fd773e06b7e4276e5b014e7a571aa2 Support scalar multiplication and division of numeric aggregates
+2cde1a89d0f3cf61874f9fc2af6ad789569f5ee9 Add optional PCM audio mixer and procedural sound API
+91b09660a6eeab3f0f40f29686c555783ff06e87 Support elementwise compound arithmetic on numeric aggregates
+dec43a6ca2ff906860787e0c4a2ef9272399adb9 Add C-callable Goose function exports (#2)
+a0bcbc56cf87e23030d50151b9da981ac7c3ec1c Let ~ of a constant adapt to its context's width
+2aaf55ae5428d05e4442e040cc0f01a7005c013f Let index_of take a reference only where its storage holds the element as one array
+943943067f0969767f867e067b8ff13d976c95dc Root a read out of a local holder where its stores put what it holds
+b6cbf79e3876fad6b0fd602c3d91f5c1d4799b35 Let untyped float lets adapt as their literal does
+9704fbb46d48fde106a09521a7995ecfd1547981 Let an array literal of constants meet a parameter's element type as its elements would
+afbb2d85c5a3d0f6814df7b0444ef266e42da064 Name the ways around a branch's temporary that its value would outlive
+53ae345bdbd5111554112a623b1c1a2744f19fbc Type an un-annotated variable const where its initializer is read-only
+75b8340802f42cc1d6182eb8e3e2b2ad9999f562 Keep static data a call returns, or a holder holds, static
+00899ffc20237046e8ddb185cc4ebac5144033cf Let a constant shifted by a non-constant count adapt as the constant does
+719711c0e32a9b0b7ab0507e4a6bc43d00f38736 Let untyped integer let/const globals adapt as their literal does
+7d30221070b37c2ff32ce4e29504fce25fa9014a refactor: define root-set equality and join feedback in one place
+c25a65798cdafc0c2d9fa7c3324695b180854d25 refactor: isolate the records consumed by recursive analysis rounds
+495b2faed86d15109f16bb798c47b50453acc8ca refactor: join flow snapshots without mutating live variables
+b1c210b339a6894cc4b46f8af33f9e3ede1bd764 Keep variant types with no fields out of fields and elements, as T[0] is
+e2475c89bfb8eafd6ca1cc9fcfca922a8ac10eac Keep zero-length arrays out of fields and elements, and zero their literals
+509c3745430ec465aa9a9b84cbfa0586aac3bd23 Leave a typed for loop's end unevaluated when it names anything
+62ca70d6ec8d5b68b8e85757f09023f6bec15093 Let a type parameter or nested function hide the globals of its name
+dd1a822eca582b63464871d95589eb0e208fec01 Unify a [] or null argument after every other one
+f82653bd555c7479abdd8e5266fe780acb7dd1e5 Pass a [] to a slice parameter as an empty temporary the slice views
+edf936c93f68c446880cc7e34eea2b645f826fe5 Leave a typed for loop's end unevaluated when it names a local
+1d6723afdb89b55b23dd8b1f72276f7bd83ff308 Keep self-relative references out of fixed-mode ADT payloads
+79de87facea640e7cc21adb7368d4f26fd9b87bd Reject a [] that nothing types wherever its value is used
+6b13a73d76a8394f7548d2d1f70f6f055b2f0c4f Refuse a generic type whose fields instantiate it without end
+8075fd1334bbbbfa8cfb91c165c0a733fab1df98 Keep a class copy's mark in a variable's contents, and read out of it in loops
+ad128aa9cde2d96419c3d2ea67f41782279e3a2e Reject a size or fill count naming a local that hides a named constant
+d096e2884cd360546741372318a9a31a00796573 Reject a default that leads to a construction or call taking it again
+ccb5d6a871275a72b98889e0571e7bd469d1f5bf Reject a variant type holding itself by value instead of recursing
+171609161e5131c2982289ffdbdacdf8310e8509 Let an ADT's payload refer to its own ADT
+d844c1cc62f8a470be9fa49cc91738e7d5dffa70 Map a callee's classes out of what its body stored outside its activation
+32bbf25c619580a5c95712aafb9356f939dce0d2 Render a value of a type that reaches itself through references
+8c0e2c0d391da5d4e0d7d042f696216d59e4e372 Reject a [] that nothing types as a block's value or an inferred result
+14ea2d10ef813ee85184352bccb2609b69bd7234 Reject a writable reference to a `let` a size or pattern takes as a constant
+d112330f944b60cdc48b9ec1daf20208508ab5d8 Count a format overload given a variable by reference as a writable reference to it
+51c585cb678083878aa96d39472c2754dd936196 Hold what a rendering walks in place while its parts' overloads run
+d2b833b3702a9866cd013acd097beb94f1b2ac51 Carry a class copy's mark through merges, literals, results and read-backs
+4eeab446cd9fe94ecae9234943e5161348f47a49 Print a warning once for the node as written, however often it is checked
+2d91c255aa4e8003cce591e232336a3d463fba5d Judge a holder copied out of a parameter's storage by what that storage holds
+602e75e7ad620fb4a87f05ea3a7209e5de8fb1a3 Name as a copy's source only a container the whole value came out of
+1c5d51fbbd9f1e11bf2057dd5b5c279d8900e462 Bind a construct's branches at a reference parameter whatever their size class
+dd1f166347b79fb3e6cf23b8df3cc5cdb58d68a4 Judge a view read out of a parameter's storage by what that storage holds
+08e2b31a6bbc2828f25e2fd74aebc5f16ec0162e Bind a varint field by reference as the varint it is, never as an i64
+ecdefaa4f7827bcb82733f67567b9350cc34ab3b Judge a class a holder refers to by the activation's stores, the rest at each call
+23b188f8acec1b60c8a4371b9ab3262f2baf02e8 Judge what a parameter's elements hold at each call, by its argument's record
+f93de5b6d980fd7ac0f9edd09b806683b6550d73 Keep `const` shallow on paths through a reference read out of a slot
+7defba918ce1c733538e7fc985c72ef4e024688b Follow a slice's elements to what their references point into
+463ab79e7bfefa508819014ec1917bbdc14c78ec Make a reference to a slice no more writable than the slice it reaches
+fbce1eb33925a32486d9700e488cca2d21326d3f Follow a holder's reference to a slot to what the slot holds
+8d3d89fd01b92f09c4ebe5af4f3429a975644d40 Keep guards whose else leaves from nesting a C block each
+0167952c1925cc739f65bac37338135cece7c33f Give the slice a reference-to-slice parameter's slot holds a class of its own
+eeeb5e8ca794d3d98bf1ee768e4241da8467bd9d Assign a `let` declared without a value at most once on any path
+2033d6e3c7cb533a3b3bf4b43f94ba9ce39c8f2f Name as a store's source only the one container its value came out of
+631810a3961d9d65ef20a62deed4474506f5595f Key a parameter's class on what its grow-shrink array can hold
+f41cdd8567377e6a7f5c33cdb36fc15b367ec1b8 Rebind the slice variable a store through a reference to its slot assigns
+6b3baad47f1f04c37dcbeb27c20e0914f9a05461 Parse a guard as an if over the rest of its block
+0d485d4ee2ec0edc98ca4428ad54b085336fa590 refactor: drop LexicalLocals, which nothing calls
+c202c473188156c95978e6edd5a1268b97a58736 Count the grow-shrink arrays a bound's references lead to
+6808dacf3161e2197fe44b9b0ed1b955fccce285 Leave a loop or block in the join of the states at its breaks
+e2bebcee1693482abf6b29d60239fb9d71c73e46 Let a function declared in a global initializer name the initializer's locals
+6073d300f2a5e8127e711d1523de04bd526ec617 Root a reference to a slice at its slot, however it is spelled
+985742a9c0644e1da356f3d9c785013f8ca58877 Treat a holder read out of a field or an element as a slot read
+b8d3565e378e1ed7a27852ec8f26cb11abc54c5c Leave a nested function's outer variables assigned as all its exits agree
+7f7dd44894d154d53f6f70b5fb67ef032ab66649 Build a pool reference from a value choosing among pools
+4ad36385bf8fb135b781784b5e6639cfa657e1ea Leave grow-shrink arrays out of what a slot read may point into
+c9f113b4c99cb660449c27e3ef23a18719ae7865 Read a null-only local as null in the bodies nested in its frame
+4c2810a9174309e42df65cb6066c61fe643c1d80 Key a function value's check by the global initializer locals it reads
+bbeb256e418f90e3376c374de5c31b800642d8f6 Leave the variables a reused body names as its check left them
+f9135952b2f484988312a1ce21ede22b3bade31e Check a cycle again while a round changes a variable outside it
+59804ce13df6dd68a626c20866a1ed6e25a90ee9 Feed a nested function's rebinds back to its caller's loops
+6459cacdd5fe646a0fc456f271de496969ff8365 Rebind a pool reference only to a pool of its kind
+171d490e3c05d21950967256988531c6d04a1457 Keep a resize back to a `let` balanced only while no writable reference is bound to it
+23e69b0c31df4fe6b391febb9bb485320b87ae2d Read a global var reference as whatever any function may bind it to
+d292481f1c805a9848daa9777d7de621fbed875c Warn about a cast that changes nothing
+907ca742b5cba7cc53fcee63ec9f3499cf01802c Keep a `let` known non-negative only while no writable reference is bound to it
+80f759426f75c91a30349cc1888fbdb9f228256e Collapse the references to references a type argument makes
+31a959edcee50d3311de715eef4dce4ede9081ac Keep relative references out of results and default<T>() values
+4cf6028d255e7090036c53f4dc36f2812ae57594 Key a nested function's specialization by the outer variables it reads
+bdcf3991edac394169a51a66b26e351898a0fe09 Give a for loop's range, count or index binder an integer type of its own
+04ec483664f14cccc8ebfb660b81910595fe1054 Let a conditional of literals adapt to its destination as a literal does
+76674c7f411a3f2c1fc5d63da48a01b54f993d06 Convert integers to floats implicitly, at the width the destination asks for
+7aeaad93d9b6cd40a68404c5a9cf8b23561c119b Store a null-only variable into any optional relative slot
+37a8ad5ec620a29cfdb2892f9e2e76081959bbc0 Reject match patterns that can never match
+cc77c69a19d467c9202b43329b0977508932355e List several variants in one ADT match arm
+0e266e0669e4ec12d721e88039a98b72c5390256 List several values and ranges in one integer match arm
+0f64ea4b092df20a64c1d750ac97110ffdae49b7 Lay out a frame object behind a variable-size prefix as bytes of its owner
+4797cba24f225f2aa6695ce3294b3ce33fae8f16 Make an array a whole-array slice at every slice-typed destination
+92edff6dbbbdf07ec224201cc36f1c4188bd5528 Join branches that are arrays and slices of one element type as a slice
+ca4a1374ef2cf3e7948ba4f0c511fc190d5ed792 Let a var global start as its type's default value
+91bf7bb32afc7f1dc41919fb0012110a583fe407 Fill a literal's remaining fields from their defaults with `..`
+bf4ade66cb2be72881ffddc362f999ea023ddc61 feat: judge what the other globals hold at a global shrink once the program is checked
+9fec62f492b534be6fb8633072b1b8cdf6c7189b feat: judge a let view global by its initializer when a global array shrinks
+f07f4d6ead1e3a0bfa586ac341194311c52ecb0c fix: hold what a for loop walks while its body runs
+0d983ebec10d56e0cdc661cfef3954a9e4bb2ebd fix: count a variable's later uses only in code that can name it
+428dad43854caee9dbd0e91f00d968f5cc44a086 Let a grow-only array shrink inside a larger expression
+3c2f55b94c4e21c23bb5361f98d6615563a9b24f fix: check a shrink against all of the statement it stands in
+6df9ef96f46d7815f7b791fd031cf9a239e6f90f Default values for trailing parameters
+1966db045bc7955ffce9781b6dc3c5dcecb47d0b Report a return in a function value written outside any function
+1915544d0f17e819260d4fa9570966cfe0000ffb Name constants in integer match patterns
+92a7ed16cf9d0b6abc00de4b5e1445c3f6d309ad Let an integer match arm hold its type's largest value
+6e3ae72a48493f293fd8826004eff88d72785b63 Give each parameter of an unreached function an array of its own
+476d8c48d6e97e47e5f4e6b95d8b6f8e69312e3c Treat more tails that cannot supply a value as statements
+441c440799630c5b424906c732b8d65890a1a49a Add the ui module: Nuklear's immediate-mode GUI, drawn through gfx
+099f97eab71b61b39bee9632054655d9e204da2f refactor: keep the state of the body being checked in one struct
+dc51ecc0d6ff32b6ad30ebfe472fe7c39e242543 refactor: build type nodes through one set of constructors on Ast
+8a9f20354d70fea7a8239e43892275c37e512066 refactor: let a call list its arguments and write them back itself
+d797f628af55e6efc610c85bc196753fce35fda1 refactor: drop the unbalanced-shrink bit and the comments naming deleted machinery
+ccc40929f8b71ae410e4b2921f33e23998249421 refactor: snapshot the flow state of the frames a body can name only
+7c9adb7a75c3b2c2d6e3a2b316093c687b2589cf refactor: check a recursive cycle in rounds instead of predicting its roots
+8b38d46ef9f5b0ff6b12d1f1f8a4ecdd74f58430 refactor: check loop bodies to a fixpoint instead of scanning them ahead
+e56f27687896b87b59cd84343de62396fdbfea9a refactor: derive a statement's held and later operands from the node path
+11b4d4dae6e438619d5b23866218f96d2454aa5a refactor: track every place a reference may point as a set of roots
+bfea86b055fa741cc3d941c5f3349fa05eb909f3 fix: name expressions in diagnostics without the & the checker inserted
+da95e70889a657fb46064ace5d4cdc0e99142c3e fix: refuse stores a function made before its call back joined it to a cycle
+bed55a1368f5bed0864a252ccdce4bd9b676b7af fix: root a function value's by-value result at a temporary of its own
+b7c6de1701400a8a9ba5090134033bb6bf587857 fix: root a construct's by-value result at a temporary of its own
+3259cd7e9fd8ec8e52358214e368bb8545f78b07 fix: infer a reference result from a returned non-fixed reference or lvalue
+12e291b20ff00b5adf1ea5dea38f33b8b6a82f13 fix: take a store's candidate owners from the storage its path reached
+047054b8b55881915d262440f26b8d18090bb130 feat: store references through parameters a recursive cycle passes on
+c843852bd16a5bf0770a59e3499ae5f17173a96b feat: predict recursive results that hold references by their first return
+4c05a0fa44befb235e1b1998b14488f4e318e38c fix: require copy() for a branch value naming non-fixed storage
+fe901f55c9502713743c21f18c7083966b2b7fbc fix: bind an inferred variable to a reference to a non-fixed value by reference
+3362c3713c6bbbf695350614b7a6a3b33965a802 fix: check stores through inexactly rooted references against every owner
+7027e7fc269771aa19678c49b89ef20dba43a966 fix: count what print renders after a format overload as used after its shrinks
+66038935802a8a5c43cf3819c4edc04693509947 feat: settle calls back into a cycle as balanced once it is checked
+4e95a5f38554aa8bb31ec80466782fab5378a111 feat: keep views of grow-shrink scratch live across balanced calls
+f37b618fc2ac85d9fbe263b17b592b7fbe658545 feat: root a function's result at the deepest of its returns' roots
+1a06b13734cc648d70533eb1bec1c44006abd97a fix: pass over views read out of storage when shrinking grow-shrink arrays
+365b87cd8b0387f870d013bfb5dc7f9c11f78cf3 fix: keep what a merged value may be when only one root is kept
+4a695fbdb8a12360b2564c49f2263109b47a0996 fix: let cycle functions own scratch whose scope ends before they recurse
+cc3a403f4866184bb0673417dd0870cc22a5ae91 fix: let a var of a const type be assigned as a whole
+1877b1c6f9957c8ebaf67cc492c022e43ee4eb5d fix: judge a callee's shrinks against the views its arguments pass it
+5896dbd00be26f416dfea9d9641083a36400c57e fix: keep slices reached through references live across shrinks
+7c30782b4dfca96a6aa783b579c59aca13c31083 fix: check defaults and rendering hooks in their execution contexts
+9e080b0b97d98451a8869753017c0f4c4a77053e fix: reject array lengths that overflow their storage
+ee136ea4cde054367c7169d92d81d957e9c1bb17 Add the physics module: Box3D behind a C layer
+f0fbc40c50151e3ccb2d758a267d7b66f5f15013 Walk a type's fields by one definition in both passes
+595edce9e875514c1844a476d0d5095bdef4fc34 Keep the integer semantics with the integer types
+7784ab3eeb6e19f71b0a310474b2b7106642ad74 State three checker rules once instead of twice
+febf352e4c1a3bef8b982517234ea58479f1edd2 Open and close a loop the same way for all three headers
+c0cb28ab24914c107fa150d0a52f52a24ecf7cc8 Record a store in one place, whoever records it
+ddc8e1eac8cac943f7fe1ad7e2cd4ad0db7e58cd Check an assignment's value the same way through a reference
+32dc8b5f8759672f2ddb3c2fe7cf5d23451a10b9 Clear out dead code and leftovers of earlier refactors
+6ef038594fd822d4241b44553ab249727a0ac3df Put each typechecker topic back in the file that names it
+542f8e73ebdab9f535d4b5739e4d480233d9e6c6 Fix copy semantics, repeated bindings and relative-reference fills
+8bb8104c70ee7fccccc316289d18bf68dddfc969 Keep views into a grow-shrink array out of a literal wherever it lands
+58c7e24c47358173104ede2d990ca24bc1f50b75 Read a for loop's reference count as its pointee
+ada73000fff66837dd8d0482cec15a046e070f0b Shrink, grow and store where a holder parameter's references point
+ddc2fda7ee0a1b821cc24a9970c688cafdc8d591 Warn that a branch's &x is redundant where its construct copies the pointee
+1d80c95f7e720ee03a5d1eedb0c8034195b27106 Reject a branch's value that points into a scope the branch closed
+9436bde202a02de08b8f79af35615787f027ea9d Read an integer match's reference scrutinee as its pointee
+67afe7674e02f594f631eb1cd6ed27bf61c0951f Keep an exact argument out of an inexact argument's root class
+b11fb5a6abb4f53ce5fc114fb8de8f8f87d3a339 Shrink every array a reference with an inexact root may point at
+c32c2076f3f32d3659ef165948272b8fe3565102 Key a holder parameter on whether its references point into one array
+ef8997d631a648d5c174777466ffbe62dfe6791b Keep an array from growing while an element of in-pool references is built in it
+d06225eeab8fd42e48c3a0fabe65e5b4fc90af0d Check the elements append copies from an array or slice as copies
+24876620a44c9dec6fa2feb19db3001e29ba61f6 Reject a whole assignment whose right-hand side uses the array it rebuilds
+55eb7f9f0a90be92e32a8c5f857d809b932938e9 Bound a read-back by the caller's storage a parameter leads to
+637c6a691427a54f010c1cfd0e1ffececd837536 Build an array literal given to append as the run it adds
+f527e68052ec3fff30a7eddf0902dd36f3e46f07 Key a specialization on how its arguments' root depths relate
+d9b81be48e88c44fa21299a3131b47aa831053e9 Resolve a nested function's names where it is declared
+032f2010c3f99349a9cfb96481e269450051abce Root a temporary at its statement's depth, and check bindings against it
+6de4208562e86143a3da78c5e65eafb0afbd6d20 Root a literal at its temporary, and a read out of one where it points
+e80b7620cc37d69ab7bccc90c95e7ca5da3391ef Let what a function value's body declares name the body's locals
+79ade8e7d8472eb1fb0035b5c43fdcac9cce62af Compare a literal of variable-size elements with any array kind
+94bcdad66504654f605652ab419e701d5b331184 Type array literals of variable-size elements as T[], never a temporary
+e73241fa0322cbe02d4c0e08f57ad95c126e8c9e Resolve a UFCS call on an optional receiver as its named spelling
+555fa370712bb447469700eacf927bf7772f28b9 Take copy's argument from either call spelling
+0b159b2925e43682c3be179193e543dcb6c51a6b Compile on a 64 MB stack, and report a call path too deep for it
+b0c42bea88f72e6b56a7029b60c0b43caec5d9a8 Name bound function values in the instantiation chain
+3f0617dcedc8d956304a2b0063b571597133bf38 Reject polymorphic recursion that instantiates without end
+367172437e8c80cf9b1924d61d9b3a42a7b0404d Construct ADTs from variant values that are not literals
+150cae553a4daede6fb9ef642f31e92e41207e37 List type arguments no parameter names in the instantiation chain
+bafc63bb99d4174efd496cdddd255aa63cc6b3f8 Let embed_shader take GLSL source, and write every shader in its program
+46f21dbe3b1fbde060a06cf15f08fdee86fcbbcf Key specializations on their type arguments, not only parameter types
+c55283c43e69375a34f97e500142892274d40614 Add the gfx module: SDL3's GPU API behind a C layer, shaders compiled in
+d32115f9edeecf9464fdbe4552031f4d80dfe169 Check a callee body outside the caller's slot and return contexts
+a8265f94bc864e349bcb2851b8b57b6ad08be884 A trailing construct that never produces is a statement, through blocks too
+a18db8b55f05e1ac16640954c5b8667df0b04e1c Add reusable[] slice pools: alloc_slice, realloc_slice and free_slice
+fed681469e5470c0485b167acefae4e11d8821bb Reject growing an array while a value is built in place in it
+0e4e30de302528a6be968e0af2120dd740dd4233 Adapt call results and slices into static-capacity limited arrays
+6a5a88fb1aa6f9ff44f994432dc1e23cad7f738c Share three typecheck idioms that were spelled out twice
+f16a54eb2972ae6ebe0021f05a633dbf3f3dfa12 Share the small type predicates between the passes
+e3a820d025c550b266e6b7ffec31fe1029c3b573 Walk checked trees through one RunChildren helper
+97a3a49bc5d1726a263c3ac616cecdea49b70af8 Walk nominal types' fields through one field-run enumeration
+689c7f345f85e9a6c5febc44f443ae8fc70bd303 Give SEnum its variant lookups and share the last-field search
+5036c58c0b81de2e513f139848d3a06a0f4a5e3d Tidy what the compiler's file splits left behind
+c9f1afe34115dc2a5cec561d5d3ec497b068faa1 Fix crashes on value constructs that diverge on every path
+e0f6b3bd2b981cff0d92aa8a48232650e4daee9e Diagnose unsupported resizable ADT payload operations before codegen
+7ef75138c24898d7893766a0c631eb19769477fb Bind long-distance returns to concrete function specializations
+2c11ffc4c8a59f0774c06778b22a4488395e485a Track optional assumptions and rebind effects across calls
+37ef46ce035e0a72ca5af52b00d003c0fbab0391 Include global optionals in branch and loop flow state
+3f22a2ce282e444b7af6c18a7cdb62b692b28095 Carry byte-view lifetime provenance through calls and storage
+8a4b91f837709b4ea08f9a64288d5dce85b64cd8 Preserve return permissions across branches and recursive reuse
+796b0a6a70028ef8ef5570cf9c791d9f2bcadf71 Evaluate and snapshot case-function arguments in source order
+756e1fe29a4663735bf1e5343f78a76ab007d1d5 Keep expression borrows live across later shrinking operations
+ab3afff824c8267bb8c5fbe9208a88abd973d24d Check valued breaks against the type their construct is expected to have
+f9584db3881b1ade7a3eaa4e51c443c824ba2bee Preserve reference provenance through valued breaks
+4f0727bb4f6f8d06597fb1b2fd7de8ab2065ee28 Account for frame-object tails and caller parameters in stack-top alias checks
+0577eb33c14be68c4196c26758b421ad58649774 Apply the long-distance return root check to holder values
+f724f420218e7a8d8718fd7bac2ffa6b7a8fdfdd Use typed integer semantics for constant array extents
+1295aed955f18baed749300a409c43741f858d16 Check formatter call edges for unsafe worker globals
+12bb1d12e3b6bb3510ca945b8934a4b00b0bef17 Remove the unused specialization checked flag
+15f023b505f57877df703da23525d89be846e567 Own syntactic shrink summaries in the typechecker
+eafeea713d750c89d4948615d52f91995a9cc221 Keep cycle-analysis caches inside the typechecker
+769915d71166209d44b81614f0fdc5b1af723a8c Keep variant names stable across name resolution
+ef7c1243e616e756cf80500ab2634d3b16e2cc92 Accumulate literal reference provenance in local values
+6d1a962f9be6eb4895d240ff9c438f37a4cd63b6 Align specialization root facts with parameter indices
+e23f9d032f4c85d127dfe44fd0db1aa5ec41f32f Give every program instance its own globals
+33c589ae505fbc311570501990d2bcf27b51e1e6 Add `const` types; `let` is rebind-only; literals are `const u8[:]`
+7d340ea9f48a6e5454d6340541e905eba64bd3a2 Implement file namespaces and qualified names
+bb676a5e54332365a45913ca65f43a5484e32422 A framing prefix, a builder form, and bytes_of as a view
+50c7ed65d4420bc23a189715e5633f31562b43b0 to_bytes and from_bytes, with a verifier generated per element type
+ff6adfa8f817509b25526cc6951036607f397df1 Literal parameters: one specialization per contact type, checked by fit
+7f5e2809d1cb15f1cc490880b2612da479b70749 Checker: liveness at shrinks, literal arguments as constants, loop rebinds bound ahead
+3166d6d25afb5e119d0fe5b4914f492c21a88d1d References and shrinks: .= declarations, .== identity, Rust precedence, grow-only shrinks wherever safe
+83384b86ce65e6bbf1ddc91f53eb5ec81d1e527f Fixes and checker refinements found by writing the samples
+22cce4dc59c86d20ec861224557d4aeedd612486 Split the typechecker and codegen into per-concern headers
+75c4fbeced691965503b5d7cfb8705717a334c3c One provenance record for values, locations and reference variables
+c522f51913010a175ecd1039c6b6cad02c38a099 Scope the construction destination, and share two more paths
+6db44f49993d88daf77d2942892a4d65b0c6747a Keep a specialization's return roots in one vector of records
+6363c59e90d071ed143a390897ea68695da4f2b4 Remove dead parameters and duplicated helpers across the compiler
+79f23b56178e00f8ed36ab706e6a0fd5f739b345 Relative references where a root is not needed, and the stdlib in the benchmarks
+df9857410ecc98fcef3a278335c9e77bc2e4af4e Render aggregates in print, str and format, through user format overloads
+9b93f65cfa6b40481dcb2c581d132e6e6461c75f Fixes the standard library needed
+2209dbd6f1f7788dfbade5c9b975d71881771a2e Add extern fn: C functions behind Goose signatures
+44bf39cd983acccb4d1e5b4c810a0f22edc27fa3 Fix resizable results in variable slots, slices of referenced arrays, empty structs, and null returns
+6b2b3f358cdd088bca166b7a7055298b2b26b8ba Represent resizable-tailed structs as frame objects
+147e8d5a7305a7a57f1265ea331925b023eb82c8 Pass values by size class, with copy() for explicit copies
+4ac97d198a4690d116370ee0f14d995b27e2216f Allow slices and references into grow-shrink arrays
+3b9f9cacbe54f973bf1c179076b9636172b909ff Infer a `var x = []` local's element type from its first push
+eb2c03cc475894e7e2b7c2c2ee36670fd81c71a6 Add the print, str and format text builtins
+1f6665445f84f72c5915578cc2e2c2aab4a69cb0 Add the default<T>() builtin
+f946b9a29eaab07c5a963a4537486d4908fc0bae Add the abort and exit builtins
+55bd613b0cf6464fb9c56f376cd30a30ad7e4129 Bind reference arguments to untyped parameters as references
+cae09614a0b73180f9e37f67407252af08dd0166 Add pool-relative references: T&<u32 in pool>
+fb78934165df6ae36fc1e599a062b8756a1deac4 Add a.index_of(r) for fixed-stride arrays
+037ae6cda982e1f425ad214f105039bb21b689c7 Let the passes that need root identity see a root's exactness
+2deabc233d1a90c910ee5c89fe6e9a92ac6fbb7f Re-root a reference read out of a container at the storage it can own
+58324b37a0dc7ba38d0f1c40468ee5b140aaced0 Let a grow-only local pop and resize where nothing is rooted in it
+141d13e755214075a9fc857ee8c61ca632bc5424 Predict a recursive cycle's return roots before its back edges
+6b55e8fd6b91bc67d7a5e8cb9cf4ae68d1abf35c Allow clear() on a grow-only local nothing points into
+f154a1bc59cabb0f083a820753ae7f6941b5a0a3 Add `self`, a constructible reference to the value under construction
+b892c83067493a2e5f258942bda7dd6d1b9e80bc Add six larger benchmarks, and the compiler fixes writing them needed
+fc373864cb978f7d87e6cf6b867932804512ef7c Bound sizes at 48 bits, and let u64 meet a known non-negative signed
+3f22b0c6b00f087fc70d00094a75f5833a7e00ec Euclidean %, and dispatch the BCE walks virtually
+8e160d761962dddffe54a29ea10af3f405b01ce3 Remove generic int/flt types
+3d1edb9961ad415a769dc9c1466b68a832d0dc30 Element-run returns, structured aborts, import-based test program
+541cefd95d370813a5898a8e258617bf958d9b53 Codegen revisions
+2befcbba211d8bc2c51c7de6079f4021d0d93ab9 Codegen
+ce89d529f918876275626356875aa103a22b325d Optimizer
+3167842e0d1afca2e1ad5aacc824b7bbbe0d5cb2 Typecheck

@@ -1,0 +1,19 @@
+{
+  "name": "u64_unsigned_argument_control",
+  "mode": "check",
+  "command": [
+    "/home/dev/.t3/worktrees/goose/t3-0be2ce8d/build-r2-verify/goose",
+    "check",
+    "/home/dev/.t3/worktrees/goose/t3-0be2ce8d/test/r2_verification/R8/fixtures/u64_unsigned_argument_control.goose",
+    "-O0"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-0be2ce8d",
+  "fixture_sha256": "250a6251808cafa98734f45b1f21aa64993723322cf0914bfef8163acfb8e7c1",
+  "expected_exit_status": 0,
+  "expected_stdout": "",
+  "expected_stderr": "",
+  "exit_status": 0,
+  "stdout": "",
+  "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 1 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+  "passed": false
+}
