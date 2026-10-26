@@ -1,0 +1,19 @@
+{
+  "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "baseline_tree": "56258f520d22a4c89f98b21b3ca35b89538d5237",
+  "source_check_argv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "--",
+    ".",
+    ":(exclude)docs/r2-verification",
+    ":(exclude)test/r2_verification",
+    ":(exclude)test/bug_hunt_r2"
+  ],
+  "source_check_status": 0,
+  "compiler_sha256": "db2197bd866b87aa145b5044abecba17e98de13da99c13dfac1ec7abe200fa19",
+  "cmake_cache_sha256": "5802a64d37f45f670c252ac5b20576f60d327df16e1bb2e96f7423c29495c770",
+  "build_ninja_sha256": "2cad4cd41b3f27f0a84fd27882bc88f40b905a69f586f047a4de6d3380131d4e"
+}

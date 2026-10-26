@@ -1,0 +1,30 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build-r2-verify",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DGOOSE_BUILTIN_LIBS=",
+      "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+      "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0"
+    ],
+    "exit_status": 0
+  },
+  {
+    "name": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "build-r2-verify",
+      "-j",
+      "1"
+    ],
+    "exit_status": 0
+  }
+]
