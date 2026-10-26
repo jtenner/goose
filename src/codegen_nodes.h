@@ -237,7 +237,7 @@ inline string Binary::CgX(CodeGen &cg) {
             if (rt && IsPlainRef(rt)) {
                 auto p = cg.T();
                 cg.FixedLocal(rt, p);
-                cg.GenAny(n, CodeGen::Dst { CodeGen::DK_LVALUE, p, rt });
+                cg.GenAny(n, Dst { DK_LVALUE, p, rt });
                 return cat("(*", p, ")");
             }
             return cg.GenVal(n);

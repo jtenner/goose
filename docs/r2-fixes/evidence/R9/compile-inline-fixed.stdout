@@ -1,0 +1,10 @@
+[1/4] cd /home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -DSRC=/home/dev/.t3/worktrees/goose/t3-fe2cc6d5 -DOUT=/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/version/goose_version.h -DVERSION= -P /home/dev/.t3/worktrees/goose/t3-fe2cc6d5/cmake/version.cmake
+[2/4] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o
+FAILED: [code=1] CMakeFiles/goose.dir/src/main.cpp.o 
+/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\"/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/tcclib\" -I/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/version -I/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/generated -isystem /home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/main.cpp.o -MF CMakeFiles/goose.dir/src/main.cpp.o.d -o CMakeFiles/goose.dir/src/main.cpp.o -c /home/dev/.t3/worktrees/goose/t3-fe2cc6d5/src/main.cpp
+In file included from /home/dev/.t3/worktrees/goose/t3-fe2cc6d5/src/main.cpp:42:
+/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/src/codegen_nodes.h: In lambda function:
+/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/src/codegen_nodes.h:240:39: error: ‘Dst’ is not a member of ‘goose::CodeGen’
+  240 |                 cg.GenAny(n, CodeGen::Dst { CodeGen::DK_LVALUE, p, rt });
+      |                                       ^~~
+ninja: build stopped: subcommand failed.
