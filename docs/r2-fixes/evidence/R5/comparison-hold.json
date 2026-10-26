@@ -1,0 +1,159 @@
+{
+  "reason": "User GLOBAL HEAVY-WORK HOLD for Starshine versus Binaryen comparison",
+  "capture_pid": 2734068,
+  "runner_pid": 2734119,
+  "process_group": 2734068,
+  "processes_at_stop": [
+    {
+      "pid": 2734068,
+      "ppid": 2273544,
+      "pgid": 2734068,
+      "command": "/usr/bin/python3 docs/r2-fixes/evidence/R5/capture.py full-suite-final python3 -u test/run_tests.py --exe build-r5/goose -j 1",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91"
+    },
+    {
+      "pid": 2734119,
+      "ppid": 2734068,
+      "pgid": 2734068,
+      "command": "python3 -u test/run_tests.py --exe build-r5/goose -j 1",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91"
+    },
+    {
+      "pid": 2961116,
+      "ppid": 2734119,
+      "pgid": 2734068,
+      "command": "/usr/bin/python3 /home/dev/.t3/worktrees/goose/t3-81d62b91/test/parallel_wasm.py /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose --jobs 64",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91"
+    }
+  ],
+  "queued_heavy_work": "NONE",
+  "validation": "Final full-suite attempt terminated; retained focused 88/88 passed; product source and binary unchanged",
+  "post_stop_candidates": [
+    {
+      "pid": 2413504,
+      "ppid": 2273544,
+      "pgid": 2413504,
+      "command": "npm exec chrome-devtools-mcp@latest --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    },
+    {
+      "pid": 2413506,
+      "ppid": 2273544,
+      "pgid": 2413506,
+      "command": "npm exec rea-agents@6.4.0 mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    },
+    {
+      "pid": 2413727,
+      "ppid": 2413504,
+      "pgid": 2413504,
+      "command": "sh -c 'chrome-devtools-mcp' --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/usr/bin/dash"
+    },
+    {
+      "pid": 2413728,
+      "ppid": 2413727,
+      "pgid": 2413504,
+      "command": "chrome-devtools-mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    },
+    {
+      "pid": 2413730,
+      "ppid": 2413506,
+      "pgid": 2413506,
+      "command": "sh -c 'rea' mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/usr/bin/dash"
+    },
+    {
+      "pid": 2413731,
+      "ppid": 2413730,
+      "pgid": 2413506,
+      "command": "node /home/dev/.npm/_npx/dea9475797100b20/node_modules/.bin/rea mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    }
+  ],
+  "full_suite_record": {
+    "command": [
+      "python3",
+      "-u",
+      "test/run_tests.py",
+      "--exe",
+      "build-r5/goose",
+      "-j",
+      "1"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+    "exit_status": -15,
+    "source_head": "c324b7ade03727a120a38394a346dc92b1a077bf",
+    "product_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_sha256": {
+      "test/extern_mixed_abi.py": "c7b73e09393889c243cce7d9ba6e4ea166b23ac2ef6dc846f619d7bef18d0704",
+      "test/extern_mixed_abi.c": "59c63c91fc5c162e649d06189b4fc5a2a25f819931cad3e2c87835adca7a3679"
+    },
+    "build-r5/goose_sha256": "129d87ef2cd82d1bd297a27946b8c7d538d29222467cd195ca4f2ea8812a6b14",
+    "build-r5/tcc/tcc_sha256": "fb1765a399c130a775231eb2db579053164453acfedb672ab3bf95380d9ebfed"
+  },
+  "partial_stdout": "profile: baseline; C backend: gcc 14.2.0; JIT backend: TinyCC; audio: not built in; gfx: not built in; physics: not built in; ui: not built in\n",
+  "partial_stderr": "",
+  "excluded_preexisting_infrastructure": [
+    {
+      "pid": 2413504,
+      "ppid": 2273544,
+      "pgid": 2413504,
+      "command": "npm exec chrome-devtools-mcp@latest --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    },
+    {
+      "pid": 2413506,
+      "ppid": 2273544,
+      "pgid": 2413506,
+      "command": "npm exec rea-agents@6.4.0 mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    },
+    {
+      "pid": 2413727,
+      "ppid": 2413504,
+      "pgid": 2413504,
+      "command": "sh -c 'chrome-devtools-mcp' --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/usr/bin/dash"
+    },
+    {
+      "pid": 2413728,
+      "ppid": 2413727,
+      "pgid": 2413504,
+      "command": "chrome-devtools-mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    },
+    {
+      "pid": 2413730,
+      "ppid": 2413506,
+      "pgid": 2413506,
+      "command": "sh -c 'rea' mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/usr/bin/dash"
+    },
+    {
+      "pid": 2413731,
+      "ppid": 2413730,
+      "pgid": 2413506,
+      "command": "node /home/dev/.npm/_npx/dea9475797100b20/node_modules/.bin/rea mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+      "executable": "/home/dev/.local/share/mise/installs/node/24.22.1/bin/node"
+    }
+  ],
+  "infrastructure_reason": "Pre-existing MCP bootstrap servers and their shells, not started or used by this worker; no build/test/benchmark child in these trees.",
+  "remaining_owned_heavy_pids": [],
+  "active_builds_tests_benchmarks": "NONE",
+  "queued_builds_tests_benchmarks": "NONE",
+  "remaining_prior_capture_or_suite_groups": []
+}

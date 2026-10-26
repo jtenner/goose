@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "-u",
+    "test/run_tests.py",
+    "--exe",
+    "build-r5/goose",
+    "-j",
+    "1"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+  "exit_status": -15,
+  "source_head": "c324b7ade03727a120a38394a346dc92b1a077bf",
+  "product_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_sha256": {
+    "test/extern_mixed_abi.py": "c7b73e09393889c243cce7d9ba6e4ea166b23ac2ef6dc846f619d7bef18d0704",
+    "test/extern_mixed_abi.c": "59c63c91fc5c162e649d06189b4fc5a2a25f819931cad3e2c87835adca7a3679"
+  },
+  "build-r5/goose_sha256": "129d87ef2cd82d1bd297a27946b8c7d538d29222467cd195ca4f2ea8812a6b14",
+  "build-r5/tcc/tcc_sha256": "fb1765a399c130a775231eb2db579053164453acfedb672ab3bf95380d9ebfed"
+}
