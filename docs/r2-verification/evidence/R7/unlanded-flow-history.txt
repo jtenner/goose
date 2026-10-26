@@ -1,0 +1,777 @@
+commit 10b7482f00b3e87ceb4a395d0be0858f37b6a795
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Fri Oct 23 14:33:08 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Fri Oct 23 14:33:08 2026 +0000
+
+    feat: add native const if specialization-time branching
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 548762a3..bc278e58 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -705,6 +705,7 @@ inline bool TypeCheck::ScopeEnded(const DeclSite &d) {
+ // the same parameter types the latest declared at or before this point
+ // wins, then the first after it (LookupLocalFns).
+ inline void TypeCheck::DeclareLocalFn(FnDecl *fd) {
++    SignatureNames(fd->sf->params, fd->sf->rets, fd->sf->generics);
+     for (auto &p : fd->sf->params)
+         if (p.type) ConstNamesIn(p.type);
+     for (auto t : fd->sf->rets) ConstNamesIn(t);
+@@ -1316,6 +1317,14 @@ template<typename F> Val TypeCheck::CheckJoin(Node *x, TypeExpr *expected, F che
+ }
+ 
+ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
++    if (x->isconst) {
++        SelectConstIf(x);
++        PathScope ps(*this, argpath == x ? x->thenb : nullptr);
++        JoinPathScope js(*this, joinpath == x ? x->thenb : nullptr);
++        auto v = CheckBlockVal(x->thenb, expected, wantvalue, true);
++        if (!wantvalue) return VoidVal();
++        return joinpath == x ? v : TempCopy(v);
++    }
+     auto onpath = argpath == x;
+     auto onjoin = joinpath == x;
+     CheckCond(x->cond);
+@@ -1361,12 +1370,18 @@ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
+     return onjoin ? v : TempCopy(v);
+ }
+ 
+-inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue) {
++inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue, bool constbody) {
+     auto onpath = argpath == b;
+     auto onjoin = joinpath == b;
+     PushScope(b->expansionboundary ? SK_EXPANSION : SK_PLAIN);
+     BlockScope bs(*this, b);
+     CheckStmts(b);
++    // A selected const-if block has the same tail convention as a function
++    // body. Decide only now: locals and expansion bindings are in scope,
++    // and CheckStmts has removed unreachable tails. A typed value context
++    // still requires a value; inferred void may end in a runtime if/loop.
++    if (constbody && wantvalue && (!expected || expected->kind == TY_VOID) &&
++        b->tail && IsValuelessTail(b->tail)) wantvalue = false;
+     Val v = VoidVal();
+     if (b->tail) {
+         if (wantvalue) {
+
+commit 1b13a35728441ec46ef7b1ab37f1a97b75622d5b
+Author:     Wouter van Oortmerssen <aardappel@gmail.com>
+AuthorDate: Fri Oct 16 20:05:20 2026 -0700
+Commit:     Wouter van Oortmerssen <aardappel@gmail.com>
+CommitDate: Thu Oct 22 18:38:23 2026 -0700
+
+    compiler: complete root component lifetime and control-flow checks
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index e885a171..77c14af7 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -230,6 +230,7 @@ inline bool TypeCheck::Viewable(TypeExpr *t) {
+ inline bool TypeCheck::RefMayPointInto(VarDef *v, VarDef *root, bool growonly, TypeExpr *bound) {
+     if (v->refrootknown) {
+         for (auto &a : v->ref.alts) {
++            if (DifferentComponents(a.root, a.exact || a.projected, root, !bound)) continue;
+             if (growonly && a.classread && !v->isvar) {
+                 if (ClassReadMayPointInto(a.root, root, bound)) return true;
+                 continue;
+@@ -592,6 +593,7 @@ inline VarDef *TypeCheck::ResetLocal(VarDef *previous) {
+ }
+ 
+ inline VarDef *TypeCheck::RootComponent(VarDef *owner, TypeExpr *t, int field) {
++    t = ast.PlainOf(t); // Qualifiers change access, not storage identity.
+     auto si = GetStructInst(t);
+     assert(si->st->isroot && owner);
+     VarDef *c = nullptr;
+@@ -627,6 +629,17 @@ inline VarDef *TypeCheck::RootComponent(VarDef *owner, TypeExpr *t, int field) {
+     c->isglobal = owner->isglobal;
+     c->isvar = owner->isvar;
+     c->assigned = c->maybeassigned = true;
++    // A recursive back edge can record a class use before the body first
++    // projects this field. Give the new projection those earlier uses too.
++    if (IsClassRoot(owner))
++        if (auto it = classuses.find(owner); it != classuses.end()) {
++            auto uses = it->second;
++            for (auto &u : uses) {
++                ClassUse projected;
++                projected.roots = ProjectRoots(u.roots, t, field);
++                NoteClassUse(c, projected);
++            }
++        }
+     return c;
+ }
+ 
+@@ -637,22 +650,34 @@ inline Roots TypeCheck::ProjectRoots(const Roots &parents, TypeExpr *t, int fiel
+         if (a.root && (IsClassRoot(a.root) ||
+                       (a.root->type && TypeEq(ast.PlainOf(a.root->type), ast.PlainOf(t))))) {
+             a.root = RootComponent(a.root, t, field);
++            a.projected = true;
++            a.slotread = a.classread = false;
+             out.Add(a);
+         } else {
+             // A loaded owner reference may only have a lifetime bound. Enumerate
+             // the owners it can reach; never invent an exact owner from that bound.
+             auto candidates = RootCandidates(t, Depth(a.root), !a.root || a.root->isglobal,
+                                              true, false);
++            Roots projected;
++            projected.unknown = candidates.unknown;
+             for (auto b : candidates.alts) {
+-                if (!b.root || b.root == a.root) continue;
++                // A body checked during global initialization must still allow
++                // for owners declared later, beside the already known ones.
++                if (!b.root) {
++                    if (!b.exact) projected.Add(b);
++                    continue;
++                }
++                if (b.root == a.root) continue;
+                 if (IsClassRoot(b.root) || (b.root->type &&
+                     TypeEq(ast.PlainOf(b.root->type), ast.PlainOf(t)))) {
+                     b.root = RootComponent(b.root, t, field);
+-                    b.slotread = a.slotread;
+-                    out.Add(b);
++                    b.projected = true;
++                    b.slotread = b.classread = false;
++                    projected.Add(b);
+                 }
+             }
+-            if (out.None()) out.Add({ a.root, false, a.from, a.slotread, a.classread });
++            if (projected.None()) projected.Add({ a.root, false, a.from, a.slotread, a.classread });
++            out.Add(projected);
+         }
+     }
+     return out;
+@@ -2530,7 +2555,7 @@ inline void TypeCheck::CheckBindingRoot(VarDef *d, const Val &v, Node *at) {
+ // cycle of frame fi there (JoinCycle counts them) keeps that stack across
+ // the call, as one in the local's scope does (§7.8).
+ inline void TypeCheck::CheckCycleInit(VarDef *d, int fi, int calls) {
+-    if (frames[fi].cyclecalls == calls || ClassOf(d->type) == SC_FIXED) return;
++    if (frames[fi].cyclecalls == calls || !NeedsCycleStack(d->type)) return;
+     Error(frames[fi].cyclecall,
+           cat(FrameFnName(fi), " calls into its recursive cycle while initializing "
+               "non-fixed-size local ", d->name, ", which is built in place (§7.8)"));
+
+commit 3e81c3e32cc4d166803dedb106079fcab0839ffc
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Fri Oct 23 15:44:40 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Fri Oct 23 15:44:40 2026 +0000
+
+    feat: add native const if specialization-time branching
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 548762a3..bc278e58 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -705,6 +705,7 @@ inline bool TypeCheck::ScopeEnded(const DeclSite &d) {
+ // the same parameter types the latest declared at or before this point
+ // wins, then the first after it (LookupLocalFns).
+ inline void TypeCheck::DeclareLocalFn(FnDecl *fd) {
++    SignatureNames(fd->sf->params, fd->sf->rets, fd->sf->generics);
+     for (auto &p : fd->sf->params)
+         if (p.type) ConstNamesIn(p.type);
+     for (auto t : fd->sf->rets) ConstNamesIn(t);
+@@ -1316,6 +1317,14 @@ template<typename F> Val TypeCheck::CheckJoin(Node *x, TypeExpr *expected, F che
+ }
+ 
+ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
++    if (x->isconst) {
++        SelectConstIf(x);
++        PathScope ps(*this, argpath == x ? x->thenb : nullptr);
++        JoinPathScope js(*this, joinpath == x ? x->thenb : nullptr);
++        auto v = CheckBlockVal(x->thenb, expected, wantvalue, true);
++        if (!wantvalue) return VoidVal();
++        return joinpath == x ? v : TempCopy(v);
++    }
+     auto onpath = argpath == x;
+     auto onjoin = joinpath == x;
+     CheckCond(x->cond);
+@@ -1361,12 +1370,18 @@ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
+     return onjoin ? v : TempCopy(v);
+ }
+ 
+-inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue) {
++inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue, bool constbody) {
+     auto onpath = argpath == b;
+     auto onjoin = joinpath == b;
+     PushScope(b->expansionboundary ? SK_EXPANSION : SK_PLAIN);
+     BlockScope bs(*this, b);
+     CheckStmts(b);
++    // A selected const-if block has the same tail convention as a function
++    // body. Decide only now: locals and expansion bindings are in scope,
++    // and CheckStmts has removed unreachable tails. A typed value context
++    // still requires a value; inferred void may end in a runtime if/loop.
++    if (constbody && wantvalue && (!expected || expected->kind == TY_VOID) &&
++        b->tail && IsValuelessTail(b->tail)) wantvalue = false;
+     Val v = VoidVal();
+     if (b->tail) {
+         if (wantvalue) {
+
+commit 41dc6eb30e9363f1f97a51aeb047aad18d96746c
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Fri Oct 23 18:00:31 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Fri Oct 23 18:00:31 2026 +0000
+
+    perf: journal deferred analysis mutations instead of copying whole state
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index bc278e58..cc305929 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -471,6 +471,7 @@ inline Prov TypeCheck::SlotView(const Prov &p, TypeExpr *slice) {
+ // Bound to places at the classes of an activation only, it is a fact for
+ // that activation's loops and rounds, as a rebind is (AddBinding).
+ inline void TypeCheck::BindProv(VarDef *vd, const Prov &p) {
++    Writing(vd);
+     vd->ref = p;
+     vd->ref.reached = nullptr;
+     if (!vd->type || !CarriesPool(vd->type)) vd->ref.reusable = 0;
+@@ -488,6 +489,7 @@ inline void TypeCheck::BindRefProvenance(VarDef *vd, const Val &v) {
+     if (v.isnull) return;
+     if (v.None()) {
+         if (vd->refrootknown && vd->ref.Unknown()) return;   // As it was.
++        Writing(vd);
+         vd->ref.SetUnknown();
+         vd->refrootknown = true;
+         NoteFact(vd);
+@@ -566,6 +568,7 @@ inline Prov TypeCheck::RefProvOf(VarDef *vd) {
+ 
+ inline VarDef *TypeCheck::ResetLocal(VarDef *previous) {
+     if (!previous) return ast.NewVarDef();
++    Writing(previous);
+     // Cached nested specializations capture this identity. Recompute its
+     // checking state, but retain the capture discovered on an earlier pass,
+     // and the marks no pass may lose (a nested function checked once set
+@@ -619,7 +622,7 @@ inline VarDef *TypeCheck::LookupVar(string_view name, string_view ns, Node *use)
+             Error(use, cat(fn, " names ", v->name, " (bound at ", Where(v->line),
+                            "), whose scope has ended where ", fn, " is called (§7.5)"));
+         }
+-        v->captured = true;
++        if (!v->captured) Writing(v)->captured = true;
+         found = v;
+         return true;
+     });
+@@ -846,13 +849,14 @@ inline TypeCheck::FlowState TypeCheck::SaveFlow() {
+ inline void TypeCheck::RestoreFlow(const FlowState &f) {
+     for (auto &e : f.locals) {
+         if (!InScope(e.var, e.index)) continue;
++        Writing(e.var);
+         e.var->assigned = e.state.assigned;
+         e.var->maybeassigned = e.state.maybeassigned;
+         e.var->narrowed = e.state.narrowed;
+     }
+     for (auto g : ast.globals)
+-        for (auto v : g->defs) v->narrowed = nullptr;
+-    for (auto [v, narrowed] : f.globals) v->narrowed = narrowed;
++        for (auto v : g->defs) KillNarrow(v);
++    for (auto [v, narrowed] : f.globals) Writing(v)->narrowed = narrowed;
+     reachable = f.reachable;
+     cur.kills = f.kills;
+ }
+@@ -917,7 +921,7 @@ inline void TypeCheck::NarrowCond(Node *cond, bool sense) {
+         if (!id->vdef) return;
+         auto t = id->vdef->type;
+         if (t && t->kind == TY_REF && t->ref->optional && sense && !id->vdef->narrowed)
+-            id->vdef->narrowed = NarrowedRef(t, cond->line);
++            Writing(id->vdef)->narrowed = NarrowedRef(t, cond->line);
+         return;
+     }
+     if (auto u = Is<Unary>(cond)) {
+@@ -927,7 +931,7 @@ inline void TypeCheck::NarrowCond(Node *cond, bool sense) {
+     if (auto b = Is<Binary>(cond)) {
+         if ((b->op == T_ANDAND && sense) || (b->op == T_OROR && !sense)) {
+             NarrowCond(b->left, sense);
+-            for (auto v : b->rightkills) v->narrowed = nullptr;
++            for (auto v : b->rightkills) KillNarrow(v);
+             NarrowCond(b->right, sense);
+             return;
+         }
+@@ -2248,7 +2252,10 @@ inline void TypeCheck::CheckVarDecl(VarDecl *vd, bool global) {
+                                   "elements (§5.4)"));
+             // `= []` leaves the element to what first goes into the pool
+             // (§4.2), which CompletePending judges.
+-            if (IsPendingArray(t)) pendingpools[t] = d;
++            if (IsPendingArray(t)) {
++                WritingPending(t);
++                pendingpools[t] = d;
++            }
+         }
+         if (!global) {
+             CheckCycleInit(d, fi, calls);
+@@ -2612,7 +2619,7 @@ inline void TypeCheck::CheckAssign(Assign *a) {
+             if (!lv.var->refrootknown || lv.var->ref.Unknown()) BindRefProvenance(lv.var, v);
+             else CheckRefRebindRoot(a, lv.var, v);
+         }
+-        lv.var->assigned = lv.var->maybeassigned = true;
++        Writing(lv.var)->assigned = lv.var->maybeassigned = true;
+         KillNarrow(lv.var);
+     }
+ }
+@@ -2661,7 +2668,7 @@ inline void TypeCheck::CheckRebind(Assign *a, LVal &lv) {
+         NoLetReassign(a, lv.var, "rebind", "bound");
+         if (!lv.var->refrootknown || lv.var->ref.Unknown()) BindRefProvenance(lv.var, v);
+         else if (!v.isnull) CheckRefRebindRoot(a, lv.var, v);
+-        lv.var->assigned = lv.var->maybeassigned = true;
++        Writing(lv.var)->assigned = lv.var->maybeassigned = true;
+         // Rebinding an optional settles its nullness — narrowed only when
+         // the new value is provably non-null (a plain reference).
+         if (target->ref->optional) {
+@@ -2760,6 +2767,7 @@ inline bool TypeCheck::RebindSliceVar(Node *at, VarDef *sv, const Val &v, const
+ // the binding changed.
+ inline bool TypeCheck::CheckRefRebindRoot(Node *at, VarDef *vd, const Val &rv,
+                                           const string &via) {
++    Writing(vd);
+     auto changed = false;
+     if (rv.byteview && !vd->ref.byteview) {
+         vd->ref.byteview = true;
+
+commit 47966a8c89e38942d7e5bc4aa53b4e67bd9464d3
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Fri Oct 23 18:00:31 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Mon Oct 26 05:40:49 2026 +0000
+
+    perf: journal deferred analysis mutations instead of copying whole state
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index e413e3f2..210c5571 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -471,6 +471,7 @@ inline Prov TypeCheck::SlotView(const Prov &p, TypeExpr *slice) {
+ // Bound to places at the classes of an activation only, it is a fact for
+ // that activation's loops and rounds, as a rebind is (AddBinding).
+ inline void TypeCheck::BindProv(VarDef *vd, const Prov &p) {
++    Writing(vd);
+     vd->ref = p;
+     vd->ref.reached = nullptr;
+     if (!vd->type || !CarriesPool(vd->type)) vd->ref.reusable = 0;
+@@ -488,6 +489,7 @@ inline void TypeCheck::BindRefProvenance(VarDef *vd, const Val &v) {
+     if (v.isnull) return;
+     if (v.None()) {
+         if (vd->refrootknown && vd->ref.Unknown()) return;   // As it was.
++        Writing(vd);
+         vd->ref.SetUnknown();
+         vd->refrootknown = true;
+         NoteFact(vd);
+@@ -566,6 +568,7 @@ inline Prov TypeCheck::RefProvOf(VarDef *vd) {
+ 
+ inline VarDef *TypeCheck::ResetLocal(VarDef *previous) {
+     if (!previous) return ast.NewVarDef();
++    Writing(previous);
+     // Cached nested specializations capture this identity. Recompute its
+     // checking state, but retain the capture discovered on an earlier pass,
+     // and the marks no pass may lose (a nested function checked once set
+@@ -612,7 +615,7 @@ inline VarDef *TypeCheck::LookupVar(string_view name, string_view ns, Node *use)
+     VarDef *found = nullptr;
+     ForOuterVars(top, [&](VarDef *v) {
+         if (v->name != name) return false;
+-        v->captured = true;
++        if (!v->captured) Writing(v)->captured = true;
+         found = v;
+         return true;
+     });
+@@ -831,13 +834,14 @@ inline TypeCheck::FlowState TypeCheck::SaveFlow() {
+ inline void TypeCheck::RestoreFlow(const FlowState &f) {
+     for (auto &e : f.locals) {
+         if (!InScope(e.var, e.index)) continue;
++        Writing(e.var);
+         e.var->assigned = e.state.assigned;
+         e.var->maybeassigned = e.state.maybeassigned;
+         e.var->narrowed = e.state.narrowed;
+     }
+     for (auto g : ast.globals)
+-        for (auto v : g->defs) v->narrowed = nullptr;
+-    for (auto [v, narrowed] : f.globals) v->narrowed = narrowed;
++        for (auto v : g->defs) KillNarrow(v);
++    for (auto [v, narrowed] : f.globals) Writing(v)->narrowed = narrowed;
+     reachable = f.reachable;
+     cur.kills = f.kills;
+ }
+@@ -902,7 +906,7 @@ inline void TypeCheck::NarrowCond(Node *cond, bool sense) {
+         if (!id->vdef) return;
+         auto t = id->vdef->type;
+         if (t && t->kind == TY_REF && t->ref->optional && sense && !id->vdef->narrowed)
+-            id->vdef->narrowed = NarrowedRef(t, cond->line);
++            Writing(id->vdef)->narrowed = NarrowedRef(t, cond->line);
+         return;
+     }
+     if (auto u = Is<Unary>(cond)) {
+@@ -912,7 +916,7 @@ inline void TypeCheck::NarrowCond(Node *cond, bool sense) {
+     if (auto b = Is<Binary>(cond)) {
+         if ((b->op == T_ANDAND && sense) || (b->op == T_OROR && !sense)) {
+             NarrowCond(b->left, sense);
+-            for (auto v : b->rightkills) v->narrowed = nullptr;
++            for (auto v : b->rightkills) KillNarrow(v);
+             NarrowCond(b->right, sense);
+             return;
+         }
+@@ -2233,7 +2237,10 @@ inline void TypeCheck::CheckVarDecl(VarDecl *vd, bool global) {
+                                   "elements (§5.4)"));
+             // `= []` leaves the element to what first goes into the pool
+             // (§4.2), which CompletePending judges.
+-            if (IsPendingArray(t)) pendingpools[t] = d;
++            if (IsPendingArray(t)) {
++                WritingPending(t);
++                pendingpools[t] = d;
++            }
+         }
+         if (!global) {
+             CheckCycleInit(d, fi, calls);
+@@ -2597,7 +2604,7 @@ inline void TypeCheck::CheckAssign(Assign *a) {
+             if (!lv.var->refrootknown || lv.var->ref.Unknown()) BindRefProvenance(lv.var, v);
+             else CheckRefRebindRoot(a, lv.var, v);
+         }
+-        lv.var->assigned = lv.var->maybeassigned = true;
++        Writing(lv.var)->assigned = lv.var->maybeassigned = true;
+         KillNarrow(lv.var);
+     }
+ }
+@@ -2646,7 +2653,7 @@ inline void TypeCheck::CheckRebind(Assign *a, LVal &lv) {
+         NoLetReassign(a, lv.var, "rebind", "bound");
+         if (!lv.var->refrootknown || lv.var->ref.Unknown()) BindRefProvenance(lv.var, v);
+         else if (!v.isnull) CheckRefRebindRoot(a, lv.var, v);
+-        lv.var->assigned = lv.var->maybeassigned = true;
++        Writing(lv.var)->assigned = lv.var->maybeassigned = true;
+         // Rebinding an optional settles its nullness — narrowed only when
+         // the new value is provably non-null (a plain reference).
+         if (target->ref->optional) {
+@@ -2745,6 +2752,7 @@ inline bool TypeCheck::RebindSliceVar(Node *at, VarDef *sv, const Val &v, const
+ // the binding changed.
+ inline bool TypeCheck::CheckRefRebindRoot(Node *at, VarDef *vd, const Val &rv,
+                                           const string &via) {
++    Writing(vd);
+     auto changed = false;
+     if (rv.byteview && !vd->ref.byteview) {
+         vd->ref.byteview = true;
+
+commit 5e3062d225eedb7568d16e777bf96cd9c18efe33
+Author:     Wouter van Oortmerssen <aardappel@gmail.com>
+AuthorDate: Mon Oct 19 11:59:24 2026 -0700
+Commit:     Wouter van Oortmerssen <aardappel@gmail.com>
+CommitDate: Thu Oct 22 18:39:48 2026 -0700
+
+    Allow global root array fields in relative-reference and index types
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 77c14af7..4533f364 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -605,7 +605,10 @@ inline VarDef *TypeCheck::RootComponent(VarDef *owner, TypeExpr *t, int field) {
+     } else {
+         owner->components.resize(si->ftypes.size(), nullptr);
+         auto &slot = owner->components[field];
+-        if (!slot) slot = ast.NewVarDef();
++        if (!slot) {
++            auto it = namedcomponents.find({ owner, si->st->fields[field].name });
++            slot = it == namedcomponents.end() ? ast.NewVarDef() : it->second;
++        }
+         c = slot;
+     }
+     c->componentowner = owner;
+
+commit 704214ccfbdf805e5f991542f499591af739f159
+Author:     Wouter van Oortmerssen <aardappel@gmail.com>
+AuthorDate: Fri Oct 16 16:07:09 2026 -0700
+Commit:     Wouter van Oortmerssen <aardappel@gmail.com>
+CommitDate: Thu Oct 22 18:38:23 2026 -0700
+
+    compiler: allocate independent components for local root owners
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 7ef55e7e..0cc45ece 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -42,6 +42,7 @@ inline bool TypeCheck::ContainsGrowShrink(TypeExpr *t) {
+     switch (t->kind) {
+         case TY_ARRAY: return t->arr->akind == A_GROWSHRINK;
+         case TY_STRUCT: case TY_VARIANT:
++            if (ClassOf(t) == SC_ROOT) return false; // Components own their arrays separately.
+             return AnyField(t, [&](TypeExpr *ft) { return ContainsGrowShrink(ft); });
+         default: return false;
+     }
+@@ -576,7 +577,10 @@ inline VarDef *TypeCheck::ResetLocal(VarDef *previous) {
+     auto slotref = previous->slotref;
+     auto constuse = previous->constuse;
+     auto constwhat = previous->constwhat;
++    auto components = std::move(previous->components);
++    for (auto c : components) if (c) ResetLocal(c);
+     *previous = VarDef {};
++    previous->components = std::move(components);
+     previous->captured = captured;
+     previous->nonneguse = nonneguse;
+     previous->markuse = markuse;
+@@ -587,6 +591,25 @@ inline VarDef *TypeCheck::ResetLocal(VarDef *previous) {
+     return previous;
+ }
+ 
++inline VarDef *TypeCheck::RootComponent(VarDef *owner, TypeExpr *t, int field) {
++    auto si = GetStructInst(t);
++    assert(si->st->isroot && owner);
++    owner->components.resize(si->ftypes.size(), nullptr);
++    auto &c = owner->components[field];
++    if (!c) c = ast.NewVarDef();
++    c->componentowner = owner;
++    c->componentfield = field;
++    c->type = si->ftypes[field];
++    c->name = ast.Intern(cat(owner->name, ".", si->st->fields[field].name));
++    c->line = owner->line;
++    c->depth = owner->depth;
++    c->ownerspec = owner->ownerspec;
++    c->isglobal = owner->isglobal;
++    c->isvar = owner->isvar;
++    c->assigned = c->maybeassigned = true;
++    return c;
++}
++
+ inline VarDef *TypeCheck::NewVar(string_view name, TypeExpr *type, Line l, bool isvar,
+                                 VarDef *previous) {
+     auto vd = ResetLocal(previous);
+@@ -1187,6 +1210,8 @@ inline void TypeCheck::CheckBranchRoot(const Val &v, int depth, Node *at, const
+ // either (Val::slot). A reference parameter binds the storage a construct's
+ // branches name instead (CheckBranchCopy), never the construct itself.
+ inline Val TypeCheck::TempCopy(Val v) {
++    if (v.type && ClassOf(v.type) == SC_ROOT)
++        Error(v.type->line, "root owners cannot be copied into a temporary");
+     if (!v.type || v.isnull || v.type->kind == TY_REF || v.type->kind == TY_VOID ||
+         v.type->kind == TY_FN)
+         return v;
+@@ -2237,6 +2262,7 @@ inline void TypeCheck::CheckVarDecl(VarDecl *vd, bool global) {
+         if (!global) {
+             CheckCycleInit(d, fi, calls);
+             vars.push_back(d);
++            for (auto c : d->components) if (c) vars.push_back(c);
+         }
+     };
+     // A var global declared without an initializer starts as its type's
+@@ -2310,6 +2336,7 @@ inline void TypeCheck::CheckVarDecl(VarDecl *vd, bool global) {
+             // or slice variable binds a value rather than storing one. An
+             // annotated variable is a typed slot for constness (§9.5).
+             DestScope ds(*this, Dest(d, ann && (ann->kind == TY_REF || ann->kind == TY_SLICE)));
++            RootInitScope ris(*this, vd->inits[i], d);
+             SlotScope ss(*this, ann != nullptr);
+             auto refinit = Is<Unary>(vd->inits[i]);
+             if (refinit && refinit->synth) {
+@@ -2438,6 +2465,7 @@ inline void TypeCheck::CheckCycleInit(VarDef *d, int fi, int calls) {
+ // §4.4: which lvalues accept `=` after construction.
+ inline void TypeCheck::AssignableClassCheck(TypeExpr *t, Node *at) {
+     auto cls = ClassOf(t);
++    if (cls == SC_ROOT) Error(at, "a root owner cannot be assigned as a whole; assign its fields instead");
+     if (cls == SC_VARIABLE && !(t->kind == TY_ARRAY && t->arr->akind == A_LIMITED))
+         Error(at, cat("a value of type ", TypeStr(t),
+                       " is frozen at construction (§4.4); rebuild its container instead"));
+
+commit 712eaf9823b00310f8c88230492d845e949102cf
+Author:     Wouter van Oortmerssen <aardappel@gmail.com>
+AuthorDate: Fri Oct 16 19:34:19 2026 -0700
+Commit:     Wouter van Oortmerssen <aardappel@gmail.com>
+CommitDate: Thu Oct 22 18:38:23 2026 -0700
+
+    compiler: borrow root owners and preserve component paths across calls
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 0cc45ece..e885a171 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -594,12 +594,32 @@ inline VarDef *TypeCheck::ResetLocal(VarDef *previous) {
+ inline VarDef *TypeCheck::RootComponent(VarDef *owner, TypeExpr *t, int field) {
+     auto si = GetStructInst(t);
+     assert(si->st->isroot && owner);
+-    owner->components.resize(si->ftypes.size(), nullptr);
+-    auto &c = owner->components[field];
+-    if (!c) c = ast.NewVarDef();
++    VarDef *c = nullptr;
++    if (IsClassRoot(owner)) {
++        for (auto x : owner->components)
++            if (x && x->componentfield == field && TypeEq(x->componentbase, t)) return x;
++        c = ast.NewVarDef();
++        owner->components.push_back(c);
++    } else {
++        owner->components.resize(si->ftypes.size(), nullptr);
++        auto &slot = owner->components[field];
++        if (!slot) slot = ast.NewVarDef();
++        c = slot;
++    }
+     c->componentowner = owner;
+     c->componentfield = field;
+-    c->type = si->ftypes[field];
++    c->componentbase = t;
++    auto ft = si->ftypes[field];
++    if (IsClassRoot(owner)) {
++        c->poolclass = owner->poolclass;
++        c->growshrink = ContainsGrowShrink(ft);
++        GrowShrinkElems(ft, c->gselems);
++        ReachedThroughRefs(ft, c->classreach);
++        vector<TypeExpr *> elems, open;
++        ArrayElemsReached(ft, elems, open);
++        for (auto e : elems)
++            if (ElemArrayPlaces(ft, e) == 1) c->onearray.push_back(e);
++    } else c->type = ft;
+     c->name = ast.Intern(cat(owner->name, ".", si->st->fields[field].name));
+     c->line = owner->line;
+     c->depth = owner->depth;
+@@ -610,6 +630,60 @@ inline VarDef *TypeCheck::RootComponent(VarDef *owner, TypeExpr *t, int field) {
+     return c;
+ }
+ 
++inline Roots TypeCheck::ProjectRoots(const Roots &parents, TypeExpr *t, int field) {
++    Roots out;
++    out.unknown = parents.unknown;
++    for (auto a : parents.alts) {
++        if (a.root && (IsClassRoot(a.root) ||
++                      (a.root->type && TypeEq(ast.PlainOf(a.root->type), ast.PlainOf(t))))) {
++            a.root = RootComponent(a.root, t, field);
++            out.Add(a);
++        } else {
++            // A loaded owner reference may only have a lifetime bound. Enumerate
++            // the owners it can reach; never invent an exact owner from that bound.
++            auto candidates = RootCandidates(t, Depth(a.root), !a.root || a.root->isglobal,
++                                             true, false);
++            for (auto b : candidates.alts) {
++                if (!b.root || b.root == a.root) continue;
++                if (IsClassRoot(b.root) || (b.root->type &&
++                    TypeEq(ast.PlainOf(b.root->type), ast.PlainOf(t)))) {
++                    b.root = RootComponent(b.root, t, field);
++                    b.slotread = a.slotread;
++                    out.Add(b);
++                }
++            }
++            if (out.None()) out.Add({ a.root, false, a.from, a.slotread, a.classread });
++        }
++    }
++    return out;
++}
++
++// Find the argument naming a class or an ancestor of a projected class.
++inline int TypeCheck::ClassParam(FnSpec *spec, VarDef *root, bool &view) {
++    for (auto r = root; r; r = r->componentowner)
++        for (size_t p = 0; p < spec->params.size(); p++) {
++            view = ViewClassOf(spec, p) == r;
++            if (spec->params[p]->ref.Root() == r || view) return (int)p;
++        }
++    return -1;
++}
++
++inline Roots TypeCheck::ProjectClass(VarDef *root, VarDef *base, const Roots &args) {
++    if (root == base) return args;
++    assert(root && root->componentowner);
++    return ProjectRoots(ProjectClass(root->componentowner, base, args),
++                        root->componentbase, root->componentfield);
++}
++
++inline Roots TypeCheck::MapClass(FnSpec *spec, VarDef *root, const vector<Val> &args) {
++    bool view = false;
++    auto p = ClassParam(spec, root, view);
++    if (p < 0 || p >= (int)args.size()) return RootsOf(root);
++    auto base = view ? ViewClassOf(spec, p) : spec->params[p]->ref.Root();
++    return ProjectClass(root, base, view ? args[p].held.AsRoots()
++                                        : ClassArgRoots(spec->argtypes[p], args[p]));
++}
++
+ inline VarDef *TypeCheck::NewVar(string_view name, TypeExpr *type, Line l, bool isvar,
+                                 VarDef *previous) {
+     auto vd = ResetLocal(previous);
+
+commit 9bfea227c82a81b35d3d8097b1b790b4d9760ac1
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Fri Oct 23 15:44:40 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Mon Oct 26 05:39:58 2026 +0000
+
+    feat: add native const if specialization-time branching
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index c6361250..e413e3f2 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -692,6 +692,7 @@ inline void TypeCheck::DefaultScopeName(string_view name, Node *at, bool fnonly)
+ // the same parameter types the latest declared at or before this point
+ // wins, then the first after it (LookupLocalFns).
+ inline void TypeCheck::DeclareLocalFn(FnDecl *fd) {
++    SignatureNames(fd->sf->params, fd->sf->rets, fd->sf->generics);
+     for (auto &p : fd->sf->params)
+         if (p.type) ConstNamesIn(p.type);
+     for (auto t : fd->sf->rets) ConstNamesIn(t);
+@@ -1301,6 +1302,14 @@ template<typename F> Val TypeCheck::CheckJoin(Node *x, TypeExpr *expected, F che
+ }
+ 
+ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
++    if (x->isconst) {
++        SelectConstIf(x);
++        PathScope ps(*this, argpath == x ? x->thenb : nullptr);
++        JoinPathScope js(*this, joinpath == x ? x->thenb : nullptr);
++        auto v = CheckBlockVal(x->thenb, expected, wantvalue, true);
++        if (!wantvalue) return VoidVal();
++        return joinpath == x ? v : TempCopy(v);
++    }
+     auto onpath = argpath == x;
+     auto onjoin = joinpath == x;
+     CheckCond(x->cond);
+@@ -1346,12 +1355,18 @@ inline Val TypeCheck::CheckIf(IfExpr *x, TypeExpr *expected, bool wantvalue) {
+     return onjoin ? v : TempCopy(v);
+ }
+ 
+-inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue) {
++inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue, bool constbody) {
+     auto onpath = argpath == b;
+     auto onjoin = joinpath == b;
+     PushScope(b->expansionboundary ? SK_EXPANSION : SK_PLAIN);
+     BlockScope bs(*this, b);
+     CheckStmts(b);
++    // A selected const-if block has the same tail convention as a function
++    // body. Decide only now: locals and expansion bindings are in scope,
++    // and CheckStmts has removed unreachable tails. A typed value context
++    // still requires a value; inferred void may end in a runtime if/loop.
++    if (constbody && wantvalue && (!expected || expected->kind == TY_VOID) &&
++        b->tail && IsValuelessTail(b->tail)) wantvalue = false;
+     Val v = VoidVal();
+     if (b->tail) {
+         if (wantvalue) {
+
+commit a39cc454c4aba4f87b9a0d51248d92dcf55e1466
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Fri Oct 23 13:44:53 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Mon Oct 26 05:39:42 2026 +0000
+
+    fix: propagate native definitions through constants, inlining, and editor analysis
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 702a69b6..c6361250 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -1565,8 +1565,9 @@ inline Val TypeCheck::CheckMatch(MatchExpr *m, TypeExpr *expected, bool wantvalu
+             if (auto id = Is<Ident>(u ? u->child : n)) {
+                 ConstName(id, "match pattern");
+                 auto g = ast.LookupGlobal(id->name, id->ns);
+-                if (!g) Error(n, cat("unknown constant ", id->name, " in an integer match"));
+-                if (g->isvar)
++                if (!g && !ast.LookupBuildDefinition(id->name, id->ns))
++                    Error(n, cat("unknown constant ", id->name, " in an integer match"));
++                if (g && g->isvar)
+                     Error(n, cat("match pattern ", id->name, " names a var global, "
+                                  "not a constant"));
+             }
+
+commit dbe2482a49b90cf530b3a19197e176afc9a75716
+Author:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+AuthorDate: Fri Oct 23 13:44:53 2026 +0000
+Commit:     Joshua Tenner <3761339+jtenner@users.noreply.github.com>
+CommitDate: Fri Oct 23 13:44:53 2026 +0000
+
+    fix: propagate native definitions through constants, inlining, and editor analysis
+
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 7ef55e7e..548762a3 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -1580,8 +1580,9 @@ inline Val TypeCheck::CheckMatch(MatchExpr *m, TypeExpr *expected, bool wantvalu
+             if (auto id = Is<Ident>(u ? u->child : n)) {
+                 ConstName(id, "match pattern");
+                 auto g = ast.LookupGlobal(id->name, id->ns);
+-                if (!g) Error(n, cat("unknown constant ", id->name, " in an integer match"));
+-                if (g->isvar)
++                if (!g && !ast.LookupBuildDefinition(id->name, id->ns))
++                    Error(n, cat("unknown constant ", id->name, " in an integer match"));
++                if (g && g->isvar)
+                     Error(n, cat("match pattern ", id->name, " names a var global, "
+                                  "not a constant"));
+             }

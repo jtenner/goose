@@ -1,0 +1,57 @@
+{
+  "executable_sha256": "4993adbb944b8badfc266948a8c951420b78b7ae0c751a92cf9fb930e3180918",
+  "matches_before": true,
+  "checks": [
+    {
+      "command": [
+        "git",
+        "log",
+        "master",
+        "--format=%H %s",
+        "-L",
+        ":TypeCheck::NoteBreak:src/typecheck_flow.h"
+      ],
+      "exit_status": 128,
+      "stdout": "",
+      "stderr": "fatal: There is no path :NoteBreak:src/typecheck_flow.h in the commit\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "master",
+        "--",
+        "src",
+        "third_party",
+        "CMakeLists.txt",
+        "cmake",
+        "lib"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "master"
+      ],
+      "exit_status": 0,
+      "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_status": 0,
+      "stdout": "?? docs/r2-verification/\n?? test/r2_verification/\n",
+      "stderr": ""
+    }
+  ]
+}

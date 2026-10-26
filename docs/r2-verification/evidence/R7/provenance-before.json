@@ -1,0 +1,75 @@
+{
+  "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "executable": "/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/goose",
+  "executable_sha256": "4993adbb944b8badfc266948a8c951420b78b7ae0c751a92cf9fb930e3180918",
+  "source_flow_sha256": "16ebb1878e6a2fd66f43e75a0053b305121dda809663f36a9c6a5807ceb1c598",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "master",
+        "HEAD^{tree}"
+      ],
+      "exit_status": 0,
+      "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n3ef85aa33971632971c80665f4b3dca7d4131dbc\n56258f520d22a4c89f98b21b3ca35b89538d5237\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "master",
+        "--",
+        "."
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_status": 0,
+      "stdout": "?? docs/r2-verification/\n?? test/r2_verification/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_status": 0,
+      "stdout": "t3/r7-break-false-exit\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "hash-object",
+        "src/typecheck_flow.h"
+      ],
+      "exit_status": 0,
+      "stdout": "210c55712d15cc7ff2202f556d09c69209e0fba2\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ninja",
+        "-C",
+        "build-r2-verify",
+        "-t",
+        "commands"
+      ],
+      "exit_status": 0,
+      "stdout": "cd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -DSRC=/home/dev/.t3/worktrees/goose/t3-eee5a163 -DOUT=/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/version/goose_version.h -DVERSION= -P /home/dev/.t3/worktrees/goose/t3-eee5a163/cmake/version.cmake\n/usr/bin/cc -DONE_SOURCE=0 -DTCC_TARGET_X86_64 -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu99 -w -MD -MT CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o -MF CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o.d -o CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/tcc.c\n/usr/bin/cc -DONE_SOURCE=1 -DTCC_TARGET_X86_64 -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu99 -fPIC -w -MD -MT CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o -MF CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o.d -o CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/libtcc.c\n: && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -E rm -f libtcc.a && /usr/bin/ar qc libtcc.a  CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o && /usr/bin/ranlib libtcc.a && :\n: && /usr/bin/cc -O0 -g0 -Wl,--dependency-file=CMakeFiles/tcc_driver.dir/link.d CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o -o tcc/tcc  libtcc.a  -ldl  -lm && :\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/libtcc1.c -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/libtcc1.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/va_list.c -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/va_list.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/stdatomic.c -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/stdatomic.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/atomic.S -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/atomic.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/builtin.c -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/builtin.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/alloca.S -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/alloca.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/alloca-bt.S -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/alloca-bt.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/dsohandle.c -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/dsohandle.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -ar rcs /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib/libtcc1.a /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/libtcc1.o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/va_list.o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/stdatomic.o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/atomic.o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/builtin.o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/alloca.o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/alloca-bt.o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/obj/dsohandle.o\ncd /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify && /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/tcc -B/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc -c /home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/tinycc/lib/runmain.c -o /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib/runmain.o\n/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\\\"/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib\\\" -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/version -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/generated -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/main.cpp.o -MF CMakeFiles/goose.dir/src/main.cpp.o.d -o CMakeFiles/goose.dir/src/main.cpp.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/src/main.cpp\n/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\\\"/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib\\\" -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/version -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/generated -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/process.cpp.o -MF CMakeFiles/goose.dir/src/process.cpp.o.d -o CMakeFiles/goose.dir/src/process.cpp.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/src/process.cpp\n/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\\\"/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib\\\" -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/version -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/generated -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/version.cpp.o -MF CMakeFiles/goose.dir/src/version.cpp.o.d -o CMakeFiles/goose.dir/src/version.cpp.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/src/version.cpp\n/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\\\"/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib\\\" -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/version -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/generated -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/bench.cpp.o -MF CMakeFiles/goose.dir/src/bench.cpp.o.d -o CMakeFiles/goose.dir/src/bench.cpp.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/src/bench.cpp\n/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\\\"/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib\\\" -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/version -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/generated -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/bench_report.cpp.o -MF CMakeFiles/goose.dir/src/bench_report.cpp.o.d -o CMakeFiles/goose.dir/src/bench_report.cpp.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/src/bench_report.cpp\n/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\\\"/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcclib\\\" -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/version -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/generated -isystem /home/dev/.t3/worktrees/goose/t3-eee5a163/build-r2-verify/tcc/api -O0 -g0 -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/progress.cpp.o -MF CMakeFiles/goose.dir/src/progress.cpp.o.d -o CMakeFiles/goose.dir/src/progress.cpp.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/src/progress.cpp\n/usr/bin/cc  -I/home/dev/.t3/worktrees/goose/t3-eee5a163/third_party/cute_spirv -O0 -g0 -std=gnu11 -w -MD -MT CMakeFiles/goose_shaderc.dir/src/shaderc.c.o -MF CMakeFiles/goose_shaderc.dir/src/shaderc.c.o.d -o CMakeFiles/goose_shaderc.dir/src/shaderc.c.o -c /home/dev/.t3/worktrees/goose/t3-eee5a163/src/shaderc.c\n: && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -E rm -f libgoose_shaderc.a && /usr/bin/ar qc libgoose_shaderc.a  CMakeFiles/goose_shaderc.dir/src/shaderc.c.o && /usr/bin/ranlib libgoose_shaderc.a && :\n: && /usr/bin/c++ -O0 -g0 -Wl,--dependency-file=CMakeFiles/goose.dir/link.d CMakeFiles/goose.dir/src/main.cpp.o CMakeFiles/goose.dir/src/process.cpp.o CMakeFiles/goose.dir/src/version.cpp.o CMakeFiles/goose.dir/src/bench.cpp.o CMakeFiles/goose.dir/src/bench_report.cpp.o CMakeFiles/goose.dir/src/progress.cpp.o -o goose  libgoose_shaderc.a  libtcc.a  -ldl  -lm && :\n",
+      "stderr": ""
+    }
+  ]
+}

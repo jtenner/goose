@@ -1,0 +1,246 @@
+src/typecheck_flow.h:1362: inline Val TypeCheck::CheckBlockVal(Block *b, TypeExpr *expected, bool wantvalue, bool constbody) {
+src/typecheck_flow.h:1363:     auto onpath = argpath == b;
+src/typecheck_flow.h:1364:     auto onjoin = joinpath == b;
+src/typecheck_flow.h:1365:     PushScope(b->expansionboundary ? SK_EXPANSION : SK_PLAIN);
+src/typecheck_flow.h:1366:     BlockScope bs(*this, b);
+src/typecheck_flow.h:1367:     CheckStmts(b);
+src/typecheck_flow.h:1368:     // A selected const-if block has the same tail convention as a function
+src/typecheck_flow.h:1369:     // body. Decide only now: locals and expansion bindings are in scope,
+src/typecheck_flow.h:1370:     // and CheckStmts has removed unreachable tails. A typed value context
+src/typecheck_flow.h:1371:     // still requires a value; inferred void may end in a runtime if/loop.
+src/typecheck_flow.h:1372:     if (constbody && wantvalue && (!expected || expected->kind == TY_VOID) &&
+src/typecheck_flow.h:1373:         b->tail && IsValuelessTail(b->tail)) wantvalue = false;
+src/typecheck_flow.h:1374:     Val v = VoidVal();
+src/typecheck_flow.h:1375:     if (b->tail) {
+src/typecheck_flow.h:1376:         if (wantvalue) {
+src/typecheck_flow.h:1377:             PathScope ps(*this, onpath ? b->tail : nullptr);
+src/typecheck_flow.h:1378:             JoinPathScope js(*this, onjoin ? b->tail : nullptr);
+src/typecheck_flow.h:1379:             v = CheckValue(b->tail, expected, false, CopiesBranch(expected));
+src/typecheck_flow.h:1380:         } else {
+src/typecheck_flow.h:1381:             CheckStmtExpr(b->tail);
+src/typecheck_flow.h:1382:         }
+src/typecheck_flow.h:1383:     } else if (wantvalue && reachable && expected && expected->kind != TY_VOID) {
+src/typecheck_flow.h:1384:         Error(b, "block used as a value must end in an expression");
+src/typecheck_flow.h:1385:     }
+src/typecheck_flow.h:1386:     if (!reachable) v.type = nullptr;  // Bottom: the block never produces.
+src/typecheck_flow.h:1387:     PopScope();
+src/typecheck_flow.h:1388:     CheckBranchRoot(v, CurDepth(), b->tail, "block");
+src/typecheck_flow.h:1389:     b->exprtype = v.type ? v.type : ast.voidtype;
+src/typecheck_flow.h:1699: 
+src/typecheck_flow.h:1700: inline Val TypeCheck::CheckEarlyBlock(EarlyBlock *x, TypeExpr *expected, bool wantvalue) {
+src/typecheck_flow.h:1701:     auto onpath = argpath == x;
+src/typecheck_flow.h:1702:     auto onjoin = joinpath == x;
+src/typecheck_flow.h:1703:     x->breaks.clear();
+src/typecheck_flow.h:1704:     PushScope(SK_BLOCK, x);
+src/typecheck_flow.h:1705:     if (wantvalue) {
+src/typecheck_flow.h:1706:         scopes.back().breakexpected = expected;
+src/typecheck_flow.h:1707:         scopes.back().breakdest = curdst;
+src/typecheck_flow.h:1708:         scopes.back().onargpath = onpath;
+src/typecheck_flow.h:1709:         scopes.back().onjoinpath = onjoin;
+src/typecheck_flow.h:1710:         scopes.back().inreturn = inreturn;
+src/typecheck_flow.h:1711:     }
+src/typecheck_flow.h:1712:     BlockScope bs(*this, x->body);
+src/typecheck_flow.h:1713:     CheckStmts(x->body);
+src/typecheck_flow.h:1714:     Val v = VoidVal();
+src/typecheck_flow.h:1715:     if (x->body->tail) {
+src/typecheck_flow.h:1716:         if (wantvalue) {
+src/typecheck_flow.h:1717:             PathScope ps(*this, onpath ? x->body->tail : nullptr);
+src/typecheck_flow.h:1718:             JoinPathScope js(*this, onjoin ? x->body->tail : nullptr);
+src/typecheck_flow.h:1719:             v = CheckValue(x->body->tail, expected, false, CopiesBranch(expected));
+src/typecheck_flow.h:1720:         } else {
+src/typecheck_flow.h:1721:             CheckStmtExpr(x->body->tail);
+src/typecheck_flow.h:1722:         }
+src/typecheck_flow.h:1723:     }
+src/typecheck_flow.h:1724:     if (!reachable) v.type = nullptr;
+src/typecheck_flow.h:1725:     auto sc = scopes.back();
+src/typecheck_flow.h:1726:     PopScope();
+src/typecheck_flow.h:1727:     x->body->exprtype = v.type ? v.type : ast.voidtype;
+src/typecheck_flow.h:1728:     JoinBreakFlow(sc, true);
+src/typecheck_flow.h:1729:     reachable = reachable || sc.hasbreak;  // Exits via the tail or any break.
+src/typecheck_flow.h:1730:     if (!wantvalue) return VoidVal();
+src/typecheck_flow.h:1731:     CheckBranchRoot(v, CurDepth(), x->body->tail, "block");
+src/typecheck_flow.h:1732:     if (sc.breaktype) CheckBranchRoot(sc.breakvalue, CurDepth(), x, "block");
+src/typecheck_flow.h:1733:     Val r = sc.breaktype ? JoinBranches(v, v.type != nullptr, sc.breakvalue, true, x, wantvalue,
+src/typecheck_flow.h:1734:                                         onjoin) : v;
+src/typecheck_flow.h:1735:     if (!r.type) r.type = ast.voidtype;
+src/typecheck_flow.h:1736:     return onjoin ? r : TempCopy(r);
+src/typecheck_flow.h:1737: }
+src/typecheck_flow.h:1738: 
+src/typecheck_flow.h:1798: inline Val TypeCheck::CheckLoop(LoopExpr *x, TypeExpr *expected, bool wantvalue) {
+src/typecheck_flow.h:1799:     auto head = SaveFlow();
+src/typecheck_flow.h:1800:     auto onpath = argpath == x;
+src/typecheck_flow.h:1801:     auto onjoin = joinpath == x;
+src/typecheck_flow.h:1802:     auto sc = CheckLoopPasses(x, head, [&] {
+src/typecheck_flow.h:1803:         x->breaks.clear();
+src/typecheck_flow.h:1804:         if (wantvalue) {
+src/typecheck_flow.h:1805:             scopes.back().breakexpected = expected;
+src/typecheck_flow.h:1806:             scopes.back().breakdest = curdst;
+src/typecheck_flow.h:1807:             scopes.back().onargpath = onpath;
+src/typecheck_flow.h:1808:             scopes.back().onjoinpath = onjoin;
+src/typecheck_flow.h:1809:             scopes.back().inreturn = inreturn;
+src/typecheck_flow.h:1810:         }
+src/typecheck_flow.h:1811:         CheckLoopBody(x->body);
+src/typecheck_flow.h:1812:     });
+src/typecheck_flow.h:1813:     JoinBreakFlow(sc, false);
+src/typecheck_flow.h:1814:     reachable = sc.hasbreak;  // A loop only exits via break.
+src/typecheck_flow.h:1815:     if (!wantvalue || !sc.breaktype) return VoidVal();
+src/typecheck_flow.h:1816:     CheckBranchRoot(sc.breakvalue, CurDepth(), x, "loop");
+src/typecheck_flow.h:1817:     return onjoin ? sc.breakvalue : TempCopy(sc.breakvalue);
+src/typecheck_flow.h:1818: }
+src/typecheck_flow.h:1819: 
+src/typecheck_flow.h:1820: inline void TypeCheck::CheckWhile(While *x) {
+src/typecheck_flow.h:2052: inline void TypeCheck::CheckBreak(Break *b) {
+src/typecheck_flow.h:2053:     auto si = FindBreakScope(false);
+src/typecheck_flow.h:2054:     if (si == -2) Error(b, "break cannot cross a const for expansion boundary");
+src/typecheck_flow.h:2055:     if (si < 0) Error(b, "break outside of a loop or block");
+src/typecheck_flow.h:2056:     if (b->val) {
+src/typecheck_flow.h:2057:         if (!Is<LoopExpr>(scopes[si].node) && !Is<EarlyBlock>(scopes[si].node))
+src/typecheck_flow.h:2058:             Error(b, "break with a value exits loop/block only");
+src/typecheck_flow.h:2059:         if (scopes[si].valuelessbreak)
+src/typecheck_flow.h:2060:             Error(b, "this construct mixes valueless and valued breaks");
+src/typecheck_flow.h:2061:         // Later breaks agree with the first; the first constructs into the
+src/typecheck_flow.h:2062:         // type the construct is expected to have, as its tail value does. A
+src/typecheck_flow.h:2063:         // first break's value that joins branches as a slice settles no type
+src/typecheck_flow.h:2064:         // yet (JoinBranches), and neither do integer constants or floats of
+src/typecheck_flow.h:2065:         // literals, which adapt to what a later break gives (§6.4). Where the
+src/typecheck_flow.h:2066:         // construct has no destination type, a reference or slice that
+src/typecheck_flow.h:2067:         // agrees with the first is stored nowhere by that: what receives the
+src/typecheck_flow.h:2068:         // construct's value judges it.
+src/typecheck_flow.h:2069:         auto be = scopes[si].breakexpected;
+src/typecheck_flow.h:2070:         auto prior = scopes[si].breakvalue;
+src/typecheck_flow.h:2071:         auto agree = scopes[si].breaktype && !prior.joinslice && !prior.litint && !prior.litfloat;
+src/typecheck_flow.h:2072:         auto expected = agree ? prior.type : be;
+src/typecheck_flow.h:2073:         auto unstored = agree && CopiesBranch(be) && IsRefOrSlice(expected);
+src/typecheck_flow.h:2074:         Val v;
+src/typecheck_flow.h:2075:         {
+src/typecheck_flow.h:2076:             // The break is a statement, but its value is the construct's.
+src/typecheck_flow.h:2077:             PathScope ps(*this, scopes[si].onargpath ? b->val : nullptr);
+src/typecheck_flow.h:2078:             JoinPathScope js(*this, scopes[si].onjoinpath ? b->val : nullptr);
+src/typecheck_flow.h:2079:             FlagScope rs(inreturn, scopes[si].inreturn);
+src/typecheck_flow.h:2080:             DestScope ds(*this, unstored ? Dest {} : scopes[si].breakdest);
+src/typecheck_flow.h:2081:             v = CheckValue(b->val, expected, false, CopiesBranch(be));
+src/typecheck_flow.h:2082:         }
+src/typecheck_flow.h:2083:         // The construct's value is a new one: the break's type and what its
+src/typecheck_flow.h:2084:         // references point at, never the operand's storage or literal form,
+src/typecheck_flow.h:2085:         // but for a number's: an integer constant, or a float of literals,
+src/typecheck_flow.h:2086:         // adapts as a branch's does (§6.4), relying on the named constants
+src/typecheck_flow.h:2087:         // it was read from (RelyOnNamed).
+src/typecheck_flow.h:2088:         Val exit;
+src/typecheck_flow.h:2089:         exit.SetProv(v);
+src/typecheck_flow.h:2090:         exit.type = v.type;
+src/typecheck_flow.h:2091:         if (IntConsts(v, exit.litlo, exit.lithi)) {
+src/typecheck_flow.h:2092:             exit.litint = true;
+src/typecheck_flow.h:2093:             exit.nonneg = exit.litlo >= 0;
+src/typecheck_flow.h:2094:         }
+src/typecheck_flow.h:2095:         exit.litfloat = LitFloat(v);
+src/typecheck_flow.h:2096:         exit.constfrom = v.constfrom;
+src/typecheck_flow.h:2097:         exit.isnull = v.isnull;
+src/typecheck_flow.h:2098:         exit.contents = v.contents;
+src/typecheck_flow.h:2099:         exit.holderset = v.holderset;
+src/typecheck_flow.h:2100:         exit.holderfrom = v.holderfrom;
+src/typecheck_flow.h:2101:         exit.storagebranches = v.storagebranches;
+src/typecheck_flow.h:2102:         exit.isvarint = v.isvarint;
+src/typecheck_flow.h:2103:         exit.implicitcopy = v.implicitcopy;
+src/typecheck_flow.h:2104:         exit.refcopies = v.refcopies;
+src/typecheck_flow.h:2105:         exit.joinslice = v.joinslice;
+src/typecheck_flow.h:2106:         exit.joinhasslice = v.joinhasslice;
+src/typecheck_flow.h:2107:         exit.joinat = v.joinat;
+src/typecheck_flow.h:2108:         exit.joina = v.joina;
+src/typecheck_flow.h:2109:         exit.joinb = v.joinb;
+src/typecheck_flow.h:2110:         exit.fnv = v.fnv;  // Which function it names, as static as its type (§7.6).
+src/typecheck_flow.h:2111:         // Nothing after the break can complete a [] that took no element type
+src/typecheck_flow.h:2112:         // here: the construct's value does not carry the literal form.
+src/typecheck_flow.h:2113:         if (v.emptyarr) Error(b->val, "cannot infer array element type");
+src/typecheck_flow.h:2114:         // Checking the value opened and closed scopes of its own, so the
+src/typecheck_flow.h:2115:         // construct's scope is addressed afresh rather than through a
+src/typecheck_flow.h:2116:         // reference taken before.
+src/typecheck_flow.h:2117:         auto &sc = scopes[si];
+src/typecheck_flow.h:2118:         sc.breakvalue = JoinBranches(sc.breakvalue, sc.breaktype != nullptr, exit, true, b, true,
+src/typecheck_flow.h:2119:                                      sc.onjoinpath);
+src/typecheck_flow.h:2120:         if (!sc.breaktype) sc.breaktype = v.type;
+src/typecheck_flow.h:2121:         if (auto e = Is<EarlyBlock>(sc.node)) e->breaks.push_back(b);
+src/typecheck_flow.h:2122:         else if (auto l = Is<LoopExpr>(sc.node)) l->breaks.push_back(b);
+src/typecheck_flow.h:2123:     } else {
+src/typecheck_flow.h:2124:         auto &sc = scopes[si];
+src/typecheck_flow.h:2125:         if (sc.breaktype)
+src/typecheck_flow.h:2126:             Error(b, "this construct mixes valueless and valued breaks");
+src/typecheck_flow.h:2127:         sc.valuelessbreak = true;
+src/typecheck_flow.h:2128:     }
+src/typecheck_flow.h:2129:     NoteBreak(si);
+src/typecheck_flow.h:2130:     reachable = false;
+src/typecheck_flow.h:2131: }
+src/typecheck_flow.h:2132: 
+src/typecheck_flow.h:2133: // A break out of the loop or block of scope si: where it can be reached,
+src/typecheck_flow.h:2134: // the construct exits in what holds here too.
+src/typecheck_flow.h:2135: inline void TypeCheck::NoteBreak(int si) {
+src/typecheck_flow.h:2136:     auto &sc = scopes[si];
+src/typecheck_flow.h:2137:     sc.hasbreak = true;
+src/typecheck_flow.h:2138:     if (!reachable) return;
+src/typecheck_flow.h:2139:     sc.breakflow = sc.breakflows ? JoinFlow(sc.breakflow, SaveFlow()) : SaveFlow();
+src/typecheck_flow.h:2140:     sc.breakflows = true;
+src/typecheck_flow.h:2141: }
+src/typecheck_calls.h:3265:             fitnode = savefit;
+src/typecheck_calls.h:3266:             reachable = false;
+src/typecheck_calls.h:3267:         }
+src/typecheck_calls.h:3268:     }
+src/typecheck_calls.h:3269:     if (abandoned) {
+src/typecheck_calls.h:3270:         exits.reached = true;
+src/typecheck_calls.h:3271:         spec->record.retroots.resize(spec->rets.size());
+src/typecheck_calls.h:3272:         for (auto &rr : spec->record.retroots) {
+src/typecheck_calls.h:3273:             rr.alts.SetUnknown();
+src/typecheck_calls.h:3274:             rr.writable = true;
+src/typecheck_calls.h:3275:             rr.set = true;
+src/typecheck_calls.h:3276:         }
+src/typecheck_calls.h:3277:     } else if (reachable) {
+src/typecheck_calls.h:3278:         NoteExit(fi);
+src/typecheck_calls.h:3279:         if (spec->retsknown && !spec->rets.empty())
+src/typecheck_calls.h:3280:             Error(sf->body, cat("function ", sf->name,
+src/typecheck_calls.h:3281:                                 " can fall off the end without returning value(s)"));
+src/typecheck_calls.h:3282:     }
+src/typecheck_calls.h:3283:     spec->retsknown = true;   // Where no return settled them: none, void.
+src/typecheck_calls.h:3284:     if (!abandoned) {
+src/typecheck_calls.h:3285:         NamedResultCopyWarning(spec);
+src/typecheck_exprs.h:3156: inline void TypeCheck::CheckStmts(Block *b) {
+src/typecheck_exprs.h:3157:     // The parser lost a statement here (Block::brokenat), which it reported:
+src/typecheck_exprs.h:3158:     // what the block holds from there on was not what the program meant,
+src/typecheck_exprs.h:3159:     // and the body ends silently.
+src/typecheck_exprs.h:3160:     auto lost = [&](size_t i) { return (int)i == b->brokenat; };
+src/typecheck_exprs.h:3161:     for (size_t i = 0; i < b->stmts.size(); i++) {
+src/typecheck_exprs.h:3162:         if (!reachable) {
+src/typecheck_exprs.h:3163:             b->stmts.resize(i);
+src/typecheck_exprs.h:3164:             break;
+src/typecheck_exprs.h:3165:         }
+src/typecheck_exprs.h:3166:         if (lost(i)) throw Abandoned {};
+src/typecheck_exprs.h:3167:         blockpos.back().idx = i;
+src/typecheck_exprs.h:3168:         if (auto cf = Is<ConstFor>(b->stmts[i])) b->stmts[i] = ExpandStatements(cf);
+src/typecheck_exprs.h:3169:         CheckStmt(b->stmts[i]);
+src/typecheck_exprs.h:3170:     }
+src/typecheck_exprs.h:3171:     if (lost(b->stmts.size())) throw Abandoned {};
+src/typecheck_exprs.h:3172:     // Drop the unreachable suffix (including the tail), so later passes never
+src/typecheck_exprs.h:3173:     // see unchecked nodes. Function bodies are specialization clones; unknown
+src/typecheck_exprs.h:3174:     // recursive calls may return, so only proven exits can prune them.
+src/typecheck_exprs.h:3175:     if (!reachable) b->tail = nullptr;
+src/typecheck_exprs.h:3176:     blockpos.back().idx = b->stmts.size();
+docs/goose_spec.md:2527: ### 7.3 Return values and result placement
+docs/goose_spec.md:2528: 
+docs/goose_spec.md:2529: **Normal completion.** The checker infers whether each function
+docs/goose_spec.md:2530: specialization can resume its immediate caller. A body whose paths all
+docs/goose_spec.md:2531: terminate, loop without an exit, or `return ... from` an outer function
+docs/goose_spec.md:2532: does not resume that caller; this propagates through ordinary calls and
+docs/goose_spec.md:2533: static function values. A variant-dispatched call has this property only
+docs/goose_spec.md:2534: when every case does. A return targeting the function itself, including
+docs/goose_spec.md:2535: one taken by a nested callee, resumes its caller normally.
+docs/goose_spec.md:2536: 
+docs/goose_spec.md:2537: A function declared to return values needs no result on a path ending in
+docs/goose_spec.md:2538: such a call. For example, `fn fail() { abort("failed"); }` permits
+docs/goose_spec.md:2539: `fn value() -> i64 { fail(); }`. This is a control-flow fact, not a value
+docs/goose_spec.md:2540: type: `fail()` still produces no value to pass as an `i64` argument or to
+docs/goose_spec.md:2541: forward in an explicit `return fail();`.
+docs/goose_spec.md:2542: 
+docs/goose_spec.md:2543: After a proven exit, the remaining statements and trailing expression in
+docs/goose_spec.md:2544: that block are neither typechecked nor emitted. They still must parse.
+docs/goose_spec.md:2545: This does not make checking depend on constant folding: both branches of
+docs/goose_spec.md:2546: `if false { ... } else { ... }` are checked. Unknown recursive calls are
+docs/goose_spec.md:2547: assumed to return, so inference may miss a recursive function that never
+docs/goose_spec.md:2548: returns; it does not skip a continuation merely because the recursive
+docs/goose_spec.md:2549: callee has not yet been checked.

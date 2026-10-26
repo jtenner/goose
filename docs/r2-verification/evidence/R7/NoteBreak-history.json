@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "log",
+    "master",
+    "--format=%H %s",
+    "-L",
+    ":NoteBreak:src/typecheck_flow.h"
+  ],
+  "exit_status": 0,
+  "stdout": "6808dacf3161e2197fe44b9b0ed1b955fccce285 Leave a loop or block in the join of the states at its breaks\n\ndiff --git a/src/typecheck_flow.h b/src/typecheck_flow.h\n--- a/src/typecheck_flow.h\n+++ b/src/typecheck_flow.h\n@@ -1863,0 +1872,13 @@\n+inline void TypeCheck::NoteBreak(int si) {\n+    auto &sc = scopes[si];\n+    sc.hasbreak = true;\n+    if (!reachable) return;\n+    sc.breakflow = sc.breakflows ? JoinFlow(sc.breakflow, SaveFlow()) : SaveFlow();\n+    sc.breakflows = true;\n+}\n+\n+// Leaves the flow after a loop or block as the join of every exit of it\n+// that can be taken (\u00a74.4, \u00a73.8): its breaks, and its own exit where\n+// `ownexit` says it has one, which is what holds now -- the end of a\n+// block's text, a while's condition found false, a for's head. A `loop`\n+// has none.\n",
+  "stderr": ""
+}
