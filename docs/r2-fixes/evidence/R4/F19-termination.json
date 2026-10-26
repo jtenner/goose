@@ -1,0 +1,27 @@
+{
+  "reason": "F19 GLOBAL HOLD",
+  "capture_pid": 2651150,
+  "terminated_descendants": [
+    {
+      "pid": 2651151,
+      "parent": 2651150,
+      "command": "/usr/bin/python3 -u test/run_tests.py --exe build/goose -j1"
+    },
+    {
+      "pid": 2700598,
+      "parent": 2651151,
+      "command": "/usr/bin/gcc -O2 -Werror=implicit-function-declaration -Werror=discarded-qualifiers /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-0.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-1.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-2.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-3.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-4.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-5.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-6.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-7.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-8.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-9.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-10.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-11.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-12.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-13.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-14.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-15.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-16.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-17.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-18.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-19.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-20.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-21.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-22.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-23.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-24.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-25.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-26.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-27.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-28.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-29.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-30.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-31.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-main.c /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/runtime/gcc-56d21c254a6e/goose_runtime.o -o /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2 -pthread -lm -ldl"
+    },
+    {
+      "pid": 2700974,
+      "parent": 2700598,
+      "command": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1 -quiet -imultiarch x86_64-linux-gnu -D_REENTRANT /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2-31.c -quiet -dumpdir /home/dev/.t3/worktrees/goose/t3-7aa937f0/build/gen/baseline/programs/pool_reference_rebinds-2- -dumpbase pool_reference_rebinds-2-31.c -dumpbase-ext .c -mtune=generic -march=x86-64 -O2 -Werror=implicit-function-declaration -Werror=discarded-qualifiers -foffload-options=-l_GCC_m -fasynchronous-unwind-tables -o /tmp/ccVnrGr8.s"
+    }
+  ],
+  "signals": [
+    "SIGSTOP",
+    "SIGTERM",
+    "SIGCONT"
+  ],
+  "queued_builds_tests": []
+}
