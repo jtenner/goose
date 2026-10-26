@@ -1,0 +1,207 @@
+1055:
+1056: static X86_64_Mode classify_x86_64_merge(X86_64_Mode a, X86_64_Mode b)
+1057: {
+1058:     if (a == b)
+1059:         return a;
+1060:     else if (a == x86_64_mode_none)
+1061:         return b;
+1062:     else if (b == x86_64_mode_none)
+1063:         return a;
+1064:     else if ((a == x86_64_mode_memory) || (b == x86_64_mode_memory))
+1065:         return x86_64_mode_memory;
+1066:     else if ((a == x86_64_mode_integer) || (b == x86_64_mode_integer))
+1067:         return x86_64_mode_integer;
+1068:     else if ((a == x86_64_mode_x87) || (b == x86_64_mode_x87))
+1069:         return x86_64_mode_memory;
+1070:     else
+1071:         return x86_64_mode_sse;
+1072: }
+1073:
+1074: static X86_64_Mode classify_x86_64_inner(CType *ty)
+1075: {
+1076:     X86_64_Mode mode;
+1077:     Sym *f;
+1078:
+1079:     switch (ty->t & VT_BTYPE) {
+1080:     case VT_VOID: return x86_64_mode_none;
+1081:
+1082:     case VT_INT:
+1083:     case VT_BYTE:
+1084:     case VT_SHORT:
+1085:     case VT_LLONG:
+1086:     case VT_BOOL:
+1087:     case VT_PTR:
+1088:     case VT_FUNC:
+1089:         return x86_64_mode_integer;
+1090:
+1091:     case VT_FLOAT:
+1092:     case VT_DOUBLE: return x86_64_mode_sse;
+1093:
+1094:     case VT_LDOUBLE: return x86_64_mode_x87;
+1095:
+1096:     case VT_STRUCT:
+1097:         f = ty->ref;
+1098:
+1099:         mode = x86_64_mode_none;
+1100:         for (f = f->next; f; f = f->next)
+1101:             mode = classify_x86_64_merge(mode, classify_x86_64_inner(&f->type));
+1102:
+1103:         return mode;
+1104:     }
+1105:     assert(0);
+1106:     return 0;
+1107: }
+1108:
+1109: static X86_64_Mode classify_x86_64_arg(CType *ty, CType *ret, int *psize, int *palign, int *reg_count)
+1110: {
+1111:     X86_64_Mode mode;
+1112:     int size, align, ret_t = 0;
+1113:
+1114:     if (ty->t & (VT_BITFIELD|VT_ARRAY)) {
+1115:         *psize = 8;
+1116:         *palign = 8;
+1117:         *reg_count = 1;
+1118:         ret_t = ty->t;
+1119:         mode = x86_64_mode_integer;
+1120:     } else {
+1121:         size = type_size(ty, &align);
+1122:         *psize = (size + 7) & ~7;
+1123:         *palign = (align + 7) & ~7;
+1124:         *reg_count = 0; /* avoid compiler warning */
+1125:
+1126:         if (size > 16) {
+1127:             mode = x86_64_mode_memory;
+1128:         } else {
+1129:             mode = classify_x86_64_inner(ty);
+1130:             switch (mode) {
+1131:             case x86_64_mode_integer:
+1132:                 if (size > 8) {
+1133:                     *reg_count = 2;
+1134:                     ret_t = VT_QLONG;
+1135:                 } else {
+1136:                     *reg_count = 1;
+1137:                     if (size > 4)
+1138:                         ret_t = VT_LLONG;
+1139:                     else if (size > 2)
+1140:                         ret_t = VT_INT;
+1141:                     else if (size > 1)
+1142:                         ret_t = VT_SHORT;
+1143:                     else
+1144:                         ret_t = VT_BYTE;
+1145:                     if ((ty->t & VT_BTYPE) == VT_STRUCT || (ty->t & VT_UNSIGNED))
+1146:                         ret_t |= VT_UNSIGNED;
+1147:                 }
+1148:                 break;
+1149:
+1150:             case x86_64_mode_x87:
+1151:                 *reg_count = 1;
+1152:                 ret_t = VT_LDOUBLE;
+1153:                 break;
+1154:
+1155:             case x86_64_mode_sse:
+1156:                 if (size > 8) {
+1157:                     *reg_count = 2;
+1158:                     ret_t = VT_QFLOAT;
+1159:                 } else {
+1160:                     *reg_count = 1;
+1161:                     ret_t = (size > 4) ? VT_DOUBLE : VT_FLOAT;
+1162:                 }
+1163:                 break;
+1164:             default: break; /* nothing to be done for x86_64_mode_memory and x86_64_mode_none*/
+1165:             }
+1166:         }
+1167:     }
+1168:
+1169:     if (ret) {
+1170:         ret->ref = NULL;
+1171:         ret->t = ret_t;
+1172:     }
+1173:
+1174:     return mode;
+1175: }
+1176:
+1177: ST_FUNC int classify_x86_64_va_arg(CType *ty)
+1178: {
+1179:     /* This definition must be synced with stdarg.h */
+1180:     enum __va_arg_type {
+1181:         __va_gen_reg, __va_float_reg, __va_stack
+1182:     };
+1183:     int size, align, reg_count;
+1184:     X86_64_Mode mode = classify_x86_64_arg(ty, NULL, &size, &align, &reg_count);
+1185:     switch (mode) {
+1186:     default: return __va_stack;
+1187:     case x86_64_mode_integer: return __va_gen_reg;
+1188:     case x86_64_mode_sse: return __va_float_reg;
+1189:     }
+1190: }
+1191:
+1192: /* Return the number of registers needed to return the struct, or 0 if
+1193:    returning via struct pointer. */
+1194: ST_FUNC int gfunc_sret(CType *vt, int variadic, CType *ret, int *ret_align, int *regsize)
+1195: {
+1196:     int size, align, reg_count;
+1197:     if (classify_x86_64_arg(vt, ret, &size, &align, &reg_count) == x86_64_mode_memory)
+1198:         return 0;
+1199:     *ret_align = 1; // Never have to re-align return values for x86-64
+1200:     *regsize = 8 * reg_count; /* the (virtual) regsize is 16 for VT_QLONG/QFLOAT */
+1201:     return 1;
+1202: }
+1203:
+1204: #define REGN 6
+1205: static const uint8_t arg_regs[REGN] = {
+1206:     TREG_RDI, TREG_RSI, TREG_RDX, TREG_RCX, TREG_R8, TREG_R9
+1207: };
+1208:
+1209: static int arg_prepare_reg(int idx) {
+1210:   if (idx == 2 || idx == 3)
+1211:       /* idx=2: r10, idx=3: r11 */
+1212:       return idx + 8;
+1213:   else
+1214:       return idx >= 0 && idx < REGN ? arg_regs[idx] : 0;
+1215: }
+1216:
+1217: /* Generate function call. The function address is pushed first, then
+1218:    all the parameters in call order. This functions pops all the
+1219:    parameters and the function address. */
+1220: void gfunc_call(int nb_args)
+1221: {
+1222:     X86_64_Mode mode;
+1223:     CType type;
+1224:     int size, align, r, args_size, stack_adjust, i, reg_count, k;
+1225:     int nb_reg_args = 0;
+1226:     int nb_sse_args = 0;
+1227:     int sse_reg, gen_reg;
+1228:     char *onstack = tcc_malloc((nb_args + 1) * sizeof (char));
+1229:
+1230: #ifdef CONFIG_TCC_BCHECK
+1231:     if (tcc_state->do_bounds_check)
+1232:         gbound_args(nb_args);
+1233: #endif
+1234:
+1235:     save_regs(nb_args);
+1236:
+1237:     /* calculate the number of integer/float register arguments, remember
+1238:        arguments to be passed via stack (in onstack[]), and also remember
+1239:        if we have to align the stack pointer to 16 (onstack[i] == 2).  Needs
+1240:        to be done in a left-to-right pass over arguments.  */
+1241:     stack_adjust = 0;
+1242:     for(i = nb_args - 1; i >= 0; i--) {
+1243:         mode = classify_x86_64_arg(&vtop[-i].type, NULL, &size, &align, &reg_count);
+1244:         if (size == 0) continue;
+1245:         if (mode == x86_64_mode_sse && nb_sse_args + reg_count <= 8) {
+1246:             nb_sse_args += reg_count;
+1247: 	    onstack[i] = 0;
+1248: 	} else if (mode == x86_64_mode_integer && nb_reg_args + reg_count <= REGN) {
+1249:             nb_reg_args += reg_count;
+1250: 	    onstack[i] = 0;
+1251: 	} else if (mode == x86_64_mode_none) {
+1252: 	    onstack[i] = 0;
+1253: 	} else {
+1254: 	    if (align == 16 && (stack_adjust &= 15)) {
+1255: 		onstack[i] = 2;
+1256: 		stack_adjust = 0;
+1257: 	    } else
+1258: 	      onstack[i] = 1;
+1259: 	    stack_adjust += size;
+1260: 	}
+1261:     }

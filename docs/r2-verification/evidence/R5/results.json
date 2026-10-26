@@ -1,0 +1,38 @@
+[
+  {
+    "case": "argument",
+    "goose_optimization": "-O0",
+    "expected": "1\n1\n1\n",
+    "jit": "1\n1\n0\n",
+    "native": "1\n1\n1\n",
+    "jit_matches": false,
+    "native_matches": true
+  },
+  {
+    "case": "argument",
+    "goose_optimization": "-O2",
+    "expected": "1\n1\n1\n",
+    "jit": "1\n1\n0\n",
+    "native": "1\n1\n1\n",
+    "jit_matches": false,
+    "native_matches": true
+  },
+  {
+    "case": "return",
+    "goose_optimization": "-O0",
+    "expected": "true\ntrue\n",
+    "jit": "true\nfalse\n",
+    "native": "true\ntrue\n",
+    "jit_matches": false,
+    "native_matches": true
+  },
+  {
+    "case": "return",
+    "goose_optimization": "-O2",
+    "expected": "true\ntrue\n",
+    "jit": "true\nfalse\n",
+    "native": "true\ntrue\n",
+    "jit_matches": false,
+    "native_matches": true
+  }
+]

@@ -1,0 +1,261 @@
+[
+  {
+    "name": "library-build",
+    "command": [
+      "cc",
+      "-O2",
+      "-shared",
+      "-fPIC",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/bug_hunt_r2/tinycc/mixed_abi.c",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/libmixed.so"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/library-build.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/library-build.stderr"
+  },
+  {
+    "name": "library-assembly",
+    "command": [
+      "cc",
+      "-O2",
+      "-S",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/bug_hunt_r2/tinycc/mixed_abi.c",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/docs/r2-verification/evidence/R5/mixed_abi.s"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/library-assembly.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/library-assembly.stderr"
+  },
+  {
+    "name": "argument-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O0",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O0-jit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O0-jit.stderr"
+  },
+  {
+    "name": "argument-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O0",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "--standalone",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O0-emit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O0-emit.stderr"
+  },
+  {
+    "name": "argument-O0-native-build",
+    "command": [
+      "cc",
+      "-O2",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O0.c",
+      "-lm",
+      "-ldl",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O0.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O0-native-build.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O0-native-build.stderr"
+  },
+  {
+    "name": "argument-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O0.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O0-native.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O0-native.stderr"
+  },
+  {
+    "name": "argument-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O2",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O2-jit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O2-jit.stderr"
+  },
+  {
+    "name": "argument-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O2",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "--standalone",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O2-emit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O2-emit.stderr"
+  },
+  {
+    "name": "argument-O2-native-build",
+    "command": [
+      "cc",
+      "-O2",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O2.c",
+      "-lm",
+      "-ldl",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O2.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O2-native-build.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O2-native-build.stderr"
+  },
+  {
+    "name": "argument-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/argument-O2.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/argument-O2-native.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/argument-O2-native.stderr"
+  },
+  {
+    "name": "return-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O0",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O0-jit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O0-jit.stderr"
+  },
+  {
+    "name": "return-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O0",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "--standalone",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O0-emit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O0-emit.stderr"
+  },
+  {
+    "name": "return-O0-native-build",
+    "command": [
+      "cc",
+      "-O2",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O0.c",
+      "-lm",
+      "-ldl",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O0.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O0-native-build.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O0-native-build.stderr"
+  },
+  {
+    "name": "return-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O0.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O0-native.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O0-native.stderr"
+  },
+  {
+    "name": "return-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O2",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O2-jit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O2-jit.stderr"
+  },
+  {
+    "name": "return-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+      "-O2",
+      "--stdlib",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/stdlib",
+      "--standalone",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return.goose"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O2-emit.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O2-emit.stderr"
+  },
+  {
+    "name": "return-O2-native-build",
+    "command": [
+      "cc",
+      "-O2",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O2.c",
+      "-lm",
+      "-ldl",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O2.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O2-native-build.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O2-native-build.stderr"
+  },
+  {
+    "name": "return-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-ce497cf1/test/r2_verification/R5/return-O2.native"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R5/return-O2-native.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/return-O2-native.stderr"
+  }
+]

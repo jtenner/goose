@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build-r2-verify",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DGOOSE_BUILTIN_LIBS=",
+      "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+      "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0"
+    ],
+    "stdout": "docs/r2-verification/evidence/R5/configure.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/configure.stderr",
+    "exit_status": 0
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "build-r2-verify",
+      "-j",
+      "1"
+    ],
+    "stdout": "docs/r2-verification/evidence/R5/build.stdout",
+    "stderr": "docs/r2-verification/evidence/R5/build.stderr",
+    "exit_status": 0
+  }
+]

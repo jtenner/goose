@@ -1,0 +1,1570 @@
+{
+  "baseline": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "master"
+    ],
+    "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "branch": {
+    "command": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "stdout": "t3/tinycc-mixed-abi-verification\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "initial_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "stdout": "?? test/bug_hunt_r2/\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "master_history": {
+    "command": [
+      "git",
+      "log",
+      "master",
+      "--format=%H %s",
+      "--",
+      "third_party/tinycc/x86_64-gen.c",
+      "src/jit.h"
+    ],
+    "stdout": "bd251f755e5ac7157c60b820f820d38dfc09a3c7 Dynamic externs: extern blocks bound from a shared library by name (#59)\ndb497e351230a3096e7b714c9a9c3182a9cc8660 Find builtin packages and the macOS SDK where a release puts them\nd7b739ffbfea1e2cc01bad9f9af8940ca088eee3 Make gfx, audio and ui one builtin package, in place\n9a3c810337bd9edd6bca5e2067fbd9296d8da05b Make physics the first builtin package, in place\n3285e95c1a222946a19c4c468a670eb64cb670ff Build a program's own C from its sidecar, for a build and for the JIT\n6fcb7535f53cc847b2594e8866b532171b73464f Vendor TinyCC and build the JIT backend into every compiler\n5dd851350df166a2db3043b2c81b84641ddfff5a Add resource directories for JIT and relocatable native programs\n2cde1a89d0f3cf61874f9fc2af6ad789569f5ee9 Add optional PCM audio mixer and procedural sound API\n441c440799630c5b424906c732b8d65890a1a49a Add the ui module: Nuklear's immediate-mode GUI, drawn through gfx\nee136ea4cde054367c7169d92d81d957e9c1bb17 Add the physics module: Box3D behind a C layer\nc55283c43e69375a34f97e500142892274d40614 Add the gfx module: SDL3's GPU API behind a C layer, shaders compiled in\n3bf53fca5fb57f28eb080cda46eb1c0b75abdbd4 Add libtcc as an optional in-process C backend (JIT mode)\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "keyword_search": {
+    "command": [
+      "git",
+      "log",
+      "--all",
+      "--format=%H %s",
+      "--regexp-ignore-case",
+      "--grep=mixed.*abi\\|sysv\\|eightbyte\\|tinycc"
+    ],
+    "stdout": "a71900bb08f519fd5a585ba0953503516a903c6d Add math's mul_add: x * y + z rounded once where the code has FMA (#79)\ncde4e6dd43d9398001987a330355a990bbedc924 Let packagers set TinyCC's runtime and libc paths (#73)\nfd13d02d6a33455947f242d6b68adc38903e338b Default to -O2 inlining for run and -o, as build does\ne87c4384a00df94395b69ea4653c54b072895ca2 Measure pool workloads at O1 with standalone TinyCC and the JIT\n3855c6cc198f599e74a3c572d8736b98ba36e8db Reject a pad after a struct's or payload's resizable final field\nc6a8b9b026897f8026734b106a99cf2a5e90daea Require a fixed-size element of a pool declared with = []\nb6d157fb218d324a61780cb17766bd6099846297 Return the reference a reference element holds from push and alloc_ref\n66ce6368e5c875957681b65e2223b19dfc11243b Decode relative variables in .== and encode dispatched relative arguments\n72da615cb6745247a41175f3958deba74a11a1ed Build and store a pool-allocated element as a pushed one is\n05105a27fcc17160507a245053827018ca7cb783 Let TinyCC find the C library in /usr/lib64 on Fedora and other lib64 systems (#42)\n2ba7ca43f76cce3155e5ee292ba0815febd5294a Build a slice in the variable it is stored in\nbad5c1404e0925bf1567585e19f22ca808d2e0aa Match a fixed-mode enum variable without copying it first\n2d170b287d45648170f162119ca77ebf1b8e7f92 Snapshot operands only where later code can change them\ne99e17d39c1b82ef80551bdba64d4b787f46db62 Assign slice and reference members instead of brace-initializing them\n2c071bb6c11342d9a140740462a251cb784d91f2 Give TinyCC the short paths of gs_memeq and gs_memcpy\ne891155c5ff8dddb17a2710ac5e17e6cf9b09582 Write out small constant memcpy and memset under TinyCC\n8b60416ce31c82ebcc61301b2353504b8bb33261 Inline integer division and modulo in release builds\n7aa56089b26ec8eb5f0e235ab3287a98bb6637d5 Release workflow: archives for Windows, Linux and macOS on version tags\nd687028fe15d50bcccf04586a2248860f0813c46 Make std's bit counts runtime functions and find test the first element\n79cab9b03726c88657474a951e791e31f3658774 End the process once when several threads exit at once\n717e62b8921aebdb61673886a585b8f15d6169f5 Fix TinyCC Apple ARM64 floating-point stack arguments\n6fcb7535f53cc847b2594e8866b532171b73464f Vendor TinyCC and build the JIT backend into every compiler\n7a52bb9a0f0adc0b535f620b123f677e0303d1a4 Find the macOS SDK headers for the TinyCC backend\n2ec9b38bde93cda87ee374157b0353722b2d5f8e Benchmark results after the September and October compiler work\n7fa1e86a407083ed9eee2c6799f969dc54e930e6 Copy byte runs of up to 256 bytes inline\n4f0cb575670a7b5eaef48cb8562bbe1e220a906c Read the --stacks report from stdout too, where the compiler has no TinyCC\nfd20ce27c07d9554952634f892a6009d44d4429c Add simd fn: per-instruction-set versions of a function, chosen at run time\n72b1bc56187fb23ac04b5d24582a8a7e37602a8c Add byte sets to std: find_any and find_pair, searched 16 bytes at a time\nd056cab1d7ed3e0ca3c36c2e0cbe340301bd7199 Give std parse_flt a fast path for up to 19 digits without an exponent\n63f1e47099a733b56fd65fe93bb1ba0483ca7c34 Print a float as the nearest of its shortest spellings, on every backend\ne9609be034e80a8bc49f4d8f012f8c92d0474310 Run the test suite and the samples on a pool of jobs\n876cce750081483a8dd1a3e26c44b4b34142dd46 Print infinities and NaNs as inf, -inf and nan on every backend\n7d30221070b37c2ff32ce4e29504fce25fa9014a refactor: define root-set equality and join feedback in one place\nc25a65798cdafc0c2d9fa7c3324695b180854d25 refactor: isolate the records consumed by recursive analysis rounds\n495b2faed86d15109f16bb798c47b50453acc8ca refactor: join flow snapshots without mutating live variables\nf82653bd555c7479abdd8e5266fe780acb7dd1e5 Pass a [] to a slice parameter as an empty temporary the slice views\n32bbf25c619580a5c95712aafb9356f939dce0d2 Render a value of a type that reaches itself through references\nc9f113b4c99cb660449c27e3ef23a18719ae7865 Read a null-only local as null in the bodies nested in its frame\n428dad43854caee9dbd0e91f00d968f5cc44a086 Let a grow-only array shrink inside a larger expression\n2c25ebaeda3c773a28909a0553c7a85c3aa21535 Debug overflow and cast aborts name their operands and source line\n838e5ae9aa9a4213558257832396e58d48eb4870 test: add Goose-in-Goose compiler bootstrap regression\n270abc553e86076aea0364f4488013a667b8071b docs: show a context of borrowed tables for multi-table state\nebf4fba765d52f40eff7e21a96cf2da0be443ed6 fix: report native call stack exhaustion as a runtime error\ndeaa11a0649147e5d4a720ff4fe1b22ce6e42452 fix: reserve a 64 MB main-thread stack for programs run in-process\nee136ea4cde054367c7169d92d81d957e9c1bb17 Add the physics module: Box3D behind a C layer\nd339f5bc98e97456a9a08d5e3197ade8add32ee1 Append a call's T[..] result from a temporary of its own\n0b159b2925e43682c3be179193e543dcb6c51a6b Compile on a 64 MB stack, and report a call path too deep for it\na66cc7115fbb70b52d6068af2bea86108e1e4685 Link the static MSVC runtime in every configuration\n3bf53fca5fb57f28eb080cda46eb1c0b75abdbd4 Add libtcc as an optional in-process C backend (JIT mode)\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "manifest_R5": {
+    "command": [
+      "git",
+      "show",
+      "5739c77356f6cabba47bac3ded6086bf698494d1:docs/hunt-astra-goose-r2.md"
+    ],
+    "stdout": "# Goose correctness hunt, round 2\n\nStatus: complete. Twelve verified findings: one high severity and eleven medium severity. Every finding has a focused reproduction; no suspicion is counted.\n\nSource baseline: `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf` on `hunt/astra-goose-r2`.\n\n## Scope and rules\n\nThe round 1 report was read from `hunt/astra-goose-r1:BUG_HUNT_REPORT.md` before review. All eleven findings and their fix areas are excluded: min/max reassociation, tail recursion rewriting, f32 constant cast rounding, LSP completion and call hierarchy, UTF-8 iteration, line input, fixed decimal formatting, and process wrappers. All benchmark tooling and native benchmark code are excluded.\n\nThis round checks ordinary compiler semantics in type checking, C generation, and the bundled TinyCC backend. Only small functional tests are allowed. No benchmarks, timing, measurement leases, or full test suites. No product code changes.\n\nNo project `AGENTS.md` exists in this worktree, its parent directories, or the main checkout. The rules supplied in the conversation apply. No Claude review is used. The T3 Codex provider probe failed with exit code 1; six native GPT-6.1-Sol workers with high reasoning cover separate areas.\n\n## Review assignments\n\n- Calls and types: overloads, generics, return types.\n- Expressions and builtins: operators, coercion, type inference.\n- Aggregate C generation: construction, enums, optional values.\n- Control-flow C generation: statements, calls, evaluation order.\n- TinyCC: generated C, numeric and ABI behavior.\n- Type-checking flow: return types, match, loops, expansion.\n- Parent: build provenance, independent reproduction, report checkpoints.\n\n## Validation\n\nThe local compiler was built from the source baseline with GCC 14.2.0 and CMake/Ninja, Debug configuration with `-O0 -g0`, and no external bundled packages. Build exit: 0. Executable: `build-hunt-r2/goose`. SHA-256: `89782b6b17b5e8229b6daf2211ad7a6d9365541a3a3ed3bc22a84a289eca07cc`. All findings below were reproduced with this executable. Product source is unchanged.\n\n```sh\ncmake -S . -B build-hunt-r2 -G Ninja -DCMAKE_BUILD_TYPE=Debug -DGOOSE_BUILTIN_LIBS= -DCMAKE_CXX_FLAGS_DEBUG='-O0 -g0' -DCMAKE_C_FLAGS_DEBUG='-O0 -g0'\ncmake --build build-hunt-r2 -j 3\n```\n\nThe standalone checks exit 1 while the documented defects remain. Successful controls must return the stated output. No runtime performance claim is made.\n\n## Verified findings\n\n### R1: Array equality checks a single assignment twice\n\nSeverity: medium. Source: `src/typecheck_exprs.h:1876\u20131888`, especially `Operand` at lines 1880 and 1887. Initial operand checks: `src/typecheck_nodes.h:438\u2013439`.\n\n```goose\nfn main() {\n    let x: i64;\n    print([1] == (block { x = 2; [1, 2] }));\n    print(x);\n}\n```\n\nExpected: `false`, then `2`. Actual: exit 1 with `cannot assign to let x`. Different array kinds may compare as slices (\u00a74.5), and an uninitialized `let` may be assigned once (\u00a74.4). The checker first checks the operands, wraps them in whole-array slices, then checks them again without restoring flow state. The second check sees the first check's assignment.\n\nReproduce: `python3 test/bug_hunt_r2/types_exprs/check_rechecks.py --goose build-hunt-r2/goose`. `equality_recheck.goose` fails with that diagnostic. The same-size comparison and the comparison with the right operand first stored in a local both pass.\n\nFix brief: apply operand flow effects only once during array equality adaptation. Rechecking must start from the correct incoming flow state while retaining the required slice-view checks and left-to-right order. Keep both controls.\n\n### R2: Inferred generic struct construction checks a field assignment twice\n\nSeverity: medium. Source: `src/typecheck_nodes.h:369` and `:395`.\n\n```goose\nstruct Box<T> { value: T }\nfn main() {\n    let x: i64;\n    let b = Box { value: (block { x = 2; 1 }) };\n    print(b.value, x);\n}\n```\n\nExpected: infer the field type and print `12`. Actual: exit 1 with `cannot assign to let x`. The inference pass calls `CheckV` on the field, then `CheckInits` checks it again with the first pass's assignment state still active. Explicit `Box<i64>` bypasses inference and prints `12`.\n\nReproduce with the R1 command. `struct_infer_recheck.goose` fails with the exact diagnostic; `struct_explicit_type.goose` passes.\n\nFix brief: preserve flow state across the inference pass, or safely reuse checked fields. Preserve source order and apply each field's effects once. This is a separate entry point from R1 and needs its own regression test.\n\n### R3: An untyped block parameter does not bind a non-fixed lvalue by reference\n\nSeverity: medium. Source: `src/typecheck_calls.h:3815\u20133818` and `:3831`. Named calls use `RefArg` at lines 354\u2013370.\n\n```goose\nfn invoke<F>() {\n    var xs: i64[>..] = [1, 2];\n    F(xs);\n    print(xs.len);\n}\nfn main() { invoke() { x => x.push(3) }; }\n```\n\nExpected: `3`. Untyped parameters receive non-fixed lvalues by reference (\u00a73.8, \u00a74.1, \u00a77.1). Actual: exit 1 with `xs is not fixed-size and is not copied implicitly`. `CheckFunValCall` infers the natural value type without normal reference adaptation, then `CheckArg` requests a copy.\n\nReproduce: `python3 test/bug_hunt_r2/types_calls/check.py --goose build-hunt-r2/goose`. `block_untyped.goose` fails. An explicit block parameter `x: i64[>..]&` and a named function with an untyped parameter both print `3`.\n\nFix brief: use the normal untyped-parameter reference inference for block calls before argument validation. Preserve fixed-value copying and explicit reference semantics. Keep the passing controls.\n\n### R4: A generic block parameter resolved to a slice still rejects joined arrays\n\nSeverity: medium. Source: `src/typecheck_calls.h:3820`; the resolved type is already available at lines 3811\u20133813.\n\n`block_generic_slice.goose` binds outer `T` to `i64[:]` and declares the block parameter `x: T`. The argument selects between arrays of length 2 and 3. Expected: compile and print `2`. Actual: exit 1 with `branches have mismatched types: i64[2] vs i64[3]`. Sections 3.10 and 6.4 permit these arrays to join at a slice destination.\n\nLine 3820 tests the original annotation node (`T`) instead of the resolved parameter type (`i64[:]`). It incorrectly calls `NoArrayJoin`. The control changes only the block annotation to the concrete slice type and prints `2`.\n\nReproduce with the R3 command. Complete fixture and fix evidence: `test/bug_hunt_r2/types_calls/README.md`.\n\nFix brief: decide whether an array join is allowed from the resolved parameter type. Retain both generic and concrete annotation tests.\n\n### R5: TinyCC uses the wrong SysV ABI for mixed integer/float structs\n\nSeverity: high. Source: `third_party/tinycc/x86_64-gen.c:1101`, `:1129\u20131134`, and return classification at `:1197`.\n\nThe x86-64 classifier merges every field's register class into one class for the whole struct. For `struct Mixed { x: i64, y: f64 }`, this selects two integer registers. Native x86-64 SysV code requires one integer register and one floating-point register. Returns use the same faulty classification.\n\nReproduce on Linux x86-64: `python3 test/bug_hunt_r2/tinycc/check_mixed_abi.py --goose build-hunt-r2/goose`. The script builds a small C shared library, calls it from Goose, then compiles the same generated C with GCC. The argument test includes scalar integer/float controls and a distinct trailing float argument. The return test checks each returned field. All inputs are ordinary numeric values.\n\nAt both Goose `-O0` and `-O2`, argument output is `1, 1, 0` instead of `1, 1, 1`; return output is `true, false` instead of `true, true`. The host-compiled generated C gives the expected results. The initial combined test and the later separate argument/return tests confirm the same defect. Processes finish normally; checker exit 1 means wrong output.\n\nFix brief: classify each SysV eightbyte separately and use those classes for argument placement and returns. Retain scalar controls and distinct argument/return tests. Check register exhaustion in the fix. No result is claimed for other operating systems or architectures.\n\n### R6: A false while condition does not narrow the exit state\n\nSeverity: medium. Source: `src/typecheck_flow.h:1848`.\n\n`fn get(n: i64?) -> i64 { while !n { return 1; } return n; }` is rejected with `expected a value of type i64, got i64?`. It must be accepted: the condition is false at the only loop exit, so `n` is non-null. The same failure occurs with `while n == null`. The specification at `docs/goose_spec.md:2010` requires the facts that hold at every exit, including the false condition.\n\n`CheckWhile` saves state after checking the condition, narrows for the true body, then restores the saved state without false-condition narrowing. Fix brief: apply false-condition narrowing before joining break exit states. Keep the negative break control, since a break need not establish the same facts.\n\nReproduce: `python3 test/bug_hunt_r2/type_flow/check.py --goose build-hunt-r2/goose`. Both while fixtures fail. The equivalent if passes and prints `1`; a break while `n` can still be null is correctly rejected. Full fixtures and source trace: `test/bug_hunt_r2/type_flow/README.md`.\n\n### R7: A break whose value already returned creates a false exit\n\nSeverity: medium. Source: `src/typecheck_flow.h:2152`; consumers at lines 1744 and 1829.\n\n`fn get() -> i64 { loop { break { return 7; 3 }; }; }` must return `7`. Actual: rejection with `function get can fall off the end without returning value(s)`. A block instead of the loop has the same error. Placing `unknown()` after that loop reports an unknown function, although section 7.3 says unreachable suffixes are not checked.\n\nChecking the break value makes control unreachable. `NoteBreak` still sets `hasbreak` before its reachability check. The enclosing construct then restores reachability from that flag. The unreachable break value also enters type joins. Fix brief: record neither an exit nor a joined break value when value evaluation has already left control flow. Cover both loop and block consumers and suffix pruning.\n\nReproduce with the R6 command. Loop, block, and unreachable-suffix fixtures fail for the stated reasons. The direct `loop { return 7; };` control passes and prints `7`.\n\n### R8: A large unsigned literal prevents a valid argument branch join\n\nSeverity: medium. Source: `src/typecheck_flow.h:1016`, with `IntConsts` at `src/typecheck.h:2020`.\n\n`fn accept(n: u64) { print(n); }` called with `accept(if c { 18446744073709551615 } else { 1 })` must accept both fitting branches. Actual: `branches have mismatched types: u64 vs i64`. The all-literal branch rule at `docs/goose_spec.md:2028` permits destination adaptation when every value fits.\n\n`IntConsts` excludes unsigned values above `i64.max`. The combined literal branch path is skipped, and later adaptation refuses to adapt one literal to another. The unconstrained argument check fails before its destination can guide it. Fix brief: preserve the full unsigned range in branch metadata, or defer the join until the destination is known. Do not reinterpret a high unsigned value as a negative signed value.\n\nReproduce with the R6 command. With `c = true`, expected output is `18446744073709551615`; actual is the stated compile error. Explicitly binding the same branches to `u64` passes. Two large unsigned argument branches also pass. Full sources and outputs are in the type-flow README.\n\n### R9: Composite equality compares relative offsets instead of target identity\n\nSeverity: medium. Source: `src/codegen_types.h:1262`, `:1273`, and `:1307`.\n\nReference members of a composite compare by target identity (`docs/goose_spec.md:1307`). A self-relative reference's stored offset depends on the field address. `BitwiseEq` treats such a reference as bytewise-comparable; `EqScalars` forces the containing struct onto the `memcmp` path. The target addresses are never decoded.\n\nReproduce: `python3 test/bug_hunt_r2/codegen_values/check_relative_equality.py --goose build-hunt-r2/goose`. The fixture creates valid nodes in a grow-only array. At both `-O0` and `-O2`, equal records pointing to the same target compare false, and otherwise equal records pointing to different targets compare true. Both programs exit 0; the checker exits 1. Direct reference identity, null, and self-comparison controls pass. Full source and evidence: `test/bug_hunt_r2/codegen_values/FINDINGS.md`.\n\nFix brief: compare decoded target addresses, including null handling, and exclude these fields from bytewise equality. Preserve each field's original address through nested layouts; a copied comparison temporary is the wrong origin. Disabling `memcmp` alone is insufficient. Shared callers include structs, variants, arrays, and variable-layout comparisons.\n\n### R10: Pending-array inference checks push and append arguments twice\n\nSeverity: medium. Source: `src/typecheck_builtins.h:516` and `:521`, followed by normal argument checks at `:687` and `:703`.\n\n`var out = []; let x: i64; out.push((block { x = 2; 1 }));` must infer the element type and accept the sole assignment. Actual: exit 1 with `cannot assign to let x`. Pending-array inference checks the argument to discover its type, then ordinary builtin checking checks it again with the changed assignment state. `append((block { x = 2; [1] }))` fails for the same reason.\n\nReproduce: `python3 test/bug_hunt_r2/types_exprs/check_rechecks.py --goose build-hunt-r2/goose`. Both pending-array fixtures fail with the specific diagnostic. Both explicitly typed `i64[>..]` controls pass and print `[1]2`, the expected output for the failing cases too.\n\nFix brief: retain inferred element metadata without committing argument effects before the final argument check. Preserve receiver growth and argument order. This is a third entry point in the repeated-check family, separate from R1 and R2.\n\n### R11: Switching a const enum to variable mode removes const\n\nSeverity: medium. Source: `src/resolve.h:208\u2013214` and `src/typecheck.h:1050`.\n\nWith `type Frozen = const E`, a variable declared `Frozen..` accepts a write to its integer payload. The same write through `const E..` is rejected. A generic `T..` with `T = const E` has the same failure; writing `const T..` restores rejection. Type aliases and generic substitution must preserve the const qualifier.\n\nThe resolver's variable-mode branch copies enum details but not the target's `cq` flag. Generic substitution creates a fresh variable-mode enum through `EnumOf`, also without carrying the bound type's qualifier. Both turn read-only payloads writable.\n\nReproduce: `python3 test/bug_hunt_r2/types_calls/check_alias_const.py --goose build-hunt-r2/goose`. `alias_const_enum` and `generic_const_enum` are wrongly accepted (exit 0). The written-const and already-variable-mode alias controls reject the write with `cannot assign through this path (const, or a read-only instantiation...)`. The accepted programs also run and print `2` at `-O0`.\n\nFix brief: preserve both use-site and resolved type qualifiers when changing enum mode in resolution and substitution. Keep alias and generic cases plus explicit const controls. The fixtures change only integer payloads; no memory-safety claim is made.\n\n### R12: Forward alias-chain resolution drops an intermediate const qualifier\n\nSeverity: medium. Source: `src/resolve.h:192\u2013195` and `:216\u2013220`.\n\n```goose\ntype A = B;\ntype B = const C;\ntype C = Item;\nstruct Item { x: i64 }\nfn main() {\n    var item: A = Item { x: 1 };\n    item.x = 2;\n    print(item.x);\n}\n```\n\nExpected: reject the write through `A`, which aliases a const type. Actual: accepted and prints `2`. Reversing alias declarations, or using `B` directly in the forward version, restores the const-write diagnostic. Alias meaning must not depend on declaration order.\n\nThe resolver walks unresolved alias targets without collecting intermediate qualifiers. Its final copy preserves only the use-site and last target flags. An intermediate `const` is lost when the chain is still unresolved.\n\nReproduce with the R11 command. `alias_const_chain_forward` is wrongly accepted; reverse-order and direct-use controls are rejected for the expected reason. Full fixtures, rules, and source traces for R11/R12: `test/bug_hunt_r2/types_calls/README.md`.\n\nFix brief: accumulate qualifiers across the entire alias chain, or resolve each alias target before substitution. Keep declaration-order and direct-use controls. This is separate from R11: no enum or mode conversion is involved.\n\n## Coverage and limits\n\nThis is a bounded correctness review. The following coverage does not establish that an entire subsystem is free of bugs.\n\n- Calls and types: read `type_queries.h` in full; call resolution, generic inference, dispatch, return checks, static block calls, selected type instantiation helpers, and alias resolution. R3/R4/R11/R12 were confirmed. Applicable-overload counting follows the explicit case-dispatch rule. Multi-result tail forwarding is not required outside explicit `return`, so that lead was dropped. Generic parameter renaming and direct block-literal adaptation remain unverified and are not findings.\n- Expressions and builtins: numeric unification, unary operators, shifts, scalar conversions, array/struct literals, equality, builtin dispatch, formatting and embedded-input checking, and elementwise typing. R1/R2/R10 were confirmed. No separate scalar defect was found. Much reference-provenance code remains outside this ordinary-semantics review.\n- Flow and expansion: the complete expansion checker plus branch joins, match coverage, loop binding, break/continue, return checking, constant bounds, and unreachable-statement handling. R6/R7/R8 were confirmed. Selected match coverage, typed range bounds, and expansion-constant paths yielded no additional confirmed defect.\n- Aggregate C generation: value locations and loads, reference decay, array adaptation, construction routing, call-result and ADT adaptation, defaults, fill capture, and equality. R9 was confirmed. Slice members with variable-size elements correctly compare address and length. Reversed effectful named initializers and zero-length array fields are expressly rejected. Resizable enum copy/dispatch restrictions are explicit backend limits, not new findings.\n- Control-flow C generation: scalar and argument evaluation order, conditional/match/loop destinations, assignment snapshots, loop binders, break/continue/return routing, extern and normal calls, dispatch, and long-distance return checks. The focused control-flow fixture passes at `-O0` and `-O2`. Typed multi-result bindings and void-return forwarding leads are rejected by existing checks before the suspected code path. Layout conversion and stack restoration were not reviewed end to end.\n- TinyCC and JIT: all of `src/jit.h`; x86-64 argument/return classification; selected floating comparisons/conversions and unsigned helpers. R5 was confirmed. Independent scalar reference checks matched both JIT and host-compiled generated C at `-O0` and `-O2`: 1,852 integer result rows, 1,176 floating comparison/control rows, and 56 floating-to-integer conversion rows. These fixed, small programs cover selected boundaries, NaN, infinity, signed zero, comparisons, casts, division, remainder, and shifts. They are functional checks, not measurements or full-suite runs.\n\nOnly Linux x86-64 was executed. No Windows, macOS, ARM, or other architecture result is claimed. No untrusted-byte verifier audit or exploit work was performed. All eleven round 1 fix areas and all benchmark tooling stayed excluded. No product behavior changed, so there is no implementation performance delta to measure. No benchmark, timing, allocation, or memory-footprint claim is made.\n\n## Saved evidence and checkpoints\n\n- `test/bug_hunt_r2/evidence.json` records final commands, compiler identity, script hashes, stdout, stderr, and exit status for all six finding checkers. Each checker exits 1 because its documented defects remain. All documented controls pass.\n- `test/bug_hunt_r2/coverage.json` records passing scalar and control-flow coverage. Replay harnesses are in `test/bug_hunt_r2/coverage/`; full scalar scratch logs remain under `/tmp/goose-r2-tinycc`.\n- Product source was compared with `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf` and has no changes. A final build check reported `ninja: no work to do`; the executable hash remained unchanged.\n- Scope checkpoint: `47d15573`. First five findings: `8436f42f`. Nine findings: `31e9ce47`. All twelve findings: `5092f8ad`. The final report/evidence commit follows these checkpoints; use `git log -1 --format=%H -- docs/hunt-astra-goose-r2.md` for its full ID.\n\nOnly this report and `test/bug_hunt_r2/` are changed from the baseline. No product fix, pull request, or merge was made.\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "branch_source_search": [
+    {
+      "ref": "audit/goose-upstream-filings",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..audit/goose-upstream-filings",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F1-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F1-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F10-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F10-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F11-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F11-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F2-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F2-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F3-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F3-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F4-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F4-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F5-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F5-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F6-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F6-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F7-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F7-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F8-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F8-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/goose-fix-landing/F9-20261026",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/goose-fix-landing/F9-20261026",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "backup/master-pre-upstream-rebase-2026-10-26",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..backup/master-pre-upstream-rebase-2026-10-26",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "coordinate/goose-bench-fixes",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..coordinate/goose-bench-fixes",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "coordinate/goose-bench-landing",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..coordinate/goose-bench-landing",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "coordinate/goose-fix-landing",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..coordinate/goose-fix-landing",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "coordinate/goose-r2-verification",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..coordinate/goose-r2-verification",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "design/goose-bench-command",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..design/goose-bench-command",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "docs/bench-file-inventory",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..docs/bench-file-inventory",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "feat/goose-bench-migration",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..feat/goose-bench-migration",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "feat/goose-bench-runtime",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..feat/goose-bench-runtime",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "feat/goose-bench-statistics",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..feat/goose-bench-statistics",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "feat/goose-bench-syntax",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..feat/goose-bench-syntax",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "feat/goose-bench-thermal",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..feat/goose-bench-thermal",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-bench-compatibility-protocol",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-bench-compatibility-protocol",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-bench-evidence-completeness",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-bench-evidence-completeness",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-bench-experiment-isolation",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-bench-experiment-isolation",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-bench-input-identity",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-bench-input-identity",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-bench-rereview-fixes",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-bench-rereview-fixes",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-bench-review-followups",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-bench-review-followups",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-bench-supervisor-lifecycle",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-bench-supervisor-lifecycle",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f1-reassoc-discard",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f1-reassoc-discard",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f10-process-stdin",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f10-process-stdin",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f11-process-quote",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f11-process-quote",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f2-completion-name",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f2-completion-name",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f3-call-hierarchy-stale",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f3-call-hierarchy-stale",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f4-tre-arg",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f4-tre-arg",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f5-tre-accum",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f5-tre-accum",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f6-f32-cast",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f6-f32-cast",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f7-utf8",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f7-utf8",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f8-cr-eof",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f8-cr-eof",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "fix/goose-f9-float-format",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..fix/goose-f9-float-format",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "hunt/astra-goose-r1",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..hunt/astra-goose-r1",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "hunt/astra-goose-r2",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..hunt/astra-goose-r2",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "rebase/goose-upstream",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..rebase/goose-upstream",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "rebase/goose-upstream-preview",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..rebase/goose-upstream-preview",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "review/goose-bench-design-astra",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..review/goose-bench-design-astra",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "review/goose-bench-rereview",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..review/goose-bench-rereview",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "survey/goose-for-slipstream",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..survey/goose-for-slipstream",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/array-equality-recheck",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/array-equality-recheck",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/generic-block-slice-arrays",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/generic-block-slice-arrays",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/r7-break-false-exit",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/r7-break-false-exit",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/tinycc-mixed-abi-verification",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/tinycc-mixed-abi-verification",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/verify-inferred-struct-recheck",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/verify-inferred-struct-recheck",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/verify-u64-branch-join",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/verify-u64-branch-join",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/verify-untyped-block-reference",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/verify-untyped-block-reference",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "t3/while-false-exit-state",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..t3/while-false-exit-state",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f1-reassoc",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f1-reassoc",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f10-process-stdin",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f10-process-stdin",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f11-process-quote-r2",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f11-process-quote-r2",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f2-completion",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f2-completion",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f3-call-hierarchy",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f3-call-hierarchy",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f4-tre-arg",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f4-tre-arg",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f5-tre-accum",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f5-tre-accum",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f6-f32-cast",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f6-f32-cast",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f7-utf8",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f7-utf8",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f8-cr-eof",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f8-cr-eof",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "verify/goose-f9-float-format",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..verify/goose-f9-float-format",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/backup/master-pre-upstream-rebase-2026-10-26",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/backup/master-pre-upstream-rebase-2026-10-26",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/claude/compiler-code-review-012831",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/claude/compiler-code-review-012831",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/codex/root-structs",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/codex/root-structs",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/const-if",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/const-if",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/const-if-fields",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/const-if-fields",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/const-if-initializers",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/const-if-initializers",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/native-definitions",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/native-definitions",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/native-jit-examples",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/native-jit-examples",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/native-memory-mappings",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/native-memory-mappings",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/native-pointer-interop",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/native-pointer-interop",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/feat/native-shared-memory",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/feat/native-shared-memory",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/fix/builder-return-alignment",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/fix/builder-return-alignment",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/fix/const-if-condition-locations",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/fix/const-if-condition-locations",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/fix/native-library-header",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/fix/native-library-header",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/fix/worker-packet-alignment",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/fix/worker-packet-alignment",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/integration/native-jit-dependencies-final",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/integration/native-jit-dependencies-final",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/master",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/master",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "origin/perf/deferred-state-snapshots",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..origin/perf/deferred-state-snapshots",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "upstream/claude/compiler-code-review-012831",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..upstream/claude/compiler-code-review-012831",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "upstream/codex/root-structs",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..upstream/codex/root-structs",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "ref": "upstream/master",
+      "command": [
+        "git",
+        "log",
+        "--format=%H %s",
+        "master..upstream/master",
+        "--",
+        "third_party/tinycc/x86_64-gen.c",
+        "src/jit.h"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "environment": [
+    {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "stdout": "Linux t3 6.12.113+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15) x86_64 GNU/Linux\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "cmake",
+        "--version"
+      ],
+      "stdout": "cmake version 4.4.4\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "ninja",
+        "--version"
+      ],
+      "stdout": "1.13.2.git.kitware.jobserver-pipe-1\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "c++",
+        "--version"
+      ],
+      "stdout": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "stdout": "Python 3.13.5\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "ref_tips_at_checkpoint": {
+    "audit/goose-upstream-filings": "5bb795e27232a48d13d57a5553581c788eaa3f75",
+    "backup/goose-fix-landing/F1-20261026": "af59edeb4bd31d88b597e444889776d8a112516f",
+    "backup/goose-fix-landing/F10-20261026": "e24288a13e1cbaba6d72f235753eee1b59ee6117",
+    "backup/goose-fix-landing/F11-20261026": "ae5bec6660641331643006aa6656dbdf2483668b",
+    "backup/goose-fix-landing/F2-20261026": "7d312ae6b8388baba5ea0d35e11fa6a83f9387f3",
+    "backup/goose-fix-landing/F3-20261026": "3591b06742cfab8a73f0c3f039a7935f84887a33",
+    "backup/goose-fix-landing/F4-20261026": "af4b7e12db2c56613745d84fbc5277fe3f243155",
+    "backup/goose-fix-landing/F5-20261026": "a754fbecc878bb86e30df6304aeafa48c8af2d7b",
+    "backup/goose-fix-landing/F6-20261026": "4b8c860639ca9cea1d3b97b0761a89a7ccb96a7b",
+    "backup/goose-fix-landing/F7-20261026": "1ba8dd2f364eb360245f6bfc3c9b8371cbe4ca35",
+    "backup/goose-fix-landing/F8-20261026": "bae690797a64328c21b47b2054a744a99136468d",
+    "backup/goose-fix-landing/F9-20261026": "9077bc5403abe1f3fb64201ac06c0fc8f0c17bef",
+    "backup/master-pre-upstream-rebase-2026-10-26": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+    "coordinate/goose-bench-fixes": "a99d54ba3086262033290632d6c99544cedca733",
+    "coordinate/goose-bench-landing": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "coordinate/goose-fix-landing": "7bd9ae0056d64f47a37c5c345a11bfd8a2bb339a",
+    "coordinate/goose-r2-verification": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "design/goose-bench-command": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
+    "docs/bench-file-inventory": "a9ca81f07220f0a1a5b40900394326087885bcfc",
+    "feat/goose-bench-migration": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
+    "feat/goose-bench-runtime": "30c0eb2219f392bfaff0e9650270de575acbdb71",
+    "feat/goose-bench-statistics": "59e632823a90d99bd8ec941636aad914c7c72208",
+    "feat/goose-bench-syntax": "b49b04948141448b5429fc6145a30bdf084fd910",
+    "feat/goose-bench-thermal": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
+    "fix/goose-bench-compatibility-protocol": "0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060",
+    "fix/goose-bench-evidence-completeness": "76f3d10f5e1a89d13ba828b387c249533f4c450f",
+    "fix/goose-bench-experiment-isolation": "68256d01cd30990527871aa38a8bb6639d27c7ac",
+    "fix/goose-bench-input-identity": "e390c25a4a745d517b2f209e49969d8cde8ad88f",
+    "fix/goose-bench-rereview-fixes": "d4868ebe3823e9ab6d65625428cd75bb32954213",
+    "fix/goose-bench-review-followups": "5fa78d59544c6fb303faa2287eaa213ae2fe3f2e",
+    "fix/goose-bench-supervisor-lifecycle": "1a10b603bd427acf6397780b00f6d42e801274f7",
+    "fix/goose-f1-reassoc-discard": "54ffd16a3aa4c7e0c0c1389980079983b5ba59f5",
+    "fix/goose-f10-process-stdin": "4e902554e79e1aff11a666c5d0c3170f0d3fff1a",
+    "fix/goose-f11-process-quote": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+    "fix/goose-f2-completion-name": "a79f8364d1f31436de2276efcda68b46f989e09f",
+    "fix/goose-f3-call-hierarchy-stale": "fa3cda44de40781fe12822269d7e15579a1c570e",
+    "fix/goose-f4-tre-arg": "08431b93ee30e8f1407a797bc17899f2d9f71f94",
+    "fix/goose-f5-tre-accum": "c9243c9b1acc0da2d42573964f4e641318eaf1f8",
+    "fix/goose-f6-f32-cast": "34db3863d986d7a287e60527581c32584c951a3b",
+    "fix/goose-f7-utf8": "4f9327d52ccd05f215bc19e7869e02d025c866e8",
+    "fix/goose-f8-cr-eof": "cee48008ca847cd0a3d5bc964ee5c597655559af",
+    "fix/goose-f9-float-format": "2f6321a7e562125181e3868b25a6dbf0f0bc7242",
+    "hunt/astra-goose-r1": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+    "hunt/astra-goose-r2": "5739c77356f6cabba47bac3ded6086bf698494d1",
+    "rebase/goose-upstream": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+    "rebase/goose-upstream-preview": "e03ff77472f6c8f7640d0ab07abd51ce2ad55352",
+    "review/goose-bench-design-astra": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+    "review/goose-bench-rereview": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+    "survey/goose-for-slipstream": "284fcc49cf6232bd20f4b02904a0ae7f01257c7b",
+    "t3/array-equality-recheck": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "t3/generic-block-slice-arrays": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "t3/r7-break-false-exit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "t3/tinycc-mixed-abi-verification": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "t3/verify-inferred-struct-recheck": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "t3/verify-u64-branch-join": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "t3/verify-untyped-block-reference": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "t3/while-false-exit-state": "33125a79bb2ae0fc33da84d3413ccba6b40978bb",
+    "verify/goose-f1-reassoc": "864ad2fc26dbf490be8b6c3bf0bec194335c28c5",
+    "verify/goose-f10-process-stdin": "5020abc040094d4b987a8d55d3831941dcee8bf0",
+    "verify/goose-f11-process-quote-r2": "3dc444b1220182d9950dd53bb8540f952b6d0c7a",
+    "verify/goose-f2-completion": "48751423e81919667667030b181c1c8105868ccd",
+    "verify/goose-f3-call-hierarchy": "50441d3275e2556337d9d96354ba734a3050519b",
+    "verify/goose-f4-tre-arg": "4bb7fb903a3645803937587d704176b7e08ef198",
+    "verify/goose-f5-tre-accum": "cea5b7dc3372c0b26efe09938a815a73de969d2d",
+    "verify/goose-f6-f32-cast": "a874fe6c7b541205457ab3500033e96297ac8a04",
+    "verify/goose-f7-utf8": "7e4dd787534849f3ff9b4a993753b5f692afcc80",
+    "verify/goose-f8-cr-eof": "022046d51be888e1a045b9cd26e89cc80decffe8",
+    "verify/goose-f9-float-format": "a6f45787b0be71628c725c8f6dd56b31f1a40f62",
+    "origin": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "origin/backup/master-pre-upstream-rebase-2026-10-26": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+    "origin/claude/compiler-code-review-012831": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+    "origin/codex/root-structs": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+    "origin/feat/const-if": "bfac1885f96e8360e4b2ece9c75b359584bcfa61",
+    "origin/feat/const-if-fields": "7c2b18d58eab648377c6883f9736d6cd92ebff0c",
+    "origin/feat/const-if-initializers": "eef11b280f71dc945bf5e601f639139726dc4984",
+    "origin/feat/native-definitions": "fac70ed118adf9e83d942e098bd10ab39ecba2fb",
+    "origin/feat/native-jit-examples": "6b055d3108f4ebef995e3b57e30202fce081ce89",
+    "origin/feat/native-memory-mappings": "ff820088059c32fdc4f22a5763bb83e06a7b61dc",
+    "origin/feat/native-pointer-interop": "aa73bdaf21185e4099ba921634672eec3db3c0bf",
+    "origin/feat/native-shared-memory": "e9903158185a6f3b65306af401a79193f0687a83",
+    "origin/fix/builder-return-alignment": "4ab7e721cb32612a1fd308e99c2b9620af75c7ed",
+    "origin/fix/const-if-condition-locations": "14ca11a198da1b7293219f0b0985c95dbed38c92",
+    "origin/fix/native-library-header": "3adc52d7944bf47cd41c495a73e4e0b0746253d1",
+    "origin/fix/worker-packet-alignment": "5eb6f4687459dbb44ff396bb94896093ac6f25fb",
+    "origin/integration/native-jit-dependencies-final": "52e02047d2797c5a270a54c6ea5e224ebf604a41",
+    "origin/master": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "origin/perf/deferred-state-snapshots": "1d71a179ee1cda90095b39d635fa987f7b61e820",
+    "upstream/claude/compiler-code-review-012831": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+    "upstream/codex/root-structs": "78bf7fc9c5643ca1fa9542093d035cd6c50a39d5",
+    "upstream/master": "a108677d300cb0e8bbb842c35a353abe67a20c6c"
+  }
+}
