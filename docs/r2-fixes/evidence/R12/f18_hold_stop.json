@@ -1,0 +1,29 @@
+{
+  "reason": "GLOBAL HOLD for F18 exclusive measurement window",
+  "capture_root": 2548386,
+  "owned_processes": {
+    "2548386": {
+      "ppid": 2273544,
+      "state": "Ts",
+      "args": "/usr/bin/python3 /tmp/goose-r12-capture.py fixed_full python3 test/run_tests.py --exe build-r2-r12/goose -j1"
+    },
+    "2548411": {
+      "ppid": 2548386,
+      "state": "T",
+      "args": "python3 test/run_tests.py --exe build-r2-r12/goose -j1"
+    },
+    "2636170": {
+      "ppid": 2548411,
+      "state": "T",
+      "args": "/usr/bin/gcc -O2 -Werror=implicit-function-declaration -Werror=discarded-qualifiers /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-0.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-1.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-2.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-3.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-4.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-5.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-6.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-7.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-8.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-9.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-10.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-11.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-12.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-13.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-14.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-15.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-16.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-17.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-18.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-19.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-20.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-21.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-22.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-23.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-24.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-25.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-26.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-27.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-28.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-29.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-30.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-31.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-main.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/runtime/gcc-56d21c254a6e/goose_runtime.o -o /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2 -pthread -lm -ldl"
+    },
+    "2636296": {
+      "ppid": 2636170,
+      "state": "T",
+      "args": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1 -quiet -imultiarch x86_64-linux-gnu -D_REENTRANT /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2-12.c -quiet -dumpdir /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/parse_flt_leading_zeroes-2- -dumpbase parse_flt_leading_zeroes-2-12.c -dumpbase-ext .c -mtune=generic -march=x86-64 -O2 -Werror=implicit-function-declaration -Werror=discarded-qualifiers -foffload-options=-l_GCC_m -fasynchronous-unwind-tables -o /tmp/ccRBBSTy.s"
+    }
+  },
+  "action": "Stopped all owned processes before termination; sent SIGTERM to tests and resumed capture wrapper to save status",
+  "queued_builds_tests": "NONE",
+  "deferred": "Complete fixed full suite only after explicit F18 WINDOW CLOSED"
+}
