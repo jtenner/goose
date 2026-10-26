@@ -1,0 +1,33 @@
+{
+  "reason": "GLOBAL HEAVY-WORK HOLD for Starshine versus Binaryen comparison",
+  "worktree": "/home/dev/.t3/worktrees/goose/t3-d5b65f16",
+  "branch": "fix/goose-r2-r11",
+  "head_before_checkpoint": "6938f648dc6b887b8875e2a0064e76e1483216c0",
+  "main_process_group": 2734268,
+  "before_stop": [
+    "2734268 2273544 2734268 Ss   python3 docs/r2-fixes/evidence/R11/capture.py final-full mise exec clang@23.1.3 -- python3 -u test/run_tests.py --exe build-r2-r11/goose -j 1",
+    "2734291 2734268 2734268 S    /usr/bin/python3 -u test/run_tests.py --exe build-r2-r11/goose -j 1",
+    "2951386 2734291 2734268 S    /usr/bin/python3 /home/dev/.t3/worktrees/goose/t3-d5b65f16/test/native_config_definitions.py /home/dev/.t3/worktrees/goose/t3-d5b65f16/build-r2-r11/goose",
+    "2955230 2951386 2734268 S    /home/dev/.local/share/mise/installs/clang/23.1.3/bin/clang -O2 -std=c11 -pthread -fsanitize=alignment -fno-sanitize-recover=all /tmp/goose-native-config-ts3vq1ej/native.c -lm -o /tmp/goose-native-config-ts3vq1ej/native",
+    "2955255 2955230 2734268 R    [clang-23]"
+  ],
+  "signal": "SIGTERM",
+  "queued_heavy_work": "NONE",
+  "after_stop": [],
+  "remaining_owned_heavy_pids": [],
+  "checked_worktrees": [
+    "/home/dev/.t3/worktrees/goose/t3-d5b65f16",
+    "/home/dev/.t3/worktrees/goose/t3-8bfeddd2"
+  ],
+  "checked_temporary_paths": [
+    "/tmp/goose-bench-icPGhN",
+    "/tmp/goose-bench-runtime-test-8fsp323_",
+    "/tmp/goose-native-config-ts3vq1ej"
+  ],
+  "termination_status": 143,
+  "active_builds_tests_benchmarks": "NONE",
+  "queued_builds_tests_benchmarks": "NONE",
+  "partial_stdout": "profile: baseline; C backend: gcc 14.2.0; JIT backend: TinyCC; audio: not built in; gfx: not built in; physics: not built in; ui: not built in\n",
+  "partial_stderr": "",
+  "compiler_sha256": "3c2cc67b34147e6b2941ed16fc3c3f98835d215c4ef5bb02ef503ab1dd1b4a66"
+}
