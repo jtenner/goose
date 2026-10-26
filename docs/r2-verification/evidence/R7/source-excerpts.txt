@@ -26,7 +26,7 @@ src/typecheck_flow.h:1386:     if (!reachable) v.type = nullptr;  // Bottom: the
 src/typecheck_flow.h:1387:     PopScope();
 src/typecheck_flow.h:1388:     CheckBranchRoot(v, CurDepth(), b->tail, "block");
 src/typecheck_flow.h:1389:     b->exprtype = v.type ? v.type : ast.voidtype;
-src/typecheck_flow.h:1699: 
+src/typecheck_flow.h:1699:
 src/typecheck_flow.h:1700: inline Val TypeCheck::CheckEarlyBlock(EarlyBlock *x, TypeExpr *expected, bool wantvalue) {
 src/typecheck_flow.h:1701:     auto onpath = argpath == x;
 src/typecheck_flow.h:1702:     auto onjoin = joinpath == x;
@@ -65,7 +65,7 @@ src/typecheck_flow.h:1734:                                         onjoin) : v;
 src/typecheck_flow.h:1735:     if (!r.type) r.type = ast.voidtype;
 src/typecheck_flow.h:1736:     return onjoin ? r : TempCopy(r);
 src/typecheck_flow.h:1737: }
-src/typecheck_flow.h:1738: 
+src/typecheck_flow.h:1738:
 src/typecheck_flow.h:1798: inline Val TypeCheck::CheckLoop(LoopExpr *x, TypeExpr *expected, bool wantvalue) {
 src/typecheck_flow.h:1799:     auto head = SaveFlow();
 src/typecheck_flow.h:1800:     auto onpath = argpath == x;
@@ -87,7 +87,7 @@ src/typecheck_flow.h:1815:     if (!wantvalue || !sc.breaktype) return VoidVal()
 src/typecheck_flow.h:1816:     CheckBranchRoot(sc.breakvalue, CurDepth(), x, "loop");
 src/typecheck_flow.h:1817:     return onjoin ? sc.breakvalue : TempCopy(sc.breakvalue);
 src/typecheck_flow.h:1818: }
-src/typecheck_flow.h:1819: 
+src/typecheck_flow.h:1819:
 src/typecheck_flow.h:1820: inline void TypeCheck::CheckWhile(While *x) {
 src/typecheck_flow.h:2052: inline void TypeCheck::CheckBreak(Break *b) {
 src/typecheck_flow.h:2053:     auto si = FindBreakScope(false);
@@ -169,7 +169,7 @@ src/typecheck_flow.h:2128:     }
 src/typecheck_flow.h:2129:     NoteBreak(si);
 src/typecheck_flow.h:2130:     reachable = false;
 src/typecheck_flow.h:2131: }
-src/typecheck_flow.h:2132: 
+src/typecheck_flow.h:2132:
 src/typecheck_flow.h:2133: // A break out of the loop or block of scope si: where it can be reached,
 src/typecheck_flow.h:2134: // the construct exits in what holds here too.
 src/typecheck_flow.h:2135: inline void TypeCheck::NoteBreak(int si) {
@@ -222,7 +222,7 @@ src/typecheck_exprs.h:3174:     // recursive calls may return, so only proven ex
 src/typecheck_exprs.h:3175:     if (!reachable) b->tail = nullptr;
 src/typecheck_exprs.h:3176:     blockpos.back().idx = b->stmts.size();
 docs/goose_spec.md:2527: ### 7.3 Return values and result placement
-docs/goose_spec.md:2528: 
+docs/goose_spec.md:2528:
 docs/goose_spec.md:2529: **Normal completion.** The checker infers whether each function
 docs/goose_spec.md:2530: specialization can resume its immediate caller. A body whose paths all
 docs/goose_spec.md:2531: terminate, loop without an exit, or `return ... from` an outer function
@@ -230,13 +230,13 @@ docs/goose_spec.md:2532: does not resume that caller; this propagates through or
 docs/goose_spec.md:2533: static function values. A variant-dispatched call has this property only
 docs/goose_spec.md:2534: when every case does. A return targeting the function itself, including
 docs/goose_spec.md:2535: one taken by a nested callee, resumes its caller normally.
-docs/goose_spec.md:2536: 
+docs/goose_spec.md:2536:
 docs/goose_spec.md:2537: A function declared to return values needs no result on a path ending in
 docs/goose_spec.md:2538: such a call. For example, `fn fail() { abort("failed"); }` permits
 docs/goose_spec.md:2539: `fn value() -> i64 { fail(); }`. This is a control-flow fact, not a value
 docs/goose_spec.md:2540: type: `fail()` still produces no value to pass as an `i64` argument or to
 docs/goose_spec.md:2541: forward in an explicit `return fail();`.
-docs/goose_spec.md:2542: 
+docs/goose_spec.md:2542:
 docs/goose_spec.md:2543: After a proven exit, the remaining statements and trailing expression in
 docs/goose_spec.md:2544: that block are neither typechecked nor emitted. They still must parse.
 docs/goose_spec.md:2545: This does not make checking depend on constant folding: both branches of
