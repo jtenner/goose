@@ -1,0 +1,14 @@
+[1/4] cd /home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12 && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -DSRC=/home/dev/.t3/worktrees/goose/t3-f5d71f39 -DOUT=/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/version/goose_version.h -DVERSION= -P /home/dev/.t3/worktrees/goose/t3-f5d71f39/cmake/version.cmake
+[2/4] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o
+In file included from /home/dev/.t3/worktrees/goose/t3-f5d71f39/src/main.cpp:30:
+/home/dev/.t3/worktrees/goose/t3-f5d71f39/src/codegen.h: In constructor ‘goose::CodeGen::CodeGen(goose::Ast&, std::string_view, const std::vector<std::__cxx11::basic_string<char> >&, bool, bool, int64_t, bool)’:
+/home/dev/.t3/worktrees/goose/t3-f5d71f39/src/codegen.h:1528:20: warning: unused variable ‘n’ [-Wunused-variable]
+ 1528 |             size_t n = 0;
+      |                    ^
+In file included from /home/dev/.t3/worktrees/goose/t3-f5d71f39/src/main.cpp:31:
+/home/dev/.t3/worktrees/goose/t3-f5d71f39/src/codegen_types.h: In member function ‘void goose::CodeGen::EmitDefaultInto(const std::string&, goose::TypeExpr*)’:
+/home/dev/.t3/worktrees/goose/t3-f5d71f39/src/codegen_types.h:1239:66: warning: unused parameter ‘t’ [-Wunused-parameter]
+ 1239 | inline void CodeGen::EmitDefaultInto(const string &lv, TypeExpr *t) {
+      |                                                        ~~~~~~~~~~^
+[3/4] Building CXX object CMakeFiles/goose.dir/src/version.cpp.o
+[4/4] Linking CXX executable goose
