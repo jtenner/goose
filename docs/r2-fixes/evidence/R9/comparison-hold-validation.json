@@ -1,0 +1,52 @@
+{
+  "product_commit": "88482fc2c974820178d026fd0508fe339da3de52",
+  "command": [
+    "mise",
+    "exec",
+    "clang@23.1.3",
+    "--",
+    "python3",
+    "-u",
+    "test/run_tests.py",
+    "--exe",
+    "build/goose",
+    "--profile",
+    "baseline",
+    "--cc",
+    "native",
+    "--require-clang",
+    "-j1"
+  ],
+  "original_worktree": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5",
+  "suite_termination_signal_requested": "SIGTERM (15)",
+  "wrapper_fallback_signal_requested": "SIGKILL (9)",
+  "pidfd_wrapper_exit_observed": true,
+  "observed_exit_status": null,
+  "exit_status_reason": "Capture wrapper was killed before it saved full-complete.json; no wait status is available to this non-parent process.",
+  "full_suite_summary_completed": false,
+  "reported_check_counts": null,
+  "reported_failures": [],
+  "stdout": "full-complete.stdout",
+  "stderr": "full-complete.stderr",
+  "binary_sha256": "a6bd0ce4e23dd7a4df961ac297585b7707d2da5a592a004e6e0b6f725c149eb0",
+  "queued_heavy_work": [],
+  "source_check": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "88482fc2",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib",
+      "test"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "remaining_owned_heavy_pids": []
+}
