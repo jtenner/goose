@@ -15,12 +15,12 @@ T3 Codex delegation failed before task creation (provider unavailable; app-serve
 | Item | Branch | Supplied head | Worker verdict | Landing commit | Push confirmation | Evidence / reason |
 |---|---|---|---|---|---|---|
 | F1 | `fix/goose-f1-reassoc-discard` | `af59edeb` | RUNNING | — | — | Pending |
-| F2 | `fix/goose-f2-completion-name` | `7d312ae6` | RUNNING | — | — | Pending |
+| F2 | `fix/goose-f2-completion-name` | `7d312ae6` | VERIFIED | — | Pending F1 | Base fails exact insertion; fixed focused + full LSP pass. `/tmp/goose-fix-landing-evidence/F2/report.md` |
 | F3 | `fix/goose-f3-call-hierarchy-stale` | `3591b067` | RUNNING | — | — | Pending |
 | F4 | `fix/goose-f4-tre-arg` | `af4b7e12` | RUNNING | — | — | Pending |
 | F5 | `fix/goose-f5-tre-accum` | `a754fbec` | RUNNING | — | — | Pending |
 | F6 | `fix/goose-f6-f32-cast` | `4b8c8606` | RUNNING | — | — | Pending |
-| F7 | `fix/goose-f7-utf8` | `1ba8dd2f` | QUEUED | — | — | Pending |
+| F7 | `fix/goose-f7-utf8` | `1ba8dd2f` | RUNNING | — | — | Pending |
 | F8 | `fix/goose-f8-cr-eof` | `bae69079` | QUEUED | — | — | Pending |
 | F9 | `fix/goose-f9-float-format` | `9077bc54` | QUEUED | — | — | Pending |
 | F10 | `fix/goose-f10-process-stdin` | `e24288a1` | RUNNING | — | — | Pending |
