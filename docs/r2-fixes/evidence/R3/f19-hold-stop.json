@@ -1,0 +1,122 @@
+{
+  "reason": "User F19 GLOBAL HOLD. No automatic restart.",
+  "worktree": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+  "roots": [],
+  "before": [],
+  "signals": [
+    {
+      "pid": 2710733,
+      "signal": "SIGTERM; SIGCONT"
+    },
+    {
+      "pid": 2710530,
+      "signal": "SIGTERM; SIGCONT"
+    },
+    {
+      "pid": 2657611,
+      "signal": "SIGTERM; SIGCONT"
+    }
+  ],
+  "queued_builds_tests": "NONE",
+  "worktree_scan_roots": [
+    2657611
+  ],
+  "worktree_scan_before": [
+    {
+      "pid": 2657611,
+      "ppid": 2657593,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "test/run_tests.py",
+        "--exe",
+        "build/goose",
+        "-j",
+        "1"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+      "comm": "python3"
+    },
+    {
+      "pid": 2710530,
+      "ppid": 2657611,
+      "argv": [
+        "/usr/bin/gcc",
+        "-O0",
+        "-Werror=implicit-function-declaration",
+        "-Werror=discarded-qualifiers",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-0.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-1.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-2.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-3.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-4.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-5.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-6.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-7.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-8.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-9.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-10.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-11.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-12.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-13.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-14.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-15.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-16.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-17.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-18.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-19.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-20.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-21.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-22.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-23.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-24.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-25.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-26.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-27.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-28.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-29.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-30.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-31.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-main.c",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/runtime/gcc-ebe3c750e5f7/goose_runtime.o",
+        "-o",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0",
+        "-pthread",
+        "-lm",
+        "-ldl"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+      "comm": "gcc"
+    },
+    {
+      "pid": 2710733,
+      "ppid": 2710530,
+      "argv": [
+        "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1",
+        "-quiet",
+        "-imultiarch",
+        "x86_64-linux-gnu",
+        "-D_REENTRANT",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-14.c",
+        "-quiet",
+        "-dumpdir",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build/gen/baseline/programs/let_contents-0-",
+        "-dumpbase",
+        "let_contents-0-14.c",
+        "-dumpbase-ext",
+        ".c",
+        "-mtune=generic",
+        "-march=x86-64",
+        "-O0",
+        "-Werror=implicit-function-declaration",
+        "-Werror=discarded-qualifiers",
+        "-foffload-options=-l_GCC_m",
+        "-fasynchronous-unwind-tables",
+        "-o",
+        "/tmp/ccoBJQX4.s"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+      "comm": "cc1"
+    }
+  ]
+}
