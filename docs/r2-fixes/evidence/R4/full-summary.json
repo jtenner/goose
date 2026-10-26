@@ -1,0 +1,145 @@
+{
+  "exit_status": 1,
+  "passed": 5006,
+  "failed": 23,
+  "sections": [
+    {
+      "name": "lexer and shader compiler",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "name": "parse, roundtrip and typecheck",
+      "passed": 1302,
+      "failed": 0
+    },
+    {
+      "name": "optimizer, stack report and C shapes",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "name": "bounds-check annotations",
+      "passed": 63,
+      "failed": 0
+    },
+    {
+      "name": "generated C, built and run at -O0 and -O2",
+      "passed": 619,
+      "failed": 0
+    },
+    {
+      "name": "dump-runtime programs",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "GS_DEBUG programs",
+      "passed": 142,
+      "failed": 0
+    },
+    {
+      "name": "compiler roots, runtime lifecycle and clang",
+      "passed": 6,
+      "failed": 15
+    },
+    {
+      "name": "builder return alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "worker packet alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "library headers",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "driver, diagnostics and language server",
+      "passed": 52,
+      "failed": 5
+    },
+    {
+      "name": "native example acceptance",
+      "passed": 9,
+      "failed": 3
+    },
+    {
+      "name": "native builds, packages and runtime I/O",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "goose_in_goose bootstrap",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "name": "JIT (TinyCC) runs",
+      "passed": 707,
+      "failed": 0
+    },
+    {
+      "name": "parse errors (errors/)",
+      "passed": 88,
+      "failed": 0
+    },
+    {
+      "name": "typecheck errors (errors_tc/ and native modules' rejection tests)",
+      "passed": 1874,
+      "failed": 0
+    },
+    {
+      "name": "recovery (errors_tc/recovery/)",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "name": "long call chains and guard runs",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "language reference examples (docs/reference.md)",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "samples",
+      "passed": 52,
+      "failed": 0
+    }
+  ],
+  "failure_names": [
+    "compiler roots, runtime lifecycle and clang: FAIL native memory backend",
+    "compiler roots, runtime lifecycle and clang: FAIL cgen-clang-release codegen_exec.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL cgen-clang-debug codegen_exec.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd2-clang simd_versions.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd1-clang simd_versions.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd0-clang simd_versions.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd2-clang stdlib_base64.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd1-clang stdlib_base64.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd0-clang stdlib_base64.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd2-clang-O2 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd1-clang-O2 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd0-clang-O2 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd2-clang-O0 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd1-clang-O0 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd0-clang-O0 simd_mul_add.goose",
+    "driver, diagnostics and language server: FAIL benchmark declarations",
+    "driver, diagnostics and language server: FAIL benchmark runtime",
+    "driver, diagnostics and language server: FAIL benchmark checksums",
+    "driver, diagnostics and language server: FAIL benchmark thermal",
+    "driver, diagnostics and language server: FAIL benchmark compatibility",
+    "native example acceptance: FAIL jit_clobbers.py",
+    "native example acceptance: FAIL conditional_shared_layout.py",
+    "native example acceptance: FAIL native_config_definitions.py"
+  ],
+  "baseline_comparison": "DEFERRED: F18 GLOBAL HOLD",
+  "owned_active_build_test_pids": [],
+  "queued_builds_tests": []
+}
