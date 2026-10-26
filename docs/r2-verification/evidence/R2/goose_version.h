@@ -1,0 +1,1 @@
+#define GOOSE_VERSION "v2026.3-439-g3ef85aa3"

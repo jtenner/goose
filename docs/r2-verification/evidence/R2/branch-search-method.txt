@@ -1,0 +1,17 @@
+Search ran before the build and before reproductions. No refs were changed.
+The search used locally available refs only. No fetch was performed.
+All refs, exact tips, and results are in branch-search.txt.
+
+Commands used for each ref:
+  git for-each-ref --format=%(refname:short) refs/heads refs/remotes
+  git rev-parse REF
+  git rev-list --count master..REF
+  git diff --name-only master...REF -- 'src/typecheck*' src/resolve.h
+  git diff master...REF -- src/typecheck_nodes.h
+All these git commands completed successfully. Two distinct nonempty node
+patches were found. Repeated copies are grouped by ref in branch-search.txt.
+One patch adds build-definition lookup and const-if initializer handling.
+The other adds root-owner setup before CheckInits. Neither removes or isolates
+the field inference CheckV and the later CheckInits check.
+Master file history and all-ref subject search are in history.txt.
+No covering R2 fix was found. Unlanded branches were not built or executed.

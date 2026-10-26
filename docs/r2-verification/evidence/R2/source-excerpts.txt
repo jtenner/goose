@@ -1,0 +1,119 @@
+## src/typecheck_nodes.h:336-400 at 3ef85aa33971632971c80665f4b3dca7d4131dbc
+336:         auto st = t->struc->st;
+337:         if (t->struc->args.empty() && !st->generics.empty()) {
+338:             // Infer the struct's generics from the field initializers as
+339:             // written, in the order written: the first to bind a parameter
+340:             // binds it. A check after the first finds them as CheckInits
+341:             // left them, in declaration order beside the defaults it put in,
+342:             // which belong to the declaration's environment and to the type
+343:             // the first inference gave; the source order it kept
+344:             // (sourcefieldindices) picks out the written ones.
+345:             vector<FieldInit *> written;
+346:             if (sourcefieldindices.empty()) {
+347:                 for (auto &fi : inits) written.push_back(&fi);
+348:             } else {
+349:                 for (auto idx : sourcefieldindices)
+350:                     for (auto &fi : inits)
+351:                         if (fi.name == st->fields[idx].name) written.push_back(&fi);
+352:             }
+353:             vector<pair<string_view, TypeExpr *>> b;
+354:             auto named = !written.empty() && !written[0]->name.empty();
+355:             auto pos = 0;
+356:             for (auto fi : written) {
+357:                 Field *field = nullptr;
+358:                 if (named) {
+359:                     for (auto &f2 : st->fields)
+360:                         if (!f2.ispad && f2.name == fi->name) { field = &f2; break; }
+361:                 } else {
+362:                     while (pos < (int)st->fields.size() && st->fields[pos].ispad) pos++;
+363:                     if (pos < (int)st->fields.size()) field = &st->fields[pos++];
+364:                 }
+365:                 if (!field) continue;  // Reported properly below.
+366:                 // `self` says nothing about the arguments (its type is the
+367:                 // literal's own), and has no meaning outside CheckInits.
+368:                 if (Is<SelfRef>(fi->val)) continue;
+369:                 auto av = tc.CheckV(fi->val, nullptr);
+370:                 fi->val->exprtype = av.type;
+371:                 // The value's own type is what binds the arguments.
+372:                 tc.JudgeCastAt(fi->val, nullptr, av);
+373:                 auto nt = tc.NaturalType(av);
+374:                 // The shape-changing coercion generics see through, as a
+375:                 // call's do: an array, or a reference to one, meeting a
+376:                 // slice field is a slice of its elements (§3.10).
+377:                 if (nt && !tc.BindTypes(field->type, nt, b) && field->type->kind == TY_SLICE) {
+378:                     auto at = IsPlainRef(nt) ? nt->ref->sub : nt;
+379:                     if (at->kind == TY_ARRAY) tc.BindTypes(field->type->sub, at->arr->sub, b);
+380:                 }
+381:             }
+382:             vector<TypeExpr *> args;
+383:             for (auto &g : st->generics) {
+384:                 TypeExpr *bound = nullptr;
+385:                 for (auto &[n, bt] : b) if (n == g.name) bound = bt;
+386:                 if (!bound)
+387:                     tc.Error(this, cat("cannot infer generic parameter ", g.name, " of ",
+388:                                        st->name, "; use ", st->name, "<...> { }"));
+389:                 args.push_back(bound);
+390:             }
+391:             t = tc.ast.StructOf(st, std::move(args), line);
+392:         }
+393:         auto inst = tc.GetStructInst(t);
+394:         sinst = inst;
+395:         auto deep = tc.CheckInits(this, st->fields, inst->ftypes, st->name, t);
+396:         Val v;
+397:         v.type = t;
+398:         v.Set(tc.TempRoot(), false);
+399:         tc.HolderFromLit(v, deep);
+400:         return v;
+## src/typecheck_exprs.h:3063-3078 at 3ef85aa33971632971c80665f4b3dca7d4131dbc
+3063:     }
+3064:     // Every initializer is in place before any is checked: each is an
+3065:     // operand of the literal, the ones before it held and the ones after it
+3066:     // still to run (HeldOperands, LaterOperands).
+3067:     for (size_t k = 0; k < sl->inits.size(); k++) {
+3068:         auto &fi = sl->inits[k];
+3069:         auto ft = ftypes[sl->fieldindices[k]];
+3070:         if (Is<SelfRef>(fi.val)) CheckSelfInit(fi.val, ft, selft);
+3071:         else {
+3072:             SlotScope ss(*this, true);
+3073:             auto fv = fi.fromdefault
+3074:                           ? CheckDefaultInit(fi.val, ft, selft, sl, fields[sl->fieldindices[k]])
+3075:                           : CheckValue(fi.val, ft);
+3076:             NoteLitElem(deep, fi.val, fv, ft);
+3077:         }
+3078:     }
+## src/typecheck_flow.h:2829-2845 at 3ef85aa33971632971c80665f4b3dca7d4131dbc
+2829: 
+2830: // A `let` binding or field is not assigned as a whole (§4.4).
+2831: inline void TypeCheck::NoLetAssign(Node *at, const LVal &lv) {
+2832:     if (lv.letbound && !lv.copyof)
+2833:         Error(at, cat("cannot assign to let ", lv.letname, " (§4.4)"));
+2834: }
+2835: 
+2836: // A `let` declared without a value gets one once: where it does, no path
+2837: // may have given it one before, the value just checked included (§4.4).
+2838: inline void TypeCheck::NoLetReassign(Node *at, const VarDef *vd, const char *verb,
+2839:                                      const char *done) {
+2840:     if (!vd->isvar && vd->maybeassigned)
+2841:         Error(at, cat("cannot ", verb, " let ", vd->name, ", which may be ", done,
+2842:                       " already (§4.4)"));
+2843: }
+2844: 
+2845: // A by-value `for` or `match` binding is a copy of the element: a write
+## docs/goose_spec.md:1367-1383 at 3ef85aa33971632971c80665f4b3dca7d4131dbc
+1367: 
+1368: `let` forbids only assigning that name or field as a whole. The *contents*
+1369: of a `let` array or struct are as writable as their type says
+1370: (`let xs = [1, 2, 3]; xs[0] = 9;` is fine), and so is what a reference to it
+1371: reaches. Contents are made read-only by the type, `const T` (§9.5), and
+1372: `const x = e;` declares a `let` of type `const T`, which can be neither
+1373: reassigned nor written into. A `var` of type `const T` is the converse: it
+1374: can be reassigned (`=`, compound assignment, `++`) but never written into.
+1375: Definite assignment is enforced: no reads of uninitialized locals; every
+1376: declaration either has an initializer or is provably assigned on all paths
+1377: before use. A `let` declared without an initializer gets its value once.
+1378: Assigning it, or binding it with `.=` (§3.8), is an error if any path may
+1379: already have given it a value. That includes a joining branch, an earlier
+1380: iteration of a loop outside which it was declared, or a function called along
+1381: the way. Calls that compute the assigned value also count (§7.5). A
+1382: recursive cycle (§7.8) cannot assign such a `let` declared outside the
+1383: cycle, since all the cycle's activations share it. Fixed arrays require full

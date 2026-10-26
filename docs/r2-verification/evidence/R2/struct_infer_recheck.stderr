@@ -1,0 +1,4 @@
+parsed ok: 2 top-level declarations, 1 file(s)
+test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose:4: error: cannot assign to let x (§4.4)
+    let b = Box { value: (block { x = 2; 1 }) };
+  in fn main() instantiated from test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose:2

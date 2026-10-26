@@ -1,0 +1,53 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "master"
+    ],
+    "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "--",
+      "CMakeLists.txt",
+      "cmake",
+      "src",
+      "third_party"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all",
+      "--",
+      "CMakeLists.txt",
+      "cmake",
+      "src",
+      "third_party"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "command": [
+      "sha256sum",
+      "build-r2-verify/goose"
+    ],
+    "stdout": "f345f042ece2dc092a664073f36fcd75dc729a4c815d4f31bb29722045f1e9e2  build-r2-verify/goose\n",
+    "stderr": "",
+    "exit": 0
+  }
+]

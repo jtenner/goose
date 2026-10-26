@@ -1,0 +1,21 @@
+Source: 5739c77356f6cabba47bac3ded6086bf698494d1:docs/hunt-astra-goose-r2.md
+
+ Inferred generic struct construction checks a field assignment twice
+
+Severity: medium. Source: `src/typecheck_nodes.h:369` and `:395`.
+
+```goose
+struct Box<T> { value: T }
+fn main() {
+    let x: i64;
+    let b = Box { value: (block { x = 2; 1 }) };
+    print(b.value, x);
+}
+```
+
+Expected: infer the field type and print `12`. Actual: exit 1 with `cannot assign to let x`. The inference pass calls `CheckV` on the field, then `CheckInits` checks it again with the first pass's assignment state still active. Explicit `Box<i64>` bypasses inference and prints `12`.
+
+Reproduce with the R1 command. `struct_infer_recheck.goose` fails with the exact diagnostic; `struct_explicit_type.goose` passes.
+
+Fix brief: preserve flow state across the inference pass, or safely reuse checked fields. Preserve source order and apply each field's effects once. This is a separate entry point from R1 and needs its own regression test.
+

@@ -1,0 +1,89 @@
+$ git rev-parse HEAD master
+3ef85aa33971632971c80665f4b3dca7d4131dbc
+3ef85aa33971632971c80665f4b3dca7d4131dbc
+
+exit=0
+
+$ git status --short
+?? docs/r2-verification/
+?? test/bug_hunt_r2/
+
+exit=0
+
+$ git log -12 --format=%H %s master -- src/typecheck_nodes.h
+0dfd07ef4876b743bed79433dad9c0fad8df563f feat: select const if constructor initializer fragments
+3a29c371c41a766048ef21dfee933d13a9a19555 feat: add native typed CLI compile-time definitions
+308f225e8cca6b7717fc9aefb773446821042eb5 Preserve receiving roots through function result construction
+cfcba74b1d5f5dec34cfae9e9751a5ddca8bcfd9 Share the checker's same-ADT, accessor-owner, is-generic and frame-walk rules
+a31d409746fc7e031127e9ea6d74a4c26c9fd044 Remove typechecker code nothing reaches
+bd8a01fc267f32cd6e70bc5e7cbedaff9a2d2a49 Infer a generic struct literal's arguments from what was written
+1f6e29883d3b604d07b35aa47c99348245bb2d59 Language server: exemplar instantiation of uncalled generic functions
+ba0b0a4f391f790eff4e12cbfc1260825cda12db Recover inside declarations and from failed imports
+af4eb8cfb4f24673139c1cdfeb28df5c563a3d46 Recover from parse errors per statement and declaration
+dcabd0c1f840b701d21af9de718be644b50b20f4 Add index types (u32 in a) and checkfree functions
+7e9b36e2e5098d82437eb5de6796050c375773bd Implement const for specialization-time expansion
+5c83a5af7ba4eded44d8128a94e60b5d2ca9da94 Trim small per-call costs in the checker
+
+exit=0
+
+$ git log --all --not master --format=%H %D %s -- src/typecheck_nodes.h
+0e02ad5c30827644f3a83ad42307be51ce04b490  feat: select const if constructor initializer fragments
+1912400059f0aa154e1416c68058d53f663b75fb  feat: add native typed CLI compile-time definitions
+4acc70add406798158f3ec0dd4768c3ad1776334  feat: select const if constructor initializer fragments
+7e8ddb5ac20078c15676690b09a7cce2dd3c894f  feat: select const if constructor initializer fragments
+ae6499f9354a431110f88666e026dba62d5bbe5a  feat: add native typed CLI compile-time definitions
+4e93773b20e43c7d5a716b3f85233a85374ea3bc  compiler: support reference-bearing root fields and formatting
+3d678d35b7df72647b2ce461d8c0a209df784071  compiler: support root globals and guard worker transfers
+704214ccfbdf805e5f991542f499591af739f159  compiler: allocate independent components for local root owners
+
+exit=0
+
+$ git log --all --oneline --regexp-ignore-case --grep=struct.*infer\|infer.*struct\|recheck\|field.*twice
+905f933f Finish a dispatched call through the steps a resolved one takes
+bd8a01fc Infer a generic struct literal's arguments from what was written
+d292481f Warn about a cast that changes nothing
+91bf7bb3 Fill a literal's remaining fields from their defaults with `..`
+fe901f55 fix: bind an inferred variable to a reference to a non-fixed value by reference
+f0fbc40c Walk a type's fields by one definition in both passes
+e07215a2 Enumerate the root trees in one place
+7ef75138 Bind long-distance returns to concrete function specializations
+
+exit=0
+
+$ git show 5739c77356f6cabba47bac3ded6086bf698494d1:test/bug_hunt_r2/types_exprs/README.md
+fatal: path 'test/bug_hunt_r2/types_exprs/README.md' does not exist in '5739c77356f6cabba47bac3ded6086bf698494d1'
+
+exit=128
+
+$ git show --format=fuller --stat bd8a01fc267f32cd6e70bc5e7cbedaff9a2d2a49
+commit bd8a01fc267f32cd6e70bc5e7cbedaff9a2d2a49
+Author:     Wouter van Oortmerssen <aardappel@gmail.com>
+AuthorDate: Wed Oct 21 00:44:50 2026 -0700
+Commit:     Wouter van Oortmerssen <aardappel@gmail.com>
+CommitDate: Wed Oct 21 09:20:37 2026 -0700
+
+    Infer a generic struct literal's arguments from what was written
+    
+    With `struct Box<T> { n: T = 0, a: T }` and `fn show(b: Box<f64>)`,
+    `show(Box { a: 1.5 })` failed with "expected a value of type i64, got
+    f64", though `let b = Box { a: 1.5 };` was accepted: a call checks its
+    argument twice, and the second inference read the literal as the first
+    CheckInits left it, in declaration order with n's default cloned in, so
+    the default's 0 bound T, and a default naming a global could meet a local
+    of the caller's ("variable LIMIT may be used before it is assigned").
+    `show(Box { a: 1.5, n: 0 })` failed the same way with no default at all.
+    Inference now takes the written initializers alone, in the order written
+    (sourcefieldindices), on every check.
+
+ docs/implementation.md                             |  7 ++++-
+ src/typecheck_nodes.h                              | 30 ++++++++++++++++------
+ test/expected/struct_literal_default_inference.out |  4 +++
+ test/typing/struct_literal_default_inference.goose | 20 +++++++++++++++
+ 4 files changed, 52 insertions(+), 9 deletions(-)
+
+exit=0
+
+$ git merge-base --is-ancestor bd8a01fc267f32cd6e70bc5e7cbedaff9a2d2a49 master
+
+exit=0
+

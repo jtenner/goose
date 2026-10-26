@@ -1,0 +1,65 @@
+[
+  {
+    "name": "struct_infer_recheck",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-0e057c9f/build-r2-verify/goose",
+      "test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose",
+      "-O0"
+    ],
+    "shell_command": "/home/dev/.t3/worktrees/goose/t3-0e057c9f/build-r2-verify/goose test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose -O0",
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-0e057c9f",
+    "source": "test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose",
+    "source_sha256": "e2d410edeb21646b0db8b74f0cb33319d8928271ebf0dfcd53497177f2916522",
+    "compiler_sha256": "f345f042ece2dc092a664073f36fcd75dc729a4c815d4f31bb29722045f1e9e2",
+    "expected_correct_exit": 0,
+    "expected_correct_stdout": "12\n",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\ntest/bug_hunt_r2/types_exprs/struct_infer_recheck.goose:4: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from test/bug_hunt_r2/types_exprs/struct_infer_recheck.goose:2\n",
+    "stdout_log": "struct_infer_recheck.stdout",
+    "stderr_log": "struct_infer_recheck.stderr",
+    "matches_R2_claim_or_control": true
+  },
+  {
+    "name": "struct_explicit_type",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-0e057c9f/build-r2-verify/goose",
+      "test/bug_hunt_r2/types_exprs/struct_explicit_type.goose",
+      "-O0"
+    ],
+    "shell_command": "/home/dev/.t3/worktrees/goose/t3-0e057c9f/build-r2-verify/goose test/bug_hunt_r2/types_exprs/struct_explicit_type.goose -O0",
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-0e057c9f",
+    "source": "test/bug_hunt_r2/types_exprs/struct_explicit_type.goose",
+    "source_sha256": "949c52e9b1c21740796f6aa2e5b019079cab45efc3b351b37c438fadda6fe2b1",
+    "compiler_sha256": "f345f042ece2dc092a664073f36fcd75dc729a4c815d4f31bb29722045f1e9e2",
+    "expected_correct_exit": 0,
+    "expected_correct_stdout": "12\n",
+    "exit": 0,
+    "stdout": "12\n",
+    "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "stdout_log": "struct_explicit_type.stdout",
+    "stderr_log": "struct_explicit_type.stderr",
+    "matches_R2_claim_or_control": false
+  },
+  {
+    "name": "inferred_bound_field",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-0e057c9f/build-r2-verify/goose",
+      "test/r2_verification/R2/inferred_bound_field.goose",
+      "-O0"
+    ],
+    "shell_command": "/home/dev/.t3/worktrees/goose/t3-0e057c9f/build-r2-verify/goose test/r2_verification/R2/inferred_bound_field.goose -O0",
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-0e057c9f",
+    "source": "test/r2_verification/R2/inferred_bound_field.goose",
+    "source_sha256": "1f3f6046ce31e7f89c5bbff0e853b24c5e8a1fb274cdc10395dd750674cb20e6",
+    "compiler_sha256": "f345f042ece2dc092a664073f36fcd75dc729a4c815d4f31bb29722045f1e9e2",
+    "expected_correct_exit": 0,
+    "expected_correct_stdout": "12\n",
+    "exit": 0,
+    "stdout": "12\n",
+    "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "stdout_log": "inferred_bound_field.stdout",
+    "stderr_log": "inferred_bound_field.stderr",
+    "matches_R2_claim_or_control": false
+  }
+]
