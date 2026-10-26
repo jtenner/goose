@@ -66,10 +66,62 @@ Git rerere. The following list includes each conflict stop.
 - `4d64db59 (merge)` — `docs/design/const_if_deferred_state.md`, `src/codegen.h`, `src/typecheck.h`, `src/typecheck_expansion.h`, `test/run_tests.py`. Keep first-write deferred journal, ownership/quarantine rules, oracle and work-count tests, detailed audit, and retained library/diagnostic fixes. Do not revert to earlier whole-state snapshots.
 
 
+## Rebase repairs
+
+- `7a7df1dd`: mark conditional struct and enum field braces as formatter lists.
+  A valid multiline branch retained unequal indentation and omitted its trailing
+  comma. The new golden test checks then/else fields and enum payload fields.
+  The old binary fails the focused golden test for exactly that layout difference
+  (`format-regression-before.log`, exit 1).
+- `0e351131`: run the Bash completion probe in a temporary directory. The
+  upstream test assumed the shared output directory held no names starting with
+  `bu`; the fork creates `builder-return-alignment`, which is correctly returned
+  as a completion. The same generated completion script fails the old exact
+  expectation in the shared directory and passes in an isolated one
+  (`completion-isolation.log`). Product completion behavior is unchanged.
+
 ## Validation
 
-Pending build, test suite, and bundled samples. Logs are kept outside source
-under `/tmp/goose-upstream-rebase-evidence`.
+Logs are kept outside source under `/tmp/goose-upstream-rebase-evidence`.
+
+- CMake 4.4.4, Ninja, GCC 14.2.0, Linux x86-64, Debug, all builtin packages.
+  `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DGOOSE_BUILTIN_LIBS=all`
+  and `cmake --build build --parallel 3`: passed (exit 0).
+- Installed missing X11/SDL development dependencies and the Mesa Vulkan driver.
+  The first configure skipped gfx; after installation, physics, gfx, audio and
+  UI are built in. Clang 23.1.3 was already installed through mise; the tests use
+  `mise exec clang@23.1.3` so its unconfigured global shim is not selected.
+- All six embedded runtime files match `src/runtime/` byte for byte.
+- Before repairs, `python3 test/run_tests.py --exe build/goose --profile baseline
+  --cc native --require-clang --jobs 4 --gpu-jobs 1` completed with one failure:
+  the Bash completion probe above. All 62 sample checks passed, as did the native
+  example acceptance and bootstrap sections. Log: `test-preview.log`, exit 1.
+- Formatter CLI/golden tests passed before the added regression. The original
+  sweep verified 2,633 files, with 73 intentional parse-error skips. The new
+  regression proves the missing list annotation that this sweep cannot detect.
+- Native atomic backend checks passed for x86-64, i486 rejection and descriptor
+  alignment. These are compile-only checks, not execution on i486.
+- Post-repair build and complete suite: pending.
+
+## Review and performance limits
+
+The GPT test-integration review found no additional defect. Astra found the
+formatter issue above and no other confirmed defect in the changed compiler
+paths. Both reviews were read-only. Astra checked the full formatter and changed
+compiler code plus relevant callers; it did not inspect every unchanged line.
+The Claude review was stopped without an assessment when Joshua's replacement
+no-Claude instruction became available. No Claude verdict is used.
+
+The upstream test audit removed 202 files; none had fork-only changes relative
+to the merge-base. Native runtime and deferred-journal implementations remain
+those of the fork. The formatter repair only records a token role when the
+formatter requests roles; normal compilation allocates no role record, and
+program code generation is unchanged. The completion repair changes test setup.
+The upstream default of -O2 raises inline budgets relative to the fork's former
+-O1 run default. This is an explicit adoption decision, not a new optimization
+claim; compile time, memory, code size and runtime effects have not been measured
+in this busy shared environment. Native tests exercise explicit O0/O2 paths.
+No benchmark timing result is claimed.
 
 ## Phase 2
 
