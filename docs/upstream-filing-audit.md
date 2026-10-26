@@ -1,123 +1,603 @@
 # Upstream filing audit
 
-Status: audit in progress. No filing verdict is final at this checkpoint.
+| Finding | Verdict | Upstream location | Fork fix on upstream | Filing route |
+| --- | --- | --- | --- | --- |
+| F1 | FILE UPSTREAM | `src/optimize_reassoc.h:122` | Applies cleanly | Issue draft F1 |
+| F2 | FILE UPSTREAM | `src/lsp_features.h:1763` | Applies cleanly | Issue draft F2 |
+| F3 | Pending run | `src/lsp.h:118` | Needs context update | Issue draft pending |
+| F4 | FILE UPSTREAM | `src/optimize_tre.h:192` | Applies cleanly | Issue draft F4 |
+| F5 | FILE UPSTREAM | `src/optimize_tre.h:286` | Needs context update | Issue draft F5 |
+| F6 | FILE UPSTREAM | `src/optimize.h:223,1307–1320` | Needs context update | Issue draft F6 |
+| F7 | FILE UPSTREAM | `stdlib/std.goose:1377` | Applies cleanly | Issue draft F7 |
+| F8 | FILE UPSTREAM | `src/runtime/runtime_os.h:424` | Applies cleanly | Issue draft F8 |
+| F9 | FILE UPSTREAM | `stdlib/std.goose:1067` | Applies cleanly | Issue draft F9 |
+| F10 | FILE UPSTREAM | `src/process.cpp:61` | Applies cleanly | Issue draft F10 |
+| F11 | FILE UPSTREAM | `src/process.cpp:240` | Applies cleanly | Issue draft F11 |
 
-| FILE UPSTREAM set | Status |
-| --- | --- |
-| Pending | Source checks and clean-build reproductions are in progress. |
+The confirmed FILE UPSTREAM set at this checkpoint is **F1, F2, F4, F5, F6,
+F7, F8, F9, F10, F11**. F3 has matching code and awaits its deterministic run.
+None of the eleven reported code paths is fork-only. All filing drafts are
+issues, as Joshua requested. Nothing has been filed or pushed.
 
-## Scope and source identity
+## Scope and build evidence
 
-- Date: 2026-10-26 UTC.
-- Upstream: `https://github.com/aardappel/goose`, remote `upstream`.
-- Upstream branch: `master`, fetched tip `a108677d300cb0e8bbb842c35a353abe67a20c6c`.
+- Audit date: 2026-10-26 UTC.
+- Upstream: `https://github.com/aardappel/goose`, remote `upstream`, branch `master`.
+- Fetched and tested upstream tip: `a108677d300cb0e8bbb842c35a353abe67a20c6c`.
 - Fork: `https://github.com/jtenner/goose`, remote `origin`.
-- Fork audit start: `54cb8342bcaaacb4382e78cfeea47a8faa526b1b`.
-- Finding source: `hunt/astra-goose-r1:BUG_HUNT_REPORT.md`; bug baseline `ad75c5af7afdd589a9ba215e9e04ac9b01f24505`.
-- Output branch: `audit/goose-upstream-filings`.
+- Audit branch: `audit/goose-upstream-filings`, starting at `54cb8342bcaaacb4382e78cfeea47a8faa526b1b`.
+- Findings: `hunt/astra-goose-r1:BUG_HUNT_REPORT.md`, source baseline `ad75c5af7afdd589a9ba215e9e04ac9b01f24505`.
 
-This audit judges each reported bug, including fixes already on fork master.
-It changes no product code, files nothing on GitHub, and pushes nothing.
-The detached upstream checkout and build evidence are under
-`/tmp/goose-upstream-audit-20261026/`.
+The upstream checkout is detached at the tested commit. It was clean before
+and after the tests. Product code was not changed in either repository.
+Existing fork fixes were read as isolated changes, including fixes already
+landed on fork master. Several named branches contain earlier fixes; their
+whole branch diffs are not suitable patch units.
 
-Each finding gets a source trace, a focused reproduction where possible,
-and a product-only `git apply --check`. Several fix branches contain earlier
-fixes, so branch-wide diffs are excluded. This audit makes no performance or
-memory claim. The T3 Codex provider probe and delegation failed before child
-work started. Native Codex workers perform the independent source checks.
-No Claude process is used, in accord with the standing rule.
+A fresh Release build passed with Linux x86_64, GCC 14.2.0, CMake 4.4.4 and
+Ninja. The configure and build commands were:
 
-## F1
+```sh
+cmake -S /tmp/goose-upstream-audit-20261026/upstream   -B /tmp/goose-upstream-audit-20261026/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/goose-upstream-audit-20261026/build -j 2
+```
 
-Pending.
+Both exited 0. GCC emitted one `-Wmaybe-uninitialized` warning in
+`small_vector.h:48`, inlined into `BCE::ValidateGlobalInvariants`. The warning
+did not prevent the build. Compiler SHA-256:
+`b9d2a18ab796b7da0db8aeda5ced5709e8071537b62d8e88d363428d3b6db644`.
+All Goose runs used this binary and the pinned upstream `stdlib` explicitly.
+No result depends on the old hunt binary of unknown build provenance.
 
-## F2
+Raw commands, stdout, stderr, exit status, fixtures, source hashes and patch
+checks are under `/tmp/goose-upstream-audit-20261026/`. Subdirectories are
+`optimizer`, `lsp`, `stdlib`, and `process`. The issue appendix below retains
+portable reproductions as well. A failing assertion in these tests establishes
+the reported bug; it is not a compiler-build failure.
 
-Pending.
+The T3 Codex provider probe and delegation failed before child work started.
+Three native GPT-6.1-Sol workers with high reasoning checked optimizer, LSP,
+and process findings; the parent checked the library and combined evidence.
+No Claude process was used. No full suite, benchmark, or fixed-source build
+was run. Patch application checks establish text compatibility, not correctness
+of a proposed fix. This audit changes no runtime behavior and makes no speed
+or memory claim. Native Windows, macOS, and Android runs are outside its scope.
 
-## F3
+## F1: Reassociation of a discarded value
 
-Pending.
+**FILE UPSTREAM.** The entire fork-baseline `src/optimize_reassoc.h` matches
+upstream. `Returned` at lines 97–100 accepts a bare identifier as well as a
+return. `MinMaxShaped` at line 122 uses that helper on a then-arm statement,
+although ordinary statements discard their value (`src/typecheck_flow.h:2149–2151`).
+The reorder at lines 188–193 then treats a function that returns its second
+argument as commutative.
 
-## F4
+The appendix's 11-line reproduction returned `3` at `-O0` and `1` at `-O2`;
+both runs exited 0. Expected: `3` at both levels. The optimized run reports
+one reassociation. Evidence: `optimizer/F1-O0.*`, `F1-O2.*`.
 
-Pending.
+The isolated product fix `54ffd16a` and its focused test delta apply cleanly
+with `git apply --check`. No re-expression is needed. File an issue using draft
+F1 and offer that fix.
 
-## F5
+## F2: Qualified completion inserts a bare name
 
-Pending.
+**FILE UPSTREAM.** The fork finding points to `src/lsp_features.h:1767`.
+Upstream's equivalent function-item code is line 1763, within
+`NamespaceCompletions` at lines 1760–1772. Scope qualification occurs at line
+1839; the insertion override is emitted at line 1738. The label is qualified,
+but the inserted text uses the bare leaf.
 
-## F6
+A fresh LSP protocol check on upstream's `test/lsp/complete.goose` returned
+label `helper::twice` with insertion `twice`, where `helper::twice` is required.
+The explicit-prefix control returned label and insertion `twice`, as expected.
+The checker exited 1 for the failed assertion; the server exited 0.
+Evidence: `lsp/f2-run.*`, `f2-messages.jsonl`, `f2-server.stderr`.
 
-Pending.
+The isolated product fix `a79f8364` applies cleanly. File issue draft F2 and
+offer the fix. This is shared LSP code, not a native-definition addition.
 
-## F7 — Invalid UTF-8 continuation bytes
+## F3: Call hierarchy reads stale analysis
 
-The fork baseline and upstream use the same `each_utf8` body in `stdlib/std.goose:1369–1391`. At line 1377, the two-byte branch checks the lead byte and length but does not check the continuation byte. The three- and four-byte branches repeat this pattern. The upstream API promises replacement code point `0xFFFD` for malformed bytes (`docs/stdlib.md:368`). The product patch from `4f9327d5` passes `git apply --check`. Execution is pending.
+The fork finding points to `src/lsp.h:117`. Upstream retains the same exclusion
+at `src/lsp.h:118`: only `textDocument/` and `workspace/symbol` methods pass the
+initial gate. The settlement call is at line 140; call-hierarchy handlers are
+at lines 204–207. `Workspace::Change` retains the old analysis while marking
+it dirty (`src/lsp_workspace.h:205–210`). Graph readers in
+`src/lsp_features.h:1470–1508` can therefore read that old analysis.
 
-## F8 — Carriage return removed at EOF
+The deterministic execution check is pending at this checkpoint. It invokes
+the real upstream `Server::Handle` with a change followed immediately by each
+call-hierarchy method, before background analysis. It also checks initial and
+explicitly settled graphs.
 
-The reported fork code is also upstream at `src/runtime/runtime_os.h:415–428`. Line 424 removes a trailing CR whether the loop stopped at newline or EOF. The contract at `docs/stdlib.md:675–677` removes CR only before a newline. The fork-only native memory functions elsewhere in this header do not affect this finding. The product patch from `cee48008` passes `git apply --check`. Execution is pending.
+The original product fix `fa3cda44` does not pass `git apply --check` unchanged.
+Upstream added a formatting exception after the gate; keep that exception
+when adding the two call-hierarchy methods. This needs a context update, not
+a fork-only feature. An issue draft will be added after the run.
 
-## F9 — Fixed decimal formatting changes an exact integer
+## F4: Tail recursion loses an earlier argument value
 
-The fork baseline and upstream use the same `format_flt` body at `stdlib/std.goose:1053–1074`. Line 1067 adds `0.5` to the scaled value before the integer cast. At `4503599627370497.0`, this changes an exact integer to the next even integer. The contract promises fixed decimals rounded half up (`docs/stdlib.md:352`). The product patch from `2f6321a7` passes `git apply --check`. Execution is pending.
+**FILE UPSTREAM.** The entire fork-baseline `src/optimize_tre.h` matches
+upstream. `Rebinds` at line 192 omits an argument that names the same parameter.
+A later argument can change that parameter. `Step` at lines 291–319 then fails
+to restore the first argument's saved value. This violates left-to-right
+argument evaluation (`docs/goose_spec.md:191–198`).
 
-## F10 — Child stdin remains open during output wait
+The reproduction returned `7` at `-O0`, but `10` at `-O2`; both exited 0.
+Expected: `7` at both levels. The optimized run reports one tail loop.
+Evidence: `optimizer/F4-O0.*`, `F4-O2.*`.
 
-**FILE UPSTREAM. Prefer a narrow pull request.**
+The isolated product fix `08431b93` and its focused test delta apply cleanly.
+File issue draft F4 and offer that fix; omit the branch's earlier fixes.
 
-The buggy fork and upstream `src/process.cpp` and `src/process.h` are
-byte-identical at the hunt baseline. Upstream `src/process.cpp:61` reads output
-before line 68 joins the child. `third_party/subprocess/subprocess.h:1758`
-retains the parent's stdin writer; lines 1939–1942 close it during join.
-A child that waits for EOF cannot finish, so the parent cannot reach join.
-`RunProcess` has no input payload (`src/process.h:17–22`). Tool wrappers can
-reach it through `ToolVersion`, `Build::Run`, and `RunGit`.
+## F5: Tail accumulator includes an abandoned operation
 
-A fresh external C++ driver linked unchanged upstream `process.cpp` and
-`progress.cpp`. The child that does not read stdin returned its expected status
-23 and five output bytes. A child that reads stdin before output reached its
-independent watchdog: status 124, zero bytes, expected three bytes. A child that
-writes 512 KiB before reading stdin also reached its watchdog: status 124,
-524288 bytes, expected 524291. Each failing driver exited 1. The watchdog is a
-failure bound, not a speed measurement. PID checks confirmed that no child
-remained after any run.
+**FILE UPSTREAM.** In the same shared `src/optimize_tre.h`, lines 286–289
+change the accumulator before recursive arguments finish. A return in an
+argument abandons the current frame's pending addition. `FoldReturns` at
+lines 363–373 nevertheless includes the already changed accumulator.
 
-Run: `python3 /tmp/goose-upstream-audit-20261026/process/check.py`.
-The driver, commands, raw stdout/stderr, exit status, source snapshots and hashes
-are retained beside that script. The aggregate check exits 1 while these bugs
-are present. The tests cover Linux x86_64; Windows and macOS were not run.
+The reproduction returned `110` at `-O0`, but `120` at `-O2`; both exited 0.
+Expected: `110` at both levels. Only the outer frame should add 10 to the
+early return's 100. Evidence: `optimizer/F5-O0.*`, `F5-O2.*`.
 
-The isolated product patch from `fbe45cb6` closes and clears the unused input
-stream before reading output. It passes `git apply --check` against upstream.
-Use that product change and port the focused EOF regression tests from
-`fix/goose-f10-process-stdin`; do not use its whole branch diff. The proposed
-fixed code was not executed in this audit.
+The final F5 fix includes work from `c432ebce`, `85ce72bc`, and `c9243c9b`.
+The isolated final delta relative to the F4 tip adds the `Abandons` check.
+Its original context includes F4's prior guard and does not apply unchanged
+to upstream. A context-adjusted patch passes `git apply --check`; the test-only
+delta also passes. The intermediate early-block exclusion was removed by the
+final fix and should not be offered on its own. File issue draft F5 and offer
+the final fix, expressed against upstream.
 
-## F11 — Printed commands do not quote literal wildcards
+## F6: Constant casts skip source f32 rounding
 
-**FILE UPSTREAM. Prefer a separate narrow pull request.**
+**FILE UPSTREAM.** The fork finding points to `src/optimize.h:1318,1329`.
+Upstream has the same logic at `src/optimize.h:1307–1320`; `CloneLit` at line
+223 copies the double payload without source-width rounding, and line 481
+stores that literal. `src/typecheck_nodes.h:21–27` retains the literal payload.
+The upstream f32 rules are in `docs/goose_spec.md:222–229` and the distinction
+between adaptable literals and committed variable types at lines 2075–2088.
 
-The same buggy code exists in upstream `src/process.cpp:240–242`. Its
-quote-trigger set omits `*`, `?`, and `[`. The contract at
+Both `-O0` and `-O2` printed `16777217` and `false`. Expected: `16777216` and
+`true` after the explicit f32 binding. Both runs exited 0 and reported folds
+and propagations. Evidence: `optimizer/F6-O0.*`, `F6-O2.*`.
+
+Product fix `34db3863` needs a context update in `CloneLit`: the fork has an
+adjacent string-literal branch that upstream lacks. The floating-point logic
+is shared. A patch with upstream context passes `git apply --check`, as does
+the test-only delta. File issue draft F6 and offer an upstream-context fix.
+
+## F7: Invalid UTF-8 continuation bytes
+
+**FILE UPSTREAM.** The fork baseline and upstream have the same `each_utf8`
+body at `stdlib/std.goose:1369–1391`. Line 1377 checks the lead byte and length,
+but masks an unchecked continuation byte. The three- and four-byte branches
+repeat this pattern. `docs/stdlib.md:368` promises U+FFFD for malformed bytes.
+
+At `-O0`, `[0xC2, 0x41]` produced `[129]`, not `[65533, 65]`. The valid
+`[0xC2, 0xA2]` control produced `[162]`. The program exited 0; the result
+assertion failed. Evidence: `stdlib/F7.*` and `stdlib/results.json`.
+
+The isolated product fix `4f9327d5` applies cleanly. File issue draft F7 and
+offer that fix. This audit covers invalid continuation bytes; it does not
+claim that the fix establishes every UTF-8 validity rule.
+
+## F8: Carriage return removed at EOF
+
+**FILE UPSTREAM.** The fork and upstream have the same line reader at
+`src/runtime/runtime_os.h:415–428`. Line 424 removes a trailing CR without
+requiring a consumed newline. `docs/stdlib.md:675–677` says CR is removed before
+a newline. The fork-only native-memory functions elsewhere in this header
+are separate from this bug.
+
+Input bytes `61 62 0d` followed by EOF produced `true,97,98,false`, not
+`true,97,98,13,false`. The `61 62 0d 0a` CRLF control correctly produced
+`true,97,98,false`. Both runs exited 0. Evidence: `stdlib/F8-eof.*`,
+`F8-crlf.*`, and `results.json`.
+
+The isolated product fix `cee48008` applies cleanly. File issue draft F8 and
+offer that fix.
+
+## F9: Fixed decimal formatting changes an exact integer
+
+**FILE UPSTREAM.** The fork baseline and upstream have the same `format_flt`
+body at `stdlib/std.goose:1053–1074`. Line 1067 adds `0.5` before the integer
+cast. At this magnitude, the f64 addition rounds an exact odd integer upward
+to an even integer. `docs/stdlib.md:352` promises fixed decimals rounded half up.
+
+At `-O0`, `format_flt(out, 4503599627370497.0, 0)` produced
+`4503599627370498`; expected `4503599627370497`. The program exited 0.
+Evidence: `stdlib/F9.*` and `results.json`.
+
+The isolated product fix `2f6321a7` applies cleanly. File issue draft F9 and
+offer that fix.
+
+## F10: Child stdin remains open during output wait
+
+**FILE UPSTREAM.** The fork-baseline and upstream `src/process.cpp` and
+`src/process.h` are byte-identical. `src/process.cpp:61` reads output before
+line 68 joins the child. `third_party/subprocess/subprocess.h:1758` retains the
+stdin writer; lines 1939–1942 close it only during join. A child that waits
+for EOF cannot finish, so the parent cannot reach join. The API has no input
+payload (`src/process.h:17–22`). Tool wrappers can reach it through
+`ToolVersion`, `Build::Run`, and `RunGit`.
+
+An external driver linked unchanged upstream `process.cpp` and `progress.cpp`.
+The no-input-read control returned expected status 23 and five bytes. A child
+that reads stdin before output reached its watchdog: status 124, zero bytes,
+expected three. A child that writes 512 KiB before reading stdin also reached
+its watchdog: status 124, 524288 bytes, expected 524291. Both failing drivers
+exited 1. PID checks found no child left after each run. The three-second
+watchdog is a failure bound, not a speed measurement. Evidence:
+`process/check.*`, `process/f10-*`, `process/validation.json`.
+
+The short standalone appendix reproduction was also compiled and run against
+upstream: `started=1 code=124`, where `started=1 code=0` is expected.
+The isolated product fix `fbe45cb6` closes and clears the unused stream before
+reading output and applies cleanly. File issue draft F10 and offer that fix.
+The platform run is Linux; no claim is made about an executed Windows test.
+
+## F11: Printed commands do not quote literal wildcards
+
+**FILE UPSTREAM.** The same buggy code is at upstream `src/process.cpp:240–242`.
+The quote-trigger set omits `*`, `?`, and `[`. The contract at
 `src/process.h:58–59` requires a shell to read the text back as the same
-arguments. `src/build.h:77–79` uses this text for verbose and dry-run output;
-direct execution still passes an argument vector.
+arguments. `src/build.h:77–79` uses this text for verbose and dry-run output.
+Direct execution passes an argument vector and does not use shell expansion.
 
-The fresh upstream formatter emitted `set -- *.c`, `set -- ?.c`, and
-`set -- [ab].c`. With only `a.c` and `b.c` in the fixture directory,
-`/bin/sh` expanded each to two arguments. Each expected one literal argument.
-The controls `plain.c`, `two words.c`, and an empty argument all passed.
-Formatter and shell processes exited 0; the exact argument comparisons failed.
-The combined process checker above retains NUL-delimited output and parsed
-arguments. This run used Dash on Linux, not every supported shell or platform.
+The fresh formatter emitted `set -- *.c`, `set -- ?.c`, and `set -- [ab].c`.
+With only `a.c` and `b.c` in the fixture directory, Dash expanded each to two
+arguments instead of one literal argument. Controls for `plain.c`,
+`two words.c`, and an empty argument passed. All formatter and shell processes
+exited 0; argument assertions failed. Evidence: `process/f11-*` and
+`process/commands.json`. The short standalone appendix reproduction was also
+compiled and run and printed `<a.c>` then `<b.c>`.
 
-The isolated product patch from `47f3be78` adds `*?[` to the quote-trigger set
-and passes `git apply --check`. Use a separate upstream PR with the focused
-round-trip regression test from `fix/goose-f11-process-quote`. Do not include
-inherited F10 changes. The proposed fixed code was not executed in this audit;
-these tests establish the wildcard defect, not full quoting correctness for
-all inputs.
+The isolated product fix `47f3be78` adds `*?[` to the quote-trigger set and
+applies cleanly. File issue draft F11 and offer that fix without inherited
+F10 changes. These tests establish the wildcard defect, not full quoting
+correctness for every input or shell.
 
+## Appendix: issue drafts for Joshua
+
+These are drafts only. Each refers to upstream `master` at
+`a108677d300cb0e8bbb842c35a353abe67a20c6c`. For the Goose examples, save the
+code as `repro.goose` and use the freshly built upstream compiler. `$GOOSE`
+is that compiler's absolute path; `$UPSTREAM` is the upstream checkout's
+absolute path. For example, build with `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release`
+and `cmake --build build -j 2`. The equivalent command with external build paths is:
+
+```sh
+"$GOOSE" repro.goose -O0 --stdlib "$UPSTREAM/stdlib"
+"$GOOSE" repro.goose -O2 --stdlib "$UPSTREAM/stdlib"
+```
+
+The examples and outputs below are ready to copy into separate issues. Include
+the upstream commit and relevant command when copying a draft.
+
+### Draft F1: Optimization changes the result of a function with a discarded expression
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `src/optimize_reassoc.h:122` accepts a discarded
+expression as a return when it checks the min/max shape.
+
+```goose
+fn select_right(x: i32, y: i32) -> i32 {
+    if x < y { x; }
+    return y;
+}
+fn main() {
+    var x: i32 = 1;
+    for i in 1 {
+        x = select_right(select_right(x, 2), 3);
+    }
+    print(x);
+}
+```
+
+From the upstream root, with its compiler at `build/goose`, run:
+
+```sh
+build/goose repro.goose -O0 --stdlib stdlib
+build/goose repro.goose -O2 --stdlib stdlib
+```
+Expected: `3` at both levels. Actual: `3` at `-O0`, `1` at `-O2`.
+Both commands exit 0. The function always returns `y`; the `x;` statement
+discards its value. The optimized run reports one reassociation.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F2: Qualified completion inserts an unqualified name
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `NamespaceCompletions` in
+`src/lsp_features.h:1763` builds a qualified label but uses the bare leaf for
+insertion.
+
+Minimal protocol reproduction with the existing upstream fixture:
+
+1. Start `goose lsp --stdlib /absolute/upstream/stdlib` from `test/lsp`.
+2. Initialize the server with that directory as `rootUri`, then send
+   `initialized` and `textDocument/didOpen` for `test/lsp/complete.goose` with
+   its current contents.
+3. Send `textDocument/completion` for that document at the zero-based position
+   `{"line":32,"character":8}`.
+4. Inspect the item whose `label` is `helper::twice`.
+
+Expected insertion: `helper::twice`.
+Actual: `{"label":"helper::twice", "insertText":"twice", ...}`.
+The inserted bare name does not refer to the imported function from that scope.
+As a control, the request at `{"line":35,"character":20}`, after an explicit
+namespace prefix, correctly offers and inserts `twice`.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F4: Tail recursion changes an argument before preserving its earlier value
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `Rebinds` at `src/optimize_tre.h:192`
+skips an argument that names its own parameter. A later argument can change
+that parameter before the loop step finishes.
+
+```goose
+recursive fn keep_first(var x: i64, n: i64) -> i64 {
+    let before_basecase = 0;
+    if n == 0 { return x; }
+    return keep_first(x, { x += 1; n - 1 });
+}
+fn main() { print(keep_first(7, 3)); }
+```
+
+From the upstream root, with its compiler at `build/goose`, run:
+
+```sh
+build/goose repro.goose -O0 --stdlib stdlib
+build/goose repro.goose -O2 --stdlib stdlib
+```
+Expected: `7` at both levels. Actual: `7` at `-O0`, `10` at `-O2`.
+Both commands exit 0. The first argument must keep its value before the
+second argument increments `x`.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F5: Tail recursion includes an addition abandoned by an argument return
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `src/optimize_tre.h:286–289`
+updates the accumulator before evaluating the recursive arguments.
+`FoldReturns` at lines 363–373 then includes it in an early return.
+
+```goose
+recursive fn leave_arg(n: i64) -> i64 {
+    let before_basecase = 0;
+    if n == 0 { return 0; }
+    return 10 + leave_arg({
+        if n == 1 { return 100; }
+        n - 1
+    });
+}
+fn main() { print(leave_arg(2)); }
+```
+
+From the upstream root, with its compiler at `build/goose`, run:
+
+```sh
+build/goose repro.goose -O0 --stdlib stdlib
+build/goose repro.goose -O2 --stdlib stdlib
+```
+Expected: `110` at both levels. Actual: `110` at `-O0`, `120` at `-O2`.
+Both commands exit 0. At `n == 1`, the argument returns 100 before that frame's
+recursive call takes place. Only the outer frame should add 10.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F6: Constant conversion skips the rounding of an f32 binding
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `src/optimize.h:223` copies the
+literal payload unchanged, and the cast folder at lines 1307–1320 reads it
+without first rounding it to the source f32 type.
+
+```goose
+fn main() {
+    let x: f32 = 16777217.0;
+    print(x as! i64);
+    print((x as f64) == 16777216.0);
+}
+```
+
+From the upstream root, with its compiler at `build/goose`, run:
+
+```sh
+build/goose repro.goose -O0 --stdlib stdlib
+build/goose repro.goose -O2 --stdlib stdlib
+```
+
+Expected at both `-O0` and `-O2`:
+
+```text
+16777216
+true
+```
+
+Actual at both levels:
+
+```text
+16777217
+false
+```
+
+Both commands exit 0. The explicit f32 binding must round 16777217.0 to
+16777216.0 before either conversion.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F7: UTF-8 iteration consumes an invalid continuation byte as part of a character
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `each_utf8` at
+`stdlib/std.goose:1377–1379` does not check the continuation byte before
+consuming a two-byte sequence.
+
+```goose
+import std;
+fn main() {
+    let invalid: u8[2] = [0xC2, 0x41];
+    each_utf8(invalid) { print(it); };
+    let valid: u8[2] = [0xC2, 0xA2];
+    each_utf8(valid) { print(it); };
+}
+```
+
+From the upstream root, with its compiler at `build/goose`, run:
+
+```sh
+build/goose repro.goose -O0 --stdlib stdlib
+```
+Expected output: `65533`, `65`, `162`, each on its own line.
+Actual output: `129`, `162`. The command exits 0.
+The malformed sequence should produce U+FFFD and leave ASCII `A` to be read
+next. The valid cent-sign sequence is a passing control.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F8: Line input removes a carriage return at EOF without a newline
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `gs_os_read_line` at
+`src/runtime/runtime_os.h:424` removes a trailing CR even when no newline
+was consumed.
+
+```goose
+import std;
+import os;
+fn main() {
+    var line: u8[>..] = [];
+    print(read_line(line));
+    for b in line { print(b); }
+    print(read_line(line));
+}
+```
+
+From the upstream root, with its compiler at `build/goose`, run with three
+input bytes followed by EOF:
+
+```sh
+printf 'ab\r' | build/goose repro.goose -O0 --stdlib stdlib
+```
+
+Expected: `true`, `97`, `98`, `13`, `false`, each on its own line.
+Actual: `true`, `97`, `98`, `false`. The command exits 0.
+With `printf 'ab\r\n'`, the current output is correct. The documented rule
+removes CR before a newline, so a CR at EOF should remain in the data.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F9: Fixed decimal formatting changes an exactly representable integer
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `format_flt` at
+`stdlib/std.goose:1067` adds 0.5 before its integer conversion.
+
+```goose
+import std;
+fn main() {
+    var out: u8[>..] = [];
+    format_flt(out, 4503599627370497.0, 0);
+    print(out);
+}
+```
+
+From the upstream root, with its compiler at `build/goose`, run:
+
+```sh
+build/goose repro.goose -O0 --stdlib stdlib
+```
+Expected: `4503599627370497`.
+Actual: `4503599627370498`. The command exits 0.
+The input is an exactly representable f64 integer within the i64 range, and
+zero decimal places should leave it unchanged.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F10: RunProcess keeps child stdin open while waiting for output
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `src/process.cpp:61` waits for
+output before joining. The parent stdin writer stays open until join in
+`third_party/subprocess/subprocess.h:1939–1942`. A child that waits for EOF
+therefore cannot complete.
+
+Save this as `/tmp/repro-f10.cpp`:
+
+```cpp
+#include "includes.h"
+#include "process.h"
+int main(int argc, char **argv) {
+    if (argc > 1) {
+        std::thread([] {
+            std::this_thread::sleep_for(std::chrono::seconds(3));
+            std::_Exit(124);
+        }).detach();
+        return fgetc(stdin) == EOF ? 0 : 1;
+    }
+    auto r = goose::RunProcess({argv[0], "child"});
+    printf("started=%d code=%d\n", r.started, r.code);
+}
+```
+
+From the upstream root, compile and run:
+
+```sh
+c++ -std=c++20 -pthread -Isrc -Ithird_party/subprocess \
+  /tmp/repro-f10.cpp src/process.cpp src/progress.cpp -ldl -o /tmp/repro-f10
+/tmp/repro-f10
+```
+
+Expected: `started=1 code=0` when the child's unused input reaches EOF.
+Actual on Linux: `started=1 code=124`. The child watchdog ends it after three
+seconds because EOF never arrives. The parent command then exits 0.
+The watchdog bounds the reproduction; it is not part of the product code.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F11: Printed command text expands literal wildcard arguments
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `CommandLineText` at
+`src/process.cpp:240` does not include wildcard characters in its quote checks.
+Its contract in `src/process.h:58–59` says a shell can read the text back as
+the same arguments.
+
+Save this as `/tmp/repro-f11.cpp`:
+
+```cpp
+#include "includes.h"
+#include "process.h"
+int main() {
+    auto text = goose::CommandLineText({"set", "--", "*.c"});
+    puts(text.c_str());
+}
+```
+
+From the upstream root:
+
+```sh
+c++ -std=c++20 -pthread -Isrc -Ithird_party/subprocess \
+  /tmp/repro-f11.cpp src/process.cpp src/progress.cpp -ldl -o /tmp/repro-f11
+work=$(mktemp -d)
+touch "$work/a.c" "$work/b.c"
+cd "$work"
+command_text=$(/tmp/repro-f11)
+sh -c "$command_text; printf '<%s>\n' \"\$@\""
+```
+
+The formatter emits `set -- *.c`.
+Expected shell output: one line, `<*.c>`.
+Actual with Dash on Linux: `<a.c>` and `<b.c>` on separate lines.
+The formatter and shell exit 0. `?.c` and `[ab].c` also expand in the same way.
+Direct `RunProcess` execution uses argv and is not affected; this is a defect
+in reusing printed command text.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+## Checkpoints and final checks
+
+Initial scope: `32c98014`. Library source/patch checks: `401d8997`.
+Process execution evidence: `478ca36b`. Further checkpoints are in this
+branch's history. The final report does not try to include its own commit ID.
+
+The final pass checks that all eleven findings have a verdict, each
+FILE UPSTREAM item has an issue draft, no draft has been filed, the source
+checkout remains clean, and only this report changed on the audit branch.
