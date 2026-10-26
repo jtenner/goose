@@ -3812,7 +3812,7 @@ inline Val TypeCheck::CheckFunValCall(Call *c, const FnValBind &fb, TypeExpr *ex
                 Error(c->args[i], "cannot infer a type for this argument");
             ptypes.push_back(nt);
         }
-        if (!params[i].type || params[i].type->kind != TY_SLICE) NoArrayJoin(argvals[i]);
+        if (!params[i].type || ptypes[i]->kind != TY_SLICE) NoArrayJoin(argvals[i]);
     }
     RefSliceArgs(argvals, ptypes, c->line);
     auto argsreach = reachable;
