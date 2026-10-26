@@ -1,0 +1,14 @@
+[
+  {
+    "check": "CMake option record comparison, attempt 1",
+    "returncode": 1,
+    "stderr": "AttributeError: 'list' object has no attribute 'splitlines'",
+    "resolution": "Accept list and text cache forms."
+  },
+  {
+    "check": "CMake option record comparison, attempt 2",
+    "returncode": 1,
+    "stderr": "KeyError: 'cmake_cache'",
+    "resolution": "Use configuration key from the old baseline record."
+  }
+]

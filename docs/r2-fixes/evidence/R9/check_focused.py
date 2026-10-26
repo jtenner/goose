@@ -9,6 +9,9 @@ import sys
 root = Path(__file__).resolve().parents[4]
 label, *names = sys.argv[1:]
 exe = root / "build/goose"
+if names[:1] == ["--exe"]:
+    exe = Path(names[1]).resolve()
+    names = names[2:]
 results = []
 for name in names:
     matches = list((root / "test").glob(f"*/{name}.goose"))
