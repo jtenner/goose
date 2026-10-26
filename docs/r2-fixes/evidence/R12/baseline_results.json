@@ -1,0 +1,379 @@
+{
+  "compiler_sha256": "aa3f5fec79b1c5c06d0e84cfd8dea5194b3189c67a0a94ce39c83ebb1a0f7900",
+  "commands": [
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_array.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 1/1 index and 0/0 slice checks\n",
+      "passed": false
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_direct.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 5 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_direct.goose:9: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    item.x = 2;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_direct.goose:7\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_forward.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 5 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": false
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_long.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 7 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": false
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_reverse.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 5 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_reverse.goose:9: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    item.x = 2;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_reverse.goose:7\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_use_site.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 5 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_use_site.goose:9: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    item.x = 2;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/alias_const_chain_use_site.goose:7\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_for.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 5 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_for.goose:7: error: cannot write through this reference: non-writable provenance (\u00a79.5)\nfn inc(p: i64&) { p = p + 1; }\n  in fn inc(i64&) instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_for.goose:9\n  in fn bump(const Nest&) instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_for.goose:15\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_for.goose:11\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_param.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_param.goose:5: error: cannot write through this reference: non-writable provenance (\u00a79.5)\nfn inc(p: i64&) { p = p + 1; }\n  in fn inc(i64&) instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_param.goose:6\n  in fn bump(const Ring&) instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_param.goose:9\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_param.goose:7\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_render.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 6 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_render.goose:9: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    v.v += 1;\n  in fn format(u8[>..]&, Cell&) instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_render.goose:12\n  in fn show(const Nest&) instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_render.goose:17\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_render.goose:13\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_write.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_write.goose:8: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    r.next.v = 7;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_self_relative_write.goose:6\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_field_write.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_field_write.goose:9: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    b.inner.n = 2;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_field_write.goose:6\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_global_write.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_global_write.goose:6: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\nfn reset() { ORIGIN.n = 0; }\n  in fn reset() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_global_write.goose:8\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_global_write.goose:7\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_holder_shrink.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_holder_shrink.goose:9: error: cannot pop xs while h is still used: a reference into it was stored there at /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_holder_shrink.goose:7 (\u00a75.1)\n    xs.pop();\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_holder_shrink.goose:5\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_holder_store.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_holder_store.goose:10: error: storing a reference rooted at y, which does not outlive the destination (\u00a79.2)\n        h = H { r: y };\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_holder_store.goose:5\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_param_write.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_param_write.goose:5: error: cannot modify through this path (const, or a read-only instantiation, \u00a79.5)\nfn bump(s: S&) { s.n++; }\n  in fn bump(S&) instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_param_write.goose:8\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_param_write.goose:6\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_reference_write.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_reference_write.goose:8: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    r.n = 2;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_reference_write.goose:4\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_slot_reference.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_slot_reference.goose:7: error: storing a read-only reference of type const S& in a slot of type S& (\u00a79.5); declare the slot const\n    let r: S& = c;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_slot_reference.goose:5\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_var_modify.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_var_modify.goose:9: error: cannot modify through this path (const, or a read-only instantiation, \u00a79.5)\n    d.n++;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors_tc/const_struct_var_modify.goose:5\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--parse",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle.goose:2: error: type alias cycle involving: B\ntype A = B;\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--parse",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_array.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_array.goose:2: error: type alias cycle involving: A\ntype A = A[1];\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--parse",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_function.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_function.goose:2: error: type alias cycle involving: A\ntype A = fn(A) -> i64;\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--parse",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_generic.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_generic.goose:3: error: type alias cycle involving: A\ntype A = Box<A>;\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--parse",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_indirect.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_indirect.goose:2: error: type alias cycle involving: B\ntype A = B[:];\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--parse",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_reference.goose"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/errors/alias_cycle_reference.goose:2: error: type alias cycle involving: A\ntype A = A?;\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--roundtrip",
+        "--check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/alias_const_chain_controls.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 11 top-level declarations, 1 file(s)\nroundtrip ok: 542 bytes of dump\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "run",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/alias_const_chain_controls.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "1\n2\n4\n6\n",
+      "stderr": "parsed ok: 11 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "run",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/alias_const_chain_controls.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "1\n2\n4\n6\n",
+      "stderr": "parsed ok: 11 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 1 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--roundtrip",
+        "--check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/type_aliases.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 12 top-level declarations, 1 file(s)\nroundtrip ok: 882 bytes of dump\ntypechecked ok: 4 specialization(s), 1 struct/1 enum instance(s); optimized -O2: 5 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 2/2 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "run",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/type_aliases.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "1 2\n3 4\n7911\n",
+      "stderr": "parsed ok: 12 top-level declarations, 1 file(s)\ntypechecked ok: 4 specialization(s), 1 struct/1 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 2/2 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "run",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/type_aliases.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "1 2\n3 4\n7911\n",
+      "stderr": "parsed ok: 12 top-level declarations, 1 file(s)\ntypechecked ok: 4 specialization(s), 1 struct/1 enum instance(s); optimized -O2: 5 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 2/2 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "--roundtrip",
+        "--check",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/const_struct_slots.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 149 top-level declarations, 2 file(s)\nroundtrip ok: 37757 bytes of dump\ntypechecked ok: 65 specialization(s), 8 struct/2 enum instance(s); optimized -O2: 14 inlined, 0 base case(s), 0 folded, 3 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "run",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/const_struct_slots.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "1 2 2 8 9 2 1 2\n30 32 1\n3 cfg 4 7 2\n2 12 11\n3 7 11\nsome 5\nnothing\ndot 2\nbox 2x3\n4x5 6x7\n4\n[4, 5, 6] [1, 2, 3] 2.5 0.5 0.5 true 8\n3 5 11\n70 70 local copy 11 global\n",
+      "stderr": "parsed ok: 149 top-level declarations, 2 file(s)\ntypechecked ok: 65 specialization(s), 8 struct/2 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose",
+        "run",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-f5d71f39/test/typing/const_struct_slots.goose"
+      ],
+      "exit_status": 0,
+      "stdout": "1 2 2 8 9 2 1 2\n30 32 1\n3 cfg 4 7 2\n2 12 11\n3 7 11\nsome 5\nnothing\ndot 2\nbox 2x3\n4x5 6x7\n4\n[4, 5, 6] [1, 2, 3] 2.5 0.5 0.5 true 8\n3 5 11\n70 70 local copy 11 global\n",
+      "stderr": "parsed ok: 149 top-level declarations, 2 file(s)\ntypechecked ok: 65 specialization(s), 8 struct/2 enum instance(s); optimized -O2: 14 inlined, 0 base case(s), 0 folded, 3 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    }
+  ],
+  "passed": 30,
+  "failed": 3
+}
