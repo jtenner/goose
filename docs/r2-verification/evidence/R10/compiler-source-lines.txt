@@ -1,0 +1,71 @@
+  510     // A pending `var x = []` receiver learns its element type from what
+  511     // is first pushed or appended into it (§4.2).
+  512     if (elem && elem->kind == TY_VOID) {
+  513         auto rt = rv.type;
+  514         if (IsPlainRef(rt)) rt = rt->ref->sub;
+  515         if (d.args[0] == 'e') {
+  516             auto av = DecayRef(CheckV(args[1], nullptr));
+  517             // The element's own type is what completes the array (JudgeCastAt).
+  518             JudgeCastAt(args[1], nullptr, av);
+  519             CompletePending(rt, PendingElemFrom(av, args[1]), c->line);
+  520         } else if (d.args[0] == 'a') {
+  521             auto av = DecayRef(CheckV(args[1], nullptr));
+  522             CompletePending(rt, PendingElemFromSeq(av, c), c->line);
+  523         } else if (d.kind == B_FORMAT) {
+  524             CompletePending(rt, ast.inttypes[IS_U8], c->line);
+  525         } else {
+  526             RequireComplete(rt, c->line);
+  527         }
+  528         elem = rt->arr->sub;
+  529     }
+  677     // Signature-driven arguments.
+  678     auto base = (d.flags & BF_MEMBER) ? 1 : 0;
+  679     for (auto i = 0; d.args[i]; i++) {
+  680         auto &an = args[base + i];
+  681         switch (d.args[i]) {
+  682             case 'i': CheckIntAny(an); break;
+  683             case 'e': {
+  684                 // An element built in place is under construction while
+  685                 // its expression runs (§1.3(4)).
+  686                 auto logbase = cur.growlog.size();
+  687                 ElemArg(an, elem, rv);
+  688                 if (BuiltInPlace(elem))
+  689                     CheckGrowsSince(logbase, rv,
+  690                                     cat("the element ",
+  691                                         d.kind == B_PUSH ? "pushed into " : "allocated in ",
+  692                                         ExprStr(args[0])),
+  693                                     recvarr);
+  694                 break;
+  695             }
+  696             case 'a': {  // An array/slice of the receiver's element type.
+  697                 auto logbase = cur.growlog.size();
+  698                 // An array literal is the run appended: its elements are the
+  699                 // receiver's, constructed into its storage (§4.2).
+  700                 auto al = Is<ArrayLit>(an);
+  701                 if (al && al->capexpr) al = nullptr;
+  702                 auto av = al ? CheckValueAt(an, AppendedRun(elem, al), Dest(rv, false, rv.reached))
+  703                              : CheckV(an, nullptr);
+  704                 an->exprtype = av.type;
+  705                 auto t2 = av.type;
+  706                 if (IsPlainRef(t2)) t2 = t2->ref->sub;
+  707                 TypeExpr *selem = nullptr;
+  708                 if (t2->kind == TY_ARRAY) selem = t2->arr->sub;
+  709                 if (t2->kind == TY_SLICE) selem = t2->sub;
+  710                 if (av.strlit) selem = ast.inttypes[IS_U8];
+  711                 if (!selem || !TypeEq(selem, elem))
+  712                     Error(c, cat(".", d.name, " takes an array or slice of ",
+  713                                  TypeStr(elem), ", got ", TypeStr(av.type)));
+  714                 if (!al) AppendedCopies(an, av, elem, rv);
+
+ 4084 // Element construction targets the array's storage (relative references
+ 4085 // in the element must derive from the same root, §3.9).
+ 4086 inline void TypeCheck::ElemArg(Node *&n, TypeExpr *elem, Val &rv, bool fill) {
+ 4087     SlotScope ss(*this, true);
+ 4088     auto orig = n;
+ 4089     Dest d(rv, false, rv.reached);
+ 4090     d.fill = fill;
+ 4091     auto v = CheckValueAt(n, elem, d, true);
+ 4092     // The element meets the array's element type as a value meets any
+ 4093     // destination.
+ 4094     JudgeCastAt(orig, elem, v);
+ 4095 }

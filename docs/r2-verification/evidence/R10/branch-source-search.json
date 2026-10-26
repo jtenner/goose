@@ -1,0 +1,674 @@
+{
+  "refs": [
+    {
+      "ref": "audit/goose-upstream-filings",
+      "commit": "5bb795e27232a48d13d57a5553581c788eaa3f75",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F1-20261026",
+      "commit": "af59edeb4bd31d88b597e444889776d8a112516f",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F10-20261026",
+      "commit": "e24288a13e1cbaba6d72f235753eee1b59ee6117",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F11-20261026",
+      "commit": "ae5bec6660641331643006aa6656dbdf2483668b",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F2-20261026",
+      "commit": "7d312ae6b8388baba5ea0d35e11fa6a83f9387f3",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F3-20261026",
+      "commit": "3591b06742cfab8a73f0c3f039a7935f84887a33",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F4-20261026",
+      "commit": "af4b7e12db2c56613745d84fbc5277fe3f243155",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F5-20261026",
+      "commit": "a754fbecc878bb86e30df6304aeafa48c8af2d7b",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F6-20261026",
+      "commit": "4b8c860639ca9cea1d3b97b0761a89a7ccb96a7b",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F7-20261026",
+      "commit": "1ba8dd2f364eb360245f6bfc3c9b8371cbe4ca35",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F8-20261026",
+      "commit": "bae690797a64328c21b47b2054a744a99136468d",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/goose-fix-landing/F9-20261026",
+      "commit": "9077bc5403abe1f3fb64201ac06c0fc8f0c17bef",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "backup/master-pre-upstream-rebase-2026-10-26",
+      "commit": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "coordinate/goose-bench-fixes",
+      "commit": "a99d54ba3086262033290632d6c99544cedca733",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "coordinate/goose-bench-landing",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "coordinate/goose-fix-landing",
+      "commit": "7bd9ae0056d64f47a37c5c345a11bfd8a2bb339a",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "coordinate/goose-r2-verification",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "design/goose-bench-command",
+      "commit": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "docs/bench-file-inventory",
+      "commit": "a9ca81f07220f0a1a5b40900394326087885bcfc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "feat/goose-bench-migration",
+      "commit": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "feat/goose-bench-runtime",
+      "commit": "30c0eb2219f392bfaff0e9650270de575acbdb71",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "feat/goose-bench-statistics",
+      "commit": "59e632823a90d99bd8ec941636aad914c7c72208",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "feat/goose-bench-syntax",
+      "commit": "b49b04948141448b5429fc6145a30bdf084fd910",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "feat/goose-bench-thermal",
+      "commit": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-bench-compatibility-protocol",
+      "commit": "0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-bench-evidence-completeness",
+      "commit": "76f3d10f5e1a89d13ba828b387c249533f4c450f",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-bench-experiment-isolation",
+      "commit": "68256d01cd30990527871aa38a8bb6639d27c7ac",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-bench-input-identity",
+      "commit": "e390c25a4a745d517b2f209e49969d8cde8ad88f",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-bench-rereview-fixes",
+      "commit": "d4868ebe3823e9ab6d65625428cd75bb32954213",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-bench-review-followups",
+      "commit": "5fa78d59544c6fb303faa2287eaa213ae2fe3f2e",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-bench-supervisor-lifecycle",
+      "commit": "1a10b603bd427acf6397780b00f6d42e801274f7",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f1-reassoc-discard",
+      "commit": "54ffd16a3aa4c7e0c0c1389980079983b5ba59f5",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f10-process-stdin",
+      "commit": "4e902554e79e1aff11a666c5d0c3170f0d3fff1a",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f11-process-quote",
+      "commit": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f2-completion-name",
+      "commit": "a79f8364d1f31436de2276efcda68b46f989e09f",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f3-call-hierarchy-stale",
+      "commit": "fa3cda44de40781fe12822269d7e15579a1c570e",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f4-tre-arg",
+      "commit": "08431b93ee30e8f1407a797bc17899f2d9f71f94",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f5-tre-accum",
+      "commit": "c9243c9b1acc0da2d42573964f4e641318eaf1f8",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f6-f32-cast",
+      "commit": "34db3863d986d7a287e60527581c32584c951a3b",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f7-utf8",
+      "commit": "4f9327d52ccd05f215bc19e7869e02d025c866e8",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f8-cr-eof",
+      "commit": "cee48008ca847cd0a3d5bc964ee5c597655559af",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "fix/goose-f9-float-format",
+      "commit": "2f6321a7e562125181e3868b25a6dbf0f0bc7242",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "hunt/astra-goose-r1",
+      "commit": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "hunt/astra-goose-r2",
+      "commit": "5739c77356f6cabba47bac3ded6086bf698494d1",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "master",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "rebase/goose-upstream",
+      "commit": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "rebase/goose-upstream-preview",
+      "commit": "e03ff77472f6c8f7640d0ab07abd51ce2ad55352",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "review/goose-bench-design-astra",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "review/goose-bench-rereview",
+      "commit": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "survey/goose-for-slipstream",
+      "commit": "284fcc49cf6232bd20f4b02904a0ae7f01257c7b",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/233ca053",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/array-equality-recheck",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/composite-relative-equality",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/generic-block-slice-arrays",
+      "commit": "2010ad53b7f903e5b872b9b3c7b6dd1787223963",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/r7-break-false-exit",
+      "commit": "8d2582e87f887f3d95fee90ea437677948e7e6a4",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/tinycc-mixed-abi-verification",
+      "commit": "015b9ceb9520436fd24259e9108b51ff6a743038",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/verify-inferred-struct-recheck",
+      "commit": "4c81d32ff54e16d692bd135267893df5b9c2d486",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/verify-pending-array-inference",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/verify-u64-branch-join",
+      "commit": "ed8af27f455123512ceb675cacd3e9dafeb7316b",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/verify-untyped-block-reference",
+      "commit": "796b88a5c2519def9437805ed2e38872a56c4c7e",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "t3/while-false-exit-state",
+      "commit": "437001b2f1a71684b6520046b7a6f489c1892bb8",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f1-reassoc",
+      "commit": "864ad2fc26dbf490be8b6c3bf0bec194335c28c5",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f10-process-stdin",
+      "commit": "5020abc040094d4b987a8d55d3831941dcee8bf0",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f11-process-quote-r2",
+      "commit": "3dc444b1220182d9950dd53bb8540f952b6d0c7a",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f2-completion",
+      "commit": "48751423e81919667667030b181c1c8105868ccd",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f3-call-hierarchy",
+      "commit": "50441d3275e2556337d9d96354ba734a3050519b",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f4-tre-arg",
+      "commit": "4bb7fb903a3645803937587d704176b7e08ef198",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f5-tre-accum",
+      "commit": "cea5b7dc3372c0b26efe09938a815a73de969d2d",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f6-f32-cast",
+      "commit": "a874fe6c7b541205457ab3500033e96297ac8a04",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f7-utf8",
+      "commit": "7e4dd787534849f3ff9b4a993753b5f692afcc80",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f8-cr-eof",
+      "commit": "022046d51be888e1a045b9cd26e89cc80decffe8",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "verify/goose-f9-float-format",
+      "commit": "a6f45787b0be71628c725c8f6dd56b31f1a40f62",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/backup/master-pre-upstream-rebase-2026-10-26",
+      "commit": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/claude/compiler-code-review-012831",
+      "commit": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/codex/root-structs",
+      "commit": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "read_status": 0,
+      "inference_group": "8e53785300b3233c86de7beeeb510e5ec047eab83f54556dca3d5379db703235"
+    },
+    {
+      "ref": "origin/feat/const-if",
+      "commit": "bfac1885f96e8360e4b2ece9c75b359584bcfa61",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/feat/const-if-fields",
+      "commit": "7c2b18d58eab648377c6883f9736d6cd92ebff0c",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/feat/const-if-initializers",
+      "commit": "eef11b280f71dc945bf5e601f639139726dc4984",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/feat/native-definitions",
+      "commit": "fac70ed118adf9e83d942e098bd10ab39ecba2fb",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/feat/native-jit-examples",
+      "commit": "6b055d3108f4ebef995e3b57e30202fce081ce89",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/feat/native-memory-mappings",
+      "commit": "ff820088059c32fdc4f22a5763bb83e06a7b61dc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/feat/native-pointer-interop",
+      "commit": "aa73bdaf21185e4099ba921634672eec3db3c0bf",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/feat/native-shared-memory",
+      "commit": "e9903158185a6f3b65306af401a79193f0687a83",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/fix/builder-return-alignment",
+      "commit": "4ab7e721cb32612a1fd308e99c2b9620af75c7ed",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/fix/const-if-condition-locations",
+      "commit": "14ca11a198da1b7293219f0b0985c95dbed38c92",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/fix/native-library-header",
+      "commit": "3adc52d7944bf47cd41c495a73e4e0b0746253d1",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/fix/worker-packet-alignment",
+      "commit": "5eb6f4687459dbb44ff396bb94896093ac6f25fb",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/integration/native-jit-dependencies-final",
+      "commit": "52e02047d2797c5a270a54c6ea5e224ebf604a41",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/master",
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "origin/perf/deferred-state-snapshots",
+      "commit": "1d71a179ee1cda90095b39d635fa987f7b61e820",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "upstream/claude/compiler-code-review-012831",
+      "commit": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    },
+    {
+      "ref": "upstream/codex/root-structs",
+      "commit": "78bf7fc9c5643ca1fa9542093d035cd6c50a39d5",
+      "read_status": 0,
+      "inference_group": "8e53785300b3233c86de7beeeb510e5ec047eab83f54556dca3d5379db703235"
+    },
+    {
+      "ref": "upstream/master",
+      "commit": "a108677d300cb0e8bbb842c35a353abe67a20c6c",
+      "read_status": 0,
+      "inference_group": "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4"
+    }
+  ],
+  "groups": {
+    "2c40147a9124bc2af74d8b872ebbecce3f483115d202291470ef84b6050ab6f4": {
+      "refs": [
+        "audit/goose-upstream-filings",
+        "backup/goose-fix-landing/F1-20261026",
+        "backup/goose-fix-landing/F10-20261026",
+        "backup/goose-fix-landing/F11-20261026",
+        "backup/goose-fix-landing/F2-20261026",
+        "backup/goose-fix-landing/F3-20261026",
+        "backup/goose-fix-landing/F4-20261026",
+        "backup/goose-fix-landing/F5-20261026",
+        "backup/goose-fix-landing/F6-20261026",
+        "backup/goose-fix-landing/F7-20261026",
+        "backup/goose-fix-landing/F8-20261026",
+        "backup/goose-fix-landing/F9-20261026",
+        "backup/master-pre-upstream-rebase-2026-10-26",
+        "coordinate/goose-bench-fixes",
+        "coordinate/goose-bench-landing",
+        "coordinate/goose-fix-landing",
+        "coordinate/goose-r2-verification",
+        "design/goose-bench-command",
+        "docs/bench-file-inventory",
+        "feat/goose-bench-migration",
+        "feat/goose-bench-runtime",
+        "feat/goose-bench-statistics",
+        "feat/goose-bench-syntax",
+        "feat/goose-bench-thermal",
+        "fix/goose-bench-compatibility-protocol",
+        "fix/goose-bench-evidence-completeness",
+        "fix/goose-bench-experiment-isolation",
+        "fix/goose-bench-input-identity",
+        "fix/goose-bench-rereview-fixes",
+        "fix/goose-bench-review-followups",
+        "fix/goose-bench-supervisor-lifecycle",
+        "fix/goose-f1-reassoc-discard",
+        "fix/goose-f10-process-stdin",
+        "fix/goose-f11-process-quote",
+        "fix/goose-f2-completion-name",
+        "fix/goose-f3-call-hierarchy-stale",
+        "fix/goose-f4-tre-arg",
+        "fix/goose-f5-tre-accum",
+        "fix/goose-f6-f32-cast",
+        "fix/goose-f7-utf8",
+        "fix/goose-f8-cr-eof",
+        "fix/goose-f9-float-format",
+        "hunt/astra-goose-r1",
+        "hunt/astra-goose-r2",
+        "master",
+        "rebase/goose-upstream",
+        "rebase/goose-upstream-preview",
+        "review/goose-bench-design-astra",
+        "review/goose-bench-rereview",
+        "survey/goose-for-slipstream",
+        "t3/233ca053",
+        "t3/array-equality-recheck",
+        "t3/composite-relative-equality",
+        "t3/generic-block-slice-arrays",
+        "t3/r7-break-false-exit",
+        "t3/tinycc-mixed-abi-verification",
+        "t3/verify-inferred-struct-recheck",
+        "t3/verify-pending-array-inference",
+        "t3/verify-u64-branch-join",
+        "t3/verify-untyped-block-reference",
+        "t3/while-false-exit-state",
+        "verify/goose-f1-reassoc",
+        "verify/goose-f10-process-stdin",
+        "verify/goose-f11-process-quote-r2",
+        "verify/goose-f2-completion",
+        "verify/goose-f3-call-hierarchy",
+        "verify/goose-f4-tre-arg",
+        "verify/goose-f5-tre-accum",
+        "verify/goose-f6-f32-cast",
+        "verify/goose-f7-utf8",
+        "verify/goose-f8-cr-eof",
+        "verify/goose-f9-float-format",
+        "origin",
+        "origin/backup/master-pre-upstream-rebase-2026-10-26",
+        "origin/claude/compiler-code-review-012831",
+        "origin/feat/const-if",
+        "origin/feat/const-if-fields",
+        "origin/feat/const-if-initializers",
+        "origin/feat/native-definitions",
+        "origin/feat/native-jit-examples",
+        "origin/feat/native-memory-mappings",
+        "origin/feat/native-pointer-interop",
+        "origin/feat/native-shared-memory",
+        "origin/fix/builder-return-alignment",
+        "origin/fix/const-if-condition-locations",
+        "origin/fix/native-library-header",
+        "origin/fix/worker-packet-alignment",
+        "origin/integration/native-jit-dependencies-final",
+        "origin/master",
+        "origin/perf/deferred-state-snapshots",
+        "upstream/claude/compiler-code-review-012831",
+        "upstream/master"
+      ],
+      "snippet": "                         rv.reusable ? \", not on the slot pools of reusable\" : \"\",\n                         notpoolref(RU_SLICES), \" (\u00a75.4)\"));\n    }\n    // A pending `var x = []` receiver learns its element type from what\n    // is first pushed or appended into it (\u00a74.2).\n    if (elem && elem->kind == TY_VOID) {\n        auto rt = rv.type;\n        if (IsPlainRef(rt)) rt = rt->ref->sub;\n        if (d.args[0] == 'e') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            // The element's own type is what completes the array (JudgeCastAt).\n            JudgeCastAt(args[1], nullptr, av);\n            CompletePending(rt, PendingElemFrom(av, args[1]), c->line);\n        } else if (d.args[0] == 'a') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            CompletePending(rt, PendingElemFromSeq(av, c), c->line);\n        } else if (d.kind == B_FORMAT) {\n            CompletePending(rt, ast.inttypes[IS_U8], c->line);\n        } else {\n    if (elem && elem->kind == TY_VOID) {\n        auto rt = rv.type;\n        if (IsPlainRef(rt)) rt = rt->ref->sub;\n        if (d.args[0] == 'e') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            // The element's own type is what completes the array (JudgeCastAt).\n            JudgeCastAt(args[1], nullptr, av);\n            CompletePending(rt, PendingElemFrom(av, args[1]), c->line);\n        } else if (d.args[0] == 'a') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            CompletePending(rt, PendingElemFromSeq(av, c), c->line);\n        } else if (d.kind == B_FORMAT) {\n            CompletePending(rt, ast.inttypes[IS_U8], c->line);\n        } else {\n            RequireComplete(rt, c->line);\n        }\n        elem = rt->arr->sub;\n    }\n    // The receiver grows (\u00a71.3(4)): logged ahead of the arguments, so that\n    // index_of recovers the element index a reference stands for (\u00a73.3).\n    // The reference must be an element of this very array, which is what\n    // an exact root at the receiver says (\u00a79.2); the distance is then a\n    // whole number of elements and inside the length, so the division is\n    // exact and nothing has to be bounds-checked.\n    if (d.kind == B_INDEX_OF) {\n        if (ClassOf(elem) != SC_FIXED)\n            Error(c, cat(\".index_of needs fixed-size elements: \", TypeStr(rv.type),\n                         \" is sequential (\u00a73.3)\"));\n        auto av = CheckV(args[1], nullptr);\n        if (av.lvalue && av.type->kind != TY_REF && TypeEq(StorageType(av), elem))\n            args[1] = AutoRef(args[1], av, false);\n        else if (UserRefOf(args[1]))\n            Warn(args[1], cat(\"redundant &: \", ExprStr(Is<Unary>(args[1])->child),\n                              \" is passed by reference without it (\u00a74.1)\"));\n        args[1]->exprtype = av.type;\n        if (!IsPlainRef(av.type) || !TypeEq(av.type->ref->sub, elem))\n            Error(c, cat(\".index_of takes a reference to an element of \", TypeStr(rv.type),\n                         \", got \", TypeStr(StorageType(av))));\n                         \", got \", TypeStr(StorageType(av))));\n        CheckRootedAtReceiver(c, d.name, rv, av, elem, \"a reference\", \"\u00a73.3\");\n    }\n    // A slice pool's operations (\u00a75.4). A slice handed back must be one of\n    // the pool's own, by the same exact root index_of needs, so that the\n    // position it starts at is a whole index inside the length; the\n    // elements an operation adds are default values.\n    if (d.kind == B_ALLOC_SLICE || d.kind == B_REALLOC_SLICE || d.kind == B_FREE_SLICE) {\n        if (d.kind != B_ALLOC_SLICE) {\n            auto sv = CheckV(args[1], nullptr);\n            args[1]->exprtype = sv.type;\n            if (sv.type->kind != TY_SLICE || !TypeEq(sv.type->sub, elem))\n                Error(c, cat(\".\", d.name, \" takes a slice of \", TypeStr(rv.type), \", got \",\n                             TypeStr(sv.type)));\n            if (!RootedAtReceiver(rv, sv, elem)) {\n                // Globals and this function's own variables are separate storage,\n                // so a slice exactly rooted at one is not the pool's when every\n                // pool the receiver may be (a branch's value may choose among\n                // several) is another. Any other slice may be, and is checked"
+    },
+    "8e53785300b3233c86de7beeeb510e5ec047eab83f54556dca3d5379db703235": {
+      "refs": [
+        "origin/codex/root-structs",
+        "upstream/codex/root-structs"
+      ],
+      "snippet": "                         rv.reusable ? \", not on the slot pools of reusable\" : \"\",\n                         notpoolref(RU_SLICES), \" (\u00a75.4)\"));\n    }\n    // A pending `var x = []` receiver learns its element type from what\n    // is first pushed or appended into it (\u00a74.2).\n    if (elem && elem->kind == TY_VOID) {\n        auto rt = rv.type;\n        if (IsPlainRef(rt)) rt = rt->ref->sub;\n        if (d.args[0] == 'e') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            // The element's own type is what completes the array (JudgeCastAt).\n            JudgeCastAt(args[1], nullptr, av);\n            CompletePending(rt, PendingElemFrom(av, args[1]), c->line);\n        } else if (d.args[0] == 'a') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            CompletePending(rt, PendingElemFromSeq(av, c), c->line);\n        } else if (d.kind == B_FORMAT) {\n            CompletePending(rt, ast.inttypes[IS_U8], c->line);\n        } else {\n    if (elem && elem->kind == TY_VOID) {\n        auto rt = rv.type;\n        if (IsPlainRef(rt)) rt = rt->ref->sub;\n        if (d.args[0] == 'e') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            // The element's own type is what completes the array (JudgeCastAt).\n            JudgeCastAt(args[1], nullptr, av);\n            CompletePending(rt, PendingElemFrom(av, args[1]), c->line);\n        } else if (d.args[0] == 'a') {\n            auto av = DecayRef(CheckV(args[1], nullptr));\n            CompletePending(rt, PendingElemFromSeq(av, c), c->line);\n        } else if (d.kind == B_FORMAT) {\n            CompletePending(rt, ast.inttypes[IS_U8], c->line);\n        } else {\n            RequireComplete(rt, c->line);\n        }\n        elem = rt->arr->sub;\n    }\n    // The receiver grows (\u00a71.3(4)): logged ahead of the arguments, so that\n    // index_of recovers the element index a reference stands for (\u00a73.3).\n    // The reference must be an element of this very array, which is what\n    // an exact root at the receiver says (\u00a79.2); the distance is then a\n    // whole number of elements and inside the length, so the division is\n    // exact and nothing has to be bounds-checked.\n    if (d.kind == B_INDEX_OF) {\n        if (ClassOf(elem) != SC_FIXED)\n            Error(c, cat(\".index_of needs fixed-size elements: \", TypeStr(rv.type),\n                         \" is sequential (\u00a73.3)\"));\n        auto av = CheckV(args[1], nullptr);\n        if (av.lvalue && av.type->kind != TY_REF && TypeEq(StorageType(av), elem))\n            args[1] = AutoRef(args[1], av, false);\n        else if (UserRefOf(args[1]))\n            Warn(args[1], cat(\"redundant &: \", ExprStr(Is<Unary>(args[1])->child),\n                              \" is passed by reference without it (\u00a74.1)\"));\n        args[1]->exprtype = av.type;\n        if (!IsPlainRef(av.type) || !TypeEq(av.type->ref->sub, elem))\n            Error(c, cat(\".index_of takes a reference to an element of \", TypeStr(rv.type),\n                         \", got \", TypeStr(StorageType(av))));\n            Error(c, cat(\".index_of takes a reference to an element of \", TypeStr(rv.type),\n                         \", got \", TypeStr(StorageType(av))));\n        CheckRootedAtReceiver(c, d.name, rv, av, elem, \"a reference\", \"\u00a73.3\");\n    }\n    if (d.kind == B_RANGE_INDEX || d.kind == B_CHECK_LENGTH) {\n        if (ClassOf(elem) != SC_FIXED)\n            Error(c, cat(\".\", d.name, \" needs fixed-size elements: \", TypeStr(rv.type),\n                         \" is sequential (\u00a73.3)\"));\n        if (d.kind == B_RANGE_INDEX) {\n            auto sv = CheckV(args[1], nullptr);\n            args[1]->exprtype = sv.type;\n            if (sv.type->kind != TY_SLICE || !TypeEq(sv.type->sub, elem))\n                Error(c, cat(\".range_index takes a slice of \", TypeStr(rv.type),\n                             \", got \", TypeStr(sv.type)));\n            // Empty slices from any storage (including default/null) yield\n            // zero. Other origins are checked at runtime unless proven here.\n            c->poolcheck = !RootedAtReceiver(rv, sv, elem);\n        }\n    }\n            c->poolcheck = !RootedAtReceiver(rv, sv, elem);\n        }\n    }\n    // A slice pool's operations (\u00a75.4). A slice handed back must be one of\n    // the pool's own, by the same exact root index_of needs, so that the\n    // position it starts at is a whole index inside the length; the\n    // elements an operation adds are default values.\n    if (d.kind == B_ALLOC_SLICE || d.kind == B_REALLOC_SLICE || d.kind == B_FREE_SLICE) {\n        if (d.kind != B_ALLOC_SLICE) {\n            auto sv = CheckV(args[1], nullptr);\n            args[1]->exprtype = sv.type;\n            if (sv.type->kind != TY_SLICE || !TypeEq(sv.type->sub, elem))\n                Error(c, cat(\".\", d.name, \" takes a slice of \", TypeStr(rv.type), \", got \",\n                             TypeStr(sv.type)));\n            if (!RootedAtReceiver(rv, sv, elem)) {\n                // Globals and this function's own variables are separate storage,\n                // so a slice exactly rooted at one is not the pool's when every\n                // pool the receiver may be (a branch's value may choose among\n                // several) is another. Any other slice may be, and is checked"
+    }
+  }
+}

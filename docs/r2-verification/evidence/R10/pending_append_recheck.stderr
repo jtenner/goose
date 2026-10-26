@@ -1,0 +1,4 @@
+parsed ok: 1 top-level declarations, 1 file(s)
+/home/dev/.t3/worktrees/goose/t3-3d55b806/test/bug_hunt_r2/types_exprs/pending_append_recheck.goose:4: error: cannot assign to let x (§4.4)
+    out.append((block { x = 2; [1] }));
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-3d55b806/test/bug_hunt_r2/types_exprs/pending_append_recheck.goose:1

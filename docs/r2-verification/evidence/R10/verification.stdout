@@ -1,0 +1,4 @@
+pending_push_recheck: exit=1; stdout=''; matches R10=True
+typed_push_control: exit=0; stdout='[1]2\n'; matches R10=True
+pending_append_recheck: exit=1; stdout=''; matches R10=True
+typed_append_control: exit=0; stdout='[1]2\n'; matches R10=True

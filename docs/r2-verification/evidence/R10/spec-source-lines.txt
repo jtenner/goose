@@ -1,0 +1,26 @@
+ 1183   type is known from context, or as the whole initializer of a `var` local.
+ 1184   The context is the array type of the variable, parameter, field, element
+ 1185   or result the `[]` constructs, or the slice type of one it is a temporary
+ 1186   for (below). It is never the type of an operand, branch or element beside
+ 1187   the `[]`: `x == []`, `if c { [] } else { x }` with no destination type,
+ 1188   and `[[], [1]]` are errors. As the whole initializer of a `var` local
+ 1189   (`var out = [];`), `[]` makes the local a grow-only `T[>..]` whose `T` is
+ 1190   fixed by the first `push`, `append`, `format` or whole assignment into it
+ 1191   (a string literal pushed into one makes it a `u8[][>..]`). `T` must be
+ 1192   fixed before the local is otherwise used or its scope ends. The `[v; n]`
+ 1367 
+ 1368 `let` forbids only assigning that name or field as a whole. The *contents*
+ 1369 of a `let` array or struct are as writable as their type says
+ 1370 (`let xs = [1, 2, 3]; xs[0] = 9;` is fine), and so is what a reference to it
+ 1371 reaches. Contents are made read-only by the type, `const T` (§9.5), and
+ 1372 `const x = e;` declares a `let` of type `const T`, which can be neither
+ 1373 reassigned nor written into. A `var` of type `const T` is the converse: it
+ 1374 can be reassigned (`=`, compound assignment, `++`) but never written into.
+ 1375 Definite assignment is enforced: no reads of uninitialized locals; every
+ 1376 declaration either has an initializer or is provably assigned on all paths
+ 1377 before use. A `let` declared without an initializer gets its value once.
+ 1378 Assigning it, or binding it with `.=` (§3.8), is an error if any path may
+ 1379 already have given it a value. That includes a joining branch, an earlier
+ 1380 iteration of a loop outside which it was declared, or a function called along
+ 1381 the way. Calls that compute the assigned value also count (§7.5). A
+ 1382 recursive cycle (§7.8) cannot assign such a `let` declared outside the

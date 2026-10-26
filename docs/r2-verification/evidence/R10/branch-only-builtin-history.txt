@@ -1,0 +1,26 @@
+47966a8c89e38942d7e5bc4aa53b4e67bd9464d3  perf: journal deferred analysis mutations instead of copying whole state
+38857da03a8f0191aed8bc58e3c2833af8d27c8f  Merge verified fork dependencies; retain reviewed integration resolutions
+3a33a9bb7b0e9a80832f25d913d8abd6a098ca92  fix: preserve native string use locations in compile-time diagnostics
+e56ecb6ae0288380ec7d203f68d3fc627262975f  fix: recognize native string definitions in compile-time APIs
+9499e11e72485914aba8a330fa57ff7265f86b78  feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+68dd86e4859e850259caee091e105cae204bc6ba  feat(memory): add readonly mappings, reusable subrange borrows, safe byte copies, and page advice
+8bd6fa330a27ab8ed8ade984fd98338f9687be55  feat(memory): inline native atomics with validated orders and indexed regions
+aa69ae79f6499b6cd37d61d901dd3ee40e376f51  feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+19cd54ca586ca1aec409e98ffbb8085665c059dd  Connect bench provenance, RSS and atomic JSON/CSV reports
+0dfea4bd3c3015dbf0c75e38af889dd5c020ed97  t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzEyMTdhNjViYmYyODM3OWEyYzhhYTcyMTc1Y2M4N2E/ordinal/1
+41dc6eb30e9363f1f97a51aeb047aad18d96746c  perf: journal deferred analysis mutations instead of copying whole state
+e9903158185a6f3b65306af401a79193f0687a83  (origin/feat/native-shared-memory) Merge verified fork dependencies; retain reviewed integration resolutions
+4f9462cf89df8a944933fba7df55e0d9d0bd5694  feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+36070b98319e6e249dd1be3ae2d6af630e1648c4  Merge native string constants and source-location fixes for integration
+fb9dc8ca0e0f962f6883fcb4319575b79798d5a1  feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+ffda1315e54b49e879f2f74faea992cc4994ef8b  fix: preserve native string use locations in compile-time diagnostics
+963b17ee730906b77f3e6756b48743383ad0c254  fix: recognize native string definitions in compile-time APIs
+0df112704f1dc9bf0a7fd4b69b3dbd20d27fc5fc  feat(memory): add readonly mappings, reusable subrange borrows, safe byte copies, and page advice
+b0886b2b31255e2b18027f0bc0dc2f01ea546f89  feat(memory): inline native atomics with validated orders and indexed regions
+01beae48666eb2771a772e24e05fa35982962618  feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+c291a7c0645ce1ed2ab448431a1565e6c69fa966  compiler: add checked array range positions and length validation
+1b13a35728441ec46ef7b1ab37f1a97b75622d5b  compiler: complete root component lifetime and control-flow checks
+4e93773b20e43c7d5a716b3f85233a85374ea3bc  compiler: support reference-bearing root fields and formatting
+712eaf9823b00310f8c88230492d845e949102cf  compiler: borrow root owners and preserve component paths across calls
+3d678d35b7df72647b2ce461d8c0a209df784071  compiler: support root globals and guard worker transfers
+704214ccfbdf805e5f991542f499591af739f159  compiler: allocate independent components for local root owners

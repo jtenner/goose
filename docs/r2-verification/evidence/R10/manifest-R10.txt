@@ -1,0 +1,10 @@
+ Pending-array inference checks push and append arguments twice
+
+Severity: medium. Source: `src/typecheck_builtins.h:516` and `:521`, followed by normal argument checks at `:687` and `:703`.
+
+`var out = []; let x: i64; out.push((block { x = 2; 1 }));` must infer the element type and accept the sole assignment. Actual: exit 1 with `cannot assign to let x`. Pending-array inference checks the argument to discover its type, then ordinary builtin checking checks it again with the changed assignment state. `append((block { x = 2; [1] }))` fails for the same reason.
+
+Reproduce: `python3 test/bug_hunt_r2/types_exprs/check_rechecks.py --goose build-hunt-r2/goose`. Both pending-array fixtures fail with the specific diagnostic. Both explicitly typed `i64[>..]` controls pass and print `[1]2`, the expected output for the failing cases too.
+
+Fix brief: retain inferred element metadata without committing argument effects before the final argument check. Preserve receiver growth and argument order. This is a third entry point in the repeated-check family, separate from R1 and R2.
+

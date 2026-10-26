@@ -1,0 +1,30 @@
+63e20799735bd10f292c7d0f669d06c7eebd7a8a  test: verify R2 inferred struct field recheck on master
+6509e9fb182f46bf5d624d3e040adbd60cd88287  Confirm bench process group cleanup before releasing ownership
+5092f8ad208bbe69c1140a812ce5f2d05860ebca  test: record pending inference and const alias defects
+a49acceb22fe04d15e883e6dcb248457d06d3f8b  Confirm bench process group cleanup before releasing ownership
+41bf944708a5091f04836d74e7ea29c3cd6e1432  Drop the language server's dead code and share its repeated helpers
+23fdb9013d8271ff93e03866a1206cf0399a1c6e  Say in the builtin table what each builtin grows and shrinks
+c39e903c5c34f307a84906606f6ae878d81e50ce  Report a later member's error after a declaration member's incomplete dot
+905f933f10bd1409201550846d939ba304e638a6  Finish a dispatched call through the steps a resolved one takes
+c6a8b9b026897f8026734b106a99cf2a5e90daea  Require a fixed-size element of a pool declared with = []
+ed2646a9afc8caba594e9058e200a16457b073d6  Language server: answer a request after the analysis its document's change made due (#47)
+f21573a7e31dc17c253fc8520ffb031827568f40  Bind a function value's holder parameter to what its argument holds
+fb996b39891562a1b34330a9d7bfd7e13fb39e03  Add json to the standard library
+79de87facea640e7cc21adb7368d4f26fd9b87bd  Reject a [] that nothing types wherever its value is used
+8c0e2c0d391da5d4e0d7d042f696216d59e4e372  Reject a [] that nothing types as a block's value or an inferred result
+d292481f1c805a9848daa9777d7de621fbed875c  Warn about a cast that changes nothing
+428dad43854caee9dbd0e91f00d968f5cc44a086  Let a grow-only array shrink inside a larger expression
+dc51ecc0d6ff32b6ad30ebfe472fe7c39e242543  refactor: build type nodes through one set of constructors on Ast
+8b38d46ef9f5b0ff6b12d1f1f8a4ecdd74f58430  refactor: check loop bodies to a fixpoint instead of scanning them ahead
+0449871e00d959766ff7bc9e08c00d17f1b9611d  fix: give a function gs_sp wherever it builds on a data stack
+b11fb5a6abb4f53ce5fc114fb8de8f8f87d3a339  Shrink every array a reference with an inexact root may point at
+99a02ff890e8591a846939c5daaefd5ba142d668  Give a dispatch's T[] result the length prefix of the slot it lands in
+637c6a691427a54f010c1cfd0e1ffececd837536  Build an array literal given to append as the run it adds
+e80b7620cc37d69ab7bccc90c95e7ca5da3391ef  Let what a function value's body declares name the body's locals
+5fb2cedeb938b91324ccaadc627fde6aa4f9c39b  Count to_bytes's output as grown in either call spelling
+6a5a88fb1aa6f9ff44f994432dc1e23cad7f738c  Share three typecheck idioms that were spelled out twice
+7ef75138c24898d7893766a0c631eb19769477fb  Bind long-distance returns to concrete function specializations
+3f22a2ce282e444b7af6c18a7cdb62b692b28095  Carry byte-view lifetime provenance through calls and storage
+15f023b505f57877df703da23525d89be846e567  Own syntactic shrink summaries in the typechecker
+df9857410ecc98fcef3a278335c9e77bc2e4af4e  Render aggregates in print, str and format, through user format overloads
+3b9f9cacbe54f973bf1c179076b9636172b909ff  Infer a `var x = []` local's element type from its first push

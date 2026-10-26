@@ -1,0 +1,78 @@
+23fdb9013d8271ff93e03866a1206cf0399a1c6e Say in the builtin table what each builtin grows and shrinks
+
+diff --git a/src/typecheck_builtins.h b/src/typecheck_builtins.h
+--- a/src/typecheck_builtins.h
++++ b/src/typecheck_builtins.h
+@@ -336,20 +337,20 @@
+     // A pending `var x = []` receiver learns its element type from what
+     // is first pushed or appended into it (§4.2).
+     if (elem && elem->kind == TY_VOID) {
+         auto rt = rv.type;
+         if (IsPlainRef(rt)) rt = rt->ref->sub;
+-        if (d.kind == B_PUSH || d.kind == B_ALLOC_INDEX || d.kind == B_ALLOC_REF) {
++        if (d.args[0] == 'e') {
+             auto av = DecayRef(CheckV(args[1], nullptr));
+             // The element's own type is what completes the array (JudgeCastAt).
+             JudgeCastAt(args[1], nullptr, av);
+             CompletePending(rt, PendingElemFrom(av, args[1]), c->line);
+-        } else if (d.kind == B_APPEND) {
++        } else if (d.args[0] == 'a') {
+             auto av = DecayRef(CheckV(args[1], nullptr));
+             CompletePending(rt, PendingElemFromSeq(av, c), c->line);
+         } else if (d.kind == B_FORMAT) {
+             CompletePending(rt, ast.inttypes[IS_U8], c->line);
+         } else {
+             RequireComplete(rt, c->line);
+         }
+         elem = rt->arr->sub;
+     }
+d292481f1c805a9848daa9777d7de621fbed875c Warn about a cast that changes nothing
+
+diff --git a/src/typecheck_builtins.h b/src/typecheck_builtins.h
+--- a/src/typecheck_builtins.h
++++ b/src/typecheck_builtins.h
+@@ -258,18 +258,20 @@
+     // A pending `var x = []` receiver learns its element type from what
+     // is first pushed or appended into it (§4.2).
+     if (elem && elem->kind == TY_VOID) {
+         auto rt = rv.type;
+         if (IsPlainRef(rt)) rt = rt->ref->sub;
+         if (d.kind == B_PUSH || d.kind == B_ALLOC_INDEX || d.kind == B_ALLOC_REF) {
+             auto av = DecayRef(CheckV(args[1], nullptr));
++            // The element's own type is what completes the array (JudgeCastAt).
++            JudgeCastAt(args[1], nullptr, av);
+             CompletePending(rt, PendingElemFrom(av, args[1]), c->line);
+         } else if (d.kind == B_APPEND) {
+             auto av = DecayRef(CheckV(args[1], nullptr));
+             CompletePending(rt, PendingElemFromSeq(av, c), c->line);
+         } else if (d.kind == B_FORMAT) {
+             CompletePending(rt, ast.inttypes[IS_U8], c->line);
+         } else {
+             RequireComplete(rt, c->line);
+         }
+         elem = rt->arr->sub;
+     }
+6ef038594fd822d4241b44553ab249727a0ac3df Put each typechecker topic back in the file that names it
+
+diff --git a/src/typecheck_builtins.h b/src/typecheck_builtins.h
+--- a/src/typecheck_builtins.h
++++ b/src/typecheck_builtins.h
+@@ -12,0 +249,18 @@
++    // A pending `var x = []` receiver learns its element type from what
++    // is first pushed or appended into it (§4.2).
++    if (elem && elem->kind == TY_VOID) {
++        auto rt = rv.type;
++        if (IsPlainRef(rt)) rt = rt->ref->sub;
++        if (d.kind == B_PUSH || d.kind == B_ALLOC_INDEX || d.kind == B_ALLOC_REF) {
++            auto av = DecayRef(CheckV(args[1], nullptr));
++            CompletePending(rt, PendingElemFrom(av, args[1]), c->line);
++        } else if (d.kind == B_APPEND) {
++            auto av = DecayRef(CheckV(args[1], nullptr));
++            CompletePending(rt, PendingElemFromSeq(av, c), c->line);
++        } else if (d.kind == B_FORMAT) {
++            CompletePending(rt, ast.inttypes[IS_U8], c->line);
++        } else {
++            RequireComplete(rt, c->line);
++        }
++        elem = rt->arr->sub;
++    }
