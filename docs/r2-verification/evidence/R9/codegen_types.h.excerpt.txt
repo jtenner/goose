@@ -1,0 +1,68 @@
+1245: // Structural equality (§4.5): gs_eq_<mangle>. Fixed values pass by value,
+1246: // bytes values as pointers. Gap-free fixed types without floats of more
+1247: // than a few scalars shortcut to memcmp.
+1248:
+1249: inline bool CodeGen::BitwiseEq(TypeExpr *t) {
+1250:     if (!IsFix(t)) return false;
+1251:     switch (t->kind) {
+1252:         case TY_STRUCT: case TY_VARIANT:
+1253:             for (auto &run : FieldRuns(t))
+1254:                 for (size_t i = 0; i < run.fields->size(); i++)
+1255:                     if ((*run.fields)[i].ispad || !BitwiseEq((*run.ftypes)[i])) return false;
+1256:             return true;
+1257:         case TY_ENUM: return false;      // Uninitialized trailing payload area.
+1258:         case TY_ARRAY:
+1259:             if (t->arr->akind == A_LIMITED) return false;   // Uninitialized slots.
+1260:             return BitwiseEq(t->arr->sub);
+1261:         case TY_FLT: return false;       // IEEE: -0.0 == 0.0, NaN != NaN.
+1262:         default: return true;
+1263:     }
+1264: }
+1265:
+1266: inline bool CodeGen::ScalarEq(TypeExpr *t) {
+1267:     return t->kind == TY_INT || t->kind == TY_FLT || t->kind == TY_BOOL ||
+1268:            (t->kind == TY_REF && t->ref->lenstorage < 0 && !IsFatRef(t));
+1269: }
+1270:
+1271: // How many scalars an equality test of fixed type t compares, counting
+1272: // no further than cap. A leaf EqX has no comparison of its own for (a
+1273: // relative reference, a function) counts as cap, which keeps memcmp.
+1274: inline int64_t CodeGen::EqScalars(TypeExpr *t, int64_t cap) {
+1275:     switch (t->kind) {
+1276:         case TY_STRUCT: case TY_VARIANT: {
+1277:             int64_t n = 0;
+1278:             for (auto &run : FieldRuns(t))
+1279:                 for (size_t i = 0; i < run.fields->size() && n < cap; i++)
+1280:                     if (!(*run.fields)[i].ispad) n += EqScalars((*run.ftypes)[i], cap - n);
+1281:             return min(n, cap);
+1282:         }
+1283:         case TY_ARRAY: {
+1284:             auto per = EqScalars(t->arr->sub, cap);
+1285:             auto size = ArrSize(t->arr);
+1286:             return per && size > cap / per ? cap : per * size;
+1287:         }
+1288:         default:
+1289:             return ScalarEq(t) || (t->kind == TY_REF && IsFatRef(t)) ||
+1290:                    (t->kind == TY_SLICE && !IsBytesT(t->sub)) ? 1 : cap;
+1291:     }
+1292: }
+1293:
+1294: // Equality of two values as a C expression; a/b are values (fixed) or
+1295: // byte pointers (bytes-class). May emit an eq function.
+1296: inline string CodeGen::EqX(TypeExpr *t, const string &a, const string &b) {
+1297:     if (ScalarEq(t)) return cat("(", a, " == ", b, ")");
+1298:     if (t->kind == TY_REF && IsFatRef(t))
+1299:         return cat("(", a, ".hdr == ", b, ".hdr)");
+1300:     if (t->kind == TY_SLICE && !IsBytesT(t->sub))
+1301:         return cat("(", a, ".data == ", b, ".data && ", a, ".len == ", b, ".len)");
+1302:     if (IsFix(t)) {
+1303:         // A few scalars compare one by one, in an eq function the C compiler
+1304:         // inlines. Through memcmp, an operand just built in registers would
+1305:         // be stored field by field and read back in one wider load, which
+1306:         // store forwarding cannot serve.
+1307:         if (BitwiseEq(t) && EqScalars(t, 5) > 4)
+1308:             return cat("(memcmp(&", a, ", &", b, ", ", FixedSize(t), ") == 0)");
+1309:         return cat(EqFn(t), "(&", a, ", &", b, ")");
+1310:     }
+1311:     return cat(EqFn(t), "(", a, ", ", b, ")");
+1312: }

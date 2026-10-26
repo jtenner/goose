@@ -1,0 +1,52 @@
+{
+  "assigned_id": "R9",
+  "verdict": "CONFIRMED",
+  "expected": [
+    "same_target true",
+    "same_records true",
+    "different_target false",
+    "different_records false",
+    "same_null true",
+    "self true"
+  ],
+  "observed_O0_and_O2": [
+    "same_target true",
+    "same_records false",
+    "different_target false",
+    "different_records true",
+    "same_null true",
+    "self true"
+  ],
+  "passing_controls": [
+    "same_target true",
+    "different_target false",
+    "same_null true",
+    "self true"
+  ],
+  "fixture_typecheck_exit_status": 0,
+  "fixture_program_exit_status_O0_and_O2": 0,
+  "checker_exit_status": 1,
+  "minimal_cases": "Both three-node cases reproduce the specific mismatch at -O0 and -O2, with exit 0.",
+  "history_search_branch_tips": 92,
+  "covering_fix_found": false,
+  "post_run_binary_sha256": "934401a7de32bbf35434722c1f12836f8baba747dacb5eb524be03bc9305a58d",
+  "post_run_source_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "master",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "measurement_scope": "No benchmark, timing, allocation, memory, or performance test. No product behavior change.",
+  "scope": "R9 only; Linux x86-64. No fixes, full suites, sibling project checks, or subagents."
+}

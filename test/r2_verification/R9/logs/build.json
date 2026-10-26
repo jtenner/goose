@@ -1,0 +1,13 @@
+{
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-cd2fa659",
+  "command": [
+    "cmake",
+    "--build",
+    "build-r2-verify",
+    "-j",
+    "1"
+  ],
+  "exit_status": 0,
+  "stdout": "[1/24] Building C object CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o\n[2/24] Linking C static library libtcc.a\n[3/24] Building C object CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o\n[4/24] Linking C executable tcc/tcc\n[5/24] tcc lib/alloca-bt.S\n[6/24] tcc lib/alloca.S\n[7/24] tcc lib/atomic.S\n[8/24] tcc lib/builtin.c\n[9/24] tcc lib/dsohandle.c\n[10/24] tcc lib/libtcc1.c\n[11/24] tcc lib/stdatomic.c\n[12/24] tcc lib/va_list.c\n[13/24] Building C object CMakeFiles/goose_shaderc.dir/src/shaderc.c.o\n[14/24] cd /home/dev/.t3/worktrees/goose/t3-cd2fa659/build-r2-verify && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -DSRC=/home/dev/.t3/worktrees/goose/t3-cd2fa659 -DOUT=/home/dev/.t3/worktrees/goose/t3-cd2fa659/build-r2-verify/version/goose_version.h -DVERSION= -P /home/dev/.t3/worktrees/goose/t3-cd2fa659/cmake/version.cmake\n[15/24] tcc -ar libtcc1.a\n[16/24] tcc lib/runmain.c\n[17/24] Linking C static library libgoose_shaderc.a\n[18/24] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o\n[19/24] Building CXX object CMakeFiles/goose.dir/src/process.cpp.o\n[20/24] Building CXX object CMakeFiles/goose.dir/src/version.cpp.o\n[21/24] Building CXX object CMakeFiles/goose.dir/src/bench.cpp.o\n[22/24] Building CXX object CMakeFiles/goose.dir/src/bench_report.cpp.o\n[23/24] Building CXX object CMakeFiles/goose.dir/src/progress.cpp.o\n[24/24] Linking CXX executable goose\n",
+  "stderr": ""
+}

@@ -1,0 +1,19 @@
+1394:   Comparison is semantic, per member: memcmp is a valid optimization only
+1395:   for gap-free layouts without floats, since a float compares by IEEE value
+1396:   wherever it sits (`-0.0 == 0.0`, and NaN is unequal to itself);
+1397: * array-family values and slices by length, then elements (a sequential walk
+1398:   for variable elements). Two operands of *different* array kinds compare
+1399:   too, as slices, whenever their slices would have one type (§3.10): a
+1400:   `u8[>..]` field against a string literal, or a `u8[..32]` against a
+1401:   `u8[:]`, with no `[..]` needed;
+1402: * ADTs by tag, then payload.
+1403:
+1404: References and slices follow a *top-level rule*. As the direct operands of
+1405: `==` they have value-like semantics: a reference compares its pointee
+1406: (transparency, §3.8), and a slice compares length, then elements. As
+1407: *members* of a compared composite they compare by identity (the reference
+1408: address, the slice's address+length): recursing through them would turn
+1409: `==` into an unbounded pointer traversal. Optionals compare as nullable
+1410: references (`o == null` is the null test); `.==`/`.!=` compare two references by
+1411: address rather than by pointee (§3.8). Ordering `< <= > >=` exists on the numeric
+1412: types only, with operands unified per §6.1.

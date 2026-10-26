@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "log",
+    "--all",
+    "--format=%H %d %s",
+    "-G",
+    "BitwiseEq|EqScalars|ScalarEq|relative.*equal|equal.*relative",
+    "--",
+    "src/codegen_types.h"
+  ],
+  "exit_status": 0,
+  "stdout": "94bbc07f8b220e2b269c11d80afca16d503a45b4  Compare small integer structs field by field instead of with memcmp\n8d8b506d7d20c46306ca3e9fb2e267ef741a8269  Compare short element runs inline, and copy into limited arrays in place\nf157b9cbf4a1ab2f549e2e081cabf1c5aa627c70  Floats inside aggregates, arrays and slices compare as floats, not bytes\n22cce4dc59c86d20ec861224557d4aeedd612486  Split the typechecker and codegen into per-concern headers\n",
+  "stderr": ""
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "show",
+    "213a7e5eba19d2e187cf2906d2c51ee5e5dfc6c3",
+    "--",
+    "src/codegen_types.h"
+  ],
+  "exit_status": 0,
+  "stdout": "commit 213a7e5eba19d2e187cf2906d2c51ee5e5dfc6c3\nAuthor: Wouter van Oortmerssen <aardappel@gmail.com>\nDate:   Wed Oct 21 01:28:18 2026 -0700\n\n    Name the relative-reference tests and share the walker over them\n    \n    IsRelRef and IsSelfRelRef, beside IsPlainRef, replace the 31 places that\n    spelled out `kind == TY_REF && ref->lenstorage >= 0` (and `&& !ref->pool`).\n    The checker's HasRelRefT and the backend's HasSelfRelRef and HasRelRefAny\n    were one walk differing only in how each pass gets a type's field runs:\n    HasRelRefOf in ast.h, beside AnyFieldOf, takes the pass's FieldRuns, and\n    the three are one-liners over it. Tests on something already known to be\n    a reference are left as they are, and so is GenArrayLit's fill of\n    relative elements, which review/dead-code removes as unreachable.\n    \n    Verified with the differential harness (generated C, stdout and stderr\n    of every program under test/, samples/, bench/ and stdlib/ at -O0/-O1/-O2\n    unchanged) and the full suite.\n\ndiff --git a/src/codegen_types.h b/src/codegen_types.h\nindex 2ee5ea07..e42fd637 100644\n--- a/src/codegen_types.h\n+++ b/src/codegen_types.h\n@@ -854,11 +854,7 @@ inline int64_t CodeGen::MinBytes(TypeExpr *t, bool zero) {\n // HasRelRef this looks through variable-size types too, since an image's\n // elements are exactly the types HasRelRef does not reach.\n inline bool CodeGen::HasRelRefAny(TypeExpr *t) {\n-    switch (t->kind) {\n-        case TY_REF: return t->ref->lenstorage >= 0;\n-        case TY_ARRAY: return HasRelRefAny(t->arr->sub);\n-        default: return AnyField(t, [&](TypeExpr *ft) { return HasRelRefAny(ft); });\n-    }\n+    return HasRelRefOf(t, true, [&](TypeExpr *x) { return FieldRuns(x); });\n }\n \n // Whether the verifier has anything to say about a value of this type, or\n",
+  "stderr": ""
+}

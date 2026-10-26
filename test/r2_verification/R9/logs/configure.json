@@ -1,0 +1,19 @@
+{
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-cd2fa659",
+  "command": [
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "build-r2-verify",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DGOOSE_BUILTIN_LIBS=",
+    "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+    "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0"
+  ],
+  "exit_status": 0,
+  "stdout": "-- The C compiler identification is GNU 14.2.0\n-- The CXX compiler identification is GNU 14.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE\n-- libtcc: TinyCC 0.9.28rc backend for x86_64\n-- Configuring done (0.3s)\n-- Generating done (0.0s)\n-- Build files have been written to: /home/dev/.t3/worktrees/goose/t3-cd2fa659/build-r2-verify\n",
+  "stderr": ""
+}

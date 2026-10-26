@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "log",
+    "--all",
+    "--not",
+    "master",
+    "--format=%H %d %s",
+    "--",
+    "src/codegen_types.h"
+  ],
+  "exit_status": 0,
+  "stdout": "c99bc6b65540989fa046ab42da281574a7c20bb7  fix(codegen): exclude private enum siblings from payload headers\n866e8b436dbaf15fe0a1eb7dcf05be60e2f8be96  fix: retain distinct native pointer and atomic C representations\n9499e11e72485914aba8a330fa57ff7265f86b78  feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n1bc27c869a3d33b6afa789c8560db66612afc9bb  fix(memory): pack capability values without weakening descriptor or cell alignment\n8bd6fa330a27ab8ed8ade984fd98338f9687be55  feat(memory): inline native atomics with validated orders and indexed regions\naa69ae79f6499b6cd37d61d901dd3ee40e376f51  feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\n78bf7fc9c5643ca1fa9542093d035cd6c50a39d5  (upstream/codex/root-structs) Initialize flat aggregate defaults in bulk\n3adc52d7944bf47cd41c495a73e4e0b0746253d1  (origin/fix/native-library-header) fix(codegen): exclude private enum siblings from payload headers\nd5daf027dbee81a44411eb6928844b8e24331cea  fix: retain distinct native pointer and atomic C representations\n4f9462cf89df8a944933fba7df55e0d9d0bd5694  feat(memory): add explicit unsafe pointer intrinsics and raw C interop\nb2c4b676d1e1eafbcfb81fddc7f489437b515a1f  fix(memory): pack capability values without weakening descriptor or cell alignment\nb0886b2b31255e2b18027f0bc0dc2f01ea546f89  feat(memory): inline native atomics with validated orders and indexed regions\n01beae48666eb2771a772e24e05fa35982962618  feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\n704214ccfbdf805e5f991542f499591af739f159  compiler: allocate independent components for local root owners\n",
+  "stderr": ""
+}

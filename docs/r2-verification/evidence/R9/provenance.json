@@ -1,0 +1,35 @@
+{
+  "baseline_full_sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "starting_head_full_sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "baseline_tree": "56258f520d22a4c89f98b21b3ca35b89538d5237",
+  "branch": "t3/composite-relative-equality",
+  "binary": "/home/dev/.t3/worktrees/goose/t3-cd2fa659/build-r2-verify/goose",
+  "binary_sha256": "934401a7de32bbf35434722c1f12836f8baba747dacb5eb524be03bc9305a58d",
+  "tracked_source_diff_command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "master",
+    "--"
+  ],
+  "tracked_source_diff_exit_status": 0,
+  "tracked_source_diff_stdout": "",
+  "tracked_source_diff_stderr": "",
+  "cmake_cache": [
+    "CMAKE_BUILD_TYPE:STRING=Debug",
+    "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_DEBUG:STRING=-O0 -g0",
+    "CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc",
+    "CMAKE_C_FLAGS_DEBUG:STRING=-O0 -g0",
+    "GOOSE_BUILTIN_LIBS:STRING=",
+    "CMAKE_HOME_DIRECTORY:INTERNAL=/home/dev/.t3/worktrees/goose/t3-cd2fa659"
+  ],
+  "generated_version_header": "#define GOOSE_VERSION \"v2026.3-439-g3ef85aa3\"\n",
+  "build_origin": "Fresh build-r2-verify directory in this worktree; configured and built locally from unchanged master tracked source. No retained hunt compiler used.",
+  "manifest_commit": "5739c77356f6cabba47bac3ded6086bf698494d1",
+  "imported_fixture_sha256": {
+    "test/bug_hunt_r2/codegen_values/FINDINGS.md": "e2a8366285a048df2c614a9a3945ee86e061c996797f668f6629556dad788481",
+    "test/bug_hunt_r2/codegen_values/check_relative_equality.py": "df8873a1409124bdd3d097b997ce5a7f5ac91503f4f796e9df3ba8c1fc56fb52",
+    "test/bug_hunt_r2/codegen_values/relative_reference_equality.goose": "aa932d7deafa5a3b4562a27de3955b7b080604f650377e101b1218ba7821ccdb"
+  }
+}
