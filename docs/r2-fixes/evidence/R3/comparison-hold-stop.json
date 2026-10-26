@@ -1,0 +1,70 @@
+{
+  "reason": "GLOBAL HEAVY-WORK HOLD: Starshine versus Binaryen comparison. No automatic restart.",
+  "worktree": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+  "roots": [
+    2734223
+  ],
+  "before": [
+    {
+      "pid": 2734223,
+      "ppid": 2734206,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "test/run_tests.py",
+        "--exe",
+        "build/goose",
+        "-j",
+        "1"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+      "comm": "python3"
+    },
+    {
+      "pid": 2961878,
+      "ppid": 2734223,
+      "argv": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/bench_checksums.py",
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+      "comm": "python3"
+    },
+    {
+      "pid": 2962956,
+      "ppid": 2961878,
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-80e6acb9/build-r2-r3/goose",
+        "bench",
+        "/tmp/goose-bench-checksums-ajkz6d_r/entry.goose",
+        "--temperature",
+        "off",
+        "--samples",
+        "5",
+        "--warmups",
+        "1",
+        "--json",
+        "/tmp/goose-bench-checksums-ajkz6d_r/f64-nan.json"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-80e6acb9",
+      "comm": "goose"
+    }
+  ],
+  "signals": [
+    {
+      "pid": 2962956,
+      "signal": "SIGTERM; SIGCONT"
+    },
+    {
+      "pid": 2961878,
+      "signal": "SIGTERM; SIGCONT"
+    },
+    {
+      "pid": 2734223,
+      "signal": "SIGTERM; SIGCONT"
+    }
+  ],
+  "descendant_scope": "All children by parent PID, without cwd or process-group limits.",
+  "queued_heavy_work": "NONE"
+}
