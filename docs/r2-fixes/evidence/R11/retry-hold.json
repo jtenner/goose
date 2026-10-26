@@ -1,0 +1,18 @@
+{
+  "reason": "GLOBAL HOLD for F18 measurement window; user-directed termination, not a test failure",
+  "worktree": "/home/dev/.t3/worktrees/goose/t3-d5b65f16",
+  "process_group": 2585720,
+  "before_stop": [
+    "2585720 2273544 2585720 Ss   python3 docs/r2-fixes/evidence/R11/capture.py retry-full python3 test/run_tests.py --exe build-r2-r11/goose -j 1",
+    "2585757 2585720 2585720 S    python3 test/run_tests.py --exe build-r2-r11/goose -j 1"
+  ],
+  "signal": "SIGTERM",
+  "queued_builds_tests": "NONE",
+  "validation": "full suite interrupted; focused 254/254 passed; Release build passed; no restart until explicit F18 WINDOW CLOSED",
+  "after_stop": [],
+  "remaining_active_process_ids": [],
+  "completion_status": 143,
+  "partial_summary_lines": [],
+  "partial_stdout_bytes": 0,
+  "partial_stderr_bytes": 0
+}

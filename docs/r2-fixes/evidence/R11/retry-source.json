@@ -1,0 +1,47 @@
+{
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-d5b65f16",
+  "head": "4f99f5bfb06cfd8723b57e28a599ae6527cbd7ed",
+  "master": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "product_trees": {
+    "src": "203e987efa4d7f908e5d60b7f40cd51e5513a042",
+    "cmake": "28c8889fa27f13cdcb23013a446a02321d18de4d",
+    "third_party": "5f5ace61fe65b250ebce54e7bb5e2faf4ff2fab4"
+  },
+  "product_diff_status": 0,
+  "tools": {
+    "cmake": "/home/dev/.local/bin/cmake",
+    "ninja": "/home/dev/.local/bin/ninja",
+    "c++": "/usr/bin/c++",
+    "cc": "/usr/bin/cc",
+    "python3": "/usr/bin/python3"
+  },
+  "prior_logs_sha256": {
+    "fixed-build.stdout": "ba58947d12ce81f3a8a69ae93de43ed506053ba09dae0df29d88fabc2d0ba74b",
+    "fixed-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-commands.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-commands.json": "9f0512bd9d20601cd5d0c853c539a4576273b7037488763537ad54019dc6747f",
+    "fixed-build.json": "042a4c3943765b35a9177ac03206a4beda2d17f2e6d50410bca1495e38c7d9a3",
+    "build-commands.stdout": "36f6801ffcb228ec8388c35fd1939b896b2dbd2f9692fc66a02b98d4832ed4a7"
+  },
+  "test_sha256": {
+    "test/errors_tc/const_enum_alias_mode.goose": "0fa4ac5fb6da4059f2af246da76d387301a5c9f27e45aefee5c302031d4183bc",
+    "test/errors_tc/const_enum_alias_mode_written.goose": "13ee7aadd1e7fae7bf55047c8b564c413529ed509403f787223665bcd9b8136a",
+    "test/errors_tc/const_enum_alias_variable.goose": "d020b5787b5921235034a68deed2c7c984bef4311f7440ac7dd4e7a8416fde9b",
+    "test/errors_tc/const_enum_generic_mode.goose": "158072f3d851db63306999859f9a9ee87d0436c81c6bbcbe37ea5c601074c83c",
+    "test/errors_tc/const_enum_generic_mode_written.goose": "f6774a6ac726852ed0422a10b7c9818971e184e86f0e4201eeb6807fd61d18b5",
+    "test/errors_tc/const_enum_generic_variable.goose": "06e4213c3a89cc1961ecbde3b67b1f96f7080488639234e79609d904c41b96f8",
+    "test/typing/const_enum_mode.goose": "376ad9fcd45f395d6bc242dcf4e2e773bc2abc0996b0af95b5f979090a9b74e7",
+    "test/expected/const_enum_mode.out": "34be04f8eb1966e0f65fc6e25d6d5fe96bc39019be504a98040ec7b4a7b6a94f"
+  },
+  "tool_versions": {
+    "cmake": "cmake version 4.4.4",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+    "c++": "c++ (Debian 14.2.0-19) 14.2.0",
+    "python3": "Python 3.13.5"
+  },
+  "version_header": "#define GOOSE_VERSION \"r2-r11-validation\"\n",
+  "compiler": "/home/dev/.t3/worktrees/goose/t3-d5b65f16/build-r2-r11/goose",
+  "compiler_sha256": "3c2cc67b34147e6b2941ed16fc3c3f98835d215c4ef5bb02ef503ab1dd1b4a66",
+  "cmake_cache_sha256": "2b8b201d106c4b27efab8f0e5a380540293290706c8103a041974bfd26efa410",
+  "post_build_product_diff_status": 0
+}
