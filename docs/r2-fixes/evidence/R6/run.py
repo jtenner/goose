@@ -11,9 +11,12 @@ EVIDENCE = Path(__file__).resolve().parent
 
 
 def capture(name, command):
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
-    (EVIDENCE / (name + ".stdout")).write_text(result.stdout)
-    (EVIDENCE / (name + ".stderr")).write_text(result.stderr)
+    stdout = EVIDENCE / (name + ".stdout")
+    stderr = EVIDENCE / (name + ".stderr")
+    with stdout.open("w") as out, stderr.open("w") as err:
+        result = subprocess.run(command, cwd=ROOT, stdout=out, stderr=err, text=True)
+    result.stdout = stdout.read_text()
+    result.stderr = stderr.read_text()
     record = dict(command=command, cwd=str(ROOT), status=result.returncode)
     (EVIDENCE / (name + ".json")).write_text(json.dumps(record, indent=2) + "\n")
     print(f"{name}: status {result.returncode}", flush=True)
