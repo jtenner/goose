@@ -1,0 +1,91 @@
++ audit/goose-upstream-filings                                5bb795e27232a48d13d57a5553581c788eaa3f75 docs: complete upstream audit and eleven issue drafts
+  backup/goose-fix-landing/F1-20261026                        af59edeb4bd31d88b597e444889776d8a112516f fix: require a conditional return before min/max reassociation
+  backup/goose-fix-landing/F10-20261026                       e24288a13e1cbaba6d72f235753eee1b59ee6117 test: keep process watchdog independent of output pipe
+  backup/goose-fix-landing/F11-20261026                       ae5bec6660641331643006aa6656dbdf2483668b docs: record F11 fix checks and measurement plan
+  backup/goose-fix-landing/F2-20261026                        7d312ae6b8388baba5ea0d35e11fa6a83f9387f3 fix: insert qualified names for namespace completions
+  backup/goose-fix-landing/F3-20261026                        3591b06742cfab8a73f0c3f039a7935f84887a33 fix: settle document changes before call hierarchy queries
+  backup/goose-fix-landing/F4-20261026                        af4b7e12db2c56613745d84fbc5277fe3f243155 fix: preserve earlier tail-call argument values
+  backup/goose-fix-landing/F5-20261026                        a754fbecc878bb86e30df6304aeafa48c8af2d7b fix: reject tail call arguments that escape before the step
+  backup/goose-fix-landing/F6-20261026                        4b8c860639ca9cea1d3b97b0761a89a7ccb96a7b fix: preserve f32 source rounding in constant conversions
+  backup/goose-fix-landing/F7-20261026                        1ba8dd2f364eb360245f6bfc3c9b8371cbe4ca35 fix: reject invalid UTF-8 continuation bytes
+  backup/goose-fix-landing/F8-20261026                        bae690797a64328c21b47b2054a744a99136468d fix: preserve carriage returns at EOF in line input
+  backup/goose-fix-landing/F9-20261026                        9077bc5403abe1f3fb64201ac06c0fc8f0c17bef fix: preserve exact integers in fixed decimal formatting
+  backup/master-pre-upstream-rebase-2026-10-26                d4dd45a53c4311b97c3a5d55af60ff73ad98fedf docs: record F11 fix checks and measurement plan
++ coordinate/goose-bench-fixes                                a99d54ba3086262033290632d6c99544cedca733 docs: record Astra BLOCK verdict for bench fix wave
++ coordinate/goose-bench-landing                              3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
++ coordinate/goose-fix-landing                                7bd9ae0056d64f47a37c5c345a11bfd8a2bb339a docs: record final agreement after eleven Goose fix landings
++ coordinate/goose-r2-verification                            3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
+  design/goose-bench-command                                  b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a docs: specify bench artifacts migration and delivery plan
+  docs/bench-file-inventory                                   a9ca81f07220f0a1a5b40900394326087885bcfc docs: inventory Goose benchmark files
++ feat/goose-bench-migration                                  b2dfb157710bb2a969d5f0ec22ea66122b3a4699 Migrate shared mmap rows with block ordering and record staged inventory
+  feat/goose-bench-runtime                                    30c0eb2219f392bfaff0e9650270de575acbdb71 Cover benchmark isolation, checksums, timing boundaries and native runner assembly
+  feat/goose-bench-statistics                                 59e632823a90d99bd8ec941636aad914c7c72208 Harden benchmark artifact validation and failure records
+  feat/goose-bench-syntax                                     b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence
+  feat/goose-bench-thermal                                    f911a7b1964770ca6ae715a4ed304992e5599d5c Use an absolute thermal gate deadline to avoid fractional wait stalls
++ fix/goose-bench-compatibility-protocol                      0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 Reject index-qualified benchmark checksum results
++ fix/goose-bench-evidence-completeness                       76f3d10f5e1a89d13ba828b387c249533f4c450f fix(bench): encode complete nonfinite result tuples
++ fix/goose-bench-experiment-isolation                        68256d01cd30990527871aa38a8bb6639d27c7ac fix(bench): keep saved experiments separate across runs
++ fix/goose-bench-input-identity                              e390c25a4a745d517b2f209e49969d8cde8ad88f fix(bench): rebuild native caches when compiler bytes change
++ fix/goose-bench-rereview-fixes                              d4868ebe3823e9ab6d65625428cd75bb32954213 Defer benchmark artifact destinations until input discovery
++ fix/goose-bench-review-followups                            5fa78d59544c6fb303faa2287eaa213ae2fe3f2e Restrict bench CMake scans to the selected target dependency closure
++ fix/goose-bench-supervisor-lifecycle                        1a10b603bd427acf6397780b00f6d42e801274f7 fix(bench): retain process group ownership through teardown
++ fix/goose-f1-reassoc-discard                                54ffd16a3aa4c7e0c0c1389980079983b5ba59f5 fix: require a conditional return before min/max reassociation
++ fix/goose-f10-process-stdin                                 4e902554e79e1aff11a666c5d0c3170f0d3fff1a test: keep process watchdog independent of output pipe
++ fix/goose-f11-process-quote                                 d4dd45a53c4311b97c3a5d55af60ff73ad98fedf docs: record F11 fix checks and measurement plan
++ fix/goose-f2-completion-name                                a79f8364d1f31436de2276efcda68b46f989e09f fix: insert qualified names for namespace completions
++ fix/goose-f3-call-hierarchy-stale                           fa3cda44de40781fe12822269d7e15579a1c570e fix: settle document changes before call hierarchy queries
++ fix/goose-f4-tre-arg                                        08431b93ee30e8f1407a797bc17899f2d9f71f94 fix: preserve earlier tail-call argument values
++ fix/goose-f5-tre-accum                                      c9243c9b1acc0da2d42573964f4e641318eaf1f8 fix: reject tail call arguments that escape before the step
++ fix/goose-f6-f32-cast                                       34db3863d986d7a287e60527581c32584c951a3b fix: preserve f32 source rounding in constant conversions
++ fix/goose-f7-utf8                                           4f9327d52ccd05f215bc19e7869e02d025c866e8 fix: reject invalid UTF-8 continuation bytes
++ fix/goose-f8-cr-eof                                         cee48008ca847cd0a3d5bc964ee5c597655559af fix: preserve carriage returns at EOF in line input
++ fix/goose-f9-float-format                                   2f6321a7e562125181e3868b25a6dbf0f0bc7242 fix: preserve exact integers in fixed decimal formatting
++ hunt/astra-goose-r1                                         f536e0b5ba832e03d8f90d82d6db1738a68bfa5f docs: finalize confirmed bug report and review coverage
++ hunt/astra-goose-r2                                         5739c77356f6cabba47bac3ded6086bf698494d1 docs: finish round two hunt with verified evidence and coverage
++ master                                                      3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
+  rebase/goose-upstream                                       4d64db59728578ef6c58f85aa40f1b4d7bcc88e6 Merge branch 'backup/const-if-family-before-restack' into consolidate/master
++ rebase/goose-upstream-preview                               e03ff77472f6c8f7640d0ab07abd51ce2ad55352 docs: record completed upstream rebase and final master validation
++ review/goose-bench-design-astra                             ad75c5af7afdd589a9ba215e9e04ac9b01f24505 Merge pull request #13 from jtenner/perf/deferred-state-snapshots
+  review/goose-bench-rereview                                 ad75c5af7afdd589a9ba215e9e04ac9b01f24505 Merge pull request #13 from jtenner/perf/deferred-state-snapshots
++ survey/goose-for-slipstream                                 284fcc49cf6232bd20f4b02904a0ae7f01257c7b docs: finalize engine and optimizer survey with verified counts
++ t3/array-equality-recheck                                   3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
+* t3/generic-block-slice-arrays                               3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
++ t3/r7-break-false-exit                                      3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
++ t3/tinycc-mixed-abi-verification                            3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
++ t3/verify-inferred-struct-recheck                           3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
++ t3/verify-u64-branch-join                                   3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
++ t3/verify-untyped-block-reference                           3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
++ t3/while-false-exit-state                                   3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
+  verify/goose-f1-reassoc                                     864ad2fc26dbf490be8b6c3bf0bec194335c28c5 test: remove trailing spaces from verification excerpts
+  verify/goose-f10-process-stdin                              5020abc040094d4b987a8d55d3831941dcee8bf0 test: record independent stdin review and guard focused harness
++ verify/goose-f11-process-quote-r2                           3dc444b1220182d9950dd53bb8540f952b6d0c7a test: preserve independent quote review and strengthen argument checks
+  verify/goose-f2-completion                                  48751423e81919667667030b181c1c8105868ccd test: confirm qualified completion inserts bare name on master
++ verify/goose-f3-call-hierarchy                              50441d3275e2556337d9d96354ba734a3050519b docs: cover upstream ref update in call hierarchy audit
+  verify/goose-f4-tre-arg                                     4bb7fb903a3645803937587d704176b7e08ef198 test: confirm tail-call argument loss on current master
+  verify/goose-f5-tre-accum                                   cea5b7dc3372c0b26efe09938a815a73de969d2d docs: record independent tail accumulator verification review
+  verify/goose-f6-f32-cast                                    a874fe6c7b541205457ab3500033e96297ac8a04 docs: confirm f32 source rounding defect with reviewed evidence
+  verify/goose-f7-utf8                                        7e4dd787534849f3ff9b4a993753b5f692afcc80 test: confirm invalid UTF-8 continuation handling on master
+  verify/goose-f8-cr-eof                                      022046d51be888e1a045b9cd26e89cc80decffe8 docs: confirm CR-at-EOF data loss on current master
+  verify/goose-f9-float-format                                a6f45787b0be71628c725c8f6dd56b31f1a40f62 docs: record independent fixed decimal verification review
+  remotes/origin/HEAD                                         -> origin/master
+  remotes/origin/backup/master-pre-upstream-rebase-2026-10-26 d4dd45a53c4311b97c3a5d55af60ff73ad98fedf docs: record F11 fix checks and measurement plan
+  remotes/origin/claude/compiler-code-review-012831           f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a Regenerate runtime_inline.h from the merged runtime sources
+  remotes/origin/codex/root-structs                           5a60f67560dcb46bc4a34a7405c4f68068cb3d56 Highlight checked array builtins in the VS Code grammar
+  remotes/origin/feat/const-if                                bfac1885f96e8360e4b2ece9c75b359584bcfa61 Merge pull request #7 from jtenner/feat/const-if-fields
+  remotes/origin/feat/const-if-fields                         7c2b18d58eab648377c6883f9736d6cd92ebff0c Merge pull request #8 from jtenner/feat/const-if-initializers
+  remotes/origin/feat/const-if-initializers                   eef11b280f71dc945bf5e601f639139726dc4984 Merge pull request #11 from jtenner/fix/const-if-condition-locations
+  remotes/origin/feat/native-definitions                      fac70ed118adf9e83d942e098bd10ab39ecba2fb Merge pull request #6 from jtenner/feat/const-if
+  remotes/origin/feat/native-jit-examples                     6b055d3108f4ebef995e3b57e30202fce081ce89 Merge fork master after reviewed dependencies; preserve verified example tree
+  remotes/origin/feat/native-memory-mappings                  ff820088059c32fdc4f22a5763bb83e06a7b61dc Merge pull request #4 from jtenner/feat/native-pointer-interop
+  remotes/origin/feat/native-pointer-interop                  aa73bdaf21185e4099ba921634672eec3db3c0bf Merge pull request #10 from jtenner/fix/native-library-header
+  remotes/origin/feat/native-shared-memory                    e9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions
+  remotes/origin/fix/builder-return-alignment                 4ab7e721cb32612a1fd308e99c2b9620af75c7ed fix: preserve packed count owners across receiver rebinding
+  remotes/origin/fix/const-if-condition-locations             14ca11a198da1b7293219f0b0985c95dbed38c92 fix(typecheck): locate invalid const-if definitions at condition use
+  remotes/origin/fix/native-library-header                    3adc52d7944bf47cd41c495a73e4e0b0746253d1 fix(codegen): exclude private enum siblings from payload headers
+  remotes/origin/fix/worker-packet-alignment                  5eb6f4687459dbb44ff396bb94896093ac6f25fb Merge fork master; retain both packed alignment regression groups
+  remotes/origin/integration/native-jit-dependencies-final    52e02047d2797c5a270a54c6ea5e224ebf604a41 Merge branch 'fix/const-if-condition-locations' into integration/native-jit-dependencies-final
+  remotes/origin/master                                       3ef85aa33971632971c80665f4b3dca7d4131dbc Defer benchmark artifact destinations until input discovery
+  remotes/origin/perf/deferred-state-snapshots                1d71a179ee1cda90095b39d635fa987f7b61e820 docs: distinguish historical compiler regression from current journal validation
+  remotes/upstream/claude/compiler-code-review-012831         f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a Regenerate runtime_inline.h from the merged runtime sources
+  remotes/upstream/codex/root-structs                         78bf7fc9c5643ca1fa9542093d035cd6c50a39d5 Initialize flat aggregate defaults in bulk
+  remotes/upstream/master                                     a108677d300cb0e8bbb842c35a353abe67a20c6c Keep a continued chain lined up under its first operand (#98)

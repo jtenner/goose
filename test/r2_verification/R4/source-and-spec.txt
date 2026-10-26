@@ -1,0 +1,105 @@
+--- src/typecheck_calls.h:3799-3830 ---
+3799:     } else if (!argvals.empty()) {
+3800:         Error(c, "a block with multiple arguments needs named parameters (x, y => ...)");
+3801:     }
+3802:     // Parameter types: annotations resolve in the defining environment.
+3803:     vector<TypeExpr *> ptypes;
+3804:     for (size_t i = 0; i < params.size(); i++) {
+3805:         if (params[i].type) {
+3806:             auto t = SubstEnv(params[i].type, fb.env);
+3807:             ValidateType(t, c->line, VT_PARAM);
+3808:             ptypes.push_back(t);
+3809:         } else {
+3810:             auto nt = NaturalType(argvals[i]);
+3811:             if (!nt || nt->kind == TY_VOID || nt == fntype)
+3812:                 Error(c->args[i], "cannot infer a type for this argument");
+3813:             ptypes.push_back(nt);
+3814:         }
+3815:         if (!params[i].type || params[i].type->kind != TY_SLICE) NoArrayJoin(argvals[i]);
+3816:     }
+3817:     RefSliceArgs(argvals, ptypes, c->line);
+3818:     auto argsreach = reachable;
+3819:     reachable = entryreach;
+3820:     {
+3821:         DestScope ds(*this, Dest {});
+3822:         for (size_t i = 0; i < ptypes.size(); i++) {
+3823:             auto byref = argvals[i].storagebranches && ptypes[i]->kind == TY_REF;
+3824:             if (!byref) RefCopyWarnings(argvals[i]);
+3825:             auto viewed = ViewedWhole(c->args[i], argvals[i], ptypes[i]);
+3826:             auto v = CheckArg(c->args[i], ptypes[i]);
+3827:             // A control construct whose branches this bound by reference, or
+3828:             // viewed whole, is that reference or slice, rooted where its
+3829:             // branches are, and a [] a view of its temporary.
+3830:             if (byref || viewed) argvals[i] = v;
+
+--- src/typecheck.h:2117-2126 ---
+2117:     // A join of arrays of different types with no slice among them
+2118:     // (JoinBranches), which stands only where a parameter declared a slice
+2119:     // takes it.
+2120:     void NoArrayJoin(const Val &v) {
+2121:         if (v.joinslice && !v.joinhasslice)
+2122:             Error(v.joinat, cat("branches have mismatched types: ", TypeStr(v.joina), " vs ",
+2123:                                 TypeStr(v.joinb)));
+2124:     }
+2125:     // An argument a slice parameter views whole rather than taking as its
+2126:     // first check left it: a control construct's array value, a copy of its
+
+--- docs/goose_spec.md:967-993 ---
+967: ### 3.10 Slices
+968: 
+969: `T[:]` is a reference plus an element count, referring to a contiguous run
+970: of `T`s inside some root. Slices are the universal "process a range"
+971: parameter type, unifying all array representations. Like references,
+972: slices carry a root and participate fully in the lifetime system (§9),
+973: which prevents dangling slices. They are the intended *read* path, and
+974: mutation idiomatically goes through references, but writes through a slice
+975: are legal when its provenance is writable (§9.5).
+976: 
+977: * Created by slicing any array-family value or slice: `a[x..y]` (x inclusive,
+978:   y exclusive; omit for 0 / len; `^k` means "len − k"), or allocated from a
+979:   slice pool (§5.4). An array, or a reference to an array, that reaches a
+980:   destination whose type is a slice of its element type implicitly becomes
+981:   a whole-array slice of that array itself, as `a[..]` would. This conversion
+982:   applies to parameters, though an exact-type overload takes
+983:   precedence. It also applies to annotated `let`/`var` declarations and
+984:   globals; assignments to slice variables, fields, or elements; struct or
+985:   variant literal fields and field defaults; and array literal elements. Other
+986:   destinations include `push`, `return`, a body's final expression, and a
+987:   branch whose enclosing construct has a slice value (§6.4). The slice is
+988:   `const` where the array is read-only (§9.5), and the
+989:   lifetime rules treat it as any other slice (§9.2):
+990:   `let s: const u8[:] = item.name;` views `item.name`, while
+991:   `let s: const u8[:] = make();` binds a view of a temporary and is an
+992:   error. (An array literal of variable-size elements is not such an array:
+993:   it has no temporary to be sliced, §4.2.)
+
+--- docs/goose_spec.md:2207-2235 ---
+2207:   are an error where nothing gives them one.
+2208: 
+2209: A break with such a number settles no type for the later ones:
+2210: `loop { if c { break 1; } break 2.5; }` is an `f64`. A bare `{ … }` in
+2211: expression position (a match arm of several statements, for example) is only
+2212: a scope: `break` inside it still leaves the enclosing loop.
+2213: 
+2214: Arrays and slices of one element type join as a slice. This happens where
+2215: one branch's value is a slice (a string literal, for example) and another's
+2216: is an array of the same element type, or where the construct's destination
+2217: type is such a slice (an annotated variable, a declared result, a parameter
+2218: declared as a slice). An array that a branch gives is then a whole-array
+2219: slice of that array itself (§3.10) rather than a copy of it (§4.1):
+2220: `let name = if item.count == 0 { "none" } else { item.name };` makes `name`
+2221: a `const u8[:]`, which views the `u8[..48]` `item.name` where that branch is
+2222: taken. The slice is read-only where any branch is: a `const` slice (a string
+2223: literal among them), or an array a view of which would be (§9.5). Like any
+2224: slice it must not outlive what it views (§9.2): an array declared in the
+2225: branch, or a temporary made there (a call's array result, an array literal),
+2226: is an error. Arrays of two different types join this way only where a slice
+2227: joins them as well, or where the destination is a slice; otherwise they do
+2228: not agree. A `break` agrees with the first: after a slice, a break's array
+2229: is a slice of itself, while an array that comes first is what a later slice
+2230: constructs, where it can.
+2231: 
+2232: `guard` guards the rest of the block it is in, whatever kind of block that
+2233: is: a function's body, a loop's body, a branch, a `block`, a plain scope, or
+2234: a function value's body (§7.6). So `{ s1; guard c; s2 }` is
+2235: `{ s1; if c { s2 } }`, and `{ s1; guard c else { s3 } s2 }` is

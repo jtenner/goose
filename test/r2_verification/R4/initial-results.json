@@ -1,0 +1,53 @@
+{
+  "compiler_sha256": "57821e18c938f120d6175fddb7c594af8817a89f6c5b0f85ed045cd257926ae3",
+  "cases": [
+    {
+      "case": "block_generic_slice",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/test/r2_verification/R4/block_generic_slice.goose",
+        "-O0"
+      ],
+      "source_sha256": "14f1eb66233303157a2199a5fb46175bf1a4c066c3c77d5fe279dbfb3c3e13ba",
+      "expected_correct_stdout": "2\n",
+      "expected_correct_exit_status": 0,
+      "exit_status": 1,
+      "stdout": "block_generic_slice.stdout",
+      "stderr": "block_generic_slice.stderr",
+      "role": "reported defect",
+      "observation_matches": true
+    },
+    {
+      "case": "block_concrete_slice",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/test/r2_verification/R4/block_concrete_slice.goose",
+        "-O0"
+      ],
+      "source_sha256": "b166e026295fdb084d5a4457a6dd11f8ca5aa952e1c9396f67a08af45d71b516",
+      "expected_correct_stdout": "2\n",
+      "expected_correct_exit_status": 0,
+      "exit_status": 0,
+      "stdout": "block_concrete_slice.stdout",
+      "stderr": "block_concrete_slice.stderr",
+      "role": "control",
+      "observation_matches": false
+    },
+    {
+      "case": "block_generic_explicit_slices",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/test/r2_verification/R4/block_generic_explicit_slices.goose",
+        "-O0"
+      ],
+      "source_sha256": "4d9e297df3997a3e587571e3e5f3dfb524fe8ec40f91c11a7d923cfdcefeb72a",
+      "expected_correct_stdout": "2\n",
+      "expected_correct_exit_status": 0,
+      "exit_status": 0,
+      "stdout": "block_generic_explicit_slices.stdout",
+      "stderr": "block_generic_explicit_slices.stderr",
+      "role": "control",
+      "observation_matches": false
+    }
+  ]
+}

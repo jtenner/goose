@@ -1,0 +1,12 @@
+f82653bd555c7479abdd8e5266fe780acb7dd1e5  Pass a [] to a slice parameter as an empty temporary the slice views
+ad128aa9cde2d96419c3d2ea67f41782279e3a2e  Reject a size or fill count naming a local that hides a named constant
+d096e2884cd360546741372318a9a31a00796573  Reject a default that leads to a construction or call taking it again
+aa7f031bc0a2ab7a5c6f0ee2892ee894340a0449  Construct a call's array or slice result as the array kind of its slot
+9096ba0d2b6f6bfe5a7d009401e4c86340d61405  Adapt a function value's call to the array or slice type it was checked as
+1c5d51fbbd9f1e11bf2057dd5b5c279d8900e462  Bind a construct's branches at a reference parameter whatever their size class
+6073d300f2a5e8127e711d1523de04bd526ec617  Root a reference to a slice at its slot, however it is spelled
+92edff6dbbbdf07ec224201cc36f1c4188bd5528  Join branches that are arrays and slices of one element type as a slice
+1d80c95f7e720ee03a5d1eedb0c8034195b27106  Reject a branch's value that points into a scope the branch closed
+251add5ae4c2c18c496d19bf7785078c386489a3  Bind a base-case-inlined self-call's arguments in the caller's scope
+b0c42bea88f72e6b56a7029b60c0b43caec5d9a8  Name bound function values in the instantiation chain
+ff6adfa8f817509b25526cc6951036607f397df1  Literal parameters: one specialization per contact type, checked by fit

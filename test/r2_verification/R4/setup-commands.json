@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "cmake",
+      "--version"
+    ],
+    "exit_status": 0,
+    "stdout": "setup-0.stdout",
+    "stderr": "setup-0.stderr"
+  },
+  {
+    "command": [
+      "ninja",
+      "--version"
+    ],
+    "exit_status": 0,
+    "stdout": "setup-1.stdout",
+    "stderr": "setup-1.stderr"
+  },
+  {
+    "command": [
+      "c++",
+      "--version"
+    ],
+    "exit_status": 0,
+    "stdout": "setup-2.stdout",
+    "stderr": "setup-2.stderr"
+  },
+  {
+    "command": [
+      "cc",
+      "--version"
+    ],
+    "exit_status": 0,
+    "stdout": "setup-3.stdout",
+    "stderr": "setup-3.stderr"
+  },
+  {
+    "command": [
+      "python3",
+      "--version"
+    ],
+    "exit_status": 0,
+    "stdout": "setup-4.stdout",
+    "stderr": "setup-4.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "--",
+      "."
+    ],
+    "exit_status": 0,
+    "stdout": "setup-5.stdout",
+    "stderr": "setup-5.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "exit_status": 0,
+    "stdout": "setup-6.stdout",
+    "stderr": "setup-6.stderr"
+  }
+]

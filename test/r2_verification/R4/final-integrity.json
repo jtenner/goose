@@ -1,0 +1,20 @@
+{
+  "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "executable_sha256": "57821e18c938f120d6175fddb7c594af8817a89f6c5b0f85ed045cd257926ae3",
+  "executable_unchanged": true,
+  "fixtures_match_manifest_commit": true,
+  "all_three_observations_match": true,
+  "product_diff_command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "--",
+    "src",
+    "third_party",
+    "cmake",
+    "CMakeLists.txt",
+    "stdlib"
+  ],
+  "product_diff_exit_status": 0
+}

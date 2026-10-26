@@ -1,0 +1,196 @@
+commit 92edff6dbbbdf07ec224201cc36f1c4188bd5528
+Author: Wouter van Oortmerssen <aardappel@gmail.com>
+Date:   Mon Sep 28 11:57:40 2026 -0700
+
+    Join branches that are arrays and slices of one element type as a slice
+    
+    `if c { "none" } else { item.name }`, with item.name a u8[..48], was
+    "branches have mismatched types", and at a slice-typed destination -- `let
+    s: const u8[:] = ...`, a `-> const u8[:]` body's tail, a slice parameter --
+    the array branch was "expected a value of type const u8[:], got u8[..48]":
+    an array became a whole-array slice implicitly only as a call's argument
+    (§3.10). A game wrote a helper returning a copy instead.
+    
+    Such branches now join as a slice (§6.4). Where another branch's value is a
+    slice, or the construct's destination type is one, an array branch is a
+    whole-array slice of the array itself, rooted where the array is stored,
+    rather than the copy a construct's value otherwise is; the slice is const
+    where any branch is read-only. CheckBranchRoot holds the array to the
+    construct's scope as it does any branch's slice, so a local of the branch
+    or a temporary made there (a call's array result, an array literal) is
+    rejected. Arrays of two different types join so only where a slice joins
+    them too, or a parameter declared a slice takes the construct; otherwise
+    they are a mismatch as before. A later break still agrees with the first.
+    
+    At a slice destination the branches are checked against it: FitsAt's
+    whole-array coercion (`wholeslice`, callsite-only before) applies to
+    branch values too. With no destination type, which branches join is known
+    only once all are checked, so the construct's Check (CheckJoin) checks
+    them as before with the construct on a new joinpath -- like argpath: a
+    construct on it leaves its value and its joins to the first -- and where
+    JoinBranches finds a join, again against the joined slice type from the
+    flow state before the first check, which defers its implicit copies and
+    holds its warnings meanwhile, and replaces the growths and shrinks it
+    logged for the values under construction around it. Phase 1 of a call has
+    no parameter type either, so BindBranchByRef, per argument, and
+    CheckFunValCall for a block's parameters, check a construct against a
+    slice parameter before the specialization and the callee's effects are
+    keyed on it, as they bind one by reference at a reference parameter; the
+    callee would otherwise take the argument for a temporary copy, and a
+    callee popping the global it views while using it went unnoticed. A
+    parameter's default (§7.1) goes through the same check, and one joining
+    arrays of two types at a parameter not declared a slice is reported as the
+    mismatch it is before UnifyArg would call it a slice.
+    
+    FitsAt makes the coercion before the constness and store rules, which then
+    judge the slice as any other. An array pushed into an array of slices was
+    coerced after both, so `parts.push(local)` stored a view of a shorter-lived
+    local and `parts.push(const_table)` a writable view of a const array; both
+    are rejected now. CheckCall clears constslot for the whole call, so that a
+    read-only array still matches a non-const slice parameter inside a typed
+    slot. A break that agrees with a first break's slice where the construct
+    has no destination type is no store: `let s = block { ... break gs[..]; }`
+    over a grow-shrink array was rejected as storing into s.
+    
+    A plain binding or return of an array at a slice-typed destination stays
+    explicit, as the spec keeps the implicit slice to where a parameter or a
+    construct's other branch asks for it; its error now says to slice the
+    array whole with [..].
+    
+    Fixtures besides the joins themselves: a default joining arrays at a
+    slice parameter, and one joining them at an array parameter
+    (param_default_joins, param_default_branch_join); a joined view held by a
+    call when a later argument pops the array, a shrink in a joined branch
+    while an element of that array is built, and shrinks in and after joins
+    that hold nothing into the array shrunk (branch_join_held_view_shrink,
+    branch_join_construction_shrink, branch_join_shrinks).
+    
+    The --check output and the generated C (as sorted lines) of every other
+    test, sample and bench program are unchanged.
+
+diff --git a/src/typecheck_calls.h b/src/typecheck_calls.h
+index 450311f4..2a802ae5 100644
+--- a/src/typecheck_calls.h
++++ b/src/typecheck_calls.h
+@@ -25,8 +25,10 @@ inline Val TypeCheck::CheckCall(Call *c) {
+                   c->args.begin() + c->firstdefault + c->ndefaults);
+     c->firstdefault = c->ndefaults = 0;
+     // Arguments construct into parameter slots, not whatever destination
+-    // encloses this call; member ops re-set curdst for element pushes.
++    // encloses this call, and a parameter's constness is its instantiation's
++    // (§9.5); member ops re-set both for element pushes.
+     DestScope ds(*this, Dest {});
++    SlotScope ss(*this, false);
+     if (auto d = Is<Dot>(c->callee)) return CheckUfcsCall(c, d);
+     if (auto id = Is<Ident>(c->callee)) return CheckNamedCall(c, id);
+     Error(c, "this expression cannot be called");
+@@ -131,6 +133,8 @@ inline Val TypeCheck::CheckUfcsCall(Call *c, Dot *d) {
+         cands = ast.LookupFunctions(d->name, d->ns);
+     }
+     if (!cands.empty()) return ResolveCall(c, cands, env, d->name, &ov, d->obj);
++    // A member builtin taking any receiver (bytes_of) takes it as checked.
++    NoArrayJoin(ov);
+     if (bd && !(bd->flags & BF_PROPERTY)) {
+         auto argnodes = c->ArgNodes();
+         auto v = CheckBuiltin(c, *bd, argnodes, &ov);
+@@ -213,11 +217,12 @@ inline void TypeCheck::AddParamDefaults(Call *c, MatchInfo &best, vector<Node *>
+             vector<pair<string_view, TypeExpr *>> nobindings;
+             auto tier = 0;
+             fitfail.clear();
++            if (p.type->kind != TY_SLICE) NoArrayJoin(v);
+             if (!UnifyArg(pt, v, nobindings, tier))
+                 Error(d, cat("the default of parameter ", p.name, " cannot be passed as ",
+                              TypeStr(pt), ": ",
+                              fitfail.empty() ? cat("it is ", TypeStr(v.type)) : fitfail));
+-            BindBranchByRef(argnodes[i], v, pt);
++            BindBranchByRef(argnodes[i], v, pt, p.type);
+         });
+         c->args[i - shift] = argnodes[i];
+         argvals.insert(argvals.begin() + (int)i, v);
+@@ -298,6 +303,7 @@ inline Val TypeCheck::ResolveCall(Call *c, vector<SFunction *> &cands, FnSpec *e
+             *nomatch = true;
+             return Val {};
+         }
++        for (auto &av : argvals) NoArrayJoin(av);
+         Error(c, cat("no matching overload for call to ", name, failures));
+     }
+     FnSpec *denv = nullptr;
+@@ -306,7 +312,7 @@ inline Val TypeCheck::ResolveCall(Call *c, vector<SFunction *> &cands, FnSpec *e
+         AddParamDefaults(c, best, argnodes, argvals, prenode != nullptr, denv);
+     }
+     LoadSliceArgs(argvals, best.paramtypes);
+-    BindBranchesByRef(argnodes, argvals, best.paramtypes, -1, best.nwritten);
++    BindBranchesByRef(argnodes, argvals, best.paramtypes, best.sf, -1, best.nwritten);
+     auto spec = GetOrCreateSpec(best, argvals, c);
+     ApplyCalleeShrinks(c, spec, argvals, name);
+     ApplyCalleeGrows(c, spec, argvals, name);
+@@ -352,20 +358,28 @@ inline Val TypeCheck::ResolveCall(Call *c, vector<SFunction *> &cands, FnSpec *e
+ }
+ 
+ // A control construct whose branches are all non-fixed storage binds each
+-// by reference at a reference parameter (§4.1): the argument is checked as
+-// that reference, rooted where its branches are, before the specialization
+-// and the callee's effects are keyed on it; phase 2 checks it so again, in
+-// order with the other arguments. `skip` is a dispatch position, whose value
+-// the cases take as it is.
++// by reference at a reference parameter (§4.1), and one whose branches are
++// arrays views each whole at a slice parameter (§6.4): the argument is
++// checked as that reference or slice, rooted where its branches are, before
++// the specialization and the callee's effects are keyed on it; phase 2
++// checks it so again, in order with the other arguments. `skip` is a
++// dispatch position, whose value the cases take as it is; the arguments from
++// `end` on are defaults, which AddParamDefaults binds as it checks them.
+ inline void TypeCheck::BindBranchesByRef(vector<Node *> &argnodes, vector<Val> &argvals,
+-                                         const vector<TypeExpr *> &paramtypes, int skip,
+-                                         size_t end) {
++                                         const vector<TypeExpr *> &paramtypes, SFunction *sf,
++                                         int skip, size_t end) {
+     for (size_t i = 0; i < paramtypes.size() && i < argvals.size() && i < end; i++)
+-        if ((int)i != skip) BindBranchByRef(argnodes[i], argvals[i], paramtypes[i]);
++        if ((int)i != skip)
++            BindBranchByRef(argnodes[i], argvals[i], paramtypes[i], sf->params[i].type);
+ }
+ 
+-inline void TypeCheck::BindBranchByRef(Node *&n, Val &v, TypeExpr *pt) {
+-    if (!v.storagebranches || pt->kind != TY_REF || pt->ref->lenstorage >= 0) return;
++// One argument of those, for a parameter of type pt, `declared` as written
++// (null where it is untyped): arrays of different types join as a slice only
++// at a parameter declared a slice.
++inline void TypeCheck::BindBranchByRef(Node *&n, Val &v, TypeExpr *pt, TypeExpr *declared) {
++    if (!declared || declared->kind != TY_SLICE) NoArrayJoin(v);
++    auto byref = v.storagebranches && pt->kind == TY_REF && pt->ref->lenstorage < 0;
++    if (!byref && !ViewedBranches(n, v, pt)) return;
+     DestScope ds(*this, Dest {});
+     SlotScope ss(*this, false);
+     FlagScope q(quiet, true);
+@@ -755,7 +769,7 @@ inline Val TypeCheck::TryDispatch(Call *c, vector<SFunction *> &cands, vector<No
+         argvals[found] = CheckValue(argnodes[found], ast.RefTo(enumtype, c->line), true);
+     }
+     if (argvals[found].implicitcopy) ImplicitCopyError(argvals[found].implicitcopy);
+-    BindBranchesByRef(argnodes, argvals, matches[0].paramtypes, found);
++    BindBranchesByRef(argnodes, argvals, matches[0].paramtypes, matches[0].sf, found);
+     // Specialize every arm; return types and the other parameters must
+     // agree across the set.
+     c->dispatcharg = found;
+@@ -2260,14 +2274,18 @@ inline Val TypeCheck::CheckFunValCall(Call *c, const FnValBind &fb) {
+                 Error(c->args[i], "cannot infer a type for this argument");
+             ptypes.push_back(nt);
+         }
++        if (!params[i].type || params[i].type->kind != TY_SLICE) NoArrayJoin(argvals[i]);
+     }
+     {
+         DestScope ds(*this, Dest {});
+         for (size_t i = 0; i < ptypes.size(); i++) {
++            auto viewed = ViewedBranches(c->args[i], argvals[i], ptypes[i]);
+             auto v = CheckArg(c->args[i], ptypes[i]);
+-            // A control construct whose branches this bound by reference
+-            // is that reference, rooted where its branches are.
+-            if (argvals[i].storagebranches && ptypes[i]->kind == TY_REF) argvals[i] = v;
++            // A control construct whose branches this bound by reference, or
++            // viewed whole, is that reference or slice, rooted where its
++            // branches are.
++            if ((argvals[i].storagebranches && ptypes[i]->kind == TY_REF) || viewed)
++                argvals[i] = v;
+         }
+     }
+     // Check the body inline, with lookups chaining to the definer. The body

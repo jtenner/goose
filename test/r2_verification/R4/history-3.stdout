@@ -1,0 +1,20 @@
+da661163d9477bd53405ed743b695ddf6152850e perf: journal deferred analysis mutations instead of copying whole state
+61c195f020fd92b1ee683658f6a4578edcb6ab1c Merge verified fork dependencies; retain reviewed integration resolutions
+1eb97616ef60b5160d2dba9c34839797e0b57f24 feat: add native const if specialization-time branching
+fe97cac2dceebb63748859c0d53f5d8c05bd7590 feat(memory): add explicit unsafe pointer intrinsics and raw C interop
+997c85ec802c59bd771b3b19381fc40640631bc2 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+2e2bedef5b980bf013cac5aaa0095bfea64e5569 Resolve UFCS calls in the receiver type's namespace first
+e76d5c9f7f0a17d83c12a405fbb2513094d03985 Remove the unreachable check of a nested function called after its scope
+bd251f755e5ac7157c60b820f820d38dfc09a3c7 Dynamic externs: extern blocks bound from a shared library by name (#59)
+308f225e8cca6b7717fc9aefb773446821042eb5 Preserve receiving roots through function result construction
+6765858c3c769a41bb4b9bb5818bfc173f14efde Recognize fresh relative-reference results from blocks
+a17e84d880e6c8f6edcd6f15966005e88567c7d1 Preserve known holder contents across reference calls
+213a7e5eba19d2e187cf2906d2c51ee5e5dfc6c3 Name the relative-reference tests and share the walker over them
+23fdb9013d8271ff93e03866a1206cf0399a1c6e Say in the builtin table what each builtin grows and shrinks
+9becf3c375afe9b64a4dc168cce0d03d81715faf Drop the never-read Call::fvtarget and fix RootArg::exact's comment
+a31d409746fc7e031127e9ea6d74a4c26c9fd044 Remove typechecker code nothing reaches
+b7ae1c7fcf2e9a6cf8044d96e6b692d354aed412 Report every item's error in the whole-program fixups
+e0a4630a653f115079a98a618d5b828120564aad Refuse every call of a thread_fn, and a spawn of an overloaded one
+12d069deb485fa115bec25786759da14cd8ee4be Keep a return-from target from needing itself through a block's frame
+905f933f10bd1409201550846d939ba304e638a6 Finish a dispatched call through the steps a resolved one takes
+1a4393558226b056d113e49c888f40c91a25ac8b Check where calls into a recursive cycle from blocks and defaults land

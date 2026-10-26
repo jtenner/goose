@@ -1,0 +1,13 @@
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3804)     for (size_t i = 0; i < params.size(); i++) {
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3805)         if (params[i].type) {
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3806)             auto t = SubstEnv(params[i].type, fb.env);
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3807)             ValidateType(t, c->line, VT_PARAM);
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3808)             ptypes.push_back(t);
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3809)         } else {
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3810)             auto nt = NaturalType(argvals[i]);
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3811)             if (!nt || nt->kind == TY_VOID || nt == fntype)
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3812)                 Error(c->args[i], "cannot infer a type for this argument");
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3813)             ptypes.push_back(nt);
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3814)         }
+92edff6db (Wouter van Oortmerssen 2026-09-28 11:57:40 -0700 3815)         if (!params[i].type || params[i].type->kind != TY_SLICE) NoArrayJoin(argvals[i]);
+6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3816)     }

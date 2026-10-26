@@ -1,0 +1,94 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "master"
+    ],
+    "exit_status": 0,
+    "stdout": "history-0.stdout",
+    "stderr": "history-0.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "exit_status": 0,
+    "stdout": "history-1.stdout",
+    "stderr": "history-1.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "branch",
+      "-a",
+      "-v",
+      "--no-abbrev"
+    ],
+    "exit_status": 0,
+    "stdout": "history-2.stdout",
+    "stderr": "history-2.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "log",
+      "-20",
+      "--format=%H %s",
+      "master",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "history-3.stdout",
+    "stderr": "history-3.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "log",
+      "--all",
+      "--format=%H %d %s",
+      "--regexp-ignore-case",
+      "--grep=generic.*block\\|block.*slice\\|array.*join"
+    ],
+    "exit_status": 0,
+    "stdout": "history-4.stdout",
+    "stderr": "history-4.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "log",
+      "master..",
+      "--all",
+      "--format=%H %d %s",
+      "-G",
+      "NoArrayJoin|params\\[i\\]\\.type.*TY_SLICE|ptypes\\[i\\].*TY_SLICE",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "history-5.stdout",
+    "stderr": "history-5.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "log",
+      "-p",
+      "-3",
+      "master",
+      "-G",
+      "NoArrayJoin\\(argvals\\[i\\]\\)",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "history-6.stdout",
+    "stderr": "history-6.stderr"
+  }
+]
