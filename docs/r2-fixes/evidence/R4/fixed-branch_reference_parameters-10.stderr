@@ -1,0 +1,5 @@
+parsed ok: 21 top-level declarations, 1 file(s)
+/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_reference_parameters.goose:72: warning: redundant &: a binds by reference here without it (§4.1)
+/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_reference_parameters.goose:72: warning: redundant &: b binds by reference here without it (§4.1)
+typechecked ok: 13 specialization(s), 2 struct/1 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated
+bce: elided 5/5 index and 1/3 slice checks
