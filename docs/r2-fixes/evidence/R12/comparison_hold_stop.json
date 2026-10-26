@@ -1,0 +1,36 @@
+{
+  "reason": "GLOBAL HEAVY-WORK HOLD for Starshine versus Binaryen comparison",
+  "capture_roots": [
+    2735711
+  ],
+  "owned_processes": {
+    "2735711": {
+      "ppid": 2273544,
+      "state": "Ts",
+      "args": "/usr/bin/python3 docs/r2-fixes/evidence/R12/capture.py final_full python3 -u test/run_tests.py --exe build-r2-r12/goose -j1"
+    },
+    "2735749": {
+      "ppid": 2735711,
+      "state": "T",
+      "args": "python3 -u test/run_tests.py --exe build-r2-r12/goose -j1"
+    },
+    "2961170": {
+      "ppid": 2735749,
+      "state": "T",
+      "args": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/goose build --cc /usr/bin/cc -o /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/cmake-response-80aku065/app /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/cmake-response-80aku065/pkg_cmake_lib.goose"
+    },
+    "2961432": {
+      "ppid": 2961170,
+      "state": "T",
+      "args": "/usr/bin/cc -O2 -c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/cmake-response-80aku065/home with spaces/build/runtime/cbc7bf48175d/gcc-14.2.0-a920ca84-release/goose_runtime.c -o /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/cmake-response-80aku065/home with spaces/build/runtime/cbc7bf48175d/gcc-14.2.0-a920ca84-release/goose_runtime.tmp.o"
+    },
+    "2961433": {
+      "ppid": 2961432,
+      "state": "T",
+      "args": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1 -quiet -imultiarch x86_64-linux-gnu /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/cmake-response-80aku065/home with spaces/build/runtime/cbc7bf48175d/gcc-14.2.0-a920ca84-release/goose_runtime.c -quiet -dumpdir /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/cmake-response-80aku065/home with spaces/build/runtime/cbc7bf48175d/gcc-14.2.0-a920ca84-release/ -dumpbase goose_runtime.tmp.c -dumpbase-ext .c -mtune=generic -march=x86-64 -O2 -fasynchronous-unwind-tables -o /tmp/ccjxz9KB.s"
+    }
+  },
+  "action": "Stopped owned tree before SIGTERM; resumed capture wrapper to save status",
+  "queued_heavy_work": "NONE",
+  "deferred_validation": "Complete fixed full suite only after explicit COMPARISON WINDOW CLOSED"
+}
