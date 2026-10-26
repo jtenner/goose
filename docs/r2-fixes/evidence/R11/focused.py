@@ -48,6 +48,9 @@ for name in ("const_enum_mode", "type_aliases", "const_types"):
     check(["--roundtrip", "--check", str(f)],
           lambda p: p.returncode == 0 and "typechecked ok:" in p.stderr,
           {"exit_status": 0, "roundtrip": True})
+    if name == "const_types":
+        # This fixture uses threads; native execution belongs to the full suite.
+        continue
     expected = Path("test/expected") / (name + ".out")
     if not expected.exists():
         raise SystemExit("missing expected output: " + str(expected))

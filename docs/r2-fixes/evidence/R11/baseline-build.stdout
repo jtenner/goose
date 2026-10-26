@@ -1,0 +1,143 @@
+[1/24] Building C object CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o
+[2/24] Linking C static library libtcc.a
+[3/24] Building C object CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o
+[4/24] Linking C executable tcc/tcc
+[5/24] tcc lib/alloca-bt.S
+[6/24] tcc lib/alloca.S
+[7/24] tcc lib/atomic.S
+[8/24] tcc lib/builtin.c
+[9/24] tcc lib/dsohandle.c
+[10/24] tcc lib/libtcc1.c
+[11/24] tcc lib/stdatomic.c
+[12/24] tcc lib/va_list.c
+[13/24] Building C object CMakeFiles/goose_shaderc.dir/src/shaderc.c.o
+[14/24] cd /home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11 && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -DSRC=/home/dev/.t3/worktrees/goose/t3-8bfeddd2 -DOUT=/home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11/version/goose_version.h -DVERSION=r2-r11-validation -P /home/dev/.t3/worktrees/goose/t3-8bfeddd2/cmake/version.cmake
+[15/24] tcc -ar libtcc1.a
+[16/24] tcc lib/runmain.c
+[17/24] Linking C static library libgoose_shaderc.a
+[18/24] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:30:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen.h: In constructor ‘goose::CodeGen::CodeGen(goose::Ast&, std::string_view, const std::vector<std::__cxx11::basic_string<char> >&, bool, bool, int64_t, bool)’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen.h:1528:20: warning: unused variable ‘n’ [-Wunused-variable]
+ 1528 |             size_t n = 0;
+      |                    ^
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:31:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen_types.h: In member function ‘void goose::CodeGen::EmitDefaultInto(const std::string&, goose::TypeExpr*)’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen_types.h:1239:66: warning: unused parameter ‘t’ [-Wunused-parameter]
+ 1239 | inline void CodeGen::EmitDefaultInto(const string &lv, TypeExpr *t) {
+      |                                                        ~~~~~~~~~~^
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:5:
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::BCE::Gens::Gen; int N = 8]’,
+    inlined from ‘goose::small_vector<T, N>& goose::small_vector<T, N>::operator=(goose::small_vector<T, N>&&) [with T = goose::BCE::Gens::Gen; int N = 8]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:101:24,
+    inlined from ‘goose::BCE::Gens& goose::BCE::Gens::operator=(goose::BCE::Gens&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:207:12,
+    inlined from ‘goose::BCE::Flow& goose::BCE::Flow::operator=(goose::BCE::Flow&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:243:12,
+    inlined from ‘goose::BCE::Effects goose::BCE::SummarizeSpec(goose::FnSpec*)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3176:22,
+    inlined from ‘void goose::BCE::ComputeEffects()’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3208:42:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[64])((char*)&<unnamed> + offsetof(goose::BCE::Flow, goose::BCE::Flow::vgen.goose::BCE::Gens::gens.goose::small_vector<goose::BCE::Gens::Gen, 8>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:29:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h: In member function ‘void goose::BCE::ComputeEffects()’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3176:22: note: ‘<anonymous>’ declared here
+ 3176 |         flow = Flow {};
+      |                      ^
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::BCE::Gens::Gen; int N = 8]’,
+    inlined from ‘goose::small_vector<T, N>& goose::small_vector<T, N>::operator=(goose::small_vector<T, N>&&) [with T = goose::BCE::Gens::Gen; int N = 8]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:101:24,
+    inlined from ‘goose::BCE::Gens& goose::BCE::Gens::operator=(goose::BCE::Gens&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:207:12,
+    inlined from ‘goose::BCE::Flow& goose::BCE::Flow::operator=(goose::BCE::Flow&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:243:12,
+    inlined from ‘goose::BCE::Effects goose::BCE::SummarizeSpec(goose::FnSpec*)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3176:22,
+    inlined from ‘void goose::BCE::ComputeEffects()’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3208:42:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[64])((char*)&<unnamed> + offsetof(goose::BCE::Flow, goose::BCE::Flow::pgen.goose::BCE::Gens::gens.goose::small_vector<goose::BCE::Gens::Gen, 8>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h: In member function ‘void goose::BCE::ComputeEffects()’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3176:22: note: ‘<anonymous>’ declared here
+ 3176 |         flow = Flow {};
+      |                      ^
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::BCE::Lin; int N = 4]’,
+    inlined from ‘goose::small_vector<T, N>& goose::small_vector<T, N>::operator=(goose::small_vector<T, N>&&) [with T = goose::BCE::Lin; int N = 4]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:101:24,
+    inlined from ‘goose::BCE::Flow& goose::BCE::Flow::operator=(goose::BCE::Flow&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:243:12,
+    inlined from ‘goose::BCE::Effects goose::BCE::SummarizeSpec(goose::FnSpec*)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3176:22,
+    inlined from ‘void goose::BCE::ComputeEffects()’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3208:42:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[192])((char*)&<unnamed> + offsetof(goose::BCE::Flow, goose::BCE::Flow::lins.goose::small_vector<goose::BCE::Lin, 4>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h: In member function ‘void goose::BCE::ComputeEffects()’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3176:22: note: ‘<anonymous>’ declared here
+ 3176 |         flow = Flow {};
+      |                      ^
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::BCE::Gens::Gen; int N = 8]’,
+    inlined from ‘goose::small_vector<T, N>& goose::small_vector<T, N>::operator=(goose::small_vector<T, N>&&) [with T = goose::BCE::Gens::Gen; int N = 8]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:101:24,
+    inlined from ‘goose::BCE::Gens& goose::BCE::Gens::operator=(goose::BCE::Gens&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:207:12,
+    inlined from ‘goose::BCE::Flow& goose::BCE::Flow::operator=(goose::BCE::Flow&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:243:12,
+    inlined from ‘goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3262:26,
+    inlined from ‘goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3282:63,
+    inlined from ‘void goose::Ast::ForEachRootTree(F) [with F = goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/ast.h:2546:58,
+    inlined from ‘void goose::BCE::ValidateGlobalInvariants()’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3282:32:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[64])((char*)&<unnamed> + offsetof(goose::BCE::Flow, goose::BCE::Flow::vgen.goose::BCE::Gens::gens.goose::small_vector<goose::BCE::Gens::Gen, 8>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h: In member function ‘void goose::BCE::ValidateGlobalInvariants()’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3262:26: note: ‘<anonymous>’ declared here
+ 3262 |             flow = Flow {};
+      |                          ^
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::BCE::Gens::Gen; int N = 8]’,
+    inlined from ‘goose::small_vector<T, N>& goose::small_vector<T, N>::operator=(goose::small_vector<T, N>&&) [with T = goose::BCE::Gens::Gen; int N = 8]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:101:24,
+    inlined from ‘goose::BCE::Gens& goose::BCE::Gens::operator=(goose::BCE::Gens&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:207:12,
+    inlined from ‘goose::BCE::Flow& goose::BCE::Flow::operator=(goose::BCE::Flow&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:243:12,
+    inlined from ‘goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3262:26,
+    inlined from ‘goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3282:63,
+    inlined from ‘void goose::Ast::ForEachRootTree(F) [with F = goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/ast.h:2546:58,
+    inlined from ‘void goose::BCE::ValidateGlobalInvariants()’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3282:32:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[64])((char*)&<unnamed> + offsetof(goose::BCE::Flow, goose::BCE::Flow::pgen.goose::BCE::Gens::gens.goose::small_vector<goose::BCE::Gens::Gen, 8>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h: In member function ‘void goose::BCE::ValidateGlobalInvariants()’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3262:26: note: ‘<anonymous>’ declared here
+ 3262 |             flow = Flow {};
+      |                          ^
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::BCE::Lin; int N = 4]’,
+    inlined from ‘goose::small_vector<T, N>& goose::small_vector<T, N>::operator=(goose::small_vector<T, N>&&) [with T = goose::BCE::Lin; int N = 4]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:101:24,
+    inlined from ‘goose::BCE::Flow& goose::BCE::Flow::operator=(goose::BCE::Flow&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:243:12,
+    inlined from ‘goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3262:26,
+    inlined from ‘goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3282:63,
+    inlined from ‘void goose::Ast::ForEachRootTree(F) [with F = goose::BCE::ValidateGlobalInvariants()::<lambda(goose::Node*)>]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/ast.h:2546:58,
+    inlined from ‘void goose::BCE::ValidateGlobalInvariants()’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3282:32:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[192])((char*)&<unnamed> + offsetof(goose::BCE::Flow, goose::BCE::Flow::lins.goose::small_vector<goose::BCE::Lin, 4>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h: In member function ‘void goose::BCE::ValidateGlobalInvariants()’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/bce.h:3262:26: note: ‘<anonymous>’ declared here
+ 3262 |             flow = Flow {};
+      |                          ^
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::RootAlt; int N = 1]’,
+    inlined from ‘goose::small_vector<T, N>::small_vector(goose::small_vector<T, N>&&) [with T = goose::RootAlt; int N = 1]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:86:24,
+    inlined from ‘goose::Roots::Roots(goose::Roots&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/ast.h:547:8,
+    inlined from ‘goose::Roots goose::TypeCheck::ReadBackRoot(goose::TypeExpr*, const goose::Roots&, bool, const ReadBack*, bool, bool)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/typecheck_types.h:1344:16:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[32])((char*)&out + offsetof(goose::Roots, goose::Roots::alts.goose::small_vector<goose::RootAlt, 1>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:17:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/typecheck_types.h: In member function ‘goose::Roots goose::TypeCheck::ReadBackRoot(goose::TypeExpr*, const goose::Roots&, bool, const ReadBack*, bool, bool)’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/typecheck_types.h:1339:11: note: ‘out’ declared here
+ 1339 |     Roots out;
+      |           ^~~
+In member function ‘void goose::small_vector<T, N>::CopyInPlace(const goose::small_vector<T, N>&) [with T = goose::RootAlt; int N = 1]’,
+    inlined from ‘goose::small_vector<T, N>::small_vector(goose::small_vector<T, N>&&) [with T = goose::RootAlt; int N = 1]’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:86:24,
+    inlined from ‘goose::Roots::Roots(goose::Roots&&)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/ast.h:547:8,
+    inlined from ‘constexpr std::pair<_T1, _T2>::pair(_U1&&, _U2&&) [with _U1 = const goose::StoreEvent*; _U2 = goose::Roots; _T1 = const goose::StoreEvent*; _T2 = goose::Roots]’ at /usr/include/c++/14/bits/stl_pair.h:444:35,
+    inlined from ‘void goose::TypeCheck::ApplyCalleeStores(goose::FnSpec*, std::vector<goose::Val>&, goose::Node*, std::vector<int>*)’ at /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/typecheck_builtins.h:2133:27:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/small_vector.h:48:15: warning: ‘*(unsigned char (*)[32])((char*)&<unnamed> + offsetof(goose::Roots, goose::Roots::alts.goose::small_vector<goose::RootAlt, 1>::<unnamed>))’ may be used uninitialized [-Wmaybe-uninitialized]
+   48 |         memcpy(inl, (const void *)o.data(), sizeof(inl));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:22:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/typecheck_builtins.h: In member function ‘void goose::TypeCheck::ApplyCalleeStores(goose::FnSpec*, std::vector<goose::Val>&, goose::Node*, std::vector<int>*)’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/typecheck_builtins.h:2133:41: note: ‘<anonymous>’ declared here
+ 2133 |             held.push_back({ &e, Roots {} });
+      |                                         ^
+[19/24] Building CXX object CMakeFiles/goose.dir/src/process.cpp.o
+[20/24] Building CXX object CMakeFiles/goose.dir/src/version.cpp.o
+[21/24] Building CXX object CMakeFiles/goose.dir/src/bench.cpp.o
+[22/24] Building CXX object CMakeFiles/goose.dir/src/bench_report.cpp.o
+[23/24] Building CXX object CMakeFiles/goose.dir/src/progress.cpp.o
+[24/24] Linking CXX executable goose

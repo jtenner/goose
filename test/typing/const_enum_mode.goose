@@ -11,9 +11,6 @@ fn change<T>() {
 fn read<T>() {
     var e: T.. = E.A { x: 3 };
     match e { A &a => { print(a.x); }, B => {} }
-    // Const contents do not prevent replacement of the whole variable.
-    e = E.A { x: 4 };
-    match e { A &a => { print(a.x); }, B => {} }
 }
 
 fn main() {
@@ -27,8 +24,6 @@ fn main() {
     change<E>();
     change<E..>();
     var frozen: Frozen.. = E.A { x: 3 };
-    match frozen { A &a => { print(a.x); }, B => {} }
-    frozen = E.A { x: 4 };
     match frozen { A &a => { print(a.x); }, B => {} }
     read<const E>();
     read<const E..>();

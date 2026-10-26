@@ -91,6 +91,7 @@ inline void ResolveTypeNames(Ast &ast, const vector<TypeExpr *> *activated = nul
             d->varmode = nm->varmode;
             t->kind = TY_ENUM;
             t->enu = d;
+            t->cq = t->cq || target->cq;
         } else if (!ast.LookupAlias(nm->name, nm->ns)) {
             if (SplitName(nm->name, nm->ns).qualified) {
                 ErrorAt(t, nm, cat("unknown type: ", nm->name), nm->name);
