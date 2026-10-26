@@ -1,0 +1,20 @@
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1869)             // Two arrays or slices of one element type compare as slices,
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1870)             // whatever their kinds (§4.5): `name == "x"`, `a[..] == b`.
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1871)             auto elemof = [](TypeExpr *t) -> TypeExpr * {
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1872)                 if (t->kind == TY_SLICE) return t->sub;
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1873)                 if (t->kind == TY_ARRAY) return t->arr->sub;
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1874)                 return nullptr;
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1875)             };
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1876)             if (!TypeEq(lt, rt) && elemof(lt) && elemof(rt) &&
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1877)                 TypeEq(elemof(lt), elemof(rt))) {
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1878)                 if (lt->kind != TY_SLICE) {
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1879)                     b->left = WholeSlice(b->left);
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1880)                     lv = Operand(b->left);
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1881)                     lt = LoadType(lv.type);
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1882)                 }
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1883)                 if (rt->kind != TY_SLICE) b->right = WholeSlice(b->right);
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1884)                 // The adaptation can turn a copied fixed-array operand into
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1885)                 // a retained view. Recheck the RHS with that view live, as
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1886)                 // call arguments are rechecked after parameter adaptation.
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1887)                 rv = Operand(b->right);
+9ddd83ce4 (Wouter van Oortmerssen 2026-10-05 22:21:56 -0700 1888)                 rt = LoadType(rv.type);

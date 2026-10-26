@@ -1,0 +1,11 @@
+438:uninitialized slots (§5.3). Per UFCS these are ordinary functions:
+1167:but **uninitialized**. This is safe because no read path to uninitialized
+1245:  uninitialized (§5.3, C.4). An array or string literal constructing a
+1375:Definite assignment is enforced: no reads of uninitialized locals; every
+1387:### 4.5 Equality and comparison
+4447:close unmaps exactly once and invalidates every derived alias. Stale
+4804:    elementwise ops (§6.1) should vectorize now that arithmetic runs at the
+4872:    size, and elementwise arithmetic is the language's (§6.1).
+4911:  element slots (uninitialized until first written).
+4916:  uninitialized, never read). ADT variable mode: tag, then the actual
+5011:reclaimed yet. This is harmless, since uninitialized slots are unreachable

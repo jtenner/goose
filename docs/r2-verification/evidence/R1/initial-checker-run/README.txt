@@ -1,0 +1,1 @@
+The first checker required empty stderr for controls. Goose writes normal compiler status messages to stderr. Both control programs passed with the exact expected stdout and exit 0. The checker-only rule was corrected. This directory retains the first checker source and all first-run results. No compiler source changed.

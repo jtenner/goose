@@ -1,0 +1,172 @@
+src/typecheck_exprs.h
+1834: inline Val TypeCheck::CheckBinaryResult(Binary *b, Val &lv, Val &rv) {
+1835:     NoUntypedEmptyArray(lv, b->left, TName(b->op));
+1836:     NoUntypedEmptyArray(rv, b->right, TName(b->op));
+1837:     auto lt = LoadType(lv.type), rt = LoadType(rv.type);
+1838:     // An exemplar's opaque operand (CheckExemplars) supports any operator:
+1839:     // a comparison is a bool, anything else is of the opaque type.
+1840:     if (IsOpaque(lt) || IsOpaque(rt)) {
+1841:         Val v;
+1842:         auto compare = b->op == T_EQ || b->op == T_NEQ || b->op == T_LT || b->op == T_GT ||
+1843:                        b->op == T_LTEQ || b->op == T_GTEQ;
+1844:         v.type = compare ? ast.booltype : IsOpaque(lt) ? lt : rt;
+1845:         return v;
+1846:     }
+1847:     auto numeric = [](TypeExpr *t) { return IsIntT(t) || t->kind == TY_FLT; };
+1848:     if (b->op == T_EQ || b->op == T_NEQ) {
+1849:         Val v;
+1850:         v.type = ast.booltype;
+1851:         if (Reaches(lt, [](TypeExpr *t) { return t->kind == TY_NATIVE; }) ||
+1852:             Reaches(rt, [](TypeExpr *t) { return t->kind == TY_NATIVE; }))
+1853:             Error(b, "native capabilities cannot be compared");
+1854:         // null tests: the other side must be an optional (an already
+1855:         // narrowed optional variable still counts).
+1856:         if (lv.isnull || rv.isnull) {
+1857:             auto othernode = lv.isnull ? b->right : b->left;
+1858:             auto &other = lv.isnull ? rt : lt;
+1859:             auto oid = Is<Ident>(othernode);
+1860:             auto narrowedopt = oid && oid->vdef && IsOptional(oid->vdef->type);
+1861:             if (!IsOptional(other) && !narrowedopt && !(lv.isnull && rv.isnull))
+1862:                 Error(b, cat("only optionals compare against null, not ",
+1863:                              TypeStr(other)));
+1864:             return v;
+1865:         }
+1866:         if (!numeric(lt) || !numeric(rt)) {
+1867:             if (lt->kind == TY_FN || lt->kind == TY_VOID)
+1868:                 Error(b, "these values cannot be compared");
+1869:             // Two arrays or slices of one element type compare as slices,
+1870:             // whatever their kinds (§4.5): `name == "x"`, `a[..] == b`.
+1871:             auto elemof = [](TypeExpr *t) -> TypeExpr * {
+1872:                 if (t->kind == TY_SLICE) return t->sub;
+1873:                 if (t->kind == TY_ARRAY) return t->arr->sub;
+1874:                 return nullptr;
+1875:             };
+1876:             if (!TypeEq(lt, rt) && elemof(lt) && elemof(rt) &&
+1877:                 TypeEq(elemof(lt), elemof(rt))) {
+1878:                 if (lt->kind != TY_SLICE) {
+1879:                     b->left = WholeSlice(b->left);
+1880:                     lv = Operand(b->left);
+1881:                     lt = LoadType(lv.type);
+1882:                 }
+1883:                 if (rt->kind != TY_SLICE) b->right = WholeSlice(b->right);
+1884:                 // The adaptation can turn a copied fixed-array operand into
+1885:                 // a retained view. Recheck the RHS with that view live, as
+1886:                 // call arguments are rechecked after parameter adaptation.
+1887:                 rv = Operand(b->right);
+1888:                 rt = LoadType(rv.type);
+1889:             }
+1890:             if (!TopConstEq(lt, rt))
+1891:                 Error(b, cat("== requires operands of the same type, got ",
+1892:                              TypeStr(lt), " and ", TypeStr(rt)));
+1893:             return v;
+1894:         }
+src/typecheck_nodes.h
+430: // Keep operator-specific temporaries in helpers: this frame stays on the
+431: // native stack while an operand checks a whole chain of callees.
+432: inline Val Binary::Check(TypeCheck &tc, TypeExpr *) {
+433:     litfloat = false;
+434:     flexint = false;
+435:     tc.ForgetCastAlt(this);
+436:     if (op == T_DOTEQ || op == T_DOTNEQ) return tc.CheckRefIdentity(this);
+437:     if (op == T_ANDAND || op == T_OROR) return tc.CheckLogical(this);
+438:     auto lv = tc.Operand(left);
+439:     auto rv = tc.Operand(right);
+440:     return tc.CheckBinaryResult(this, lv, rv);
+441: }
+src/typecheck_flow.h
+2815:         } else {
+2816:             auto kind = [](int ru) { return ru == RU_SLICES ? "reusable[]" : "reusable"; };
+2817:             Error(at, cat("re-binding ", vd->name, " to a reference ",
+2818:                           rv.reusable ? cat("to a ", kind(rv.reusable), " pool")
+2819:                                       : string("that is not a pool reference"),
+2820:                           ", where it was bound to a ", kind(vd->ref.reusable),
+2821:                           " pool, is not supported; declare a new variable (§5.4)"));
+2822:         }
+2823:     }
+2824:     // A rebind to other storage keeps the lifetime bound but means the
+2825:     // variable no longer names one array: a read inside a loop this rebind
+2826:     // is in sees both on the next pass (CheckLoopPasses).
+2827:     return AddBinding(vd, rv) || changed;
+2828: }
+2829: 
+2830: // A `let` binding or field is not assigned as a whole (§4.4).
+2831: inline void TypeCheck::NoLetAssign(Node *at, const LVal &lv) {
+2832:     if (lv.letbound && !lv.copyof)
+2833:         Error(at, cat("cannot assign to let ", lv.letname, " (§4.4)"));
+2834: }
+2835: 
+2836: // A `let` declared without a value gets one once: where it does, no path
+2837: // may have given it one before, the value just checked included (§4.4).
+2838: inline void TypeCheck::NoLetReassign(Node *at, const VarDef *vd, const char *verb,
+2839:                                      const char *done) {
+2840:     if (!vd->isvar && vd->maybeassigned)
+2841:         Error(at, cat("cannot ", verb, " let ", vd->name, ", which may be ", done,
+2842:                       " already (§4.4)"));
+2843: }
+2844: 
+2845: // A by-value `for` or `match` binding is a copy of the element: a write
+2846: // would update the copy and nothing else (§6.5, §8.1).
+2847: inline void TypeCheck::NoCopyWrite(Node *at, const LVal &lv) {
+2848:     if (lv.copyof)
+docs/goose_spec.md
+1360: 
+1361: Slices and references into the old elements are checked by the shrink rule
+1362: (§5.1). The assignment starts with a shrink and the right-hand side runs
+1363: after it, so a slice or reference that the right-hand side uses is live at
+1364: the shrink. New contents computed from the old are built in a variable of
+1365: their own and assigned as `copy()` of it, with the single copy written out
+1366: explicitly at the point where it happens (§4.3).
+1367: 
+1368: `let` forbids only assigning that name or field as a whole. The *contents*
+1369: of a `let` array or struct are as writable as their type says
+1370: (`let xs = [1, 2, 3]; xs[0] = 9;` is fine), and so is what a reference to it
+1371: reaches. Contents are made read-only by the type, `const T` (§9.5), and
+1372: `const x = e;` declares a `let` of type `const T`, which can be neither
+1373: reassigned nor written into. A `var` of type `const T` is the converse: it
+1374: can be reassigned (`=`, compound assignment, `++`) but never written into.
+1375: Definite assignment is enforced: no reads of uninitialized locals; every
+1376: declaration either has an initializer or is provably assigned on all paths
+1377: before use. A `let` declared without an initializer gets its value once.
+1378: Assigning it, or binding it with `.=` (§3.8), is an error if any path may
+1379: already have given it a value. That includes a joining branch, an earlier
+1380: iteration of a loop outside which it was declared, or a function called along
+1381: the way. Calls that compute the assigned value also count (§7.5). A
+1382: recursive cycle (§7.8) cannot assign such a `let` declared outside the
+1383: cycle, since all the cycle's activations share it. Fixed arrays require full
+1384: initialization (every slot is indexable); the `[v; n]` fill literal makes
+1385: large ones cheap.
+1386: 
+1387: ### 4.5 Equality and comparison
+1388: 
+1389: `==`/`!=` are **structural** and require both operands to have the same
+1390: type. They compare:
+1391: 
+1392: * scalars and bools by value;
+1393: * structs and fixed arrays memberwise, excluding pad and ADT padding bytes.
+1394:   Comparison is semantic, per member: memcmp is a valid optimization only
+1395:   for gap-free layouts without floats, since a float compares by IEEE value
+1396:   wherever it sits (`-0.0 == 0.0`, and NaN is unequal to itself);
+1397: * array-family values and slices by length, then elements (a sequential walk
+1398:   for variable elements). Two operands of *different* array kinds compare
+1399:   too, as slices, whenever their slices would have one type (§3.10): a
+1400:   `u8[>..]` field against a string literal, or a `u8[..32]` against a
+1401:   `u8[:]`, with no `[..]` needed;
+1402: * ADTs by tag, then payload.
+1403: 
+1404: References and slices follow a *top-level rule*. As the direct operands of
+1405: `==` they have value-like semantics: a reference compares its pointee
+1406: (transparency, §3.8), and a slice compares length, then elements. As
+1407: *members* of a compared composite they compare by identity (the reference
+1408: address, the slice's address+length): recursing through them would turn
+1409: `==` into an unbounded pointer traversal. Optionals compare as nullable
+1410: references (`o == null` is the null test); `.==`/`.!=` compare two references by
+1411: address rather than by pointee (§3.8). Ordering `< <= > >=` exists on the numeric
+1412: types only, with operands unified per §6.1.
+1413: 
+1414: ---
+1415: 
+1416: ## 5. The resizable/shrink rules
+1417: 
+1418: ### 5.1 Grow-only `[>..]`
+1419: 
+1420: A grow-only array can shrink, but **never while a reference or slice into it can

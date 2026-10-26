@@ -1,0 +1,40 @@
+{
+  "compiler": "/home/dev/.t3/worktrees/goose/t3-2db05e16/build-r2-verify/goose",
+  "compiler_sha256": "675b4e6bb0cde8ee1997c00b0daf4f0baeaace730dcdadd7a126c64cf606dfdd",
+  "cases": [
+    {
+      "case": "equality_recheck.goose",
+      "source_sha256": "bde84816a6a2e3d992dd9d157f6785e3b5b94f8f99ad980f16cee422cf55d06e",
+      "expected_valid_program_stdout": "false\n2\n",
+      "expected_valid_program_exit_status": 0,
+      "observed_stdout": "",
+      "observed_stderr": "parsed ok: 1 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-2db05e16/test/bug_hunt_r2/types_exprs/equality_recheck.goose:3: error: cannot assign to let x (\u00a74.4)\n    print([1] == (block { x = 2; [1, 2] }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-2db05e16/test/bug_hunt_r2/types_exprs/equality_recheck.goose:1\n",
+      "observed_exit_status": 1,
+      "defect_case": true,
+      "verified_expected_defect_or_control": true
+    },
+    {
+      "case": "equality_same_type.goose",
+      "source_sha256": "829438aa8131258900005a5936286c9669c53823dbf3f7434d734c9b1ce49dad",
+      "expected_valid_program_stdout": "true\n2\n",
+      "expected_valid_program_exit_status": 0,
+      "observed_stdout": "true\n2\n",
+      "observed_stderr": "parsed ok: 1 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "observed_exit_status": 0,
+      "defect_case": false,
+      "verified_expected_defect_or_control": false
+    },
+    {
+      "case": "equality_bound_rhs.goose",
+      "source_sha256": "5dc4d737dbe77c3d4eaa2abb1aa8b396f7e3b348fe000bf28da5cce1cd51079b",
+      "expected_valid_program_stdout": "false\n2\n",
+      "expected_valid_program_exit_status": 0,
+      "observed_stdout": "false\n2\n",
+      "observed_stderr": "parsed ok: 1 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 2/2 slice checks\n",
+      "observed_exit_status": 0,
+      "defect_case": false,
+      "verified_expected_defect_or_control": false
+    }
+  ],
+  "verdict": "UNEXPECTED_RESULT"
+}

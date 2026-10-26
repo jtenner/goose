@@ -1,0 +1,30 @@
+da661163d9477bd53405ed743b695ddf6152850e perf: journal deferred analysis mutations instead of copying whole state
+61c195f020fd92b1ee683658f6a4578edcb6ab1c Merge verified fork dependencies; retain reviewed integration resolutions
+0dfd07ef4876b743bed79433dad9c0fad8df563f feat: select const if constructor initializer fragments
+efc05e1b6fb96e4e7088330b2bf25029e2840345 fix: propagate native definitions through constants, inlining, and editor analysis
+3a29c371c41a766048ef21dfee933d13a9a19555 feat: add native typed CLI compile-time definitions
+997c85ec802c59bd771b3b19381fc40640631bc2 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+308f225e8cca6b7717fc9aefb773446821042eb5 Preserve receiving roots through function result construction
+a17e84d880e6c8f6edcd6f15966005e88567c7d1 Preserve known holder contents across reference calls
+213a7e5eba19d2e187cf2906d2c51ee5e5dfc6c3 Name the relative-reference tests and share the walker over them
+cfcba74b1d5f5dec34cfae9e9751a5ddca8bcfd9 Share the checker's same-ADT, accessor-owner, is-generic and frame-walk rules
+a31d409746fc7e031127e9ea6d74a4c26c9fd044 Remove typechecker code nothing reaches
+7cf6f0b8a88bb247fa9f49bbe8f30158f4620dbe Adapt a named ~c constant to a match scrutinee's and a const for's width
+bd8a01fc267f32cd6e70bc5e7cbedaff9a2d2a49 Infer a generic struct literal's arguments from what was written
+72da615cb6745247a41175f3958deba74a11a1ed Build and store a pool-allocated element as a pushed one is
+d6bd9e63fc8b7e9bcb1d883c4e197c434d5f519f Keep index types out of elementwise math and reordered initializers
+3267aaf8f50062d807e86632f53c14531734ac94 Check generic arguments of variant initializer accessors
+017772a2ee840f529d394b8add0cf7161559f1ea const for over enum variants and their payloads (const_for.md §10) (#53)
+1f6e29883d3b604d07b35aa47c99348245bb2d59 Language server: exemplar instantiation of uncalled generic functions
+ba0b0a4f391f790eff4e12cbfc1260825cda12db Recover inside declarations and from failed imports
+56884ecacd03871b35e021c94783af2fb0740d1e Check every root past the errors of the others
+af4eb8cfb4f24673139c1cdfeb28df5c563a3d46 Recover from parse errors per statement and declaration
+e934b16f87da53ae51bad50c3da9f09cef74d421 Add goose lsp, a language server
+a6e2cfd642e2e97c79aa824564c4670ccd728933 Record columns and ends in the AST, and diagnostics as data
+99b3ce2ff805233a51cb52fae7329256b810a7fa Let a holder emptied by a whole assignment hold nothing until its next store
+dcabd0c1f840b701d21af9de718be644b50b20f4 Add index types (u32 in a) and checkfree functions
+7e9b36e2e5098d82437eb5de6796050c375773bd Implement const for specialization-time expansion
+5c83a5af7ba4eded44d8128a94e60b5d2ca9da94 Trim small per-call costs in the checker
+8ad29b5e9dda3d8979a3e0920a6412b1a8d66fc1 Copy checked values with fewer and cheaper copies
+5d4e5ef20d32880405d8cd36bec6d12fc0241719 Keep checked values by node in an open-addressing map
+32f8ff8776011daddcff84ab2bedb2eda967f89b Infer call completion and skip unreachable statements

@@ -1,0 +1,16 @@
+{
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-2db05e16",
+  "argv": [
+    "git",
+    "log",
+    "--all",
+    "--not",
+    "master",
+    "--format=%H %D %s",
+    "-G",
+    "WholeSlice\\(b->(left|right)\\)|rv = Operand\\(b->right\\)",
+    "--",
+    "src/typecheck_exprs.h"
+  ],
+  "exit_status": 0
+}

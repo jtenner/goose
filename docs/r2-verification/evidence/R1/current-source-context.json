@@ -1,0 +1,9 @@
+{
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-2db05e16",
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path\nfor filename,start,end in [(\"src/typecheck_exprs.h\",1834,1894),(\"src/typecheck_nodes.h\",430,441),(\"src/typecheck_flow.h\",2815,2848),(\"docs/goose_spec.md\",1360,1420)]:\n print(filename)\n for i,line in enumerate(Path(filename).read_text().splitlines(),1):\n  if start <= i <= end: print(f\"{i}: {line}\")"
+  ],
+  "exit_status": 0
+}
