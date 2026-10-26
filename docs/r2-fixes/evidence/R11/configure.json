@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "build-r2-r11",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DGOOSE_BUILTIN_LIBS=",
+    "-DGOOSE_VERSION=r2-r11-validation"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-8bfeddd2",
+  "exit_status": 0
+}
