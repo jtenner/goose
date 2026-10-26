@@ -17,6 +17,10 @@ def main():
         ("equality_bound_rhs.goose", "false\n2\n"),
         ("struct_infer_recheck.goose", "12\n"),
         ("struct_explicit_type.goose", "12\n"),
+        ("pending_push_recheck.goose", "[1]2\n"),
+        ("typed_push_control.goose", "[1]2\n"),
+        ("pending_append_recheck.goose", "[1]2\n"),
+        ("typed_append_control.goose", "[1]2\n"),
     ]
     failed = False
     for name, expected in cases:
@@ -30,7 +34,7 @@ def main():
         if not passed:
             failed = True
             print(result.stderr, file=sys.stderr, end="")
-            if name in ("equality_recheck.goose", "struct_infer_recheck.goose"):
+            if name.endswith("_recheck.goose"):
                 specific = "cannot assign to let x" in result.stderr
                 print(f"specific repeat-assignment diagnostic: {specific}")
     return 1 if failed else 0

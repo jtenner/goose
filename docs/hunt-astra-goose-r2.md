@@ -155,6 +155,52 @@ Reproduce: `python3 test/bug_hunt_r2/codegen_values/check_relative_equality.py -
 
 Fix brief: compare decoded target addresses, including null handling, and exclude these fields from bytewise equality. Preserve each field's original address through nested layouts; a copied comparison temporary is the wrong origin. Disabling `memcmp` alone is insufficient. Shared callers include structs, variants, arrays, and variable-layout comparisons.
 
+### R10: Pending-array inference checks push and append arguments twice
+
+Severity: medium. Source: `src/typecheck_builtins.h:516` and `:521`, followed by normal argument checks at `:687` and `:703`.
+
+`var out = []; let x: i64; out.push((block { x = 2; 1 }));` must infer the element type and accept the sole assignment. Actual: exit 1 with `cannot assign to let x`. Pending-array inference checks the argument to discover its type, then ordinary builtin checking checks it again with the changed assignment state. `append((block { x = 2; [1] }))` fails for the same reason.
+
+Reproduce: `python3 test/bug_hunt_r2/types_exprs/check_rechecks.py --goose build-hunt-r2/goose`. Both pending-array fixtures fail with the specific diagnostic. Both explicitly typed `i64[>..]` controls pass and print `[1]2`, the expected output for the failing cases too.
+
+Fix brief: retain inferred element metadata without committing argument effects before the final argument check. Preserve receiver growth and argument order. This is a third entry point in the repeated-check family, separate from R1 and R2.
+
+### R11: Switching a const enum to variable mode removes const
+
+Severity: medium. Source: `src/resolve.h:208–214` and `src/typecheck.h:1050`.
+
+With `type Frozen = const E`, a variable declared `Frozen..` accepts a write to its integer payload. The same write through `const E..` is rejected. A generic `T..` with `T = const E` has the same failure; writing `const T..` restores rejection. Type aliases and generic substitution must preserve the const qualifier.
+
+The resolver's variable-mode branch copies enum details but not the target's `cq` flag. Generic substitution creates a fresh variable-mode enum through `EnumOf`, also without carrying the bound type's qualifier. Both turn read-only payloads writable.
+
+Reproduce: `python3 test/bug_hunt_r2/types_calls/check_alias_const.py --goose build-hunt-r2/goose`. `alias_const_enum` and `generic_const_enum` are wrongly accepted (exit 0). The written-const and already-variable-mode alias controls reject the write with `cannot assign through this path (const, or a read-only instantiation...)`. The accepted programs also run and print `2` at `-O0`.
+
+Fix brief: preserve both use-site and resolved type qualifiers when changing enum mode in resolution and substitution. Keep alias and generic cases plus explicit const controls. The fixtures change only integer payloads; no memory-safety claim is made.
+
+### R12: Forward alias-chain resolution drops an intermediate const qualifier
+
+Severity: medium. Source: `src/resolve.h:192–195` and `:216–220`.
+
+```goose
+type A = B;
+type B = const C;
+type C = Item;
+struct Item { x: i64 }
+fn main() {
+    var item: A = Item { x: 1 };
+    item.x = 2;
+    print(item.x);
+}
+```
+
+Expected: reject the write through `A`, which aliases a const type. Actual: accepted and prints `2`. Reversing alias declarations, or using `B` directly in the forward version, restores the const-write diagnostic. Alias meaning must not depend on declaration order.
+
+The resolver walks unresolved alias targets without collecting intermediate qualifiers. Its final copy preserves only the use-site and last target flags. An intermediate `const` is lost when the chain is still unresolved.
+
+Reproduce with the R11 command. `alias_const_chain_forward` is wrongly accepted; reverse-order and direct-use controls are rejected for the expected reason. Full fixtures, rules, and source traces for R11/R12: `test/bug_hunt_r2/types_calls/README.md`.
+
+Fix brief: accumulate qualifiers across the entire alias chain, or resolve each alias target before substitution. Keep declaration-order and direct-use controls. This is separate from R11: no enum or mode conversion is involved.
+
 ## Coverage and limits
 
 Review is in progress. A checked path is not a claim that its whole subsystem is free of bugs.
