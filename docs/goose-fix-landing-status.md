@@ -17,7 +17,7 @@ T3 Codex delegation failed before task creation (provider unavailable; app-serve
 | F1 | `fix/goose-f1-reassoc-discard` | `af59edeb` | VERIFIED; LANDED | `54ffd16a3aa4c7e0c0c1389980079983b5ba59f5` | Confirmed origin/master `54ffd16a3aa4c7e0c0c1389980079983b5ba59f5` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F1/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F1`. Performance deferred. |
 | F2 | `fix/goose-f2-completion-name` | `7d312ae6` | VERIFIED; LANDED | `a79f8364d1f31436de2276efcda68b46f989e09f` | Confirmed origin/master `a79f8364d1f31436de2276efcda68b46f989e09f` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F2/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F2`. Performance deferred. |
 | F3 | `fix/goose-f3-call-hierarchy-stale` | `3591b067` | VERIFIED; LANDED | `fa3cda44de40781fe12822269d7e15579a1c570e` | Confirmed origin/master `fa3cda44de40781fe12822269d7e15579a1c570e` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F3/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F3`. Performance deferred. |
-| F4 | `fix/goose-f4-tre-arg` | `af4b7e12` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F4/report.md` |
+| F4 | `fix/goose-f4-tre-arg` | `af4b7e12` | VERIFIED; LANDED | `08431b93ee30e8f1407a797bc17899f2d9f71f94` | Confirmed origin/master `08431b93ee30e8f1407a797bc17899f2d9f71f94` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F4/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F4`. Performance deferred. |
 | F5 | `fix/goose-f5-tre-accum` | `a754fbec` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F5/report.md` |
 | F6 | `fix/goose-f6-f32-cast` | `4b8c8606` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F6/report.md` |
 | F7 | `fix/goose-f7-utf8` | `1ba8dd2f` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F7/report.md` |
@@ -28,9 +28,10 @@ T3 Codex delegation failed before task creation (provider unavailable; app-serve
 
 ## Verification progress
 
-- F2: fresh current-master binary reproduces wrong qualified insertion; explicit-prefix control passes. Fixed build pending.
-- F3: all four stale-graph protocol cases fail on current master and pass on the full-series candidate; full LSP suite passes on both. Branch C++ regression pending.
-- F4: current master reproduces argument snapshot error through TinyCC and native C. Fixed build pending.
-- F10: current master reaches watchdog exit 124; fixed process test passes stdin-first and large-output controls. Caller suite pending; Claude review requirement removed by Joshua’s order.
+All eleven independent worker verdicts are VERIFIED. Each worker reproduced the stated defect on frozen master `4d64db59728578ef6c58f85aa40f1b4d7bcc88e6`, tested the full supplied fix series on that base, and passed its focused checks and relevant package/category suite. Reports are under `/tmp/goose-fix-landing-evidence/F1/` through `F11/`.
 
-Evidence root: `/tmp/goose-fix-landing-evidence/`. Each worker has a numbered subdirectory and must supply a final report. Partial results are not VERIFIED verdicts.
+Landing checks use the rebased source and a compiler rebuilt from its exact commit. F11's focused check also builds the committed process sources directly. The item table records completed pushes; VERIFIED items without a landing commit remain queued.
+
+Performance measurements are deferred by the user. Hot paths are identified in each worker report. Claude review is excluded by the current standing order and is not a gate or evidence for any verdict.
+
+Evidence root: `/tmp/goose-fix-landing-evidence/`; rebased build/test/push records: `/tmp/goose-fix-landing-evidence/landing/`.
