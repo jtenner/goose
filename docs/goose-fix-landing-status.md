@@ -25,3 +25,12 @@ T3 Codex delegation failed before task creation (provider unavailable; app-serve
 | F9 | `fix/goose-f9-float-format` | `9077bc54` | QUEUED | — | — | Pending |
 | F10 | `fix/goose-f10-process-stdin` | `e24288a1` | RUNNING | — | — | Pending |
 | F11 | `fix/goose-f11-process-quote` | `ae5bec66` | QUEUED | — | — | Pending |
+
+## Verification progress
+
+- F2: fresh current-master binary reproduces wrong qualified insertion; explicit-prefix control passes. Fixed build pending.
+- F3: all four stale-graph protocol cases fail on current master and pass on the full-series candidate; full LSP suite passes on both. Branch C++ regression pending.
+- F4: current master reproduces argument snapshot error through TinyCC and native C. Fixed build pending.
+- F10: current master reaches watchdog exit 124; fixed process test passes stdin-first and large-output controls. Caller suite and independent Claude review pending.
+
+Evidence root: `/tmp/goose-fix-landing-evidence/`. Each worker has a numbered subdirectory and must supply a final report. Partial results are not VERIFIED verdicts.
