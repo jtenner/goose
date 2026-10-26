@@ -1,0 +1,34 @@
+[
+  {
+    "command": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build-r2-verify",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DGOOSE_BUILTIN_LIBS=",
+      "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+      "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-8695da22",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R6/configure.stdout",
+    "stderr": "docs/r2-verification/evidence/R6/configure.stderr"
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "build-r2-verify",
+      "-j",
+      "1"
+    ],
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-8695da22",
+    "exit_status": 0,
+    "stdout": "docs/r2-verification/evidence/R6/build.stdout",
+    "stderr": "docs/r2-verification/evidence/R6/build.stderr"
+  }
+]

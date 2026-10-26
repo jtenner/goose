@@ -1,0 +1,20 @@
+{
+  "baseline_master": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "executable_sha256": "b6a1e77bc849e7233ee5244618babc3701b097efc0530bd6e4b91d7ee25ece99",
+  "source_hash_mismatches": [],
+  "product_diff_command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "master",
+    "--",
+    "src",
+    "third_party",
+    "cmake",
+    "CMakeLists.txt"
+  ],
+  "product_diff_exit_status": 0,
+  "product_diff_stdout": "",
+  "product_diff_stderr": "",
+  "focused_result_assertions": "passed"
+}

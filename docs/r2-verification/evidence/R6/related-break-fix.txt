@@ -1,0 +1,32 @@
+commit c1511ad6f76cd8b1a88c0c2b3f7dce246f10d6df
+Author: Wouter van Oortmerssen <aardappel@gmail.com>
+Date:   Wed Oct 21 00:17:19 2026 -0700
+
+    Leave a while loop that breaks with only what holds at the break
+    
+    BCE left a while loop in the state right after its condition, only
+    withholding the negated condition when the body can break. What evaluating
+    the condition established stayed, although the body may move it before
+    breaking:
+    
+        fn find_zero(xs: i64[:]) -> i64 {
+            var i = 0;
+            while xs[i] != 0 { i += 1; if i == xs.len { break; } }
+            return xs[i];   // elided: reads xs[3] of [1, 2, 3]
+        }
+    
+    After a body that can break, that state now takes the body's kills, as an
+    EarlyBlock's or an InlineBlock's early exit does. A break in the condition
+    itself (`while { if i >= xs.len { break; } xs[i] != 0 }`) leaves before the
+    rest of the condition ran, so there only the state at the top of an
+    iteration holds.
+
+ docs/implementation.md                    | 11 +++++--
+ src/bce.h                                 | 17 ++++++++--
+ test/expected/bce_while_break_exit.aborts |  1 +
+ test/expected/bce_while_break_exit.out    |  1 +
+ test/expected/bce_while_break_exit.stderr |  1 +
+ test/optimizer/bce_while_break_exit.goose | 54 +++++++++++++++++++++++++++++++
+ 6 files changed, 80 insertions(+), 5 deletions(-)
+
+Ancestor of master: 0

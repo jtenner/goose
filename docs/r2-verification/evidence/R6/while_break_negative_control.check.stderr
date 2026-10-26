@@ -1,0 +1,5 @@
+parsed ok: 2 top-level declarations, 1 file(s)
+/home/dev/.t3/worktrees/goose/t3-8695da22/test/bug_hunt_r2/type_flow/while_break_negative_control.goose:3: error: expected a value of type i64, got i64?
+    return n;
+  in fn get(i64?) instantiated from /home/dev/.t3/worktrees/goose/t3-8695da22/test/bug_hunt_r2/type_flow/while_break_negative_control.goose:5
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-8695da22/test/bug_hunt_r2/type_flow/while_break_negative_control.goose:5

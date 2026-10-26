@@ -1,0 +1,5 @@
+while_false_exit.check: exit=1; expected behavior passes=False
+while_false_equality.check: exit=1; expected behavior passes=False
+if_false_exit_control.check: exit=0; expected behavior passes=True
+while_break_negative_control.check: exit=1; expected behavior passes=True
+if_false_exit_control.run: exit=0; expected behavior passes=True

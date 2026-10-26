@@ -1,0 +1,7 @@
+6b3baad47f1f04c37dcbeb27c20e0914f9a05461 Parse a guard as an if over the rest of its block
+6808dacf3161e2197fe44b9b0ed1b955fccce285 Leave a loop or block in the join of the states at its breaks
+8b38d46ef9f5b0ff6b12d1f1f8a4ecdd74f58430 refactor: check loop bodies to a fixpoint instead of scanning them ahead
+6ef038594fd822d4241b44553ab249727a0ac3df Put each typechecker topic back in the file that names it
+2c11ffc4c8a59f0774c06778b22a4488395e485a Track optional assumptions and rebind effects across calls
+3166d6d25afb5e119d0fe5b4914f492c21a88d1d References and shrinks: .= declarations, .== identity, Rust precedence, grow-only shrinks wherever safe
+22cce4dc59c86d20ec861224557d4aeedd612486 Split the typechecker and codegen into per-concern headers

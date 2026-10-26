@@ -1,0 +1,20 @@
+da661163d9477bd53405ed743b695ddf6152850e perf: journal deferred analysis mutations instead of copying whole state
+1eb97616ef60b5160d2dba9c34839797e0b57f24 feat: add native const if specialization-time branching
+efc05e1b6fb96e4e7088330b2bf25029e2840345 fix: propagate native definitions through constants, inlining, and editor analysis
+e76d5c9f7f0a17d83c12a405fbb2513094d03985 Remove the unreachable check of a nested function called after its scope
+308f225e8cca6b7717fc9aefb773446821042eb5 Preserve receiving roots through function result construction
+213a7e5eba19d2e187cf2906d2c51ee5e5dfc6c3 Name the relative-reference tests and share the walker over them
+cfcba74b1d5f5dec34cfae9e9751a5ddca8bcfd9 Share the checker's same-ADT, accessor-owner, is-generic and frame-walk rules
+a31d409746fc7e031127e9ea6d74a4c26c9fd044 Remove typechecker code nothing reaches
+7cf6f0b8a88bb247fa9f49bbe8f30158f4620dbe Adapt a named ~c constant to a match scrutinee's and a const for's width
+c6a8b9b026897f8026734b106a99cf2a5e90daea Require a fixed-size element of a pool declared with = []
+bf11b03c888a36abddc2805b1f23d7ebe973d3d6 Fix four compiler crashes on empty enums, binders, recursion, --stacks
+1639fe1e47a19668f340b12cbefde96ced5ff045 Adapt `~c` only from a named constant, and rely on one a break passes
+b71d0b045145e98bfa3ad319e98d3b202a716271 Apply the grow-shrink rules to an array in a variant type's payload
+32329b89a45c5c306fc0f6ba3ed959828ac3f236 Keep concrete ADT ownership of generated variant patterns
+017772a2ee840f529d394b8add0cf7161559f1ea const for over enum variants and their payloads (const_for.md §10) (#53)
+1f6e29883d3b604d07b35aa47c99348245bb2d59 Language server: exemplar instantiation of uncalled generic functions
+ba0b0a4f391f790eff4e12cbfc1260825cda12db Recover inside declarations and from failed imports
+99b3ce2ff805233a51cb52fae7329256b810a7fa Let a holder emptied by a whole assignment hold nothing until its next store
+6b48102e4ae66fb6ef763db70a0a9b1da5db616a Give a shrunk parameter class the array type its call's record names
+dcabd0c1f840b701d21af9de718be644b50b20f4 Add index types (u32 in a) and checkfree functions

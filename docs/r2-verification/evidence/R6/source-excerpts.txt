@@ -1,0 +1,88 @@
+895:     return a == b;
+896: }
+897: 
+898: inline void TypeCheck::MergeFlow(const FlowState &a, const FlowState &b) {
+899:     RestoreFlow(JoinFlow(a, b));
+900: }
+901: 
+902: // Optional narrowing (§3.8): a bare optional variable as a condition, and
+903: // the obvious compositions. `sense` = the region where cond is true.
+904: inline void TypeCheck::NarrowCond(Node *cond, bool sense) {
+905:     if (auto id = Is<Ident>(cond)) {
+906:         if (!id->vdef) return;
+907:         auto t = id->vdef->type;
+908:         if (t && t->kind == TY_REF && t->ref->optional && sense && !id->vdef->narrowed)
+909:             Writing(id->vdef)->narrowed = NarrowedRef(t, cond->line);
+910:         return;
+911:     }
+912:     if (auto u = Is<Unary>(cond)) {
+913:         if (u->op == T_NOT) NarrowCond(u->child, !sense);
+914:         return;
+915:     }
+916:     if (auto b = Is<Binary>(cond)) {
+917:         if ((b->op == T_ANDAND && sense) || (b->op == T_OROR && !sense)) {
+918:             NarrowCond(b->left, sense);
+919:             for (auto v : b->rightkills) KillNarrow(v);
+920:             NarrowCond(b->right, sense);
+921:             return;
+922:         }
+923:         // o != null narrows where true; o == null narrows where false.
+924:         if (b->op == T_EQ || b->op == T_NEQ) {
+925:             auto other = Is<NullLit>(b->left) ? b->right
+926:                                               : Is<NullLit>(b->right) ? b->left : nullptr;
+927:             if (other) NarrowCond(other, b->op == T_NEQ ? sense : !sense);
+928:         }
+929:         return;
+930:     }
+931: }
+932: 
+933: // A holder value bound to a new variable: the variable's contents are the
+934: // value's, and the binding is a store like any other for the shrink rules,
+935: // made where the initializer is.
+1310:         SelectConstIf(x);
+1311:         PathScope ps(*this, argpath == x ? x->thenb : nullptr);
+1312:         JoinPathScope js(*this, joinpath == x ? x->thenb : nullptr);
+1313:         auto v = CheckBlockVal(x->thenb, expected, wantvalue, true);
+1314:         if (!wantvalue) return VoidVal();
+1315:         return joinpath == x ? v : TempCopy(v);
+1316:     }
+1317:     auto onpath = argpath == x;
+1318:     auto onjoin = joinpath == x;
+1319:     CheckCond(x->cond);
+1320:     auto entry = SaveFlow();
+1321:     NarrowCond(x->cond, true);
+1322:     Val tv;
+1323:     {
+1324:         PathScope ps(*this, onpath ? x->thenb : nullptr);
+1325:         JoinPathScope js(*this, onjoin ? x->thenb : nullptr);
+1326:         tv = CheckBlockVal(x->thenb, expected, wantvalue);
+1327:     }
+1328:     auto aflow = SaveFlow();
+1329:     RestoreFlow(entry);
+1330:     Val ev = VoidVal();
+1331:     NarrowCond(x->cond, false);
+1332:     PathScope ps(*this, onpath ? x->elseb : nullptr);
+1333:     JoinPathScope js(*this, onjoin ? x->elseb : nullptr);
+1334:     if (auto ei = Is<IfExpr>(x->elseb)) {
+1335:         // On the node path, whose later parts are what its own condition
+1336:         // decides between (AfterHead).
+1337:         NodeScope ns(*this, ei);
+1338:         ev = CheckIf(ei, expected, wantvalue);
+1339:     } else if (x->elseb) {
+1340:         ev = CheckBlockVal((Block *)x->elseb, expected, wantvalue);
+1820: inline void TypeCheck::CheckWhile(While *x) {
+1821:     // The condition runs before every iteration: what it narrows holds in
+1822:     // the body each time, a rebind inside the body un-narrows from that
+1823:     // point on, and the loop exits in the state the condition's last run
+1824:     // leaves, it being false, or at a break.
+1825:     auto head = SaveFlow();
+1826:     FlowState exit;
+1827:     auto sc = CheckLoopPasses(x, head, [&] {
+1828:         CheckCond(x->cond);
+1829:         exit = SaveFlow();
+1830:         NarrowCond(x->cond, true);
+1831:         CheckLoopBody(x->body);
+1832:     });
+1833:     RestoreFlow(exit);
+1834:     JoinBreakFlow(sc, true);
+1835: }

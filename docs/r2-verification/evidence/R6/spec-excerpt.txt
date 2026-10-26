@@ -1,0 +1,21 @@
+2167: guard c else { s } …         // if c { … } else { s }: … is the rest of the block
+2168: guard c; …                   // if c { … }
+2169: match e { ... }              // §8
+2170: return e? (from f)?          // §7.3, §7.9
+2171: break e?                     // exits innermost loop/block, optionally with value
+2172: continue
+2173: ```
+2174: 
+2175: `block { }` exists to promote early-out style anywhere, not just at function
+2176: top level. `break` binds to the innermost `loop`/`while`/`for`/`block`;
+2177: labels are not in v1. For definite assignment (§4.4) and narrowing (§3.8),
+2178: what holds after one of these is what holds at every way out of it: each
+2179: `break`, and the end of a `block`'s body, a `while`'s condition found false
+2180: or a `for`'s last iteration; a `loop` has only its breaks. All `break E` of one construct must agree on E's
+2181: type: a later break's value constructs into the type an earlier one gave
+2182: the construct.
+2183: 
+2184: A construct's branches (its arms, its tail and its breaks) join into one
+2185: type. A literal branch adapts to the others' type, as at any typed
+2186: destination (§3.1). An integer constant adapts to an integer type it fits
+2187: (`if c { x } else { 0 }` has `x`'s type, a `u8` for an `x: u8`), and a float
