@@ -1,0 +1,59 @@
+{
+  "source_check": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "master",
+      "--",
+      "CMakeLists.txt",
+      "cmake",
+      "src",
+      "third_party"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "master": {
+    "command": [
+      "git",
+      "rev-parse",
+      "master"
+    ],
+    "exit_status": 0,
+    "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+    "stderr": ""
+  },
+  "head": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_status": 0,
+    "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+    "stderr": ""
+  },
+  "branch": {
+    "command": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exit_status": 0,
+    "stdout": "t3/verify-const-enum-mode\n",
+    "stderr": ""
+  },
+  "status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "exit_status": 0,
+    "stdout": "?? test/r2_verification/\n",
+    "stderr": ""
+  },
+  "compiler_sha256": "6d5b0669b39e876c0fc17d8a42aad689c70008c4bc04d4333211bc8663b73f3a"
+}

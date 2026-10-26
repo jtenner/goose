@@ -1,0 +1,1338 @@
+{
+  "baseline_sections": {
+    "src/resolve.h": "        if (varmode) {\n            auto d = ast.NewDetail<TypeEnum>();\n            d->en = target->enu->en;\n            d->args = target->enu->args;\n            d->varmode = true;\n            t->kind = TY_ENUM;\n            t->enu = d;\n        } else {\n            auto line = t->line;\n            auto cq = t->cq;\n            *t = *target;\n            t->line = line;\n            t->cq = t->cq || cq;   // `const Alias` keeps its qualifier.\n        }\n        t->aliasuse = true;",
+    "src/typecheck.h": "                if (t->named->varmode) {\n                    if (b->kind != TY_ENUM)\n                        Error(t->line, cat(\"variable mode (..) requires an ADT type, not \",\n                                           TypeStr(b)));\n                    if (b->enu->varmode) return b;\n                    return ast.EnumOf(b->enu->en, b->enu->args, true, t->line);\n                }"
+  },
+  "refs": [
+    {
+      "ref": "refs/heads/audit/goose-upstream-filings",
+      "sha": "5bb795e27232a48d13d57a5553581c788eaa3f75",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F1-20261026",
+      "sha": "af59edeb4bd31d88b597e444889776d8a112516f",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F10-20261026",
+      "sha": "e24288a13e1cbaba6d72f235753eee1b59ee6117",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F11-20261026",
+      "sha": "ae5bec6660641331643006aa6656dbdf2483668b",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F2-20261026",
+      "sha": "7d312ae6b8388baba5ea0d35e11fa6a83f9387f3",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F3-20261026",
+      "sha": "3591b06742cfab8a73f0c3f039a7935f84887a33",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F4-20261026",
+      "sha": "af4b7e12db2c56613745d84fbc5277fe3f243155",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F5-20261026",
+      "sha": "a754fbecc878bb86e30df6304aeafa48c8af2d7b",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F6-20261026",
+      "sha": "4b8c860639ca9cea1d3b97b0761a89a7ccb96a7b",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F7-20261026",
+      "sha": "1ba8dd2f364eb360245f6bfc3c9b8371cbe4ca35",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F8-20261026",
+      "sha": "bae690797a64328c21b47b2054a744a99136468d",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/goose-fix-landing/F9-20261026",
+      "sha": "9077bc5403abe1f3fb64201ac06c0fc8f0c17bef",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/backup/master-pre-upstream-rebase-2026-10-26",
+      "sha": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/coordinate/goose-bench-fixes",
+      "sha": "a99d54ba3086262033290632d6c99544cedca733",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/coordinate/goose-bench-landing",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/coordinate/goose-fix-landing",
+      "sha": "7bd9ae0056d64f47a37c5c345a11bfd8a2bb339a",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/coordinate/goose-r2-verification",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/design/goose-bench-command",
+      "sha": "b4c3ae23bf1c654ba88c7ba9b6aaa51aaf63968a",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/docs/bench-file-inventory",
+      "sha": "a9ca81f07220f0a1a5b40900394326087885bcfc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-migration",
+      "sha": "b2dfb157710bb2a969d5f0ec22ea66122b3a4699",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-runtime",
+      "sha": "30c0eb2219f392bfaff0e9650270de575acbdb71",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-statistics",
+      "sha": "59e632823a90d99bd8ec941636aad914c7c72208",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-syntax",
+      "sha": "b49b04948141448b5429fc6145a30bdf084fd910",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/feat/goose-bench-thermal",
+      "sha": "f911a7b1964770ca6ae715a4ed304992e5599d5c",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-bench-compatibility-protocol",
+      "sha": "0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-bench-evidence-completeness",
+      "sha": "76f3d10f5e1a89d13ba828b387c249533f4c450f",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-bench-experiment-isolation",
+      "sha": "68256d01cd30990527871aa38a8bb6639d27c7ac",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-bench-input-identity",
+      "sha": "e390c25a4a745d517b2f209e49969d8cde8ad88f",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-bench-rereview-fixes",
+      "sha": "d4868ebe3823e9ab6d65625428cd75bb32954213",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-bench-review-followups",
+      "sha": "5fa78d59544c6fb303faa2287eaa213ae2fe3f2e",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-bench-supervisor-lifecycle",
+      "sha": "1a10b603bd427acf6397780b00f6d42e801274f7",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f1-reassoc-discard",
+      "sha": "54ffd16a3aa4c7e0c0c1389980079983b5ba59f5",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f10-process-stdin",
+      "sha": "4e902554e79e1aff11a666c5d0c3170f0d3fff1a",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f11-process-quote",
+      "sha": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f2-completion-name",
+      "sha": "a79f8364d1f31436de2276efcda68b46f989e09f",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f3-call-hierarchy-stale",
+      "sha": "fa3cda44de40781fe12822269d7e15579a1c570e",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f4-tre-arg",
+      "sha": "08431b93ee30e8f1407a797bc17899f2d9f71f94",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f5-tre-accum",
+      "sha": "c9243c9b1acc0da2d42573964f4e641318eaf1f8",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f6-f32-cast",
+      "sha": "34db3863d986d7a287e60527581c32584c951a3b",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f7-utf8",
+      "sha": "4f9327d52ccd05f215bc19e7869e02d025c866e8",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f8-cr-eof",
+      "sha": "cee48008ca847cd0a3d5bc964ee5c597655559af",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/fix/goose-f9-float-format",
+      "sha": "2f6321a7e562125181e3868b25a6dbf0f0bc7242",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/hunt/astra-goose-r1",
+      "sha": "f536e0b5ba832e03d8f90d82d6db1738a68bfa5f",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/hunt/astra-goose-r2",
+      "sha": "5739c77356f6cabba47bac3ded6086bf698494d1",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/master",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/rebase/goose-upstream",
+      "sha": "4d64db59728578ef6c58f85aa40f1b4d7bcc88e6",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/rebase/goose-upstream-preview",
+      "sha": "e03ff77472f6c8f7640d0ab07abd51ce2ad55352",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/review/goose-bench-design-astra",
+      "sha": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/review/goose-bench-rereview",
+      "sha": "ad75c5af7afdd589a9ba215e9e04ac9b01f24505",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/survey/goose-for-slipstream",
+      "sha": "284fcc49cf6232bd20f4b02904a0ae7f01257c7b",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/array-equality-recheck",
+      "sha": "9c7ed50bc2ac3f0359867bd15a2590faf1896436",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/composite-relative-equality",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/generic-block-slice-arrays",
+      "sha": "2010ad53b7f903e5b872b9b3c7b6dd1787223963",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/r7-break-false-exit",
+      "sha": "8d2582e87f887f3d95fee90ea437677948e7e6a4",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/tinycc-mixed-abi-verification",
+      "sha": "015b9ceb9520436fd24259e9108b51ff6a743038",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/verify-const-enum-mode",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/verify-forward-alias-const",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/verify-inferred-struct-recheck",
+      "sha": "4c81d32ff54e16d692bd135267893df5b9c2d486",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/verify-pending-array-inference",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/verify-u64-branch-join",
+      "sha": "ed8af27f455123512ceb675cacd3e9dafeb7316b",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/verify-untyped-block-reference",
+      "sha": "796b88a5c2519def9437805ed2e38872a56c4c7e",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/t3/while-false-exit-state",
+      "sha": "437001b2f1a71684b6520046b7a6f489c1892bb8",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f1-reassoc",
+      "sha": "864ad2fc26dbf490be8b6c3bf0bec194335c28c5",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f10-process-stdin",
+      "sha": "5020abc040094d4b987a8d55d3831941dcee8bf0",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f11-process-quote-r2",
+      "sha": "3dc444b1220182d9950dd53bb8540f952b6d0c7a",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f2-completion",
+      "sha": "48751423e81919667667030b181c1c8105868ccd",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f3-call-hierarchy",
+      "sha": "50441d3275e2556337d9d96354ba734a3050519b",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f4-tre-arg",
+      "sha": "4bb7fb903a3645803937587d704176b7e08ef198",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f5-tre-accum",
+      "sha": "cea5b7dc3372c0b26efe09938a815a73de969d2d",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f6-f32-cast",
+      "sha": "a874fe6c7b541205457ab3500033e96297ac8a04",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f7-utf8",
+      "sha": "7e4dd787534849f3ff9b4a993753b5f692afcc80",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f8-cr-eof",
+      "sha": "022046d51be888e1a045b9cd26e89cc80decffe8",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/heads/verify/goose-f9-float-format",
+      "sha": "a6f45787b0be71628c725c8f6dd56b31f1a40f62",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/backup/master-pre-upstream-rebase-2026-10-26",
+      "sha": "d4dd45a53c4311b97c3a5d55af60ff73ad98fedf",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/claude/compiler-code-review-012831",
+      "sha": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/codex/root-structs",
+      "sha": "5a60f67560dcb46bc4a34a7405c4f68068cb3d56",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if",
+      "sha": "bfac1885f96e8360e4b2ece9c75b359584bcfa61",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if-fields",
+      "sha": "7c2b18d58eab648377c6883f9736d6cd92ebff0c",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/const-if-initializers",
+      "sha": "eef11b280f71dc945bf5e601f639139726dc4984",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-definitions",
+      "sha": "fac70ed118adf9e83d942e098bd10ab39ecba2fb",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-jit-examples",
+      "sha": "6b055d3108f4ebef995e3b57e30202fce081ce89",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-memory-mappings",
+      "sha": "ff820088059c32fdc4f22a5763bb83e06a7b61dc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-pointer-interop",
+      "sha": "aa73bdaf21185e4099ba921634672eec3db3c0bf",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/feat/native-shared-memory",
+      "sha": "e9903158185a6f3b65306af401a79193f0687a83",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/fix/builder-return-alignment",
+      "sha": "4ab7e721cb32612a1fd308e99c2b9620af75c7ed",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/fix/const-if-condition-locations",
+      "sha": "14ca11a198da1b7293219f0b0985c95dbed38c92",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/fix/native-library-header",
+      "sha": "3adc52d7944bf47cd41c495a73e4e0b0746253d1",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/fix/worker-packet-alignment",
+      "sha": "5eb6f4687459dbb44ff396bb94896093ac6f25fb",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/integration/native-jit-dependencies-final",
+      "sha": "52e02047d2797c5a270a54c6ea5e224ebf604a41",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/master",
+      "sha": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/origin/perf/deferred-state-snapshots",
+      "sha": "1d71a179ee1cda90095b39d635fa987f7b61e820",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/upstream/claude/compiler-code-review-012831",
+      "sha": "f605b5a07dd2aa3a5cb3f4c9b14002bd3c9d3d1a",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/upstream/codex/root-structs",
+      "sha": "78bf7fc9c5643ca1fa9542093d035cd6c50a39d5",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    },
+    {
+      "ref": "refs/remotes/upstream/master",
+      "sha": "a108677d300cb0e8bbb842c35a353abe67a20c6c",
+      "source": {
+        "src/resolve.h": {
+          "read_status": 0,
+          "matches_master": true
+        },
+        "src/typecheck.h": {
+          "read_status": 0,
+          "matches_master": true
+        }
+      }
+    }
+  ]
+}

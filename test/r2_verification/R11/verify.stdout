@@ -1,0 +1,7 @@
+alias_const_enum: check exit 0, const diagnostic False
+alias_const_enum: run exit 0, stdout '2\n'
+generic_const_enum: check exit 0, const diagnostic False
+generic_const_enum: run exit 0, stdout '2\n'
+written_const_enum: check exit 1, const diagnostic True
+generic_written_const_enum: check exit 1, const diagnostic True
+alias_const_enum_nomode: check exit 1, const diagnostic True

@@ -1,0 +1,101 @@
+{
+  "compiler": "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+  "compiler_sha256": "6d5b0669b39e876c0fc17d8a42aad689c70008c4bc04d4333211bc8663b73f3a",
+  "cases": [
+    {
+      "case": "alias_const_enum",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/alias_const_enum.goose"
+      ],
+      "source_sha256": "c3acf3811300eb76146b15dff1e36a8f5e7dfe5ac7aff2ac81da86a712cde906",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/1 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "expected": "reject the payload write with the const diagnostic",
+      "const_rejection": false,
+      "run": {
+        "command": [
+          "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+          "run",
+          "-O0",
+          "/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/alias_const_enum.goose"
+        ],
+        "exit_status": 0,
+        "stdout": "2\n",
+        "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 0 struct/1 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n"
+      }
+    },
+    {
+      "case": "generic_const_enum",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/generic_const_enum.goose"
+      ],
+      "source_sha256": "335fd8798a3a4845aa1b84cc32430d9380fbd06dfdcc3c4fbde3622eb5715087",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 0 struct/1 enum instance(s); optimized -O2: 1 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "expected": "reject the payload write with the const diagnostic",
+      "const_rejection": false,
+      "run": {
+        "command": [
+          "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+          "run",
+          "-O0",
+          "/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/generic_const_enum.goose"
+        ],
+        "exit_status": 0,
+        "stdout": "2\n",
+        "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 0 struct/1 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n"
+      }
+    },
+    {
+      "case": "written_const_enum",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/written_const_enum.goose"
+      ],
+      "source_sha256": "d3ece47e4f8e2a4a221fdba35fac006018a95907215afe48e65acdeaa0c86884",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/written_const_enum.goose:5: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    match e { A &a => { a.x = 2; print(a.x); }, B => { } }\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/written_const_enum.goose:3\n",
+      "expected": "reject the payload write with the const diagnostic",
+      "const_rejection": true
+    },
+    {
+      "case": "generic_written_const_enum",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/generic_written_const_enum.goose"
+      ],
+      "source_sha256": "67ce9d159c99cded71f623aa73eb256a1fce9809d208bb69f2a1cdb56790ff9f",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/generic_written_const_enum.goose:4: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    match e { A &a => { a.x = 2; print(a.x); }, B => {} }\n  in fn change<T = const E>() instantiated from /home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/generic_written_const_enum.goose:6\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/generic_written_const_enum.goose:6\n",
+      "expected": "reject the payload write with the const diagnostic",
+      "const_rejection": true
+    },
+    {
+      "case": "alias_const_enum_nomode",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/build-r2-verify/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/alias_const_enum_nomode.goose"
+      ],
+      "source_sha256": "58d4a61aee360d344838387abe0d30b2c798cb2475427f9df60b9f001a958b59",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/alias_const_enum_nomode.goose:5: error: cannot assign through this path (const, or a read-only instantiation, \u00a79.5)\n    match e { A &a => { a.x = 2; print(a.x); }, B => { } }\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-233ca053/test/r2_verification/R11/fixtures/alias_const_enum_nomode.goose:3\n",
+      "expected": "reject the payload write with the const diagnostic",
+      "const_rejection": true
+    }
+  ],
+  "master_reproduces": true,
+  "harness_exit_status": 0,
+  "exit_status_meaning": "0 means both R11 defects and all three controls match the report"
+}
