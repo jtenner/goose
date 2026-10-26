@@ -21,12 +21,50 @@
 Phase 2 has not started. Master is unchanged by this task.
 The initial landing status on `coordinate/goose-fix-landing` reports F1–F11
 in progress. The short thread ID `mcp:78c3887d` returned `thread_not_found`;
-the full thread ID is being located. Phase 2 requires the final landing report
+the full thread ID is `mcp:78c3887d-2ff5-4e85-b7cc-972ab9d31510`.
+Its run is still active; its final report has not arrived. Phase 2 requires the final landing report
 and status file, plus a pushed backup of the final master head.
 
 ## Conflicts and decisions
 
-Pending trial rebase.
+The merge-preserving trial completed at `3d6d571c90136a1c971cd9b2a84de7079dafe80d`.
+No commits were skipped by hand. Identical recorded conflicts were reused with
+Git rerere. The following list includes each conflict stop.
+
+- `a5ab4683` — `docs/reference.md`. Retain fork native-memory isolation and lease documentation in both disputed paragraphs; keep upstream prose elsewhere. Decision: Explicit native capabilities are an exception to ordinary worker isolation.
+- `1e2ccccd` — `docs/goose_spec.md`. Retain native capability exceptions in concurrency specification; retain upstream edits elsewhere. Decision: Same native sharing policy as the reference.
+- `e2c51810` — `samples/README.md`. Add shared_jobs sample row; keep upstream Mandelbrot wording.
+- `ae6499f9` — `src/main.cpp`. Combine fork --define help and builddefines storage with upstream default optlevel=2. Decision: Use upstream -O2 default for all runs; preserve typed CLI definitions.
+- `dbe2482a` — `src/main.cpp`. Pass builddefines to CheckRoundtrip and preserve upstream quiet guard.
+- `8d88c69e` — `docs/reference.md`. Keep upstream prose with explicit caller-managed raw-pointer lifetime exception. Decision: Preserve unsafe pointer interop and its separate lifetime contract.
+- `2fc55d12` — `test/run_tests.py`. Add only builder_return_alignment helper/call before upstream driver section; do not duplicate moved extern/resource/package helpers.
+- `923facf5` — `test/run_tests.py`. Add only worker_packet_alignment helper/call before upstream driver section; keep moved helpers once.
+- `ba21e63f` — `docs/reference.md`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `dc4bb194` — `test/run_tests.py`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `dcf6ca8f` — `test/run_tests.py`. Add worker_packet_alignment after builder alignment; retain upstream driver section and avoid duplicate moved helpers.
+- `2cbf9d3c (merge)` — `test/run_tests.py`. Keep worker_packet_alignment while merging builder-return-alignment; both tests must remain registered.
+- `184021c2 (merge)` — `test/run_tests.py`. Keep builder_return_alignment while merging worker-packet-alignment; retain both tests.
+- `46da936e` — `docs/testing.md`, `test/run_tests.py`. Add library-header helper/call and its documentation row; keep upstream sections and detailed extern-dylib documentation, without duplicate helpers.
+- `af68d124 (merge)` — `test/run_tests.py`. Retain builder alignment test with worker-packet alignment test.
+- `daa9c40e (merge)` — `src/codegen.h`, `test/run_tests.py`. Keep FindUnusedLiteralGlobals and library EmitExportTypes; retain builder, packet, and library header tests.
+- `dbaf246b` — `docs/testing.md`. Use expanded library header variants row and preserve upstream extern-dylib row.
+- `5eb6f468 (merge)` — `test/run_tests.py`. Retain builder-return and worker-packet alignment groups, matching original merge intent.
+- `e9903158` — `src/codegen.h`, `test/run_tests.py`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `3e96b776` — `test/run_tests.py`. Keep upstream compiler-discovery test and fork native-example registration and acceptance execution.
+- `8ef47724` — `test/run_tests.py`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `8cb04c4e` — `test/run_tests.py`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `41dc6eb3` — `src/typecheck_flow.h`. Keep upstream ForOuterVars callback without unreachable scope check; use fork Writing(v) journal for captured mutation. Decision: Retain upstream removal of unreachable nested-function scope check; preserve allocation-saving deferred journal.
+- `3dfd1c80` — `samples/README.md`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `4ad36dc8` — `docs/reference.md`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `511f1005` — `docs/reference.md`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `8687a83a` — `test/run_tests.py`. Reused previously inspected identical conflict resolution through git rerere; checked no conflict markers remain.
+- `c22a607f (merge)` — `docs/native_memory.md`, `src/ast.h`, `src/bce.h`, `src/builtins.h`, `src/codegen_builtins.h`, `src/codegen_types.h`, `src/typecheck_builtins.h`, `test/errors_tc/shared_extern.goose`, `test/memory/shared_native_names.goose`. Keep later raw-pointer definitions, ABI, bounds invalidation, checker/codegen dispatch, docs and updated tests from HEAD. Older shared-memory merge must not remove them. Retain other cleanly merged changes. Decision: Retain UnsafePtr extension alongside native shared memory.
+- `82089354 (merge)` — `docs/design/const_if.md`, `src/codegen.h`, `src/typecheck.h`, `src/typecheck_calls.h`, `src/typecheck_expansion.h`, `test/const_if.py`, `test/run_tests.py`. Retain later const-if NeedsCaller rollback, diagnostic use locations, transaction tests, deferred-state tests and library export handling from HEAD; older integration merge must not remove repairs.
+- `4357c72c (merge)` — `bench/shared_native/README.md`, `docs/design/const_if.md`, `samples/parallel_wasm/README.md`, `src/codegen.h`, `src/typecheck.h`, `src/typecheck_calls.h`, `src/typecheck_expansion.h`, `test/const_if.py`, `test/memory/conditional_shared_layout/main.goose`, `test/run_tests.py`. Keep later const-if/library repairs (including reused resolutions), benchmark provenance documentation, native acceptance size note and check_names helper that avoids growable return values.
+- `52543381 (merge)` — `docs/goose_spec.md`, `docs/native_memory.md`, `src/bce.h`, `src/builtins.h`, `src/codegen_builtins.h`, `src/codegen_types.h`, `src/dump.h`, `src/runtime/runtime.h`, `src/runtime/runtime_threads.h`, `src/runtime_inline.h`, `src/typecheck_builtins.h`, `test/errors_tc/unsafe_pointer_cast_out.goose`, `test/errors_tc/unsafe_pointer_safe_from_raw.goose`, `test/memory/shared_memory.goose`. Retain later combined shared/atomic/raw implementation: packed wrappers, aligned registry, range borrows, readonly/atomic views, inline atomics, qualified names, current diagnostics and expanded scalar tests. Preserve matching embedded runtime. Older raw-pointer branch must not remove shared-memory extensions.
+- `397a0c9e (merge)` — `bench/shared_native/README.md`, `docs/design/const_if.md`, `docs/native_memory.md`, `src/ast.h`, `src/bce.h`, `src/builtins.h`, `src/codegen.h`, `src/codegen_builtins.h`, `src/codegen_types.h`, `src/parser.h`, `src/runtime/runtime.h`, `src/runtime/runtime_threads.h`, `src/runtime_inline.h`, `src/typecheck_expansion.h`, `src/typecheck_flow.h`, `test/const_if.py`, `test/errors_tc/shared_extern.goose`, `test/memory/native_config_definitions/main.goose`, `test/memory/runtime_shared_lifecycle.c`, `test/memory/shared_native_names.goose`, `test/native_config_definitions.py`, `test/run_tests.py`. Keep later combined implementation and tests: raw pointer type, atomic generation checks, packed ABI pop, gs_memmove, conditional else declarations, statement-valued const-if, editor bindings, transaction/mark tests, worker alias/alignment/lifecycle tests and benchmark evidence.
+- `4d64db59 (merge)` — `docs/design/const_if_deferred_state.md`, `src/codegen.h`, `src/typecheck.h`, `src/typecheck_expansion.h`, `test/run_tests.py`. Keep first-write deferred journal, ownership/quarantine rules, oracle and work-count tests, detailed audit, and retained library/diagnostic fixes. Do not revert to earlier whole-state snapshots.
+
 
 ## Validation
 
