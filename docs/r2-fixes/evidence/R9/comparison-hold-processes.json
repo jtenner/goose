@@ -1,0 +1,120 @@
+{
+  "reason": "GLOBAL HEAVY-WORK HOLD; Starshine versus Binaryen comparison",
+  "root_pid": 2739828,
+  "suite_pid": 2739845,
+  "owned_before": [
+    {
+      "pid": 2413631,
+      "ppid": 2273544,
+      "pgrp": 2413631,
+      "session": 2273535,
+      "state": "S",
+      "starttime": "12812092",
+      "command": "npm exec rea-agents@6.4.0 mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2413648,
+      "ppid": 2273544,
+      "pgrp": 2413648,
+      "session": 2273535,
+      "state": "S",
+      "starttime": "12812095",
+      "command": "npm exec chrome-devtools-mcp@latest --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2413898,
+      "ppid": 2413631,
+      "pgrp": 2413631,
+      "session": 2273535,
+      "state": "S",
+      "starttime": "12812136",
+      "command": "sh -c 'rea' mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2413900,
+      "ppid": 2413898,
+      "pgrp": 2413631,
+      "session": 2273535,
+      "state": "S",
+      "starttime": "12812136",
+      "command": "node /home/dev/.npm/_npx/dea9475797100b20/node_modules/.bin/rea mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2413963,
+      "ppid": 2413648,
+      "pgrp": 2413648,
+      "session": 2273535,
+      "state": "S",
+      "starttime": "12812140",
+      "command": "sh -c 'chrome-devtools-mcp' --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2413965,
+      "ppid": 2413963,
+      "pgrp": 2413648,
+      "session": 2273535,
+      "state": "S",
+      "starttime": "12812140",
+      "command": "chrome-devtools-mcp",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2739828,
+      "ppid": 2273544,
+      "pgrp": 2739828,
+      "session": 2739828,
+      "state": "S",
+      "starttime": "13085056",
+      "command": "python3 docs/r2-fixes/evidence/R9/run_logged.py full-complete mise exec clang@23.1.3 -- python3 -u test/run_tests.py --exe build/goose --profile baseline --cc native --require-clang -j1",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2739845,
+      "ppid": 2739828,
+      "pgrp": 2739828,
+      "session": 2739828,
+      "state": "S",
+      "starttime": "13085061",
+      "command": "/usr/bin/python3 -u test/run_tests.py --exe build/goose --profile baseline --cc native --require-clang -j1",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2954022,
+      "ppid": 2739845,
+      "pgrp": 2739828,
+      "session": 2739828,
+      "state": "S",
+      "starttime": "13137714",
+      "command": "/usr/bin/python3 /home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/const_if.py /home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2962364,
+      "ppid": 2954022,
+      "pgrp": 2739828,
+      "session": 2739828,
+      "state": "S",
+      "starttime": "13140102",
+      "command": "cc -O0 /tmp/goose-const-if-rr5iec_h/transaction.c /tmp/goose-const-if-rr5iec_h/transaction-host.c -o /tmp/goose-const-if-rr5iec_h/transaction-host -lm -pthread",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    },
+    {
+      "pid": 2962365,
+      "ppid": 2962364,
+      "pgrp": 2739828,
+      "session": 2739828,
+      "state": "R",
+      "starttime": "13140102",
+      "command": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1 -quiet -imultiarch x86_64-linux-gnu -D_REENTRANT /tmp/goose-const-if-rr5iec_h/transaction.c -quiet -dumpdir /tmp/goose-const-if-rr5iec_h/transaction-host- -dumpbase transaction.c -dumpbase-ext .c -mtune=generic -march=x86-64 -O0 -foffload-options=-l_GCC_m -fasynchronous-unwind-tables -o /tmp/ccti4Iwv.s",
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5"
+    }
+  ],
+  "remaining_owned_active": [],
+  "queued_heavy_work": [],
+  "wrapper_status_path": "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/docs/r2-fixes/evidence/R9/full-complete.json"
+}
