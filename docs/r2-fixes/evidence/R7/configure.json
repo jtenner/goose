@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "build-r2-r7",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DGOOSE_BUILTIN_LIBS=",
+    "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+    "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0"
+  ],
+  "status": 0
+}

@@ -1,0 +1,164 @@
+{
+  "phase": "baseline",
+  "executable_sha256": "40212e7642b09c99a71965051cc9dfef2677541503f3ea87221a7d926dd98b98",
+  "checks": 13,
+  "passed": 13,
+  "results": [
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block.goose:2: error: function get can fall off the end without returning value(s)\nfn get() -> i64 {\n  in fn get() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block.goose:5\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block.goose:5\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_join.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_join.goose:5: error: branches have mismatched types: void vs i64\n        break 9;\n  in fn get(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_join.goose:9\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_join.goose:9\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_suffix.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_suffix.goose:4: error: unknown function: unknown\n    unknown();\n  in fn get() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_suffix.goose:6\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_block_suffix.goose:6\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_controls.goose",
+        "-O0"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 3 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "run",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_controls.goose",
+        "-O0"
+      ],
+      "status": 0,
+      "stdout": "7\n7\n3\n5\n",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 3 specialization(s), 0 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "run",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_controls.goose",
+        "-O2"
+      ],
+      "status": 0,
+      "stdout": "7\n7\n3\n5\n",
+      "stderr": "parsed ok: 3 top-level declarations, 1 file(s)\ntypechecked ok: 3 specialization(s), 0 struct/0 enum instance(s); optimized -O2: 2 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop.goose:2: error: function get can fall off the end without returning value(s)\nfn get() -> i64 {\n  in fn get() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop.goose:5\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop.goose:5\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_join.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_join.goose:5: error: branches have mismatched types: void vs i64\n        break 9;\n  in fn get(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_join.goose:9\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_join.goose:9\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_suffix.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_suffix.goose:4: error: unknown function: unknown\n    unknown();\n  in fn get() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_suffix.goose:6\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_loop_suffix.goose:6\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_after.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_after.goose:5: error: this construct mixes valueless and valued breaks\n        break { return 7; 3 };\n  in fn after(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_after.goose:9\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_after.goose:9\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_before.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_before.goose:5: error: this construct mixes valueless and valued breaks\n        break;\n  in fn before(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_before.goose:9\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/typing/break_value_return_valueless_before.goose:9\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/errors_tc/break_value_reachable_block_suffix.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/errors_tc/break_value_reachable_block_suffix.goose:5: error: unknown function: unknown\n    unknown();\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/errors_tc/break_value_reachable_block_suffix.goose:3\n",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/errors_tc/break_value_reachable_loop_suffix.goose",
+        "-O0"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\n/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/errors_tc/break_value_reachable_loop_suffix.goose:5: error: unknown function: unknown\n    unknown();\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-4fea4c89/test/errors_tc/break_value_reachable_loop_suffix.goose:3\n",
+      "passed": true
+    }
+  ]
+}

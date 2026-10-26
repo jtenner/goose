@@ -2056,8 +2056,6 @@ inline void TypeCheck::CheckBreak(Break *b) {
     if (b->val) {
         if (!Is<LoopExpr>(scopes[si].node) && !Is<EarlyBlock>(scopes[si].node))
             Error(b, "break with a value exits loop/block only");
-        if (scopes[si].valuelessbreak)
-            Error(b, "this construct mixes valueless and valued breaks");
         // Later breaks agree with the first; the first constructs into the
         // type the construct is expected to have, as its tail value does. A
         // first break's value that joins branches as a slice settles no type
@@ -2080,6 +2078,10 @@ inline void TypeCheck::CheckBreak(Break *b) {
             DestScope ds(*this, unstored ? Dest {} : scopes[si].breakdest);
             v = CheckValue(b->val, expected, false, CopiesBranch(be));
         }
+        // A value that leaves control flow never reaches the break itself.
+        if (!reachable) return;
+        if (scopes[si].valuelessbreak)
+            Error(b, "this construct mixes valueless and valued breaks");
         // The construct's value is a new one: the break's type and what its
         // references point at, never the operand's storage or literal form,
         // but for a number's: an integer constant, or a float of literals,
@@ -2133,9 +2135,9 @@ inline void TypeCheck::CheckBreak(Break *b) {
 // A break out of the loop or block of scope si: where it can be reached,
 // the construct exits in what holds here too.
 inline void TypeCheck::NoteBreak(int si) {
+    if (!reachable) return;
     auto &sc = scopes[si];
     sc.hasbreak = true;
-    if (!reachable) return;
     sc.breakflow = sc.breakflows ? JoinFlow(sc.breakflow, SaveFlow()) : SaveFlow();
     sc.breakflows = true;
 }
