@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "master"
+    ],
+    "status": 0,
+    "stdout": "acb4ed6e609aaabef76e1df85aad67192ef3a8d6\n3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "HEAD",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "src/typecheck_flow.h",
+    "sha256": "7d8a6a0d4a656fc9054d7cf2c3cedfa98ecf759e1eb9f36b15095ef61c07080f"
+  },
+  {
+    "path": "build-r2-r7/goose",
+    "sha256": "26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143"
+  }
+]
