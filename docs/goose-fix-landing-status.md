@@ -1,0 +1,27 @@
+# Goose fix landing status
+
+Updated: 2026-10-26 UTC. Coordinator: `coordinate/goose-fix-landing`.
+
+## Base and rules
+
+Fetched origin. Local master `ad75c5af7afdd589a9ba215e9e04ac9b01f24505` was an ancestor of origin/master `4d64db59728578ef6c58f85aa40f1b4d7bcc88e6` (0 local-only, 112 remote-only commits). Local master and this coordinator were fast-forwarded to origin/master. This is the frozen verification base.
+
+Land one item at a time in F1–F11 order after VERIFIED, rebase onto current master, rerun focused tests, merge, push, and confirm remote head. FAILED items do not land. Performance measurements are deferred by user instruction; record hot paths. Excluded bench branches/worktrees must not be changed.
+
+T3 Codex delegation failed before task creation (provider unavailable; app-server probe exit 1). Native GPT-6.1-Sol/high workers are the fallback. F10 also receives a read-only Claude Code review with normal authentication. At most eight workers at once.
+
+## Items
+
+| Item | Branch | Supplied head | Worker verdict | Landing commit | Push confirmation | Evidence / reason |
+|---|---|---|---|---|---|---|
+| F1 | `fix/goose-f1-reassoc-discard` | `af59edeb` | RUNNING | — | — | Pending |
+| F2 | `fix/goose-f2-completion-name` | `7d312ae6` | RUNNING | — | — | Pending |
+| F3 | `fix/goose-f3-call-hierarchy-stale` | `3591b067` | RUNNING | — | — | Pending |
+| F4 | `fix/goose-f4-tre-arg` | `af4b7e12` | RUNNING | — | — | Pending |
+| F5 | `fix/goose-f5-tre-accum` | `a754fbec` | RUNNING | — | — | Pending |
+| F6 | `fix/goose-f6-f32-cast` | `4b8c8606` | RUNNING | — | — | Pending |
+| F7 | `fix/goose-f7-utf8` | `1ba8dd2f` | QUEUED | — | — | Pending |
+| F8 | `fix/goose-f8-cr-eof` | `bae69079` | QUEUED | — | — | Pending |
+| F9 | `fix/goose-f9-float-format` | `9077bc54` | QUEUED | — | — | Pending |
+| F10 | `fix/goose-f10-process-stdin` | `e24288a1` | RUNNING | — | — | Pending |
+| F11 | `fix/goose-f11-process-quote` | `ae5bec66` | QUEUED | — | — | Pending |
