@@ -52,17 +52,17 @@ Pending.
 
 Pending.
 
-## F7
+## F7 — Invalid UTF-8 continuation bytes
 
-Pending.
+The fork baseline and upstream use the same `each_utf8` body in `stdlib/std.goose:1369–1391`. At line 1377, the two-byte branch checks the lead byte and length but does not check the continuation byte. The three- and four-byte branches repeat this pattern. The upstream API promises replacement code point `0xFFFD` for malformed bytes (`docs/stdlib.md:368`). The product patch from `4f9327d5` passes `git apply --check`. Execution is pending.
 
-## F8
+## F8 — Carriage return removed at EOF
 
-Pending.
+The reported fork code is also upstream at `src/runtime/runtime_os.h:415–428`. Line 424 removes a trailing CR whether the loop stopped at newline or EOF. The contract at `docs/stdlib.md:675–677` removes CR only before a newline. The fork-only native memory functions elsewhere in this header do not affect this finding. The product patch from `cee48008` passes `git apply --check`. Execution is pending.
 
-## F9
+## F9 — Fixed decimal formatting changes an exact integer
 
-Pending.
+The fork baseline and upstream use the same `format_flt` body at `stdlib/std.goose:1053–1074`. Line 1067 adds `0.5` to the scaled value before the integer cast. At `4503599627370497.0`, this changes an exact integer to the next even integer. The contract promises fixed decimals rounded half up (`docs/stdlib.md:352`). The product patch from `2f6321a7` passes `git apply --check`. Execution is pending.
 
 ## F10
 
