@@ -22,7 +22,7 @@ extern "LIBRARY" {
     fn mixed(m: Mixed, tail: f64) -> i32;
     fn reverse(m: Reverse, tail: i64) -> i32;
     fn array(m: Array) -> i32;
-    fn nested(m: Nested) -> i32;
+    fn nested(m: Nested, tail: f64) -> i32;
     fn one(m: One) -> i32;
     fn ints(m: Ints) -> i32;
     fn floats(m: Floats) -> i32;
@@ -51,7 +51,7 @@ CASES = {
     'argument': ('print(mixed(Mixed {42, 3.5}, 7.25));', '1\n'),
     'reverse': ('print(reverse(Reverse {3.5, 42}, 73));', '1\n'),
     'array': ('print(array(Array {42, [3.5, 7.25]}));', '1\n'),
-    'nested': ('print(nested(Nested {Mixed {42, 3.5}}));', '1\n'),
+    'nested': ('print(nested(Nested {Mixed {42, 3.5}}, 7.25));', '1\n'),
     'one': ('print(one(One {42, 3.5}));', '1\n'),
     'ints': ('print(ints(Ints {42, 73}));', '1\n'),
     'floats': ('print(floats(Floats {3.5, 7.25}));', '1\n'),

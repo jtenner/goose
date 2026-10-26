@@ -18,7 +18,7 @@ int32_t scalar_f(double x) { return x == 3.5; }
 int32_t mixed(Mixed m, double tail) { return m.x == 42 && m.y == 3.5 && tail == 7.25; }
 int32_t reverse(Reverse m, int64_t tail) { return m.x == 42 && m.y == 3.5 && tail == 73; }
 int32_t array(Array m) { return m.x == 42 && m.y[0] == 3.5f && m.y[1] == 7.25f; }
-int32_t nested(Nested m) { return mixed(m.value, 7.25); }
+int32_t nested(Nested m, double tail) { return mixed(m.value, tail); }
 int32_t one(One m) { return m.x == 42 && m.y == 3.5f; }
 int32_t ints(Ints m) { return m.x == 42 && m.y == 73; }
 int32_t floats(Floats m) { return m.x == 3.5 && m.y == 7.25; }

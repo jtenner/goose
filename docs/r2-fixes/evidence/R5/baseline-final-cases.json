@@ -1,0 +1,2076 @@
+[
+  {
+    "name": "library-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "scalar-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n1\n"
+  },
+  {
+    "name": "scalar-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar-O0.c (68813 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "scalar-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "scalar-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n1\n",
+    "stderr": "",
+    "expected": "1\n1\n"
+  },
+  {
+    "name": "scalar-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n1\n"
+  },
+  {
+    "name": "scalar-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar-O2.c (68813 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "scalar-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "scalar-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/scalar-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n1\n",
+    "stderr": "",
+    "expected": "1\n1\n"
+  },
+  {
+    "name": "argument-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "argument-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument-O0.c (68405 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "argument-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "argument-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "argument-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "argument-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument-O2.c (68405 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "argument-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "argument-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/argument-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse-O0.c (68425 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "reverse-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "reverse-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse-O2.c (68425 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "reverse-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "reverse-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "array-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "array-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array-O0.c (68408 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "array-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "array-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "array-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "array-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array-O2.c (68408 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "array-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "array-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "nested-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "nested-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested-O0.c (68401 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "nested-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "nested-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "nested-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "nested-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested-O2.c (68401 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "nested-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "nested-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/nested-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "one-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "one-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one-O0.c (68332 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "one-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "one-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "one-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "one-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one-O2.c (68332 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "one-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "one-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/one-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "ints-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "ints-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints-O0.c (68341 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "ints-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "ints-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "ints-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "ints-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints-O2.c (68341 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "ints-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "ints-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/ints-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "floats-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "floats-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats-O0.c (68366 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "floats-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "floats-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "floats-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "floats-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats-O2.c (68366 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "floats-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "floats-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/floats-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "unaligned-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "unaligned-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned-O0.c (68397 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "unaligned-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "unaligned-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "unaligned-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "unaligned-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned-O2.c (68397 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "unaligned-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "unaligned-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/unaligned-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "return-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "true\nfalse\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "return-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return-O0.c (68665 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "return-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "return-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "true\ntrue\n",
+    "stderr": "",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "return-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "true\nfalse\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "return-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return-O2.c (68665 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "return-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "return-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/return-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "true\ntrue\n",
+    "stderr": "",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "reverse_return-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "false\nfalse\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "reverse_return-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return-O0.c (68693 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "reverse_return-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "reverse_return-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "true\ntrue\n",
+    "stderr": "",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "reverse_return-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "false\nfalse\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "reverse_return-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return-O2.c (68693 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "reverse_return-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "reverse_return-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_return-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "true\ntrue\n",
+    "stderr": "",
+    "expected": "true\ntrue\n"
+  },
+  {
+    "name": "array_return-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "true\nfalse\nfalse\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 2/2 index and 0/0 slice checks\n",
+    "expected": "true\ntrue\ntrue\n"
+  },
+  {
+    "name": "array_return-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 2/2 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return-O0.c (68974 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "array_return-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "array_return-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "true\ntrue\ntrue\n",
+    "stderr": "",
+    "expected": "true\ntrue\ntrue\n"
+  },
+  {
+    "name": "array_return-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "true\nfalse\nfalse\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 2/2 index and 0/0 slice checks\n",
+    "expected": "true\ntrue\ntrue\n"
+  },
+  {
+    "name": "array_return-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 2/2 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return-O2.c (68974 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "array_return-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "array_return-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/array_return-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "true\ntrue\ntrue\n",
+    "stderr": "",
+    "expected": "true\ntrue\ntrue\n"
+  },
+  {
+    "name": "gp_full-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "gp_full-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full-O0.c (68722 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "gp_full-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "gp_full-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "gp_full-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "gp_full-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full-O2.c (68722 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "gp_full-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "gp_full-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_full-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_full-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 8 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_full-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 8 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full-O0.c (68827 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "sse_full-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "sse_full-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_full-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 8 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_full-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 8 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full-O2.c (68827 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "sse_full-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "sse_full-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_full-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "gp_edge-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "gp_edge-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge-O0.c (68671 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "gp_edge-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "gp_edge-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "gp_edge-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "gp_edge-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge-O2.c (68671 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "gp_edge-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "gp_edge-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/gp_edge-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_edge-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 7 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_edge-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 7 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge-O0.c (68775 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "sse_edge-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "sse_edge-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_edge-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 7 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "sse_edge-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 7 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge-O2.c (68775 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "sse_edge-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "sse_edge-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/sse_edge-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback-O0.c (68401 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback-O2.c (68401 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse_callback-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse_callback-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback-O0.c (68461 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "reverse_callback-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "reverse_callback-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse_callback-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "reverse_callback-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback-O2.c (68461 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "reverse_callback-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "reverse_callback-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/reverse_callback-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_gp_full-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_gp_full-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full-O0.c (68461 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback_gp_full-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback_gp_full-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_gp_full-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_gp_full-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full-O2.c (68461 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback_gp_full-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback_gp_full-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_gp_full-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_sse_full-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_sse_full-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full-O0.c (68470 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback_sse_full-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback_sse_full-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_sse_full-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_sse_full-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full-O2.c (68470 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback_sse_full-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback_sse_full-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_sse_full-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_variadic-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_variadic-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic-O0.c (68470 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback_variadic-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback_variadic-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_variadic-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "1\n"
+  },
+  {
+    "name": "callback_variadic-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic-O2.c (68470 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "callback_variadic-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "callback_variadic-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callback_variadic-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "1\n",
+    "stderr": "",
+    "expected": "1\n"
+  },
+  {
+    "name": "negative-O0-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n0\n0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "0\n0\n0\n"
+  },
+  {
+    "name": "negative-O0-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O0",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative-O0.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative-O0.c (69249 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "negative-O0-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "negative-O0-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative-O0"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n0\n0\n",
+    "stderr": "",
+    "expected": "0\n0\n0\n"
+  },
+  {
+    "name": "negative-O2-jit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "--jit",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n0\n0\n",
+    "stderr": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+    "expected": "0\n0\n0\n"
+  },
+  {
+    "name": "negative-O2-emit",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose",
+      "-O2",
+      "--include",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/callbacks.h",
+      "-o",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative-O2.c",
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative.goose"
+    ],
+    "exit_status": 0,
+    "stdout": "parsed ok: 36 top-level declarations, 1 file(s)\ntypechecked ok: 28 specialization(s), 8 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nwrote /home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative-O2.c (69249 bytes)\n",
+    "stderr": "",
+    "expected": null
+  },
+  {
+    "name": "negative-O2-native-build",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "negative-O2-native",
+    "command": [
+      "/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/r5-tests/mixed-abi/negative-O2"
+    ],
+    "exit_status": 0,
+    "stdout": "0\n0\n0\n",
+    "stderr": "",
+    "expected": "0\n0\n0\n"
+  }
+]

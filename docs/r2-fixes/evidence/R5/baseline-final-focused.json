@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "test/extern_mixed_abi.py",
+    "--exe",
+    "build-r5/goose",
+    "--base",
+    "build-r5/r5-tests",
+    "--records",
+    "docs/r2-fixes/evidence/R5/baseline-final-cases.json"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+  "exit_status": 1,
+  "source_head": "9169664270c8811f4d7e7f88c8f7894d95082873",
+  "product_diff_sha256": "4319fd53a44498ae376c91e7409c16a098fae318f418d59f7df4332851df11f6",
+  "build-r5/goose_sha256": "c00ecd6de07528e4b0406ae777dcd8098304e945b6cb156ea83d67149cadeea3",
+  "build-r5/tcc/tcc_sha256": "0b919647a46b0a8cb6eb60d6e477ba23034d40878de52e3f48c5b8a922e13c96"
+}
