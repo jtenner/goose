@@ -1,0 +1,27 @@
+{
+  "binary": "/home/dev/.t3/worktrees/goose/t3-07d5c015/build-r2-verify/goose",
+  "binary_sha256": "d3f7d160782eaef5bcdb5dd5f4e2952fa8640f97d2eaa389f39121ffac729951",
+  "expected_sha256": "d3f7d160782eaef5bcdb5dd5f4e2952fa8640f97d2eaa389f39121ffac729951",
+  "head": "796b88a5c2519def9437805ed2e38872a56c4c7e",
+  "base": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "product_diff": "",
+  "product_trees": {
+    "src": "331a68b0619572ecd6165d61b6c55046e53bb53e",
+    "stdlib": "7ecdccf716c93adc69822606ded24637f2d3aafa",
+    "third_party": "5f5ace61fe65b250ebce54e7bb5e2faf4ff2fab4",
+    "cmake": "28c8889fa27f13cdcb23013a446a02321d18de4d",
+    "CMakeLists.txt": "2c742c46c4c17673aabe75a404dd110cff9b985e"
+  },
+  "version": "#define GOOSE_VERSION \"v2026.3-439-g3ef85aa3\"\n",
+  "config": [
+    "CMAKE_BUILD_TYPE:STRING=Debug",
+    "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_DEBUG:STRING=-O0 -g0",
+    "CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc",
+    "CMAKE_C_FLAGS_DEBUG:STRING=-O0 -g0",
+    "GOOSE_BUILTIN_LIBS:STRING=",
+    "CMAKE_GENERATOR:INTERNAL=Ninja"
+  ],
+  "retained_report_commit": "796b88a5c2519def9437805ed2e38872a56c4c7e",
+  "read_only_check": true
+}
