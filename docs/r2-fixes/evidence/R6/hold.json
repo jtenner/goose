@@ -1,0 +1,56 @@
+{
+  "worktree": "/home/dev/.t3/worktrees/goose/t3-226e1e8d",
+  "completed_commands": {
+    "baseline-build": 0,
+    "fixed-build": 0,
+    "focused-fixed": 0,
+    "full-suite": 1
+  },
+  "queued_builds_tests": [],
+  "deferred": [
+    "Repair local Clang shim selection after hold",
+    "Establish full-suite failure status on unmodified master after hold"
+  ],
+  "hold": "F18 WINDOW CLOSED required before more builds or tests",
+  "processes_with_worktree_cwd": [
+    {
+      "pid": 2415315,
+      "ppid": 2273544,
+      "command": "npm exec chrome-devtools-mcp@latest --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers"
+    },
+    {
+      "pid": 2415326,
+      "ppid": 2273544,
+      "command": "npm exec rea-agents@6.4.0 mcp"
+    },
+    {
+      "pid": 2415500,
+      "ppid": 2415315,
+      "command": "sh -c 'chrome-devtools-mcp' --wsEndpoint=ws://127.0.0.1:9222/devtools/browser --no-usage-statistics --no-performance-crux --redact-network-headers"
+    },
+    {
+      "pid": 2415501,
+      "ppid": 2415500,
+      "command": "chrome-devtools-mcp"
+    },
+    {
+      "pid": 2415502,
+      "ppid": 2415326,
+      "command": "sh -c 'rea' mcp"
+    },
+    {
+      "pid": 2415503,
+      "ppid": 2415502,
+      "command": "node /home/dev/.npm/_npx/dea9475797100b20/node_modules/.bin/rea mcp"
+    }
+  ],
+  "owned_active_build_test_processes": [],
+  "remaining_infrastructure_pids": [
+    2415315,
+    2415326,
+    2415500,
+    2415501,
+    2415502,
+    2415503
+  ]
+}
