@@ -3807,6 +3807,7 @@ inline Val TypeCheck::CheckFunValCall(Call *c, const FnValBind &fb, TypeExpr *ex
             ValidateType(t, c->line, VT_PARAM);
             ptypes.push_back(t);
         } else {
+            RefArg(c->args[i], argvals[i]);
             auto nt = NaturalType(argvals[i]);
             if (!nt || nt->kind == TY_VOID || nt == fntype)
                 Error(c->args[i], "cannot infer a type for this argument");
