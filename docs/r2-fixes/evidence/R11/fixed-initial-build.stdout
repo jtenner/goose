@@ -1,0 +1,20 @@
+[1/4] cd /home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11 && /home/dev/.local/lib/python3.13/site-packages/cmake/data/bin/cmake -DSRC=/home/dev/.t3/worktrees/goose/t3-8bfeddd2 -DOUT=/home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11/version/goose_version.h -DVERSION=r2-r11-validation -P /home/dev/.t3/worktrees/goose/t3-8bfeddd2/cmake/version.cmake
+[2/3] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o
+FAILED: [code=1] CMakeFiles/goose.dir/src/main.cpp.o 
+/usr/bin/c++ -DGOOSE_TCC_LIB_PATH=\"/home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11/tcclib\" -I/home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11/version -I/home/dev/.t3/worktrees/goose/t3-8bfeddd2/third_party/subprocess -I/home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11/generated -isystem /home/dev/.t3/worktrees/goose/t3-8bfeddd2/build-r2-r11/tcc/api -O3 -DNDEBUG -std=gnu++20 -Wall -Wextra -Wno-missing-field-initializers -MD -MT CMakeFiles/goose.dir/src/main.cpp.o -MF CMakeFiles/goose.dir/src/main.cpp.o.d -o CMakeFiles/goose.dir/src/main.cpp.o -c /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:13:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/resolve.h: In function ‘void goose::ResolveTypeNames(Ast&, const std::vector<TypeExpr*>*)’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/resolve.h:94:30: error: ‘target’ was not declared in this scope
+   94 |             t->cq = t->cq || target->cq;
+      |                              ^~~~~~
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:30:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen.h: In constructor ‘goose::CodeGen::CodeGen(goose::Ast&, std::string_view, const std::vector<std::__cxx11::basic_string<char> >&, bool, bool, int64_t, bool)’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen.h:1528:20: warning: unused variable ‘n’ [-Wunused-variable]
+ 1528 |             size_t n = 0;
+      |                    ^
+In file included from /home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/main.cpp:31:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen_types.h: In member function ‘void goose::CodeGen::EmitDefaultInto(const std::string&, goose::TypeExpr*)’:
+/home/dev/.t3/worktrees/goose/t3-8bfeddd2/src/codegen_types.h:1239:66: warning: unused parameter ‘t’ [-Wunused-parameter]
+ 1239 | inline void CodeGen::EmitDefaultInto(const string &lv, TypeExpr *t) {
+      |                                                        ~~~~~~~~~~^
+ninja: build stopped: subcommand failed.
