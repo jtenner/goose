@@ -1,0 +1,343 @@
+{
+  "binary_sha256": "751cc57fd08e01f1ce3499396e0c4c7450223fa6326b355d43fa3baffe0b0eb3",
+  "passed": 23,
+  "total": 24,
+  "runs": [
+    {
+      "name": "relative_composite_equality",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_composite_equality.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "targets true false\nrecords true false false true\ncalls true false true\ncontrols true true false false false\nslices true false false\nranges true false\nforward true true\nnested true false true false\nnested calls true false\narrays true false true false\nref arrays true false\narray calls true false\nlimited true false true false\n",
+      "stderr": "parsed ok: 8 top-level declarations, 1 file(s)\ntypechecked ok: 4 specialization(s), 6 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 89/93 index and 8/8 slice checks\n",
+      "expected": "targets true false\nrecords true false false true\ncalls true false true\ncontrols true true false false false\nslices true false false\nranges true false\nforward true true\nnested true false true false\nnested calls true false\narrays true false true false\nref arrays true false\narray calls true false\nlimited true false true false\n",
+      "passed": true
+    },
+    {
+      "name": "relative_composite_equality",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_composite_equality.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "targets true false\nrecords true false false true\ncalls false false false\ncontrols true true false false false\nslices true false false\nranges true false\nforward true true\nnested true false true false\nnested calls false false\narrays true false true false\nref arrays true false\narray calls false false\nlimited true false true false\n",
+      "stderr": "parsed ok: 8 top-level declarations, 1 file(s)\ntypechecked ok: 4 specialization(s), 6 struct/0 enum instance(s); optimized -O2: 7 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 89/93 index and 8/8 slice checks\n",
+      "expected": "targets true false\nrecords true false false true\ncalls true false true\ncontrols true true false false false\nslices true false false\nranges true false\nforward true true\nnested true false true false\nnested calls true false\narrays true false true false\nref arrays true false\narray calls true false\nlimited true false true false\n",
+      "passed": false
+    },
+    {
+      "name": "relative_bytes_equality",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_bytes_equality.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "targets true false\nrecords true false false true\ncontrols true true false false false\nranges true\nadt targets true\nadt true false false\nvariant true\nvarint adt targets true\nvarint adt true false\nmixed targets true false\nmixed true false\n",
+      "stderr": "parsed ok: 5 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 2 struct/2 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "expected": "targets true false\nrecords true false false true\ncontrols true true false false false\nranges true\nadt targets true\nadt true false false\nvariant true\nvarint adt targets true\nvarint adt true false\nmixed targets true false\nmixed true false\n",
+      "passed": true
+    },
+    {
+      "name": "relative_bytes_equality",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_bytes_equality.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "targets true false\nrecords true false false true\ncontrols true true false false false\nranges true\nadt targets true\nadt true false false\nvariant true\nvarint adt targets true\nvarint adt true false\nmixed targets true false\nmixed true false\n",
+      "stderr": "parsed ok: 5 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 2 struct/2 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "expected": "targets true false\nrecords true false false true\ncontrols true true false false false\nranges true\nadt targets true\nadt true false false\nvariant true\nvarint adt targets true\nvarint adt true false\nmixed targets true false\nmixed true false\n",
+      "passed": true
+    },
+    {
+      "name": "relative_equality_controls",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_equality_controls.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "zero targets false true\nzero records false true true\nwide true false\npool true false false false false false true\nvarint pool true false false true\nlimited true false false\nfixed adt true false false\n",
+      "stderr": "parsed ok: 8 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 5 struct/1 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 51/53 index and 0/0 slice checks\n",
+      "expected": "zero targets false true\nzero records false true true\nwide true false\npool true false false false false false true\nvarint pool true false false true\nlimited true false false\nfixed adt true false false\n",
+      "passed": true
+    },
+    {
+      "name": "relative_equality_controls",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_equality_controls.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "zero targets false true\nzero records false true true\nwide true false\npool true false false false false false true\nvarint pool true false false true\nlimited true false false\nfixed adt true false false\n",
+      "stderr": "parsed ok: 8 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 5 struct/1 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 51/53 index and 0/0 slice checks\n",
+      "expected": "zero targets false true\nzero records false true true\nwide true false\npool true false false false false false true\nvarint pool true false false true\nlimited true false false\nfixed adt true false false\n",
+      "passed": true
+    },
+    {
+      "name": "scalar_struct_equality",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/scalar_struct_equality.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "true false false false\ntrue false false false false\ntrue true\nfalse false\nfalse false\nfalse false\nfalse false\nfalse false\ntrue false false\ntrue false false\ntrue false true false\ntrue false false\ntrue false\ntrue false true\nfalse true false\n11\ntrue false\n",
+      "stderr": "parsed ok: 11 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 9 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 20/20 index and 6/6 slice checks\n",
+      "expected": "true false false false\ntrue false false false false\ntrue true\nfalse false\nfalse false\nfalse false\nfalse false\nfalse false\ntrue false false\ntrue false false\ntrue false true false\ntrue false false\ntrue false\ntrue false true\nfalse true false\n11\ntrue false\n",
+      "passed": true
+    },
+    {
+      "name": "scalar_struct_equality",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/scalar_struct_equality.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "true false false false\ntrue false false false false\ntrue true\nfalse false\nfalse false\nfalse false\nfalse false\nfalse false\ntrue false false\ntrue false false\ntrue false true false\ntrue false false\ntrue false\ntrue false true\nfalse true false\n11\ntrue false\n",
+      "stderr": "parsed ok: 11 top-level declarations, 1 file(s)\ntypechecked ok: 2 specialization(s), 9 struct/0 enum instance(s); optimized -O2: 3 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 20/20 index and 6/6 slice checks\n",
+      "expected": "true false false false\ntrue false false false false\ntrue true\nfalse false\nfalse false\nfalse false\nfalse false\nfalse false\ntrue false false\ntrue false false\ntrue false true false\ntrue false false\ntrue false\ntrue false true\nfalse true false\n11\ntrue false\n",
+      "passed": true
+    },
+    {
+      "name": "float_equality",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/float_equality.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "true false true true false\ntrue false true false\ntrue true false false\ntrue false true false\ntrue false true false\ntrue false true\ntrue false true false false\ntrue false true false true false\nfalse\ntrue false false\ntrue false false\ntrue false false\ntrue false false\ntrue false\n",
+      "stderr": "parsed ok: 103 top-level declarations, 3 file(s)\ntypechecked ok: 45 specialization(s), 14 struct/2 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 1/1 index and 14/14 slice checks\n",
+      "expected": "true false true true false\ntrue false true false\ntrue true false false\ntrue false true false\ntrue false true false\ntrue false true\ntrue false true false false\ntrue false true false true false\nfalse\ntrue false false\ntrue false false\ntrue false false\ntrue false false\ntrue false\n",
+      "passed": true
+    },
+    {
+      "name": "float_equality",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/float_equality.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "true false true true false\ntrue false true false\ntrue true false false\ntrue false true false\ntrue false true false\ntrue false true\ntrue false true false false\ntrue false true false true false\nfalse\ntrue false false\ntrue false false\ntrue false false\ntrue false false\ntrue false\n",
+      "stderr": "parsed ok: 103 top-level declarations, 3 file(s)\ntypechecked ok: 45 specialization(s), 14 struct/2 enum instance(s); optimized -O2: 5 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 1/1 index and 14/14 slice checks\n",
+      "expected": "true false true true false\ntrue false true false\ntrue true false false\ntrue false true false\ntrue false true false\ntrue false true\ntrue false true false false\ntrue false true false true false\nfalse\ntrue false false\ntrue false false\ntrue false false\ntrue false false\ntrue false\n",
+      "passed": true
+    },
+    {
+      "name": "bytes_value_equality",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/bytes_value_equality.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "true false false true\ntrue false\ntrue false 32\ntrue\nfalse true true\nfalse true\nfalse true\ntrue false false\n",
+      "stderr": "parsed ok: 6 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 3 struct/2 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 3 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "expected": "true false false true\ntrue false\ntrue false 32\ntrue\nfalse true true\nfalse true\nfalse true\ntrue false false\n",
+      "passed": true
+    },
+    {
+      "name": "bytes_value_equality",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/bytes_value_equality.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "true false false true\ntrue false\ntrue false 32\ntrue\nfalse true true\nfalse true\nfalse true\ntrue false false\n",
+      "stderr": "parsed ok: 6 top-level declarations, 1 file(s)\ntypechecked ok: 1 specialization(s), 3 struct/2 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 3 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n",
+      "expected": "true false false true\ntrue false\ntrue false 32\ntrue\nfalse true true\nfalse true\nfalse true\ntrue false false\n",
+      "passed": true
+    },
+    {
+      "name": "byte_run_equality",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/byte_run_equality.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "4 8 10 17\n22 65 71\n6 4 1\n656 3 1\n2272\n246 1136\n",
+      "stderr": "parsed ok: 19 top-level declarations, 1 file(s)\ntypechecked ok: 18 specialization(s), 1 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 3 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/29 index and 40/48 slice checks\n",
+      "expected": "4 8 10 17\n22 65 71\n6 4 1\n656 3 1\n2272\n246 1136\n",
+      "passed": true
+    },
+    {
+      "name": "byte_run_equality",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/byte_run_equality.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "4 8 10 17\n22 65 71\n6 4 1\n656 3 1\n2272\n246 1136\n",
+      "stderr": "parsed ok: 19 top-level declarations, 1 file(s)\ntypechecked ok: 18 specialization(s), 1 struct/0 enum instance(s); optimized -O2: 17 inlined, 0 base case(s), 3 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/29 index and 40/48 slice checks\n",
+      "expected": "4 8 10 17\n22 65 71\n6 4 1\n656 3 1\n2272\n246 1136\n",
+      "passed": true
+    },
+    {
+      "name": "self_relative_adt_payloads",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/self_relative_adt_payloads.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "0 0\n6 3 0\n7 2 0\n1112 11\n123\n30\n20\n32\n7 5\n",
+      "stderr": "parsed ok: 18 top-level declarations, 1 file(s)\ntypechecked ok: 11 specialization(s), 1 struct/5 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 10/10 index and 0/0 slice checks\n",
+      "expected": "0 0\n6 3 0\n7 2 0\n1112 11\n123\n30\n20\n32\n7 5\n",
+      "passed": true
+    },
+    {
+      "name": "self_relative_adt_payloads",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/self_relative_adt_payloads.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "0 0\n6 3 0\n7 2 0\n1112 11\n123\n30\n20\n32\n7 5\n",
+      "stderr": "parsed ok: 18 top-level declarations, 1 file(s)\ntypechecked ok: 11 specialization(s), 1 struct/5 enum instance(s); optimized -O2: 0 inlined, 1 base case(s), 0 folded, 0 propagated, 1 tail loop(s), 0 reassociated\nbce: elided 10/10 index and 0/0 slice checks\n",
+      "expected": "0 0\n6 3 0\n7 2 0\n1112 11\n123\n30\n20\n32\n7 5\n",
+      "passed": true
+    },
+    {
+      "name": "relative_operands",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_operands.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "true true true true true true true true\ntrue true true false\ntrue true\ntrue true\ntrue true true false false false true true\ntrue true true false\n601040199 201029899\n-602040199 -202029899\n",
+      "stderr": "parsed ok: 9 top-level declarations, 1 file(s)\ntypechecked ok: 9 specialization(s), 1 struct/1 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 8 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 9/13 index and 0/0 slice checks\n",
+      "expected": "true true true true true true true true\ntrue true true false\ntrue true\ntrue true\ntrue true true false false false true true\ntrue true true false\n601040199 201029899\n-602040199 -202029899\n",
+      "passed": true
+    },
+    {
+      "name": "relative_operands",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/codegen/relative_operands.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "true true true true true true true true\ntrue true true false\ntrue true\ntrue true\ntrue true true false false false true true\ntrue true true false\n601040199 201029899\n-602040199 -202029899\n",
+      "stderr": "parsed ok: 9 top-level declarations, 1 file(s)\ntypechecked ok: 9 specialization(s), 1 struct/1 enum instance(s); optimized -O2: 6 inlined, 0 base case(s), 8 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 9/13 index and 0/0 slice checks\n",
+      "expected": "true true true true true true true true\ntrue true true false\ntrue true\ntrue true\ntrue true true false false false true true\ntrue true true false\n601040199 201029899\n-602040199 -202029899\n",
+      "passed": true
+    },
+    {
+      "name": "relative_copy_forms",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/relative_copy_forms.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "75 15 4\n7 8\n3\n5 8\n7 8\n0 true\n1\n2 1\n0\n1 0\n1 1 4\n1\n",
+      "stderr": "parsed ok: 12 top-level declarations, 1 file(s)\ntypechecked ok: 8 specialization(s), 3 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 1 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 7/10 index and 0/0 slice checks\n",
+      "expected": "75 15 4\n7 8\n3\n5 8\n7 8\n0 true\n1\n2 1\n0\n1 0\n1 1 4\n1\n",
+      "passed": true
+    },
+    {
+      "name": "relative_copy_forms",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/relative_copy_forms.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "75 15 4\n7 8\n3\n5 8\n7 8\n0 true\n1\n2 1\n0\n1 0\n1 1 4\n1\n",
+      "stderr": "parsed ok: 12 top-level declarations, 1 file(s)\ntypechecked ok: 8 specialization(s), 3 struct/0 enum instance(s); optimized -O2: 5 inlined, 2 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 7/10 index and 0/0 slice checks\n",
+      "expected": "75 15 4\n7 8\n3\n5 8\n7 8\n0 true\n1\n2 1\n0\n1 0\n1 1 4\n1\n",
+      "passed": true
+    },
+    {
+      "name": "relative_default_values",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/relative_default_values.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "2 1 true 0 true\n1\n2 1 true false\n3\n7 1 false\n",
+      "stderr": "parsed ok: 7 top-level declarations, 1 file(s)\ntypechecked ok: 3 specialization(s), 4 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 26/30 index and 0/0 slice checks\n",
+      "expected": "2 1 true 0 true\n1\n2 1 true false\n3\n7 1 false\n",
+      "passed": true
+    },
+    {
+      "name": "relative_default_values",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/relative_default_values.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "2 1 true 0 true\n1\n2 1 true false\n3\n7 1 false\n",
+      "stderr": "parsed ok: 7 top-level declarations, 1 file(s)\ntypechecked ok: 3 specialization(s), 4 struct/0 enum instance(s); optimized -O2: 2 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 26/30 index and 0/0 slice checks\n",
+      "expected": "2 1 true 0 true\n1\n2 1 true false\n3\n7 1 false\n",
+      "passed": true
+    },
+    {
+      "name": "relative_elements",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/relative_elements.goose",
+        "-O0"
+      ],
+      "returncode": 0,
+      "stdout": "1\n6 at 1\n5 at 0\n5 at 0\nnull\n6 at 1\n6 at 1\n6\nnull\n5\n2\n8 at 1\n9 at 2\n9 at 2\n9\n1 8\nnull\nnull\n7\n7\n7\nnull\n1\n16\n9 at 2\n8 at 1\n7\n7 at 0\n7 at 0\n7 at 0\n5\n",
+      "stderr": "parsed ok: 10 top-level declarations, 1 file(s)\ntypechecked ok: 7 specialization(s), 2 struct/0 enum instance(s); optimized -O0: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 5/11 index and 0/0 slice checks\n",
+      "expected": "1\n6 at 1\n5 at 0\n5 at 0\nnull\n6 at 1\n6 at 1\n6\nnull\n5\n2\n8 at 1\n9 at 2\n9 at 2\n9\n1 8\nnull\nnull\n7\n7\n7\nnull\n1\n16\n9 at 2\n8 at 1\n7\n7 at 0\n7 at 0\n7 at 0\n5\n",
+      "passed": true
+    },
+    {
+      "name": "relative_elements",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/test/storage/relative_elements.goose",
+        "-O2"
+      ],
+      "returncode": 0,
+      "stdout": "1\n6 at 1\n5 at 0\n5 at 0\nnull\n6 at 1\n6 at 1\n6\nnull\n5\n2\n8 at 1\n9 at 2\n9 at 2\n9\n1 8\nnull\nnull\n7\n7\n7\nnull\n1\n16\n9 at 2\n8 at 1\n7\n7 at 0\n7 at 0\n7 at 0\n5\n",
+      "stderr": "parsed ok: 10 top-level declarations, 1 file(s)\ntypechecked ok: 7 specialization(s), 2 struct/0 enum instance(s); optimized -O2: 14 inlined, 0 base case(s), 0 folded, 5 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 5/11 index and 0/0 slice checks\n",
+      "expected": "1\n6 at 1\n5 at 0\n5 at 0\nnull\n6 at 1\n6 at 1\n6\nnull\n5\n2\n8 at 1\n9 at 2\n9 at 2\n9\n1 8\nnull\nnull\n7\n7\n7\nnull\n1\n16\n9 at 2\n8 at 1\n7\n7 at 0\n7 at 0\n7 at 0\n5\n",
+      "passed": true
+    }
+  ]
+}

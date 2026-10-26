@@ -1,0 +1,51 @@
+{
+  "head": "036baf622f51affd47fce09410862da7b7df4ede",
+  "product_commit": "943a1a8c972a90b8b29486bcbcc2d103c850c3d8",
+  "tree": "77e17ca1c2808a347436f86d7248ffd78e9013c1",
+  "source_checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "src",
+        "third_party",
+        "CMakeLists.txt",
+        "cmake",
+        "stdlib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "943a1a8c972a90b8b29486bcbcc2d103c850c3d8",
+        "--",
+        "src",
+        "third_party",
+        "CMakeLists.txt",
+        "cmake",
+        "stdlib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sha256": {
+    "build/goose": "751cc57fd08e01f1ce3499396e0c4c7450223fa6326b355d43fa3baffe0b0eb3",
+    "src/codegen_types.h": "5bae13b5d379771f84b08c5977c8ea87611b3c5d20b3c0bf859929dfe788cc46",
+    "src/codegen_nodes.h": "eccf5c2d84809751cefff86e237a6a476a6b1d10310bcaba091eee4f6f616042",
+    "build/CMakeCache.txt": "1b30b6d64a712524085a19d05d5a85f0ec2288fa7dc6fcd66cbded5f7f601218",
+    "test/codegen/relative_equality_controls.goose": "489cfc5759a8301ea2dc75cec83864f493c8ff04340703fd862605ce95862bc0",
+    "test/codegen/relative_composite_equality.goose": "0fde5f053af0f32e4134e0c748ab83cda51e89e721ebc4ff07d9f0b9d9170456",
+    "test/codegen/relative_bytes_equality.goose": "765977922f6c86f161fa191349bfcf1e0ed7d1ad31e215635b83c61859fd0cea"
+  },
+  "version_header": "#define GOOSE_VERSION \"v2026.3-442-g943a1a8c\"\n"
+}
