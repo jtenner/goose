@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | F1 | FILE UPSTREAM | `src/optimize_reassoc.h:122` | Applies cleanly | Issue draft F1 |
 | F2 | FILE UPSTREAM | `src/lsp_features.h:1763` | Applies cleanly | Issue draft F2 |
-| F3 | Pending run | `src/lsp.h:118` | Needs context update | Issue draft pending |
+| F3 | FILE UPSTREAM | `src/lsp.h:118` | Needs context update | Issue draft F3 |
 | F4 | FILE UPSTREAM | `src/optimize_tre.h:192` | Applies cleanly | Issue draft F4 |
 | F5 | FILE UPSTREAM | `src/optimize_tre.h:286` | Needs context update | Issue draft F5 |
 | F6 | FILE UPSTREAM | `src/optimize.h:223,1307–1320` | Needs context update | Issue draft F6 |
@@ -14,9 +14,8 @@
 | F10 | FILE UPSTREAM | `src/process.cpp:61` | Applies cleanly | Issue draft F10 |
 | F11 | FILE UPSTREAM | `src/process.cpp:240` | Applies cleanly | Issue draft F11 |
 
-The confirmed FILE UPSTREAM set at this checkpoint is **F1, F2, F4, F5, F6,
-F7, F8, F9, F10, F11**. F3 has matching code and awaits its deterministic run.
-None of the eleven reported code paths is fork-only. All filing drafts are
+The FILE UPSTREAM set is **F1 through F11**. Each bug has a matching upstream
+source path and a fresh reproduction. No finding is FORK ONLY or UNCERTAIN. All filing drafts are
 issues, as Joshua requested. Nothing has been filed or pushed.
 
 ## Scope and build evidence
@@ -46,7 +45,12 @@ Both exited 0. GCC emitted one `-Wmaybe-uninitialized` warning in
 `small_vector.h:48`, inlined into `BCE::ValidateGlobalInvariants`. The warning
 did not prevent the build. Compiler SHA-256:
 `b9d2a18ab796b7da0db8aeda5ced5709e8071537b62d8e88d363428d3b6db644`.
-All Goose runs used this binary and the pinned upstream `stdlib` explicitly.
+All Goose program runs used this binary and the pinned upstream `stdlib` explicitly.
+The F3 C++ harness separately compiled unchanged upstream source at `-O0` for
+its deterministic handler test. The compiler reports `v2026.3-120-ga108677d`.
+The LSP `serverInfo.version` is instead the runtime-source hash
+`fba599d313fe`: `src/lsp.h:108` calls `RuntimeVersion`, which hashes runtime
+source at `src/main.cpp:556–566`. It is not the compiler commit ID.
 No result depends on the old hunt binary of unknown build provenance.
 
 Raw commands, stdout, stderr, exit status, fixtures, source hashes and patch
@@ -58,7 +62,7 @@ the reported bug; it is not a compiler-build failure.
 The T3 Codex provider probe and delegation failed before child work started.
 Three native GPT-6.1-Sol workers with high reasoning checked optimizer, LSP,
 and process findings; the parent checked the library and combined evidence.
-No Claude process was used. No full suite, benchmark, or fixed-source build
+No Claude process was used. No full test suite, benchmark, or build of a proposed fix
 was run. Patch application checks establish text compatibility, not correctness
 of a proposed fix. This audit changes no runtime behavior and makes no speed
 or memory claim. Native Windows, macOS, and Android runs are outside its scope.
@@ -91,7 +95,8 @@ but the inserted text uses the bare leaf.
 A fresh LSP protocol check on upstream's `test/lsp/complete.goose` returned
 label `helper::twice` with insertion `twice`, where `helper::twice` is required.
 The explicit-prefix control returned label and insertion `twice`, as expected.
-The checker exited 1 for the failed assertion; the server exited 0.
+The checker exited 1 for the failed assertion; the server exited 0. A second
+run with the appendix's two-file example produced the same result and control.
 Evidence: `lsp/f2-run.*`, `f2-messages.jsonl`, `f2-server.stderr`.
 
 The isolated product fix `a79f8364` applies cleanly. File issue draft F2 and
@@ -99,22 +104,28 @@ offer the fix. This is shared LSP code, not a native-definition addition.
 
 ## F3: Call hierarchy reads stale analysis
 
-The fork finding points to `src/lsp.h:117`. Upstream retains the same exclusion
-at `src/lsp.h:118`: only `textDocument/` and `workspace/symbol` methods pass the
-initial gate. The settlement call is at line 140; call-hierarchy handlers are
-at lines 204–207. `Workspace::Change` retains the old analysis while marking
-it dirty (`src/lsp_workspace.h:205–210`). Graph readers in
-`src/lsp_features.h:1470–1508` can therefore read that old analysis.
+**FILE UPSTREAM.** The fork finding points to `src/lsp.h:117`. Upstream keeps
+its exclusion at `src/lsp.h:118`: only `textDocument/` and `workspace/symbol`
+methods pass the initial gate. Settlement is at line 140; call-hierarchy
+handlers are at lines 204–207. `Workspace::Change` keeps the old analysis while
+marking it dirty (`src/lsp_workspace.h:203–208`). Graph readers in
+`src/lsp_features.h:1470–1508` then read that old analysis.
 
-The deterministic execution check is pending at this checkpoint. It invokes
-the real upstream `Server::Handle` with a change followed immediately by each
-call-hierarchy method, before background analysis. It also checks initial and
-explicitly settled graphs.
+A deterministic C++ harness compiled unchanged upstream `main.cpp` and used
+support objects from the clean build. It called the real `Server::Handle`
+with an edit followed by a call-hierarchy request, without background work
+between them. All three cases failed: outgoing calls of `caller`, incoming
+calls of old callee `a`, and incoming calls of new callee `b`. The responses
+still showed `caller -> a` after the source changed to `caller -> b`.
+Initial-graph and explicit-document-settlement controls passed in all cases.
+The build exited 0; the test exited 1 for those three stale-graph assertions.
+No sleep or scheduling estimate was used. Evidence: `lsp/f3-build.*`,
+`f3-run.*`, `lsp_server_upstream.cpp`, and `binaries.sha256.json`.
 
 The original product fix `fa3cda44` does not pass `git apply --check` unchanged.
 Upstream added a formatting exception after the gate; keep that exception
 when adding the two call-hierarchy methods. This needs a context update, not
-a fork-only feature. An issue draft will be added after the run.
+a fork-only feature. File issue draft F3 and offer an upstream-context fix.
 
 ## F4: Tail recursion loses an earlier argument value
 
@@ -309,25 +320,75 @@ Happy to send a pull request with the fix if that would be welcome.
 
 ### Draft F2: Qualified completion inserts an unqualified name
 
-On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `NamespaceCompletions` in
-`src/lsp_features.h:1763` builds a qualified label but uses the bare leaf for
-insertion.
+Tested on upstream commit `a108677d300cb0e8bbb842c35a353abe67a20c6c` with a clean Release build on Linux x86-64.
 
-Minimal protocol reproduction with the existing upstream fixture:
+The problem is in `src/lsp_features.h:1763` and the other declaration cases at lines 1764–1772. `ScopeCompletions` asks for qualified names at line 1839, but `NamespaceCompletions` gives `out.Add` the bare leaf as insertion text. The writer emits that override at line 1738.
 
-1. Start `goose lsp --stdlib /absolute/upstream/stdlib` from `test/lsp`.
-2. Initialize the server with that directory as `rootUri`, then send
-   `initialized` and `textDocument/didOpen` for `test/lsp/complete.goose` with
-   its current contents.
-3. Send `textDocument/completion` for that document at the zero-based position
-   `{"line":32,"character":8}`.
-4. Inspect the item whose `label` is `helper::twice`.
+Create these two files in the same directory.
 
-Expected insertion: `helper::twice`.
-Actual: `{"label":"helper::twice", "insertText":"twice", ...}`.
-The inserted bare name does not refer to the imported function from that scope.
-As a control, the request at `{"line":35,"character":20}`, after an explicit
-namespace prefix, correctly offers and inserts `twice`.
+`helper.goose`:
+```goose
+namespace helper;
+fn twice(x: i64) -> i64 { x * 2 }
+```
+
+`main.goose`:
+```goose
+import helper;
+fn main() {
+    let value = 1;
+    helper::twice(value);
+}
+```
+
+Start `goose lsp --stdlib /path/to/upstream/stdlib`, initialize it, and open `main.goose`. Send `textDocument/completion` for `main.goose` at the zero-based position `{ "line": 2, "character": 4 }`. Inspect the item with label `helper::twice`.
+
+Expected: choosing the item inserts `helper::twice`.
+
+Actual: the item has `"label": "helper::twice"` and `"insertText": "twice"`. Choosing it inserts a name outside its namespace. A control request after the explicit `helper::` prefix at `{ "line": 3, "character": 12 }` correctly offers and inserts `twice`.
+
+A focused protocol check gives:
+```text
+label='helper::twice'; expected insertion='helper::twice'; actual='twice'; FAIL
+label='twice'; expected insertion='twice'; actual='twice'; PASS
+```
+
+The same mismatch can affect the struct, enum, alias, and global declaration cases, which use the same bare-leaf override.
+
+Happy to send a pull request with the fix if that would be welcome.
+
+### Draft F3: Call hierarchy can return the graph from before an edit
+
+On upstream `a108677d300cb0e8bbb842c35a353abe67a20c6c`, `AsksAboutDocuments`
+at `src/lsp.h:118` excludes `callHierarchy/incomingCalls` and
+`callHierarchy/outgoingCalls`. These requests can use the old analysis after
+`textDocument/didChange`.
+
+Start with an open document containing:
+
+```goose
+fn a() -> i64 { 1 }
+fn b() -> i64 { 2 }
+fn caller() -> i64 { a() }
+```
+
+1. Use `textDocument/prepareCallHierarchy` to obtain the items for `a`, `b`,
+   and `caller`. The zero-based name positions are `(0,3)`, `(1,3)`, `(2,3)`.
+2. Send `textDocument/didChange`, replacing `a()` with `b()` in `caller`.
+   Keep the function names and positions unchanged.
+3. Immediately query `callHierarchy/outgoingCalls` with the saved `caller`
+   item, before background analysis runs. Test incoming calls of `a` and `b`
+   in separate runs of the same sequence.
+
+Expected: `caller` calls `b`; incoming calls of `a` are empty; incoming calls
+of `b` include `caller`.
+
+Actual: the requests return the old `caller -> a` graph. A later document
+request settles analysis and makes the same saved items return the right graph.
+I also reproduced this by passing the messages directly to the upstream
+`Server::Handle` in order, with no background-analysis step or sleep between
+the edit and query. All three stale-graph checks fail; the initial and settled
+graph controls pass.
 
 Happy to send a pull request with the fix if that would be welcome.
 
@@ -595,9 +656,15 @@ Happy to send a pull request with the fix if that would be welcome.
 ## Checkpoints and final checks
 
 Initial scope: `32c98014`. Library source/patch checks: `401d8997`.
-Process execution evidence: `478ca36b`. Further checkpoints are in this
+Process execution evidence: `478ca36b`. Ten findings and issue drafts:
+`8f1ad46f`. Further checkpoints are in this
 branch's history. The final report does not try to include its own commit ID.
 
-The final pass checks that all eleven findings have a verdict, each
-FILE UPSTREAM item has an issue draft, no draft has been filed, the source
-checkout remains clean, and only this report changed on the audit branch.
+Final validation: all eleven findings have a FILE UPSTREAM verdict and a
+separate issue draft. The drafts contain a title, exact upstream location,
+reproduction, expected and actual behavior, and the requested closing offer.
+No issue or pull request was filed. The upstream checkout is still clean;
+only this report changed on the audit branch. Source snippets match the
+executed fixtures, all shell blocks pass `bash -n`, and the final F11 shell
+command reproduces the recorded result. The compiler hash is unchanged.
+Fixes have not been applied or validated as part of this audit.
