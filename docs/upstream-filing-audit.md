@@ -64,11 +64,60 @@ The reported fork code is also upstream at `src/runtime/runtime_os.h:415–428`.
 
 The fork baseline and upstream use the same `format_flt` body at `stdlib/std.goose:1053–1074`. Line 1067 adds `0.5` to the scaled value before the integer cast. At `4503599627370497.0`, this changes an exact integer to the next even integer. The contract promises fixed decimals rounded half up (`docs/stdlib.md:352`). The product patch from `2f6321a7` passes `git apply --check`. Execution is pending.
 
-## F10
+## F10 — Child stdin remains open during output wait
 
-Pending.
+**FILE UPSTREAM. Prefer a narrow pull request.**
 
-## F11
+The buggy fork and upstream `src/process.cpp` and `src/process.h` are
+byte-identical at the hunt baseline. Upstream `src/process.cpp:61` reads output
+before line 68 joins the child. `third_party/subprocess/subprocess.h:1758`
+retains the parent's stdin writer; lines 1939–1942 close it during join.
+A child that waits for EOF cannot finish, so the parent cannot reach join.
+`RunProcess` has no input payload (`src/process.h:17–22`). Tool wrappers can
+reach it through `ToolVersion`, `Build::Run`, and `RunGit`.
 
-Pending.
+A fresh external C++ driver linked unchanged upstream `process.cpp` and
+`progress.cpp`. The child that does not read stdin returned its expected status
+23 and five output bytes. A child that reads stdin before output reached its
+independent watchdog: status 124, zero bytes, expected three bytes. A child that
+writes 512 KiB before reading stdin also reached its watchdog: status 124,
+524288 bytes, expected 524291. Each failing driver exited 1. The watchdog is a
+failure bound, not a speed measurement. PID checks confirmed that no child
+remained after any run.
+
+Run: `python3 /tmp/goose-upstream-audit-20261026/process/check.py`.
+The driver, commands, raw stdout/stderr, exit status, source snapshots and hashes
+are retained beside that script. The aggregate check exits 1 while these bugs
+are present. The tests cover Linux x86_64; Windows and macOS were not run.
+
+The isolated product patch from `fbe45cb6` closes and clears the unused input
+stream before reading output. It passes `git apply --check` against upstream.
+Use that product change and port the focused EOF regression tests from
+`fix/goose-f10-process-stdin`; do not use its whole branch diff. The proposed
+fixed code was not executed in this audit.
+
+## F11 — Printed commands do not quote literal wildcards
+
+**FILE UPSTREAM. Prefer a separate narrow pull request.**
+
+The same buggy code exists in upstream `src/process.cpp:240–242`. Its
+quote-trigger set omits `*`, `?`, and `[`. The contract at
+`src/process.h:58–59` requires a shell to read the text back as the same
+arguments. `src/build.h:77–79` uses this text for verbose and dry-run output;
+direct execution still passes an argument vector.
+
+The fresh upstream formatter emitted `set -- *.c`, `set -- ?.c`, and
+`set -- [ab].c`. With only `a.c` and `b.c` in the fixture directory,
+`/bin/sh` expanded each to two arguments. Each expected one literal argument.
+The controls `plain.c`, `two words.c`, and an empty argument all passed.
+Formatter and shell processes exited 0; the exact argument comparisons failed.
+The combined process checker above retains NUL-delimited output and parsed
+arguments. This run used Dash on Linux, not every supported shell or platform.
+
+The isolated product patch from `47f3be78` adds `*?[` to the quote-trigger set
+and passes `git apply --check`. Use a separate upstream PR with the focused
+round-trip regression test from `fix/goose-f11-process-quote`. Do not include
+inherited F10 changes. The proposed fixed code was not executed in this audit;
+these tests establish the wildcard defect, not full quoting correctness for
+all inputs.
 
