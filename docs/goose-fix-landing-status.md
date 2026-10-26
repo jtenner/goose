@@ -41,3 +41,9 @@ Evidence root: `/tmp/goose-fix-landing-evidence/`; rebased build/test/push recor
 Performance tuning is deferred by the user. F1, F4, F5, and F6 change compiler optimization paths. F7 changes the UTF-8 decoding loop; F8 changes completed-line input handling; F9 changes fixed-decimal formatting. F2 and F3 change LSP request paths. F10 changes process setup, and F11 changes printed command formatting. Each worker report describes shared callers and allocation effects; no speed or memory gain is claimed.
 
 F5 was tested after F4 landed. The F5 abandoned-accumulator checks and the F4 argument-snapshot checks both passed on the same rebuilt F5 compiler before its push. Combined records are under `landing/F5/combined-f4.*` in the evidence root.
+
+## Final audit
+
+All eleven items are LANDED and each push was confirmed. Final local master, origin/master, and the advertised remote head agree at `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf`. All eleven landed commits are ancestors of this head. The master and landing source worktrees are clean; the final compiler binary hash matches its saved build record. Original fix heads remain reachable through the retained `backup/goose-fix-landing/F1-20261026` through `F11-20261026` refs.
+
+The shared-file checks also passed before pushing: F4 on F5, F7 on F9, and F10 on F11. Their combined logs are in the corresponding landing item directory. Final audit commands and results: `/tmp/goose-fix-landing-evidence/landing/final-audit/`. No item was parked or failed. Performance measurement remains deferred. No excluded bench branch or worktree was changed by this landing worker.
