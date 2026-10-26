@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "test/run_tests.py",
+    "--exe",
+    "build/goose",
+    "--profile",
+    "baseline",
+    "--cc",
+    "native",
+    "--require-clang",
+    "-j1"
+  ],
+  "returncode": -15,
+  "stdout": "full-fixed.stdout",
+  "stderr": "full-fixed.stderr"
+}

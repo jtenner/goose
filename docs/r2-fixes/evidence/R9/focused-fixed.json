@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "docs/r2-fixes/evidence/R9/check_focused.py",
+    "focused-fixed-runs",
+    "relative_composite_equality",
+    "relative_bytes_equality",
+    "relative_equality_controls",
+    "scalar_struct_equality",
+    "float_equality",
+    "bytes_value_equality",
+    "byte_run_equality",
+    "self_relative_adt_payloads",
+    "relative_operands",
+    "relative_copy_forms",
+    "relative_default_values",
+    "relative_elements"
+  ],
+  "returncode": 0,
+  "stdout": "focused-fixed.stdout",
+  "stderr": "focused-fixed.stderr"
+}
