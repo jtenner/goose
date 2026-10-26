@@ -1,0 +1,5 @@
+parsed ok: 2 top-level declarations, 1 file(s)
+/home/dev/.t3/worktrees/goose/t3-80e6acb9/test/errors_tc/block_untyped_reference_branch.goose:5: error: xs is not fixed-size and is not copied implicitly (§4.1): pass copy(xs) for a copy, or bind it by reference
+    F(if xs.len > 1 { xs } else { xs });
+  in fn invoke<F = {block at /home/dev/.t3/worktrees/goose/t3-80e6acb9/test/errors_tc/block_untyped_reference_branch.goose:7:22}>() instantiated from /home/dev/.t3/worktrees/goose/t3-80e6acb9/test/errors_tc/block_untyped_reference_branch.goose:7
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-80e6acb9/test/errors_tc/block_untyped_reference_branch.goose:7
