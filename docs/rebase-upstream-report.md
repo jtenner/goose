@@ -101,7 +101,30 @@ Logs are kept outside source under `/tmp/goose-upstream-rebase-evidence`.
   regression proves the missing list annotation that this sweep cannot detect.
 - Native atomic backend checks passed for x86-64, i486 rejection and descriptor
   alignment. These are compile-only checks, not execution on i486.
-- Post-repair build and complete suite: pending.
+- Post-repair build and complete suite: passed, exit 0, on frozen source
+  `f411277c180a1e3b8de338414f422aa21bfa96eb`; version
+  `v2026.3-375-gf411277c`, runtime `7cbdb0d79ed7`. The binary hash was checked
+  unchanged after the run. Logs: `build-repaired.log`, `format-repaired.log`,
+  `test-repaired.log`. All 62 sample checks passed. Native example acceptance,
+  bootstrap, runtime lifecycle, packed alignment and library header checks passed.
+- Expected limits: 45 fixture JIT runs and two sample JIT runs are unsupported
+  by TinyCC; their native paths are tested. The Windows commit-limit test is not
+  run on Linux; transparent-huge-page checks are skipped on this host.
+- Dedicated pointer matrix on the pre-repair binary: 297 checks plus 580 alias
+  checks passed under GCC/Clang, debug/release and ASan/UBSan. Log:
+  `unsafe-preview.log`, exit 0. The two repairs change only formatter metadata
+  and test setup; they do not change the native runtime or pointer codegen.
+
+At the tested checkpoint, the rebased branch has 255 commits beyond upstream:
+250 historical fork commits and five report/repair commits. The original 304
+fork commits include repeated patch series and redundant integration merges.
+Git coalesced 45 non-merge entries and nine merges. Of those 45 entries, 33
+have exact stable patch-ID matches in the new history; three match original
+duplicates whose rebased patches include conflict resolutions. The remaining
+nine are older alternative patch versions whose final effects are retained.
+Their affected-file comparison against original master shows the same later
+implementations, plus the documented upstream and formatter changes. No manual
+`rebase --skip` was used. Details: `range-diff.txt`, `duplicate-commits.json`.
 
 ## Review and performance limits
 
@@ -125,5 +148,5 @@ No benchmark timing result is claimed.
 
 ## Phase 2
 
-Pending gate and successful Phase 1. Origin feature branches will stay unchanged;
+Phase 1 passed. Phase 2 is waiting for the landing gate. Origin feature branches will stay unchanged;
 after Phase 2 they will still use the pre-rebase base.
