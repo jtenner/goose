@@ -115,6 +115,46 @@ At both Goose `-O0` and `-O2`, argument output is `1, 1, 0` instead of `1, 1, 1`
 
 Fix brief: classify each SysV eightbyte separately and use those classes for argument placement and returns. Retain scalar controls and distinct argument/return tests. Check register exhaustion in the fix. No result is claimed for other operating systems or architectures.
 
+### R6: A false while condition does not narrow the exit state
+
+Severity: medium. Source: `src/typecheck_flow.h:1848`.
+
+`fn get(n: i64?) -> i64 { while !n { return 1; } return n; }` is rejected with `expected a value of type i64, got i64?`. It must be accepted: the condition is false at the only loop exit, so `n` is non-null. The same failure occurs with `while n == null`. The specification at `docs/goose_spec.md:2010` requires the facts that hold at every exit, including the false condition.
+
+`CheckWhile` saves state after checking the condition, narrows for the true body, then restores the saved state without false-condition narrowing. Fix brief: apply false-condition narrowing before joining break exit states. Keep the negative break control, since a break need not establish the same facts.
+
+Reproduce: `python3 test/bug_hunt_r2/type_flow/check.py --goose build-hunt-r2/goose`. Both while fixtures fail. The equivalent if passes and prints `1`; a break while `n` can still be null is correctly rejected. Full fixtures and source trace: `test/bug_hunt_r2/type_flow/README.md`.
+
+### R7: A break whose value already returned creates a false exit
+
+Severity: medium. Source: `src/typecheck_flow.h:2152`; consumers at lines 1744 and 1829.
+
+`fn get() -> i64 { loop { break { return 7; 3 }; }; }` must return `7`. Actual: rejection with `function get can fall off the end without returning value(s)`. A block instead of the loop has the same error. Placing `unknown()` after that loop reports an unknown function, although section 7.3 says unreachable suffixes are not checked.
+
+Checking the break value makes control unreachable. `NoteBreak` still sets `hasbreak` before its reachability check. The enclosing construct then restores reachability from that flag. The unreachable break value also enters type joins. Fix brief: record neither an exit nor a joined break value when value evaluation has already left control flow. Cover both loop and block consumers and suffix pruning.
+
+Reproduce with the R6 command. Loop, block, and unreachable-suffix fixtures fail for the stated reasons. The direct `loop { return 7; };` control passes and prints `7`.
+
+### R8: A large unsigned literal prevents a valid argument branch join
+
+Severity: medium. Source: `src/typecheck_flow.h:1016`, with `IntConsts` at `src/typecheck.h:2020`.
+
+`fn accept(n: u64) { print(n); }` called with `accept(if c { 18446744073709551615 } else { 1 })` must accept both fitting branches. Actual: `branches have mismatched types: u64 vs i64`. The all-literal branch rule at `docs/goose_spec.md:2028` permits destination adaptation when every value fits.
+
+`IntConsts` excludes unsigned values above `i64.max`. The combined literal branch path is skipped, and later adaptation refuses to adapt one literal to another. The unconstrained argument check fails before its destination can guide it. Fix brief: preserve the full unsigned range in branch metadata, or defer the join until the destination is known. Do not reinterpret a high unsigned value as a negative signed value.
+
+Reproduce with the R6 command. With `c = true`, expected output is `18446744073709551615`; actual is the stated compile error. Explicitly binding the same branches to `u64` passes. Two large unsigned argument branches also pass. Full sources and outputs are in the type-flow README.
+
+### R9: Composite equality compares relative offsets instead of target identity
+
+Severity: medium. Source: `src/codegen_types.h:1262`, `:1273`, and `:1307`.
+
+Reference members of a composite compare by target identity (`docs/goose_spec.md:1307`). A self-relative reference's stored offset depends on the field address. `BitwiseEq` treats such a reference as bytewise-comparable; `EqScalars` forces the containing struct onto the `memcmp` path. The target addresses are never decoded.
+
+Reproduce: `python3 test/bug_hunt_r2/codegen_values/check_relative_equality.py --goose build-hunt-r2/goose`. The fixture creates valid nodes in a grow-only array. At both `-O0` and `-O2`, equal records pointing to the same target compare false, and otherwise equal records pointing to different targets compare true. Both programs exit 0; the checker exits 1. Direct reference identity, null, and self-comparison controls pass. Full source and evidence: `test/bug_hunt_r2/codegen_values/FINDINGS.md`.
+
+Fix brief: compare decoded target addresses, including null handling, and exclude these fields from bytewise equality. Preserve each field's original address through nested layouts; a copied comparison temporary is the wrong origin. Disabling `memcmp` alone is insufficient. Shared callers include structs, variants, arrays, and variable-layout comparisons.
+
 ## Coverage and limits
 
 Review is in progress. A checked path is not a claim that its whole subsystem is free of bugs.
