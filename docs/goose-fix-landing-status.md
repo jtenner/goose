@@ -24,7 +24,7 @@ T3 Codex delegation failed before task creation (provider unavailable; app-serve
 | F8 | `fix/goose-f8-cr-eof` | `bae69079` | VERIFIED; LANDED | `cee48008ca847cd0a3d5bc964ee5c597655559af` | Confirmed origin/master `cee48008ca847cd0a3d5bc964ee5c597655559af` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F8/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F8`. Performance deferred. |
 | F9 | `fix/goose-f9-float-format` | `9077bc54` | VERIFIED; LANDED | `2f6321a7e562125181e3868b25a6dbf0f0bc7242` | Confirmed origin/master `2f6321a7e562125181e3868b25a6dbf0f0bc7242` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F9/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F9`. Performance deferred. |
 | F10 | `fix/goose-f10-process-stdin` | `e24288a1` | VERIFIED; LANDED | `4e902554e79e1aff11a666c5d0c3170f0d3fff1a` | Confirmed origin/master `4e902554e79e1aff11a666c5d0c3170f0d3fff1a` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F10/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F10`. Performance deferred. |
-| F11 | `fix/goose-f11-process-quote` | `ae5bec66` | VERIFIED | — | Pending numbered landing | `/tmp/goose-fix-landing-evidence/F11/report.md` |
+| F11 | `fix/goose-f11-process-quote` | `ae5bec66` | VERIFIED; LANDED | `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf` | Confirmed origin/master `d4dd45a53c4311b97c3a5d55af60ff73ad98fedf` | Focused rebased checks passed; `/tmp/goose-fix-landing-evidence/F11/report.md`; landing logs `/tmp/goose-fix-landing-evidence/landing/F11`. Performance deferred. |
 
 ## Verification progress
 
