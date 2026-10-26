@@ -1,0 +1,119 @@
+{
+  "status": 1,
+  "passed_checks": 5018,
+  "failures": 21,
+  "sections": [
+    {
+      "line": "== lexer and shader compiler: 5 ok",
+      "ok": 5
+    },
+    {
+      "line": "== parse, roundtrip and typecheck: 1306 ok",
+      "ok": 1306
+    },
+    {
+      "line": "== optimizer, stack report and C shapes: 13 ok",
+      "ok": 13
+    },
+    {
+      "line": "== bounds-check annotations: 63 ok",
+      "ok": 63
+    },
+    {
+      "line": "== generated C, built and run at -O0 and -O2: 621 ok",
+      "ok": 621
+    },
+    {
+      "line": "== dump-runtime programs: 12 ok",
+      "ok": 12
+    },
+    {
+      "line": "== GS_DEBUG programs: 142 ok",
+      "ok": 142
+    },
+    {
+      "line": "== compiler roots, runtime lifecycle and clang: 6 ok, 15 FAIL",
+      "ok": 6
+    },
+    {
+      "line": "== builder return alignment: 1 ok",
+      "ok": 1
+    },
+    {
+      "line": "== worker packet alignment: 1 ok",
+      "ok": 1
+    },
+    {
+      "line": "== library headers: 1 ok",
+      "ok": 1
+    },
+    {
+      "line": "== driver, diagnostics and language server: 54 ok, 3 FAIL",
+      "ok": 54
+    },
+    {
+      "line": "== native example acceptance: 9 ok, 3 FAIL",
+      "ok": 9
+    },
+    {
+      "line": "== native builds, packages and runtime I/O: 12 ok",
+      "ok": 12
+    },
+    {
+      "line": "== goose_in_goose bootstrap: 23 ok",
+      "ok": 23
+    },
+    {
+      "line": "== JIT (TinyCC) runs: 709 ok",
+      "ok": 709
+    },
+    {
+      "line": "== parse errors (errors/): 88 ok",
+      "ok": 88
+    },
+    {
+      "line": "== typecheck errors (errors_tc/ and native modules' rejection tests): 1876 ok",
+      "ok": 1876
+    },
+    {
+      "line": "== recovery (errors_tc/recovery/): 17 ok",
+      "ok": 17
+    },
+    {
+      "line": "== long call chains and guard runs: 6 ok",
+      "ok": 6
+    },
+    {
+      "line": "== language reference examples (docs/reference.md): 1 ok",
+      "ok": 1
+    },
+    {
+      "line": "== samples: 52 ok",
+      "ok": 52
+    }
+  ],
+  "failing_names": [
+    "compiler roots, runtime lifecycle and clang: FAIL native memory backend",
+    "compiler roots, runtime lifecycle and clang: FAIL cgen-clang-release codegen_exec.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL cgen-clang-debug codegen_exec.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd2-clang simd_versions.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd1-clang simd_versions.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd0-clang simd_versions.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd2-clang stdlib_base64.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd1-clang stdlib_base64.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL simd0-clang stdlib_base64.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd2-clang-O2 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd1-clang-O2 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd0-clang-O2 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd2-clang-O0 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd1-clang-O0 simd_mul_add.goose",
+    "compiler roots, runtime lifecycle and clang: FAIL mul_add-simd0-clang-O0 simd_mul_add.goose",
+    "driver, diagnostics and language server: FAIL benchmark declarations",
+    "driver, diagnostics and language server: FAIL benchmark runtime",
+    "driver, diagnostics and language server: FAIL benchmark checksums",
+    "native example acceptance: FAIL jit_clobbers.py",
+    "native example acceptance: FAIL conditional_shared_layout.py",
+    "native example acceptance: FAIL native_config_definitions.py"
+  ],
+  "classification": "Setup indications: unset clang mise shim and occupied shared-native benchmark lock. Baseline classification and repair are deferred by the user GLOBAL HOLD. No product defect classification is claimed."
+}
