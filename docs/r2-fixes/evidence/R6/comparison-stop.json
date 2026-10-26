@@ -1,0 +1,78 @@
+{
+  "worktree": "/home/dev/.t3/worktrees/goose/t3-226e1e8d",
+  "capture_wrapper_pids": [
+    2752606
+  ],
+  "terminated_owned_pids": [
+    2752649,
+    2958888,
+    2958896,
+    2958897
+  ],
+  "process_snapshot": {
+    "2752649": {
+      "ppid": 2752606,
+      "state": "S",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "test/run_tests.py",
+        "--exe",
+        "build-r6/goose",
+        "-j",
+        "1"
+      ]
+    },
+    "2958888": {
+      "ppid": 2752649,
+      "state": "S",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-226e1e8d/test/bench_thermal.py",
+        "/home/dev/.t3/worktrees/goose/t3-226e1e8d/build-r6/goose"
+      ]
+    },
+    "2958896": {
+      "ppid": 2958888,
+      "state": "S",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-226e1e8d/test/bench_thermal.cpp",
+        "/home/dev/.t3/worktrees/goose/t3-226e1e8d/src/bench_report.cpp",
+        "-o",
+        "/tmp/goose-thermal-test-9xcld1np/driver"
+      ]
+    },
+    "2958897": {
+      "ppid": 2958896,
+      "state": "R",
+      "argv": [
+        "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1plus",
+        "-quiet",
+        "-imultiarch",
+        "x86_64-linux-gnu",
+        "-D_GNU_SOURCE",
+        "/home/dev/.t3/worktrees/goose/t3-226e1e8d/test/bench_thermal.cpp",
+        "-quiet",
+        "-dumpdir",
+        "/tmp/goose-thermal-test-9xcld1np/driver-",
+        "-dumpbase",
+        "bench_thermal.cpp",
+        "-dumpbase-ext",
+        ".cpp",
+        "-mtune=generic",
+        "-march=x86-64",
+        "-O2",
+        "-std=c++20",
+        "-foffload-options=-l_GCC_m",
+        "-fasynchronous-unwind-tables",
+        "-o",
+        "/tmp/ccDwnjPS.s"
+      ]
+    }
+  },
+  "queued_heavy_work": [],
+  "method": "Stop parent before descendants; walk PPIDs without cwd/process-group limits; TERM then CONT owned tree"
+}
