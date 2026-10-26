@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "docs/r2-fixes/evidence/R9/check_focused.py",
+    "regression-master-runs",
+    "relative_composite_equality",
+    "relative_bytes_equality",
+    "relative_equality_controls"
+  ],
+  "returncode": 1,
+  "stdout": "regression-master.stdout",
+  "stderr": "regression-master.stderr"
+}
