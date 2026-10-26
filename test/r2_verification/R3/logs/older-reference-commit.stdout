@@ -1,0 +1,133 @@
+commit 55bd613b0cf6464fb9c56f376cd30a30ad7e4129
+Author:     Wouter van Oortmerssen <aardappel@gmail.com>
+AuthorDate: Thu Sep 3 16:40:30 2026 -0700
+Commit:     Wouter van Oortmerssen <aardappel@gmail.com>
+CommitDate: Thu Sep 3 22:35:52 2026 -0700
+
+    Bind reference arguments to untyped parameters as references
+    
+    An untyped parameter is an anonymous type variable and binds the
+    argument's exact type, as an explicit <T> already did; TryMatch decayed a
+    reference argument to its pointee first, so f(&x) handed f a copy of x.
+    Spec 3.8 now says so, and 7.7 notes that generic bodies are only ever
+    checked with concrete types, function-value results included.
+
+diff --git a/docs/goose_spec.md b/docs/goose_spec.md
+index d13766b9..5121a726 100644
+--- a/docs/goose_spec.md
++++ b/docs/goose_spec.md
+@@ -350,10 +350,13 @@ dereference operator and no `copy` builtin; the load is implicit.
+   fields, elements. On non-reference locations `.=` is an error.
+ * Binding contexts keep the reference rather than loading through it: an
+   initializer/argument/field whose *declared type* is a reference type binds
+-  the reference value. Where a type is inferred (`let x = r;`, untyped
+-  generic parameters), the reference decays to a pointee copy — except an
+-  explicit `&lvalue` initializer, which infers the reference type. To bind a
+-  reference-returning call, annotate: `let e: T& = pool.push(v);`.
++  the reference value. Where a *variable's* type is inferred (`let x = r;`),
++  the reference decays to a pointee copy — except an explicit `&lvalue`
++  initializer, which infers the reference type. To bind a
++  reference-returning call, annotate: `let e: T& = pool.push(v);`. An
++  untyped parameter is an anonymous type variable and binds the argument's
++  exact type, reference or not, exactly as an explicit `<T>` does (§7.7):
++  `f(&x)` hands `f` a reference, `f(x)` a copy.
+ * References to `varint` fields are always read-only (varints are written
+   only at construction, §3.6).
+ 
+@@ -1077,6 +1080,14 @@ instantiation **with the compile-time call chain** — the whole-program,
+ call-graph-order compiler can always show which call path produced the
+ failing instantiation.
+ 
++Type variables are never checked abstractly. A generic body is checked only
++at an instantiation where every type is concrete — including the result of
++every call it makes on a function-value parameter, since that value's body
++is checked inline against the concrete argument types at that point (§7.6).
++So a HOF never needs to state what its function value returns: `map`'s
++result element type is simply the type `F(x)` turns out to have, even when
++the block is `{ generic(it) }` and that type depends on the instantiation.
++
+ **Call-site type arguments.** Type arguments are inferred from the argument
+ types whenever they appear in the parameter list: `fn foo<T>(x: T)` is
+ called as `foo(1)`, never `foo<i64>(1)` — the typechecker must support this
+diff --git a/src/typecheck.h b/src/typecheck.h
+index 7ce2d00f..74105871 100644
+--- a/src/typecheck.h
++++ b/src/typecheck.h
+@@ -2653,14 +2653,14 @@ struct TypeCheck {
+                 auto &p = sf->params[i];
+                 auto &av = argvals[i];
+                 if (!p.type) {
+-                    // Untyped parameter: independently generic (§7.1); a
+-                    // reference argument contributes its pointee (decay).
++                    // Untyped parameter: an anonymous type variable (§7.1),
++                    // bound to the argument's exact type — a reference
++                    // argument binds as a reference, like `<T>` does.
+                     if (av.type == fntype) {
+                         why = "function values bind to generic parameters, not untyped ones";
+                         return false;
+                     }
+-                    auto dv = DecayRef(av);
+-                    auto nt = NaturalType(dv);
++                    auto nt = NaturalType(av);
+                     if (!nt) {
+                         why = cat("cannot infer a type for argument ", (int64_t)i + 1);
+                         return false;
+diff --git a/test/codegen_exec.goose b/test/codegen_exec.goose
+index 5ce139fd..d9634dd2 100644
+--- a/test/codegen_exec.goose
++++ b/test/codegen_exec.goose
+@@ -1217,6 +1217,21 @@ fn growshrink_local() {
+     print(top[0] + st[0]);               // 2
+ }
+ 
++// --- untyped parameters bind a reference argument as a reference (§3.8) ----
++
++fn bump_any(x) { x += 1; }               // x: i64& when called with &a.
++fn first_any(xs) -> i64 { xs[0] }        // xs: i64[>..<]& when called with &q.
++
++fn untyped_refs() {
++    var a = 41;
++    bump_any(&a);
++    print(a);                            // 42
++    var q: i64[>..<] = [7, 8];
++    print(first_any(&q));                // 7
++    q.push(9);
++    print(first_any(&q) + q.len);        // 10
++}
++
+ fn main_codegen_exec() {
+     lenstores();
+     limited_dyn();
+@@ -1261,6 +1276,7 @@ fn main_codegen_exec() {
+     lenprefixes();
+     basecases();
+     growshrink_local();
++    untyped_refs();
+ }
+ 
+ // Standalone entry; ignored when this file is imported (§11.1).
+diff --git a/test/expected/all_tests.out b/test/expected/all_tests.out
+index 8b68831a..b045c084 100644
+--- a/test/expected/all_tests.out
++++ b/test/expected/all_tests.out
+@@ -282,6 +282,9 @@ mn
+ 214
+ 2
+ 42
++7
++10
++42
+ wk
+ 28
+ false
+diff --git a/test/expected/codegen_exec.out b/test/expected/codegen_exec.out
+index 87757881..f0328f38 100644
+--- a/test/expected/codegen_exec.out
++++ b/test/expected/codegen_exec.out
+@@ -196,3 +196,6 @@ mn
+ 165
+ 214
+ 2
++42
++7
++10

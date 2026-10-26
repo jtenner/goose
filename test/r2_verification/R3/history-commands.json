@@ -1,0 +1,123 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "master"
+    ],
+    "exit_status": 0,
+    "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "-35",
+      "--format=%H %s",
+      "master",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "da661163d9477bd53405ed743b695ddf6152850e perf: journal deferred analysis mutations instead of copying whole state\n61c195f020fd92b1ee683658f6a4578edcb6ab1c Merge verified fork dependencies; retain reviewed integration resolutions\n1eb97616ef60b5160d2dba9c34839797e0b57f24 feat: add native const if specialization-time branching\nfe97cac2dceebb63748859c0d53f5d8c05bd7590 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n997c85ec802c59bd771b3b19381fc40640631bc2 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\n2e2bedef5b980bf013cac5aaa0095bfea64e5569 Resolve UFCS calls in the receiver type's namespace first\ne76d5c9f7f0a17d83c12a405fbb2513094d03985 Remove the unreachable check of a nested function called after its scope\nbd251f755e5ac7157c60b820f820d38dfc09a3c7 Dynamic externs: extern blocks bound from a shared library by name (#59)\n308f225e8cca6b7717fc9aefb773446821042eb5 Preserve receiving roots through function result construction\n6765858c3c769a41bb4b9bb5818bfc173f14efde Recognize fresh relative-reference results from blocks\na17e84d880e6c8f6edcd6f15966005e88567c7d1 Preserve known holder contents across reference calls\n213a7e5eba19d2e187cf2906d2c51ee5e5dfc6c3 Name the relative-reference tests and share the walker over them\n23fdb9013d8271ff93e03866a1206cf0399a1c6e Say in the builtin table what each builtin grows and shrinks\n9becf3c375afe9b64a4dc168cce0d03d81715faf Drop the never-read Call::fvtarget and fix RootArg::exact's comment\na31d409746fc7e031127e9ea6d74a4c26c9fd044 Remove typechecker code nothing reaches\nb7ae1c7fcf2e9a6cf8044d96e6b692d354aed412 Report every item's error in the whole-program fixups\ne0a4630a653f115079a98a618d5b828120564aad Refuse every call of a thread_fn, and a spawn of an overloaded one\n12d069deb485fa115bec25786759da14cd8ee4be Keep a return-from target from needing itself through a block's frame\n905f933f10bd1409201550846d939ba304e638a6 Finish a dispatched call through the steps a resolved one takes\n1a4393558226b056d113e49c888f40c91a25ac8b Check where calls into a recursive cycle from blocks and defaults land\n28ff2c547bb00dc660e33c461361d55abb2225a0 Leave later roots no half-built instances, specs or trial state\nd24ca2dac8202306e7050b5a865c2b03109193c8 Check anew a cycle member the cycle's last round did not reach\n82d0d682b5a1c4f64c0db0f9dfadf63153d5478a Map a function value's return through the calls it leaves\n1f6e29883d3b604d07b35aa47c99348245bb2d59 Language server: exemplar instantiation of uncalled generic functions\nba0b0a4f391f790eff4e12cbfc1260825cda12db Recover inside declarations and from failed imports\n56884ecacd03871b35e021c94783af2fb0740d1e Check every root past the errors of the others\naf4eb8cfb4f24673139c1cdfeb28df5c563a3d46 Recover from parse errors per statement and declaration\ne934b16f87da53ae51bad50c3da9f09cef74d421 Add goose lsp, a language server\na6e2cfd642e2e97c79aa824564c4670ccd728933 Record columns and ends in the AST, and diagnostics as data\n99b3ce2ff805233a51cb52fae7329256b810a7fa Let a holder emptied by a whole assignment hold nothing until its next store\ndcabd0c1f840b701d21af9de718be644b50b20f4 Add index types (u32 in a) and checkfree functions\n7e9b36e2e5098d82437eb5de6796050c375773bd Implement const for specialization-time expansion\n46356c26a94f0e1723b3b61ad56b93a7da70878f Let a value under construction see growths of resizables of other types\nf21573a7e31dc17c253fc8520ffb031827568f40 Bind a function value's holder parameter to what its argument holds\n8ad29b5e9dda3d8979a3e0920a6412b1a8d66fc1 Copy checked values with fewer and cheaper copies\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "--all",
+      "--not",
+      "master",
+      "--format=%H %D %s",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "47966a8c89e38942d7e5bc4aa53b4e67bd9464d3  perf: journal deferred analysis mutations instead of copying whole state\n38857da03a8f0191aed8bc58e3c2833af8d27c8f  Merge verified fork dependencies; retain reviewed integration resolutions\n9bfea227c82a81b35d3d8097b1b790b4d9760ac1  feat: add native const if specialization-time branching\n9499e11e72485914aba8a330fa57ff7265f86b78  feat(memory): add explicit unsafe pointer intrinsics and raw C interop\naa69ae79f6499b6cd37d61d901dd3ee40e376f51  feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\n41dc6eb30e9363f1f97a51aeb047aad18d96746c  perf: journal deferred analysis mutations instead of copying whole state\ne9903158185a6f3b65306af401a79193f0687a83 origin/feat/native-shared-memory Merge verified fork dependencies; retain reviewed integration resolutions\n3e81c3e32cc4d166803dedb106079fcab0839ffc  feat: add native const if specialization-time branching\n8167d1b3c1e3041d194a6fd2407b731d5bee2920  fix: quarantine deferred specialization transactions and retry export roots\nd895a886ce80bd055588b996cb606dd526db6785  fix: quarantine deferred specialization transactions and retry export roots\n4f9462cf89df8a944933fba7df55e0d9d0bd5694  feat(memory): add explicit unsafe pointer intrinsics and raw C interop\nfb9dc8ca0e0f962f6883fcb4319575b79798d5a1  feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n64a57b403e7e8a8f02f64ee52c0b14c32bb9ad13  Merge reviewed shared memory and mapping layers for final integration\n10b7482f00b3e87ceb4a395d0be0858f37b6a795  feat: add native const if specialization-time branching\n01beae48666eb2771a772e24e05fa35982962618  feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\n1b13a35728441ec46ef7b1ab37f1a97b75622d5b  compiler: complete root component lifetime and control-flow checks\n3faaa5e6651e7409c59507d42584bfc9643f2f72  codegen: cache root parameter component tops and lengths\n712eaf9823b00310f8c88230492d845e949102cf  compiler: borrow root owners and preserve component paths across calls\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "--all",
+      "--format=%H %D %s",
+      "--grep=untyped\\|RefArg\\|block.*reference\\|reference.*block",
+      "-i"
+    ],
+    "exit_status": 0,
+    "stdout": "0f489d6032ae45bbfeefe8f42288560dbb4f58c8  Rewrite LLM-isms and over-dense sentences in the docs\nbd251f755e5ac7157c60b820f820d38dfc09a3c7  Dynamic externs: extern blocks bound from a shared library by name (#59)\n6765858c3c769a41bb4b9bb5818bfc173f14efde  Recognize fresh relative-reference results from blocks\nea6baf46fb423c3cd8717c3955fed1f88e41dd8e  Build BCE places and its blanket call kill from the shared helpers\ncfcba74b1d5f5dec34cfae9e9751a5ddca8bcfd9  Share the checker's same-ADT, accessor-owner, is-generic and frame-walk rules\n56008a498c6d1c25e66cd1946651a79a8a963e11  Share the C backend's duplicated helpers and fix stale comments\n1639fe1e47a19668f340b12cbefde96ced5ff045  Adapt `~c` only from a named constant, and rely on one a break passes\n1f6e29883d3b604d07b35aa47c99348245bb2d59  Language server: exemplar instantiation of uncalled generic functions\nf6d31d0ef402dcbdc439d9abe50cebe37e5edd93  Transpose on the calling thread in Matmul and keep Calculator::Ast's tree in its struct\n8045a5bba225af9f28c7cac35066af4fa0756cf4  Add the language reference, between the tutorial and the spec\nf21573a7e31dc17c253fc8520ffb031827568f40  Bind a function value's holder parameter to what its argument holds\nc0e2297afa03d13bd2f35aff679ca90fd7c5e527  Map a callee's classes out of the references its body rebinds outside it\nac77e1616542da1dcb3ebf54b1f43d9b32b6369c  fix(typecheck): preserve reordered reference field owners (#20)\nbf6efdb5f88825bfde12b18b13d201616b7205b8  Move a hole in std's heap sifts, and pop bottom-up\ne02a475ffe5c8a8f8320bb5743031534add1130c  Move reference elements themselves in std's reordering functions\na0bcbc56cf87e23030d50151b9da981ac7c3ec1c  Let ~ of a constant adapt to its context's width\nb6cbf79e3876fad6b0fd602c3d91f5c1d4799b35  Let untyped float lets adapt as their literal does\n719711c0e32a9b0b7ab0507e4a6bc43d00f38736  Let untyped integer let/const globals adapt as their literal does\n509c3745430ec465aa9a9b84cbfa0586aac3bd23  Leave a typed for loop's end unevaluated when it names anything\n79de87facea640e7cc21adb7368d4f26fd9b87bd  Reject a [] that nothing types wherever its value is used\n32bbf25c619580a5c95712aafb9356f939dce0d2  Render a value of a type that reaches itself through references\n8c0e2c0d391da5d4e0d7d042f696216d59e4e372  Reject a [] that nothing types as a block's value or an inferred result\n26b1549b21953bf83e7edb5cc12631ab9210188a  Load an inlined reference result's pointee for a function value's call and a global\ne7061d1a23ac35eeca3444bacd26305ec649b329  Render a call's reference result where the reference points\n1c5d51fbbd9f1e11bf2057dd5b5c279d8900e462  Bind a construct's branches at a reference parameter whatever their size class\n08e2b31a6bbc2828f25e2fd74aebc5f16ec0162e  Bind a varint field by reference as the varint it is, never as an i64\na597aff9fb829584673d7a534e8ceb459ab78fc9  Load the relative reference that & of its location gives\nd292481f1c805a9848daa9777d7de621fbed875c  Warn about a cast that changes nothing\n42cbdfc45f15144f9db60ede8b9331ce98e48059  Encode references that literals, branches and calls store in relative slots\nbc5ed15fd070db3a699e732e339a1f06c8ed4c24  Report a global used before its initializer instead of crashing\n6df9ef96f46d7815f7b791fd031cf9a239e6f90f  Default values for trailing parameters\nb7c6de1701400a8a9ba5090134033bb6bf587857  fix: root a construct's by-value result at a temporary of its own\n3259cd7e9fd8ec8e52358214e368bb8545f78b07  fix: infer a reference result from a returned non-fixed reference or lvalue\n4c05a0fa44befb235e1b1998b14488f4e318e38c  fix: require copy() for a branch value naming non-fixed storage\nfe901f55c9502713743c21f18c7083966b2b7fbc  fix: bind an inferred variable to a reference to a non-fixed value by reference\n542f8e73ebdab9f535d4b5739e4d480233d9e6c6  Fix copy semantics, repeated bindings and relative-reference fills\n58c7e24c47358173104ede2d990ca24bc1f50b75  Read a for loop's reference count as its pointee\nddc2fda7ee0a1b821cc24a9970c688cafdc8d591  Warn that a branch's &x is redundant where its construct copies the pointee\n1d80c95f7e720ee03a5d1eedb0c8034195b27106  Reject a branch's value that points into a scope the branch closed\n9436bde202a02de08b8f79af35615787f027ea9d  Read an integer match's reference scrutinee as its pointee\n24876620a44c9dec6fa2feb19db3001e29ba61f6  Reject a whole assignment whose right-hand side uses the array it rebuilds\n94bcdad66504654f605652ab419e701d5b331184  Type array literals of variable-size elements as T[], never a temporary\nf9584db3881b1ade7a3eaa4e51c443c824ba2bee  Preserve reference provenance through valued breaks\nf724f420218e7a8d8718fd7bac2ffa6b7a8fdfdd  Use typed integer semantics for constant array extents\n7f5e2809d1cb15f1cc490880b2612da479b70749  Checker: liveness at shrinks, literal arguments as constants, loop rebinds bound ahead\n147e8d5a7305a7a57f1265ea331925b023eb82c8  Pass values by size class, with copy() for explicit copies\n55bd613b0cf6464fb9c56f376cd30a30ad7e4129  Bind reference arguments to untyped parameters as references\n432f8ceed537c85e4599b660197c790807846aa8  Cache data-stack tops in locals\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "master",
+      "-G",
+      "NaturalType\\(argvals\\[i\\]\\)|RefArg",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "905f933f10bd1409201550846d939ba304e638a6 Finish a dispatched call through the steps a resolved one takes\n08e2b31a6bbc2828f25e2fd74aebc5f16ec0162e Bind a varint field by reference as the varint it is, never as an i64\n6df9ef96f46d7815f7b791fd031cf9a239e6f90f Default values for trailing parameters\n6ef038594fd822d4241b44553ab249727a0ac3df Put each typechecker topic back in the file that names it\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "--format=fuller",
+      "55bd613b0cf6464fb9c56f376cd30a30ad7e4129",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "55bd613b0cf6464fb9c56f376cd30a30ad7e4129",
+      "master"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "blame",
+      "-L",
+      "3782,3834",
+      "master",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "8ad29b5e9 (Wouter van Oortmerssen 2026-10-11 15:10:46 -0700 3782)     argvals.reserve(c->args.size());\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3783)     for (auto a : c->args) {\n4c05a0fa4 (Wouter van Oortmerssen 2026-09-24 17:14:18 -0700 3784)         PathScope ps(*this, a);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3785)         auto v = CheckV(a, nullptr);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3786)         a->exprtype = v.type;\n8ad29b5e9 (Wouter van Oortmerssen 2026-10-11 15:10:46 -0700 3787)         argvals.push_back(std::move(v));\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3788)     }\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3789)     vector<Param> params;\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3790)     if (fv->explicit_params) {\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3791)         params = fv->params;\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3792)         if (params.size() != argvals.size())\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3793)             Error(c, cat(\"this function value takes \", (int64_t)params.size(),\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3794)                          \" argument(s), \", (int64_t)argvals.size(), \" given\"));\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3795)     } else if (argvals.size() == 1) {\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3796)         Param p;\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3797)         p.name = \"it\";\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3798)         params.push_back(p);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3799)     } else if (!argvals.empty()) {\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3800)         Error(c, \"a block with multiple arguments needs named parameters (x, y => ...)\");\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3801)     }\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3802)     // Parameter types: annotations resolve in the defining environment.\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3803)     vector<TypeExpr *> ptypes;\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3804)     for (size_t i = 0; i < params.size(); i++) {\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3805)         if (params[i].type) {\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3806)             auto t = SubstEnv(params[i].type, fb.env);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3807)             ValidateType(t, c->line, VT_PARAM);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3808)             ptypes.push_back(t);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3809)         } else {\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3810)             auto nt = NaturalType(argvals[i]);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3811)             if (!nt || nt->kind == TY_VOID || nt == fntype)\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3812)                 Error(c->args[i], \"cannot infer a type for this argument\");\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3813)             ptypes.push_back(nt);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3814)         }\n92edff6db (Wouter van Oortmerssen 2026-09-28 11:57:40 -0700 3815)         if (!params[i].type || params[i].type->kind != TY_SLICE) NoArrayJoin(argvals[i]);\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3816)     }\n6073d300f (Wouter van Oortmerssen 2026-09-29 00:24:57 -0700 3817)     RefSliceArgs(argvals, ptypes, c->line);\n32f8ff877 (Wouter van Oortmerssen 2026-10-11 11:39:01 -0700 3818)     auto argsreach = reachable;\n32f8ff877 (Wouter van Oortmerssen 2026-10-11 11:39:01 -0700 3819)     reachable = entryreach;\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3820)     {\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3821)         DestScope ds(*this, Dest {});\n4c05a0fa4 (Wouter van Oortmerssen 2026-09-24 17:14:18 -0700 3822)         for (size_t i = 0; i < ptypes.size(); i++) {\n1c5d51fbb (Wouter van Oortmerssen 2026-09-30 08:24:42 -0700 3823)             auto byref = argvals[i].storagebranches && ptypes[i]->kind == TY_REF;\n1c5d51fbb (Wouter van Oortmerssen 2026-09-30 08:24:42 -0700 3824)             if (!byref) RefCopyWarnings(argvals[i]);\nf82653bd5 (Wouter van Oortmerssen 2026-09-30 16:22:38 -0700 3825)             auto viewed = ViewedWhole(c->args[i], argvals[i], ptypes[i]);\n4c05a0fa4 (Wouter van Oortmerssen 2026-09-24 17:14:18 -0700 3826)             auto v = CheckArg(c->args[i], ptypes[i]);\n92edff6db (Wouter van Oortmerssen 2026-09-28 11:57:40 -0700 3827)             // A control construct whose branches this bound by reference, or\n92edff6db (Wouter van Oortmerssen 2026-09-28 11:57:40 -0700 3828)             // viewed whole, is that reference or slice, rooted where its\nf82653bd5 (Wouter van Oortmerssen 2026-09-30 16:22:38 -0700 3829)             // branches are, and a [] a view of its temporary.\n1c5d51fbb (Wouter van Oortmerssen 2026-09-30 08:24:42 -0700 3830)             if (byref || viewed) argvals[i] = v;\n4c05a0fa4 (Wouter van Oortmerssen 2026-09-24 17:14:18 -0700 3831)         }\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3832)     }\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3833)     // Check the body inline, with lookups chaining to the definer. The body\n6ef038594 (Wouter van Oortmerssen 2026-09-19 21:28:48 -0700 3834)     // checked here is an environment of its own (FnSpec::isfunval), so what\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "blame",
+      "-L",
+      "340,372",
+      "master",
+      "--",
+      "src/typecheck_calls.h"
+    ],
+    "exit_status": 0,
+    "stdout": "22cce4dc5 (Wouter van Oortmerssen 2026-09-04 10:46:40 -0700 340)     if (prenode) {\n22cce4dc5 (Wouter van Oortmerssen 2026-09-04 10:46:40 -0700 341)         auto v = *preval;\n6df9ef96f (Wouter van Oortmerssen 2026-09-28 11:50:33 -0700 342)         RefArg(prenode, v);\n22cce4dc5 (Wouter van Oortmerssen 2026-09-04 10:46:40 -0700 343)         argnodes.push_back(prenode);\n8ad29b5e9 (Wouter van Oortmerssen 2026-10-11 15:10:46 -0700 344)         argvals.push_back(std::move(v));\n22cce4dc5 (Wouter van Oortmerssen 2026-09-04 10:46:40 -0700 345)     }\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 346)     {\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 347)         Discovering discovering(*this, c);\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 348)         for (auto &a : c->args) {\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 349)             Val v;\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 350)             {\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 351)                 PathScope ps(*this, a);\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 352)                 v = CheckV(a, nullptr);\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 353)             }\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 354)             // A pending array (`var out = []`) is completed by the builtin\n23fdb9013 (Wouter van Oortmerssen 2026-10-21 01:47:22 -0700 355)             // sharing this name (push, append, alloc_index, alloc_ref,\n23fdb9013 (Wouter van Oortmerssen 2026-10-21 01:47:22 -0700 356)             // format), never by user code.\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 357)             if (nomatch && IsPendingArray(v.type)) {\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 358)                 *nomatch = true;\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 359)                 return Val {};\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 360)             }\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 361)             RequireComplete(v.type, a->line);\n6df9ef96f (Wouter van Oortmerssen 2026-09-28 11:50:33 -0700 362)             RefArg(a, v);\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 363)             argnodes.push_back(a);\ne56f27687 (Wouter van Oortmerssen 2026-09-24 23:48:06 -0700 364)             a->exprtype = v.type;\n8ad29b5e9 (Wouter van Oortmerssen 2026-10-11 15:10:46 -0700 365)             argvals.push_back(std::move(v));\n22cce4dc5 (Wouter van Oortmerssen 2026-09-04 10:46:40 -0700 366)         }\n22cce4dc5 (Wouter van Oortmerssen 2026-09-04 10:46:40 -0700 367)     }\nba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 368)     // A function whose header was lost to a parse error has nothing to\nba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 369)     // check the call against, nor the call's result to go on with.\nba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 370)     for (auto sf : cands)\nba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 371)         if (sf->brokensig) throw Abandoned {};\n22cce4dc5 (Wouter van Oortmerssen 2026-09-04 10:46:40 -0700 372)     MatchInfo best;\n",
+    "stderr": ""
+  }
+]

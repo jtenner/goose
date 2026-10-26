@@ -1,0 +1,73 @@
+{
+  "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "executable_sha256": "d3f7d160782eaef5bcdb5dd5f4e2952fa8640f97d2eaa389f39121ffac729951",
+  "unchanged_executable": true,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "master"
+      ],
+      "exit_status": 0,
+      "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n3ef85aa33971632971c80665f4b3dca7d4131dbc\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "master",
+        "--",
+        "src",
+        "third_party",
+        "cmake",
+        "stdlib",
+        "CMakeLists.txt"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--exit-code",
+        "master",
+        "--",
+        "src",
+        "third_party",
+        "cmake",
+        "stdlib",
+        "CMakeLists.txt"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "fixtures": [
+    {
+      "source_path": "test/bug_hunt_r2/types_calls/block_untyped.goose",
+      "tracked_path": "test/r2_verification/R3/fixtures/block_untyped.goose",
+      "identical_to_fixture_commit": true,
+      "sha256": "8819e4a3d65bf1e57407d8919423a8faa5958ea3c76e783cde6085155f2e9fe0"
+    },
+    {
+      "source_path": "test/bug_hunt_r2/types_calls/block_typed.goose",
+      "tracked_path": "test/r2_verification/R3/fixtures/block_typed.goose",
+      "identical_to_fixture_commit": true,
+      "sha256": "f4889169326a56247e33e797a5535bb132b676b9a89622f4f940e0203543dd29"
+    },
+    {
+      "source_path": "test/bug_hunt_r2/types_calls/named_untyped.goose",
+      "tracked_path": "test/r2_verification/R3/fixtures/named_untyped.goose",
+      "identical_to_fixture_commit": true,
+      "sha256": "38a40ad61d2ba4b37d9d36947bb10f1722de1e486c0b94b62d39c8c6066c13f8"
+    }
+  ]
+}

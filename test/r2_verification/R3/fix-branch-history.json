@@ -1,0 +1,420 @@
+[
+  {
+    "branch": "fix/goose-bench-compatibility-protocol",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-bench-compatibility-protocol",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "0be4805b46fc7d768b6a51e3bd9b1dd6f81fc060 Reject index-qualified benchmark checksum results\nb49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence\n4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests\n96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots\n41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-bench-evidence-completeness",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-bench-evidence-completeness",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence\n4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests\n96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots\n41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-bench-experiment-isolation",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-bench-experiment-isolation",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence\n4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests\n96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots\n41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-bench-input-identity",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-bench-input-identity",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence\n4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests\n96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots\n41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-bench-rereview-fixes",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-bench-rereview-fixes",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence\n4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests\n96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots\n41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-bench-review-followups",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-bench-review-followups",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence\n4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests\n96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots\n41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-bench-supervisor-lifecycle",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-bench-supervisor-lifecycle",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "b49b04948141448b5429fc6145a30bdf084fd910 Cover declaration recovery and preserve nested helper independence\n4dd775ae01e29d686b3f045b226ff4ebe4ee2a80 Preserve and check benchmark metadata in the subset compiler and bootstrap tests\n96027c12be6c7deb0b099cf18b5e6adbafb4f721 Add contextual benchmark declarations and checked scalar entry roots\n41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f1-reassoc-discard",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f1-reassoc-discard",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f10-process-stdin",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f10-process-stdin",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f11-process-quote",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f11-process-quote",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f2-completion-name",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f2-completion-name",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f3-call-hierarchy-stale",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f3-call-hierarchy-stale",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f4-tre-arg",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f4-tre-arg",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f5-tre-accum",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f5-tre-accum",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f6-f32-cast",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f6-f32-cast",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f7-utf8",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f7-utf8",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f8-cr-eof",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f8-cr-eof",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "fix/goose-f9-float-format",
+    "argv": [
+      "git",
+      "log",
+      "master..fix/goose-f9-float-format",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "41dc6eb30e9363f1f97a51aeb047aad18d96746c perf: journal deferred analysis mutations instead of copying whole state\n755dc3d27f0abe60359db34eb4757746b1f2c888 test: bound deferred transaction work across growing unused roots\ne9903158185a6f3b65306af401a79193f0687a83 Merge verified fork dependencies; retain reviewed integration resolutions\n4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\n4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "origin/fix/builder-return-alignment",
+    "argv": [
+      "git",
+      "log",
+      "master..origin/fix/builder-return-alignment",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "branch": "origin/fix/const-if-condition-locations",
+    "argv": [
+      "git",
+      "log",
+      "master..origin/fix/const-if-condition-locations",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  },
+  {
+    "branch": "origin/fix/native-library-header",
+    "argv": [
+      "git",
+      "log",
+      "master..origin/fix/native-library-header",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "4f9462cf89df8a944933fba7df55e0d9d0bd5694 feat(memory): add explicit unsafe pointer intrinsics and raw C interop\n01beae48666eb2771a772e24e05fa35982962618 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases\n",
+    "stderr": ""
+  },
+  {
+    "branch": "origin/fix/worker-packet-alignment",
+    "argv": [
+      "git",
+      "log",
+      "master..origin/fix/worker-packet-alignment",
+      "--format=%H %s",
+      "--",
+      "src/typecheck_calls.h",
+      "src/typecheck.h",
+      "src/typecheck_exprs.h",
+      "src/typecheck_types.h",
+      "src/typecheck_nodes.h",
+      "src/type_queries.h"
+    ],
+    "exit_status": 0,
+    "stdout": "4acc70add406798158f3ec0dd4768c3ad1776334 feat: select const if constructor initializer fragments\n151bbc7ac96e1f3e609ca75b683802339a27132e feat: support const if in struct field declarations\n3e81c3e32cc4d166803dedb106079fcab0839ffc feat: add native const if specialization-time branching\ndbe2482a49b90cf530b3a19197e176afc9a75716 fix: propagate native definitions through constants, inlining, and editor analysis\nae6499f9354a431110f88666e026dba62d5bbe5a feat: add native typed CLI compile-time definitions\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,274 @@
+
+src/typecheck_calls.h
+238: // A non-fixed lvalue argument passes by reference (§4.1): it becomes `&a`
+239: // before any candidate sees it. The user's own `&` on one is redundant. A
+240: // control construct's value is no storage, even where its one branch is: a
+241: // reference parameter binds its branches instead (BindBranchesByRef).
+242: inline void TypeCheck::RefArg(Node *&a, Val &v) {
+243:     // A resizable without a header of its own (C.2) stays a value, which a
+244:     // slice parameter still takes whole.
+245:     if (IsNonFixedLValue(v) && !v.storagebranches && Referenceable(a, v)) a = AutoRef(a, v);
+246:     else if (UserRefOf(a) && IsNonFixedRef(v))
+247:         Warn(a, cat("redundant &: ", ExprStr(Is<Unary>(a)->child),
+248:                     " is passed by reference without it (§4.1)"));
+249: }
+250: 
+251: // The type bindings a parameter default sees (§7.1): the function's own, and
+252: // those of the functions a nested one is declared in that no type parameter
+253: // of a function inside hides (§11.1), but no function value bound to a
+254: // generic parameter, which a default does not call.
+255: inline FnSpec *TypeCheck::ParamDefaultEnv(const MatchInfo &mi) {
+256:     auto env = ast.NewFunValEnv();
+
+src/typecheck_calls.h
+350:             {
+351:                 PathScope ps(*this, a);
+352:                 v = CheckV(a, nullptr);
+353:             }
+354:             // A pending array (`var out = []`) is completed by the builtin
+355:             // sharing this name (push, append, alloc_index, alloc_ref,
+356:             // format), never by user code.
+357:             if (nomatch && IsPendingArray(v.type)) {
+358:                 *nomatch = true;
+359:                 return Val {};
+360:             }
+361:             RequireComplete(v.type, a->line);
+362:             RefArg(a, v);
+363:             argnodes.push_back(a);
+364:             a->exprtype = v.type;
+365:             argvals.push_back(std::move(v));
+
+src/typecheck_calls.h
+3762: // ------------------------------------------------------------------
+3763: // Calling a function value F(a): the body is cloned and checked inline
+3764: // in the lexical environment it was written in (§7.6).
+3765: 
+3766: inline Val TypeCheck::CheckFunValCall(Call *c, const FnValBind &fb, TypeExpr *expected) {
+3767:     if (c->trailing)
+3768:         Error(c, "a function value call cannot itself take a trailing block");
+3769:     if (fb.named) {
+3770:         vector<SFunction *> cands = fb.set ? *fb.set : vector<SFunction *> { fb.named };
+3771:         Node *nopre = nullptr;
+3772:         return ResolveCall(c, cands, fb.env, fb.named->name, nullptr, nopre, reachable,
+3773:                            nullptr, expected);
+3774:     }
+3775:     auto fv = fb.fv;
+3776:     auto entryreach = reachable;
+3777:     // The body runs in this body's state, as part of the calling statement:
+3778:     // kills hold neither into it nor out of it (Kill), as across any call.
+3779:     cur.kills.clear();
+3780:     if (!c->tyargs.empty()) Error(c, "a block takes no type arguments");
+3781:     vector<Val> argvals;
+3782:     argvals.reserve(c->args.size());
+3783:     for (auto a : c->args) {
+3784:         PathScope ps(*this, a);
+3785:         auto v = CheckV(a, nullptr);
+3786:         a->exprtype = v.type;
+3787:         argvals.push_back(std::move(v));
+3788:     }
+3789:     vector<Param> params;
+3790:     if (fv->explicit_params) {
+3791:         params = fv->params;
+3792:         if (params.size() != argvals.size())
+3793:             Error(c, cat("this function value takes ", (int64_t)params.size(),
+3794:                          " argument(s), ", (int64_t)argvals.size(), " given"));
+3795:     } else if (argvals.size() == 1) {
+3796:         Param p;
+3797:         p.name = "it";
+3798:         params.push_back(p);
+3799:     } else if (!argvals.empty()) {
+3800:         Error(c, "a block with multiple arguments needs named parameters (x, y => ...)");
+3801:     }
+3802:     // Parameter types: annotations resolve in the defining environment.
+3803:     vector<TypeExpr *> ptypes;
+3804:     for (size_t i = 0; i < params.size(); i++) {
+3805:         if (params[i].type) {
+3806:             auto t = SubstEnv(params[i].type, fb.env);
+3807:             ValidateType(t, c->line, VT_PARAM);
+3808:             ptypes.push_back(t);
+3809:         } else {
+3810:             auto nt = NaturalType(argvals[i]);
+3811:             if (!nt || nt->kind == TY_VOID || nt == fntype)
+3812:                 Error(c->args[i], "cannot infer a type for this argument");
+3813:             ptypes.push_back(nt);
+3814:         }
+3815:         if (!params[i].type || params[i].type->kind != TY_SLICE) NoArrayJoin(argvals[i]);
+3816:     }
+3817:     RefSliceArgs(argvals, ptypes, c->line);
+3818:     auto argsreach = reachable;
+3819:     reachable = entryreach;
+3820:     {
+3821:         DestScope ds(*this, Dest {});
+3822:         for (size_t i = 0; i < ptypes.size(); i++) {
+3823:             auto byref = argvals[i].storagebranches && ptypes[i]->kind == TY_REF;
+3824:             if (!byref) RefCopyWarnings(argvals[i]);
+3825:             auto viewed = ViewedWhole(c->args[i], argvals[i], ptypes[i]);
+3826:             auto v = CheckArg(c->args[i], ptypes[i]);
+3827:             // A control construct whose branches this bound by reference, or
+3828:             // viewed whole, is that reference or slice, rooted where its
+3829:             // branches are, and a [] a view of its temporary.
+3830:             if (byref || viewed) argvals[i] = v;
+3831:         }
+3832:     }
+
+src/typecheck_exprs.h
+789: // A reference to a non-fixed value denotes a non-fixed lvalue (§3.8). A
+790: // varint pointee loads as the i64 it decodes to, a fixed-size value.
+791: inline bool TypeCheck::IsNonFixedRef(const Val &v) {
+792:     return IsPlainRef(v.type) && ClassOf(LoadType(v.type->ref->sub)) != SC_FIXED;
+793: }
+794: 
+795: // Whether a resizable-valued path has a header of its own to reference
+796: // (C.2): a variable, or the tail of a frame object.
+797: inline bool TypeCheck::Referenceable(Node *n, const Val &v) {
+798:     if (ClassOf(v.type) != SC_RESIZABLE) return true;
+799:     if (Is<Ident>(n)) return true;
+800:     auto d = Is<Dot>(n);
+801:     return d && FieldsInFrame(d);
+802: }
+803: 
+804: // Whether the struct d steps into is a frame object held as one (C.2): a
+805: // variable, a reference's pointee, a temporary, or the tail of a frame
+806: // object held so in turn. As the tail of a value that is not a frame object
+807: // it is bytes of that value, and its own tail has no header either.
+808: inline bool TypeCheck::FieldsInFrame(Dot *d) {
+809:     auto ot = d->obj->exprtype;
+810:     if (!ot) return false;
+811:     auto pointee = ot->kind == TY_REF;
+812:     if (pointee) ot = ot->ref->sub;
+813:     if (ot->kind != TY_STRUCT || !GetStructInst(ot)->frameobj) return false;
+814:     auto od = Is<Dot>(d->obj);
+815:     return pointee || !od || FieldsInFrame(od);
+816: }
+817: 
+818: // A reference to a resizable value is a reference to its header (C.2), and
+819: // only a variable and a frame object's tail have one of their own.
+820: [[noreturn]] inline void TypeCheck::NoResizableRef(Node *at) {
+821:     Error(at, "cannot reference a resizable value nested in a variable-size prefix "
+822:               "or an ADT payload; reference the owning variable instead");
+823: }
+824: 
+825: inline bool TypeCheck::UserRefOf(Node *n) {
+826:     auto u = Is<Unary>(n);
+827:     return u && u->op == T_BITAND && !u->synth;
+828: }
+829: 
+830: // A non-fixed value reaches a value destination only as an rvalue or an
+831: // explicit copy (§4.1): an lvalue, or a reference to one, is never copied
+832: // implicitly. A function's own local is moved by `return`, or as its body's
+833: // final expression.
+834: inline bool TypeCheck::ImplicitCopy(const Val &v, Node *n, TypeExpr *dt) {
+835:     if (!reachable) return false;
+836:     if (IsRefOrSlice(dt) || dt->kind == TY_VOID) return false;
+837:     if (ClassOf(dt) == SC_FIXED) return false;
+838:     auto src = IsPlainRef(v.type) ? v.type->ref->sub : v.type;
+839:     // A varint is read as the i64 it decodes to (§3.6), like any scalar.
+840:     if (ClassOf(src) == SC_FIXED || IsVarintT(src)) return false;
+841:     if (!v.lvalue && !IsPlainRef(v.type)) return false;
+842:     if (inreturn && v.lvalue && IsOwnLocal(n)) return false;
+843:     return true;
+844: }
+845: 
+846: inline void TypeCheck::ImplicitCopyError(Node *n) {
+847:     auto u = Is<Unary>(n);
+848:     auto what = ExprStr(u && u->op == T_BITAND ? u->child : n);
+849:     Error(n, cat(what, " is not fixed-size and is not copied implicitly (§4.1): pass copy(",
+850:                  what, ") for a copy, or bind it by reference"));
+851: }
+852: 
+853: // A branch `&x` of a fixed-size x whose construct copies it (§4.1).
+
+docs/goose_spec.md
+700: * Binding contexts keep the reference rather than loading through it. An
+701:   initializer, argument or field whose *declared type* is a reference type
+702:   binds the reference value, and binds an lvalue of the pointee type by
+703:   reference without `&` (§4.1; writing the `&` warns). Where a *variable's*
+704:   type is inferred (`let x = r;`), a reference to a fixed-size value decays
+705:   to a copy of the pointee. The exception is an explicit `&lvalue`
+706:   initializer, which infers the reference type; a construct choosing one,
+707:   such as `if c { &a } else { &b }`, does not, and its value is a copy
+708:   (§4.1). A non-fixed lvalue, by contrast, binds by reference
+709:   (`let w = words[0];` names the element), and so does a reference to a
+710:   non-fixed value (`let a = c.args;`, with `args: u8[>..]&`, binds what the
+711:   field refers to, as `.=` does). To bind a reference-returning call to a
+712:   fixed-size value, use `.=` (`let e .= pool.push(v);`) or annotate
+713:   (`let e: T& = pool.push(v);`). A value holding self-relative references
+714:   cannot be copied at all (§3.9). A function whose result type is inferred
+715:   takes it from a return in the same way (§7.1). An untyped parameter is an
+716:   anonymous type variable and binds the argument's exact type, reference or
+717:   not, exactly as an explicit `<T>` does (§7.7). For a fixed value, `f(&x)`
+718:   hands `f` a reference and `f(x)` a copy; a non-fixed lvalue is a
+719:   reference either way.
+720: * References to `varint` fields are always read-only (varints are written
+721:   only at construction, §3.6).
+
+docs/goose_spec.md
+1086: ### 4.1 Everything is a value; passing by size class
+1087: 
+1088: Goose has **value semantics**: a variable, field or element owns its value
+1089: inline, and a destination (an assignment, an argument, a return, a push, a
+1090: field initializer) receives a value of its own. How a value gets there
+1091: depends on its size class (§1.1):
+1092: 
+1093: * **Fixed-size values connect by value.** Scalars, structs, fixed arrays,
+1094:   references and slices are copied. Copying a reference or slice copies the
+1095:   reference or slice itself, never the pointee. Large fixed values are
+1096:   copied silently; there is no size threshold. A fixed array whose
+1097:   destination is a slice of its element type is not copied but viewed, as
+1098:   any array is (§3.10).
+1099: * **Non-fixed values are never copied implicitly.** A variable- or
+1100:   resizable-class *lvalue* (a variable, field or element) binds by reference
+1101:   when its destination has a reference or slice type, or is an untyped
+1102:   parameter (§7.7), an un-annotated `let`/`var`, a `for` binding, or a
+1103:   result whose type is inferred (§7.1). At a value-typed destination such an
+1104:   lvalue is an error.
+1105:   A value-typed destination takes an **rvalue** (a literal, a call's result,
+1106:   a constructing expression, built in place per §4.3) or an explicit
+1107:   **`copy(x)`**, which is a fresh copy of the stored value, constructed at
+1108:   the destination like any other rvalue. A function's own local is *moved*
+1109:   by `return`, or as its body's final expression (§7.3).
+1110: 
+1111: So `f(xs)` passes a `u8[][>..]` variable by reference to each of
+1112: `fn f(xs: u8[][:])`, `fn f(xs: u8[][>..]&)` and `fn f(xs)`. `out.push(w)`
+1113: needs to be written `out.push(copy(w))` when `w` names storage. `x.f(a)`
+1114: (§7.1) reads as `f(x, a)` whatever `x`'s size class. At an untyped
+1115: destination, a reference to a *fixed* value is still written `&x`
+1116: (`let r = &n;`, or equivalently `let r .= n;`, §3.8; `f(&n)` into an untyped
+1117: parameter). Wherever the destination's own type is a reference, the `&` is
+1118: redundant, and a redundant `&` is a warning.
+1119: 
+1120: These destinations give an `if`, `match`, `block`, `loop` or bare `{ }` no
+1121: destination type: an un-annotated `let`/`var`, a result whose type is
+1122: inferred (§7.1), an untyped parameter, an operand, or the value a `for`,
+1123: `[..]` or builtin works on. There, the construct's value is a copy of what
+1124: the branch taken gives, unless its branches join as a slice (§6.4). A
+1125: reference to a fixed-size value (`&x` included) is copied as its pointee
+1126: there, as it is wherever a reference meets a value (§3.8).
+1127: `let r = if c { &a } else { &b };` makes `r` a copy of `a` or `b`, so the
+1128: `&`s are redundant and warn. A branch naming non-fixed storage, or a
+1129: reference to it, is an error there, as it is at a value-typed destination;
+1130: `let x = if c { copy(a) } else { copy(b) };` writes the copies out
+1131: explicitly.
+1132: 
+1133: At a reference-typed destination (an annotated `let`/`var`, a reference
+1134: parameter), each branch binds by reference instead, whatever its size class.
+1135: `let r: i64& = if c { a } else { b };` binds `a` or `b` itself.
+
+docs/goose_spec.md
+2503:   forwards all of a multi-result call's results, adapting each to its
+2504:   corresponding declared return type.
+2505: 
+2506: Declarations at top level are order-independent (whole-program compile);
+2507: only global initializers have ordered semantics (§11.1).
+2508: 
+2509: ### 7.2 Parameter passing
+2510: 
+2511: Parameter passing works like `=` (§4.1): the parameter's type is the
+2512: destination, and the argument connects to it by size class. A fixed-size
+2513: argument is copied into a by-value parameter and bound by a reference-typed
+2514: one (`fn inc(n: i64&)` is called as `inc(n)`; `inc(&n)` means the same and
+2515: draws a warning). A non-fixed lvalue argument binds by reference to a
+2516: reference, slice or untyped parameter, and is an error for a by-value one.
+2517: `f(copy(xs))` writes the copy out explicitly, and `f(make())` constructs
+2518: the result in the parameter's slot (§4.3). Array→slice conversion at call
+2519: sites (§3.10) is the only change of shape; it is cheap and never copies.
