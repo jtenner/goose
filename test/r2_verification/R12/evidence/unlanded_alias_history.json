@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "log",
+    "--all",
+    "--not",
+    "master",
+    "--format=%H %s",
+    "--regexp-ignore-case",
+    "--grep=alias\\|qualifier\\|R12"
+  ],
+  "exit_status": 0
+}

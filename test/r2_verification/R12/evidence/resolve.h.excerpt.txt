@@ -1,0 +1,44 @@
+180:     // Substitute alias uses: the use-site node becomes a copy of the target
+181:     // type (sharing its detail), keeping its own source line for diagnostics.
+182:     // A `..` on the use gets a fresh detail with the flag set instead. Either
+183:     // way the node is marked as an alias use (TypeExpr::aliasuse).
+184:     for (auto t : types) {
+185:         if (t->conditional) continue;
+186:         if (t->kind != TY_UNRESOLVED) continue;
+187:         auto use = t->named;
+188:         // The use names the alias, whatever else it says wrongly.
+189:         if (!use->args.empty())
+190:             ErrorAt(t, use, cat("type alias ", use->name, " takes no type arguments"));
+191:         auto target = t;
+192:         for (auto depth = 0; target->kind == TY_UNRESOLVED; depth++) {
+193:             assert(depth <= (int)ast.aliases.size());   // checkaliases ended every cycle.
+194:             target = ast.LookupAlias(target->named->name, target->named->ns)->type;
+195:         }
+196:         auto varmode = use->varmode;
+197:         if (varmode && target->kind == TY_ENUM && target->enu->varmode) {
+198:             ErrorAt(t, use, "type is already variable-mode");
+199:             varmode = false;
+200:         } else if (varmode && target->kind != TY_ENUM) {
+201:             // An alias's type names no generic (unknownin): a name in it
+202:             // that names nothing is the struct standing for it, whose `..`
+203:             // is a consequence of the error reported for the name.
+204:             if (!(target->kind == TY_STRUCT && target->struc->st->unknown))
+205:                 ErrorAt(t, use, "variable mode (..) requires an ADT type");
+206:             varmode = false;
+207:         }
+208:         if (varmode) {
+209:             auto d = ast.NewDetail<TypeEnum>();
+210:             d->en = target->enu->en;
+211:             d->args = target->enu->args;
+212:             d->varmode = true;
+213:             t->kind = TY_ENUM;
+214:             t->enu = d;
+215:         } else {
+216:             auto line = t->line;
+217:             auto cq = t->cq;
+218:             *t = *target;
+219:             t->line = line;
+220:             t->cq = t->cq || cq;   // `const Alias` keeps its qualifier.
+221:         }
+222:         t->aliasuse = true;
+223:     }

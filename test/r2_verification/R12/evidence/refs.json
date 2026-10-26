@@ -1,0 +1,8 @@
+{
+  "command": [
+    "git",
+    "for-each-ref",
+    "--format=%(refname) %(objectname)"
+  ],
+  "exit_status": 0
+}

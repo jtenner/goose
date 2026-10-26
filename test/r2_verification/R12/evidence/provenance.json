@@ -1,0 +1,32 @@
+{
+  "cmake": "/home/dev/.local/bin/cmake",
+  "ninja": "/home/dev/.local/bin/ninja",
+  "c++": "/usr/bin/c++",
+  "cc": "/usr/bin/cc",
+  "python3": "/usr/bin/python3",
+  "mise": "/usr/local/bin/mise",
+  "goose": "/home/dev/.local/share/mise/shims/goose",
+  "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "source_tree": "56258f520d22a4c89f98b21b3ca35b89538d5237",
+  "branch": "t3/verify-forward-alias-const",
+  "platform": "Linux 6.12.113+deb13-amd64 x86_64",
+  "cxx_version": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "fixture_origin": "5739c77356f6cabba47bac3ded6086bf698494d1",
+  "fixture_hashes": {
+    "alias_const_chain_direct.goose": "c707fe808890a18647f54f4e55ebce7c624da529ac1e5569aedfab565d6de7c1",
+    "alias_const_chain_forward.goose": "888d892d2fd1d0db8153ca8acbeecd018c397018b2a0dc7f15b6da5be072479a",
+    "alias_const_chain_reverse.goose": "0075fafb6e879b60bd97c0a240529b4e9f14b5a4e79d15cd17d2f50daa67f707"
+  },
+  "executable": "/home/dev/.t3/worktrees/goose/t3-0ca54233/build-r2-verify/goose",
+  "executable_sha256": "e2b28ecf0a15d4db24ac89d8a92f32d13aadc0b7c6b526e033ff1c56a1017c4b",
+  "cmake_cache": {
+    "CMAKE_BUILD_TYPE:STRING": "Debug",
+    "CMAKE_CXX_COMPILER:FILEPATH": "/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_DEBUG:STRING": "-O0 -g0",
+    "CMAKE_C_COMPILER:FILEPATH": "/usr/bin/cc",
+    "CMAKE_C_FLAGS_DEBUG:STRING": "-O0 -g0",
+    "GOOSE_BUILTIN_LIBS:STRING": "",
+    "CMAKE_HOME_DIRECTORY:INTERNAL": "/home/dev/.t3/worktrees/goose/t3-0ca54233"
+  },
+  "initial_branch": "t3/verify-forward-alias-const"
+}

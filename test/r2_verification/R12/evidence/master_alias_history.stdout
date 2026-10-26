@@ -1,0 +1,61 @@
+61d60330d68a82d1e590879bfbdb0d291c064866 test: verify physical byte order through configuration aliases
+d87e2111df28911f751aaab52be2b42ab12ac55f fix(memory): invalidate raw aliases across worker synchronization
+3414ef7ef5bfde21d7f9d194972ee345b0d477f7 test(memory): cover synchronized raw aliases across workers
+4762fd9b7d8426e95bd60a528dd678a68dd7a62c fix(memory): invalidate alias bounds facts after unsafe writes
+240f1cdf725ffc6696da139007a8a3444f88ecb6 test: check native configuration aliases in odd-offset worker packets
+137194fdc3e05de321fc43e561f8e7632a925750 fix(memory): invalidate raw alias facts across native atomic synchronization
+b65ce46554d7d7c5847ed83669406d920206786a test: verify physical byte order through configuration aliases
+ff1ddc9b6122bc888e027f20d92069729f8b97d2 fix(memory): invalidate raw alias facts across native atomic synchronization
+8e71a106a36d7cf3c5b7604508b9c14e424283a7 fix(memory): invalidate raw aliases across worker synchronization
+9671d337beb7d18afb28aec96e6126a531664df6 test(memory): cover synchronized raw aliases across workers
+31f0c6dfb30b454c56a78d0d435d6d9abd66e16c fix(memory): invalidate alias bounds facts after unsafe writes
+949698c4d503c1a6b0af94e099bba2a4adce7e2d fix(memory): invalidate raw alias facts across native atomic synchronization
+02d53105dc3cb45829a29ea15f60567cc28f0437 fix(memory): invalidate raw aliases across worker synchronization
+4fd469b5dd6fc606d3d045a3089a90d75932b40c test(memory): cover synchronized raw aliases across workers
+2c2c609c167b2e5f9c5d6e7c8e9f12e6c6fceae5 fix(memory): invalidate alias bounds facts after unsafe writes
+56008a498c6d1c25e66cd1946651a79a8a963e11 Share the C backend's duplicated helpers and fix stale comments
+c4fb41748525ad1b8d0fd03da449e37f81a2e1d0 Take a `..` on an alias of an unknown type name for a consequence
+d50c6be3665e930d204f003832ad65f67b0b60bb State a counted push loop's length only where no push aliases it
+228f1ad14bae307f86a559d1e20ce590cd540f2c Kill aliased places when a reference in a field or element changes
+ac9de76a38f4f08ad20d090e27a4b5974a45e32b Keep the print cursor a plain pointer so generated C compiles without const warnings (#43)
+877aaae4125a32f964983b4b0be99552e20209b5 Source provider, --offline, and documentation comments
+a6e2cfd642e2e97c79aa824564c4670ccd728933 Record columns and ends in the AST, and diagnostics as data
+2991e81277aab4f9e50936ec0753c980ad869d80 Bound a callee's shrink through a struct argument by what the struct holds
+3183479651dda5dd8b7ba742d884c24ed82a4680 Let gcc vectorize a loop updating a[i] by a narrow loop-invariant division
+f084e52c64496145c49dc043fc18c5e712d132e2 fix(optimizer): preserve aliased recursive guard reads (#23)
+679c3ef6f637c391dd539e947788418159f41527 Store to a destination nothing can move as it is spelled
+6ecbb881c7a6355a8ac28431f948ca437182e1f5 Give type-parameter locals and parameters the plain reference for links
+b976ab909021e5dedb3b26f73192249a3f71bd26 Read the views of arrays in fields once ahead of loops
+61f7e2dab1c094d955870c3377ad2b8cf2b80c7d Sync a call only for the stacks it is handed; cache growth per block
+4d333daf69e1bd37043dbd1190d14c6f4050d250 Keep stack tops and counts in locals for more stacks
+59e836b7ee6873e4b8dc538fc382f924a1ae1e03 BCE: bridge a bumped length only where a fact names it
+e1836fd67dff419873dd3789ffde8afc602a635a Fold constant globals that name other constant globals into static const data
+1d27ca0dacc5af1c87fb49e1943ce0dc3dbbd5bc Document why render functions need no data stack index
+7ac49fbcdac13f3146a402279b5932320884ef44 Keep self-relative references out of a resizable ADT's non-resizable payloads
+1d6723afdb89b55b23dd8b1f72276f7bd83ff308 Keep self-relative references out of fixed-mode ADT payloads
+ad128aa9cde2d96419c3d2ea67f41782279e3a2e Reject a size or fill count naming a local that hides a named constant
+c76ceffa818d8963f72c6bda5abb19ccdf7af307 Let a value fit a slot of its own type made `const`
+ecdefaa4f7827bcb82733f67567b9350cc34ab3b Judge a class a holder refers to by the activation's stores, the rest at each call
+23b188f8acec1b60c8a4371b9ab3262f2baf02e8 Judge what a parameter's elements hold at each call, by its argument's record
+a58d2d4c7875cb7ffa51fd04a9bf08627526c81b Kill the lengths a slot or an element holds wherever a store reaches it
+37a8ad5ec620a29cfdb2892f9e2e76081959bbc0 Reject match patterns that can never match
+19da6d1e07d46d3bf1e261f8c9ac1a5d22445cdb gfx: leave "Menu" to SDL, which names two keys so
+3259cd7e9fd8ec8e52358214e368bb8545f78b07 fix: infer a reference result from a returned non-fixed reference or lvalue
+12e291b20ff00b5adf1ea5dea38f33b8b6a82f13 fix: take a store's candidate owners from the storage its path reached
+fe901f55c9502713743c21f18c7083966b2b7fbc fix: bind an inferred variable to a reference to a non-fixed value by reference
+4e95a5f38554aa8bb31ec80466782fab5378a111 feat: keep views of grow-shrink scratch live across balanced calls
+24876620a44c9dec6fa2feb19db3001e29ba61f6 Reject a whole assignment whose right-hand side uses the array it rebuilds
+f527e68052ec3fff30a7eddf0902dd36f3e46f07 Key a specialization on how its arguments' root depths relate
+6a5a88fb1aa6f9ff44f994432dc1e23cad7f738c Share three typecheck idioms that were spelled out twice
+5036c58c0b81de2e513f139848d3a06a0f4a5e3d Tidy what the compiler's file splits left behind
+e0f6b3bd2b981cff0d92aa8a48232650e4daee9e Diagnose unsupported resizable ADT payload operations before codegen
+4f0727bb4f6f8d06597fb1b2fd7de8ab2065ee28 Account for frame-object tails and caller parameters in stack-top alias checks
+e0314efc0181c2c8c10bd6cead9cd6144c9c621f Resolve lexical type parameters before namespace type names
+5bc0e26ff3bb0b209b447f1676a3d6cee55e9c0d Apply namespace precedence across all type declaration kinds
+f64b4aa24e538804c1b0ab0327dd4c0ced289e2b Diagnose structural type alias cycles before substitution
+769915d71166209d44b81614f0fdc5b1af723a8c Keep variant names stable across name resolution
+cae09614a0b73180f9e37f67407252af08dd0166 Add pool-relative references: T&<u32 in pool>
+479283172f176fccc93bbd874eb4c949e7d4f026 Hoist an array view reached through a reference out of a loop
+7a7ac87532e109340d02bd5dc9c5e05cbee6239f Hoist a loop's array view when the length provably cannot change
+432f8ceed537c85e4599b660197c790807846aa8 Cache data-stack tops in locals
+8cd675fc666113d5da3828acbfc19e688a235a70 Add bounds-check elimination

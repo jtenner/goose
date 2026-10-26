@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "log",
+    "master",
+    "--format=%H %s",
+    "--",
+    "src/resolve.h"
+  ],
+  "exit_status": 0
+}

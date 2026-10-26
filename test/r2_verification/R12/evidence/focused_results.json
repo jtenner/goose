@@ -1,0 +1,14 @@
+[
+  {
+    "case": "alias_const_chain_forward",
+    "expected_const_write_rejection": false
+  },
+  {
+    "case": "alias_const_chain_reverse",
+    "expected_const_write_rejection": true
+  },
+  {
+    "case": "alias_const_chain_direct",
+    "expected_const_write_rejection": true
+  }
+]

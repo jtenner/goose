@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "master",
+    "--",
+    ".",
+    ":(exclude)test/r2_verification/R12",
+    ":(exclude)docs/r2-verification/R12.md"
+  ],
+  "exit_status": 0
+}

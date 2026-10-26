@@ -1,0 +1,30 @@
+4dd379f1f (Wouter van Oortmerssen 2026-08-28 15:33:21 -0700 191)         auto target = t;
+4dd379f1f (Wouter van Oortmerssen 2026-08-28 15:33:21 -0700 192)         for (auto depth = 0; target->kind == TY_UNRESOLVED; depth++) {
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 193)             assert(depth <= (int)ast.aliases.size());   // checkaliases ended every cycle.
+7d340ea9f (Wouter van Oortmerssen 2026-09-09 12:07:21 -0700 194)             target = ast.LookupAlias(target->named->name, target->named->ns)->type;
+4dd379f1f (Wouter van Oortmerssen 2026-08-28 15:33:21 -0700 195)         }
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 196)         auto varmode = use->varmode;
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 197)         if (varmode && target->kind == TY_ENUM && target->enu->varmode) {
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 198)             ErrorAt(t, use, "type is already variable-mode");
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 199)             varmode = false;
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 200)         } else if (varmode && target->kind != TY_ENUM) {
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 201)             // An alias's type names no generic (unknownin): a name in it
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 202)             // that names nothing is the struct standing for it, whose `..`
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 203)             // is a consequence of the error reported for the name.
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 204)             if (!(target->kind == TY_STRUCT && target->struc->st->unknown))
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 205)                 ErrorAt(t, use, "variable mode (..) requires an ADT type");
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 206)             varmode = false;
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 207)         }
+ba0b0a4f3 (Wouter van Oortmerssen 2026-10-17 17:08:53 -0700 208)         if (varmode) {
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 209)             auto d = ast.NewDetail<TypeEnum>();
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 210)             d->en = target->enu->en;
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 211)             d->args = target->enu->args;
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 212)             d->varmode = true;
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 213)             t->kind = TY_ENUM;
+c4fb41748 (Wouter van Oortmerssen 2026-10-21 01:07:24 -0700 214)             t->enu = d;
+4dd379f1f (Wouter van Oortmerssen 2026-08-28 15:33:21 -0700 215)         } else {
+4dd379f1f (Wouter van Oortmerssen 2026-08-28 15:33:21 -0700 216)             auto line = t->line;
+33c589ae5 (Wouter van Oortmerssen 2026-09-10 11:05:37 -0700 217)             auto cq = t->cq;
+4dd379f1f (Wouter van Oortmerssen 2026-08-28 15:33:21 -0700 218)             *t = *target;
+4dd379f1f (Wouter van Oortmerssen 2026-08-28 15:33:21 -0700 219)             t->line = line;
+33c589ae5 (Wouter van Oortmerssen 2026-09-10 11:05:37 -0700 220)             t->cq = t->cq || cq;   // `const Alias` keeps its qualifier.

@@ -1,0 +1,71 @@
+300:   error even where a condition would end it at run time, since every
+301:   construction checks the defaults it takes. If the construction that
+302:   takes the default again is in the body of a function declared outside
+303:   the default, which the default calls, it makes that function recursive
+304:   instead (§7.8).
+305: * Layout is declaration order; variable/resizable fields obey §3.4.
+306:
+307: Struct and enum declarations introduce **nominal** types. `type Name = T;`
+308: declares an alias. Generic structs: `struct Pair<T> { a: T, b: T }`,
+309: monomorphized like functions.
+310:
+311: A generic type's instantiations must be finite, as a function's
+2500:   or branch cannot end in `a, b`, so `return if c { 1, 2 } else { 3, 4 };`
+2501:   is an error, and each branch has to return its values itself. A
+2502:   multi-name binding requires exactly that many results. `return f()`
+2503:   forwards all of a multi-result call's results, adapting each to its
+2504:   corresponding declared return type.
+2505:
+2506: Declarations at top level are order-independent (whole-program compile);
+2507: only global initializers have ordered semantics (§11.1).
+2508:
+2509: ### 7.2 Parameter passing
+2510:
+3806: ### 9.5 Writability
+3807:
+3808: Everything is writable unless its type says otherwise. Any type may be
+3809: qualified `const` (§2). A `const i64[3]` or `const Point` is a value whose
+3810: contents cannot be written into (its elements, its fields, and whatever a
+3811: reference to it reaches). `const T&` and `const T[:]` are a reference and a
+3812: slice through which the pointee, or the elements, cannot be written: no
+3813: assignment, compound assignment, `++`, or growing/shrinking operation
+3814: through them compiles. Whether a `const` value can be assigned as a whole
+3815: is decided by its binding (`let`, §4.4), and a copy of a `const` value is a
+3816: fresh, writable value: a cursor `var s: const u8[:] = text;` advances with
+3817: `s = s[1..]` and never writes a byte of `text`. `const` is shallow: a
+3818: reference or slice read out of a field of a `const Box&` is as writable as
+3819: the field's own type says, and so is a path through it (`b.r.n = 7`,
+3820: `b.s[0] = 7`). The exception is a self-relative reference (§3.9). It points
+3821: within the value or array holding it, so it is no more writable than the
+3822: path that reaches it. Every value of reference or slice type is either
+3823: read-only or writable, and where that property comes from is *inferred*
+3824: per instantiation, in the same way as roots, with no annotation needed:
+3825:
+3826: * Read-only values include string literals (`const u8[:]`, §3.7). A view made
+3827:   with `&x`, `x[..]`, or reference binding (§4.1) is also read-only when `x` is
+3828:   a `const` value, a field of one, or a by-value `for`/`match` binding (§6.5).
+3829:   These views have types `const T&` or `const T[:]`. Views into temporaries are
+3830:   read-only because a write would change only the temporary (§9.2). So are
+3831:   `bytes_of` views (§12), values read from slots declared `const`, and
+3832:   self-relative references read along a read-only path. A slice loaded through a
+3833:   reference-to-slice is the slice in the referenced slot. It is writable only if
+3834:   both the reference and the slice are writable. A reference to a variable
+3835:   holding a read-only slice is therefore read-only too, whether made with `&s`
+3836:   or by binding `s` by reference (§4.1). A `let` binding of a reference or slice
+3837:   prevents rebinding; writes through it follow the value's own constness. For
+3838:   example, `let r .= xs[i]; r = 0;` writes an element of a `var` array (§3.8).
+3839: * Writable: everything else, that is, `&x` and `x[..]` of a `var` or of a
+3840:   plain `let`, and whatever else is read out of a slot that is not `const`.
+3841: * **Parameters and results are generic over constness.** A parameter
+3842:   declared `u8[:]` or `T&` takes a read-only or a writable argument, and the
+3843:   specialization is checked with the argument's constness (a write through
+3844:   a parameter given a literal is an error at that instantiation). A
+3845:   parameter declared `const u8[:]` is read-only whatever it is given;
+3846:   declaring it so documents that the function only reads its input. A
+3847:   declared result type likewise names the shape. The constness of a call's
+3848:   result is that of what the function returns, and the result is read-only
+3849:   where any return is (a `u8[:]` result of `return s` for a `const u8[:]`
+3850:   parameter is read-only at that call). `-> const u8[:]` makes the result
+3851:   always read-only. Adding `const` is always implicit (`u8[:]` fits
+3852:   `const u8[:]`); dropping it is never implicit.
+3853: * **Slots say what they hold.** A field, an element, a global, an annotated

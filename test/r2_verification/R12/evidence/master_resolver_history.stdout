@@ -1,0 +1,17 @@
+61c195f020fd92b1ee683658f6a4578edcb6ab1c Merge verified fork dependencies; retain reviewed integration resolutions
+0dfd07ef4876b743bed79433dad9c0fad8df563f feat: select const if constructor initializer fragments
+e98d55c93bdf08cd60180ac85199cb06e86097f5 feat: support const if in struct field declarations
+1eb97616ef60b5160d2dba9c34839797e0b57f24 feat: add native const if specialization-time branching
+63ab4497f3f4073c7e16081accff1893c6e4d5c4 fix(memory): reserve root native names and preserve lexical and qualified type identity
+997c85ec802c59bd771b3b19381fc40640631bc2 feat(memory): add opaque OS-backed ownership, checked borrows, and worker leases
+c4fb41748525ad1b8d0fd03da449e37f81a2e1d0 Take a `..` on an alias of an unknown type name for a consequence
+ba0b0a4f391f790eff4e12cbfc1260825cda12db Recover inside declarations and from failed imports
+7e9b36e2e5098d82437eb5de6796050c375773bd Implement const for specialization-time expansion
+ad128aa9cde2d96419c3d2ea67f41782279e3a2e Reject a size or fill count naming a local that hides a named constant
+c76ceffa818d8963f72c6bda5abb19ccdf7af307 Let a value fit a slot of its own type made `const`
+689c7f345f85e9a6c5febc44f443ae8fc70bd303 Give SEnum its variant lookups and share the last-field search
+f64b4aa24e538804c1b0ab0327dd4c0ced289e2b Diagnose structural type alias cycles before substitution
+769915d71166209d44b81614f0fdc5b1af723a8c Keep variant names stable across name resolution
+33c589ae505fbc311570501990d2bcf27b51e1e6 Add `const` types; `let` is rebind-only; literals are `const u8[:]`
+7d340ea9f48a6e5454d6340541e905eba64bd3a2 Implement file namespaces and qualified names
+4dd379f1f5c034616951ff351ac7fa2678e0adae Lex + Parser
