@@ -1,0 +1,31 @@
+{
+  "reason": "F19 GLOBAL HOLD for exclusive measurement window",
+  "capture_roots": [
+    2651762
+  ],
+  "owned_processes": {
+    "2651762": {
+      "ppid": 2273544,
+      "state": "Ts",
+      "args": "/usr/bin/python3 docs/r2-fixes/evidence/R12/capture.py resumed_full python3 -u test/run_tests.py --exe build-r2-r12/goose -j1"
+    },
+    "2651787": {
+      "ppid": 2651762,
+      "state": "T",
+      "args": "python3 -u test/run_tests.py --exe build-r2-r12/goose -j1"
+    },
+    "2697503": {
+      "ppid": 2651787,
+      "state": "T",
+      "args": "/usr/bin/gcc -O2 -Werror=implicit-function-declaration -Werror=discarded-qualifiers -DGS_DEBUG=1 /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-0.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-1.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-2.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-3.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-4.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-5.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-6.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-7.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-8.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-9.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-10.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-11.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-12.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-13.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-14.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-15.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-16.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-17.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-18.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-19.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-20.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-21.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-22.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-23.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-24.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-25.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-26.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-27.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-28.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-29.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-30.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-31.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-main.c /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/runtime/gcc-ed3b0efa5152/goose_runtime.o -o /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug -pthread -lm -ldl"
+    },
+    "2699981": {
+      "ppid": 2697503,
+      "state": "T",
+      "args": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1 -quiet -imultiarch x86_64-linux-gnu -D_REENTRANT -D GS_DEBUG=1 /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug-18.c -quiet -dumpdir /home/dev/.t3/worktrees/goose/t3-f5d71f39/build/gen/baseline/programs/slice_pool_model-debug- -dumpbase slice_pool_model-debug-18.c -dumpbase-ext .c -mtune=generic -march=x86-64 -O2 -Werror=implicit-function-declaration -Werror=discarded-qualifiers -foffload-options=-l_GCC_m -fasynchronous-unwind-tables -o /tmp/ccqYhTBx.s"
+    }
+  },
+  "action": "Stopped the owned tree, then terminated test descendants with SIGTERM; resumed capture wrapper to retain status",
+  "queued_builds_tests": "NONE",
+  "deferred_validation": "Complete fixed full suite only after explicit F19 WINDOW CLOSED"
+}
