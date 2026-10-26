@@ -1,0 +1,450 @@
+{
+  "compiler_sha256": "b366c12d518c35c7b425cb9d7b1ff9757a38f68545bf7fdcf8b37bad1ac9725a",
+  "checks": 29,
+  "passed": 29,
+  "failed": 0,
+  "records": [
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/block_generic_slice_join.goose",
+        "--roundtrip",
+        "--check"
+      ],
+      "source_sha256": "e08dca953e9a852332300f066ae8ae701fd90ee1392549d5f33e4dbc1231debf",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[2] vs i64[3]",
+      "exit_status": 1,
+      "stdout": "baseline-block_generic_slice_join-00.stdout",
+      "stderr": "baseline-block_generic_slice_join-00.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/block_generic_slice_join.goose",
+        "-O0"
+      ],
+      "source_sha256": "e08dca953e9a852332300f066ae8ae701fd90ee1392549d5f33e4dbc1231debf",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[2] vs i64[3]",
+      "exit_status": 1,
+      "stdout": "baseline-block_generic_slice_join-01.stdout",
+      "stderr": "baseline-block_generic_slice_join-01.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/block_generic_slice_join.goose",
+        "-O2"
+      ],
+      "source_sha256": "e08dca953e9a852332300f066ae8ae701fd90ee1392549d5f33e4dbc1231debf",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[2] vs i64[3]",
+      "exit_status": 1,
+      "stdout": "baseline-block_generic_slice_join-02.stdout",
+      "stderr": "baseline-block_generic_slice_join-02.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/block_generic_slice_join_controls.goose",
+        "--roundtrip",
+        "--check"
+      ],
+      "source_sha256": "0c246af5b5c234dfec2b61828a3664be23fac95d7c4c81797bfd4fc3abadab90",
+      "expected_exit_status": 0,
+      "expected_stdout": null,
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-block_generic_slice_join_controls-03.stdout",
+      "stderr": "baseline-block_generic_slice_join_controls-03.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/block_generic_slice_join_controls.goose",
+        "-O0"
+      ],
+      "source_sha256": "0c246af5b5c234dfec2b61828a3664be23fac95d7c4c81797bfd4fc3abadab90",
+      "expected_exit_status": 0,
+      "expected_stdout": "2\n2\n3\n3\n11\n22\n2 1\n2 3\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-block_generic_slice_join_controls-04.stdout",
+      "stderr": "baseline-block_generic_slice_join_controls-04.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/block_generic_slice_join_controls.goose",
+        "-O2"
+      ],
+      "source_sha256": "0c246af5b5c234dfec2b61828a3664be23fac95d7c4c81797bfd4fc3abadab90",
+      "expected_exit_status": 0,
+      "expected_stdout": "2\n2\n3\n3\n11\n22\n2 1\n2 3\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-block_generic_slice_join_controls-05.stdout",
+      "stderr": "baseline-block_generic_slice_join_controls-05.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_slice_joins.goose",
+        "--roundtrip",
+        "--check"
+      ],
+      "source_sha256": "ef8a0470dc00858e05ddaa9ac2748ea82841df9fd3c0b121b7f7d8d62cb8d362",
+      "expected_exit_status": 0,
+      "expected_stdout": null,
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-branch_slice_joins-06.stdout",
+      "stderr": "baseline-branch_slice_joins-06.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_slice_joins.goose",
+        "-O0"
+      ],
+      "source_sha256": "ef8a0470dc00858e05ddaa9ac2748ea82841df9fd3c0b121b7f7d8d62cb8d362",
+      "expected_exit_status": 0,
+      "expected_stdout": "sword none sword none ann\nsword none sword zed nothing\ndagger dagger 6\nsword sword 5\nfists fists 5\nAnna gold 12\n100 XBCD Xbc Xef\n[0, 2, 3] [0, 5]\nxyz again\n101 106 10 12\n50 80 8\nsword\n14\nsword sword G G\nXbc 113 104\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-branch_slice_joins-07.stdout",
+      "stderr": "baseline-branch_slice_joins-07.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_slice_joins.goose",
+        "-O2"
+      ],
+      "source_sha256": "ef8a0470dc00858e05ddaa9ac2748ea82841df9fd3c0b121b7f7d8d62cb8d362",
+      "expected_exit_status": 0,
+      "expected_stdout": "sword none sword none ann\nsword none sword zed nothing\ndagger dagger 6\nsword sword 5\nfists fists 5\nAnna gold 12\n100 XBCD Xbc Xef\n[0, 2, 3] [0, 5]\nxyz again\n101 106 10 12\n50 80 8\nsword\n14\nsword sword G G\nXbc 113 104\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-branch_slice_joins-08.stdout",
+      "stderr": "baseline-branch_slice_joins-08.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_reference_parameters.goose",
+        "--roundtrip",
+        "--check"
+      ],
+      "source_sha256": "8baf504fbec1fdaf9a55dc3d9473dad0f03f8f248deda2ef9225ff5b8448ff84",
+      "expected_exit_status": 0,
+      "expected_stdout": null,
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-branch_reference_parameters-09.stdout",
+      "stderr": "baseline-branch_reference_parameters-09.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_reference_parameters.goose",
+        "-O0"
+      ],
+      "source_sha256": "8baf504fbec1fdaf9a55dc3d9473dad0f03f8f248deda2ef9225ff5b8448ff84",
+      "expected_exit_status": 0,
+      "expected_stdout": "10 20\n50 60\n101 5 90 20\n4 2\nyz yz\n71 80\n11 72 33 72\n42 99 1 15\n300 5\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-branch_reference_parameters-10.stdout",
+      "stderr": "baseline-branch_reference_parameters-10.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/branch_reference_parameters.goose",
+        "-O2"
+      ],
+      "source_sha256": "8baf504fbec1fdaf9a55dc3d9473dad0f03f8f248deda2ef9225ff5b8448ff84",
+      "expected_exit_status": 0,
+      "expected_stdout": "10 20\n50 60\n101 5 90 20\n4 2\nyz yz\n71 80\n11 72 33 72\n42 99 1 15\n300 5\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-branch_reference_parameters-11.stdout",
+      "stderr": "baseline-branch_reference_parameters-11.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/empty_array_branch_args.goose",
+        "--roundtrip",
+        "--check"
+      ],
+      "source_sha256": "39ce6f8e4f728d153a3a1c488a094675151da95267a68c32c23c20da4e308d22",
+      "expected_exit_status": 0,
+      "expected_stdout": null,
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-empty_array_branch_args-12.stdout",
+      "stderr": "baseline-empty_array_branch_args-12.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/empty_array_branch_args.goose",
+        "-O0"
+      ],
+      "source_sha256": "39ce6f8e4f728d153a3a1c488a094675151da95267a68c32c23c20da4e308d22",
+      "expected_exit_status": 0,
+      "expected_stdout": "0\n4\n0\n0\n0\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-empty_array_branch_args-13.stdout",
+      "stderr": "baseline-empty_array_branch_args-13.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/empty_array_branch_args.goose",
+        "-O2"
+      ],
+      "source_sha256": "39ce6f8e4f728d153a3a1c488a094675151da95267a68c32c23c20da4e308d22",
+      "expected_exit_status": 0,
+      "expected_stdout": "0\n4\n0\n0\n0\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-empty_array_branch_args-14.stdout",
+      "stderr": "baseline-empty_array_branch_args-14.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/empty_array_slice_args.goose",
+        "--roundtrip",
+        "--check"
+      ],
+      "source_sha256": "e010566faab70105aad46f6f1e85839b1511839e39fd2cfda95571a39a453232",
+      "expected_exit_status": 0,
+      "expected_stdout": null,
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-empty_array_slice_args-15.stdout",
+      "stderr": "baseline-empty_array_slice_args-15.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/empty_array_slice_args.goose",
+        "-O0"
+      ],
+      "source_sha256": "e010566faab70105aad46f6f1e85839b1511839e39fd2cfda95571a39a453232",
+      "expected_exit_status": 0,
+      "expected_stdout": "0 0 0 0 0 0\n0 210 0 203\n2 10 0\n0 0 9\n100 100 200 200\n0 2\n6 9 10\n3 0\n2\n5 8\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-empty_array_slice_args-16.stdout",
+      "stderr": "baseline-empty_array_slice_args-16.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/empty_array_slice_args.goose",
+        "-O2"
+      ],
+      "source_sha256": "e010566faab70105aad46f6f1e85839b1511839e39fd2cfda95571a39a453232",
+      "expected_exit_status": 0,
+      "expected_stdout": "0 0 0 0 0 0\n0 210 0 203\n2 10 0\n0 0 9\n100 100 200 200\n0 2\n6 9 10\n3 0\n2\n5 8\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-empty_array_slice_args-17.stdout",
+      "stderr": "baseline-empty_array_slice_args-17.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/slice_destinations.goose",
+        "--roundtrip",
+        "--check"
+      ],
+      "source_sha256": "00e9545e5debe0a23e607c7599f8d1d8b088bb2b9aea622fb09bc1dc59b5ce91",
+      "expected_exit_status": 0,
+      "expected_stdout": null,
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-slice_destinations-18.stdout",
+      "stderr": "baseline-slice_destinations-18.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/slice_destinations.goose",
+        "-O0"
+      ],
+      "source_sha256": "00e9545e5debe0a23e607c7599f8d1d8b088bb2b9aea622fb09bc1dc59b5ce91",
+      "expected_exit_status": 0,
+      "expected_stdout": "sword 10 gold global xyz global 9\nSword 4 5\n2 4 global Sword gold!\nSword global 10\nSword 8 2 Sword global6\n6 body text payload\n30 10 10 true false\nglobal\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-slice_destinations-19.stdout",
+      "stderr": "baseline-slice_destinations-19.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/typing/slice_destinations.goose",
+        "-O2"
+      ],
+      "source_sha256": "00e9545e5debe0a23e607c7599f8d1d8b088bb2b9aea622fb09bc1dc59b5ce91",
+      "expected_exit_status": 0,
+      "expected_stdout": "sword 10 gold global xyz global 9\nSword 4 5\n2 4 global Sword gold!\nSword global 10\nSword 8 2 Sword global6\n6 body text payload\n30 10 10 true false\nglobal\n",
+      "required_diagnostic": null,
+      "exit_status": 0,
+      "stdout": "baseline-slice_destinations-20.stdout",
+      "stderr": "baseline-slice_destinations-20.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/branch_join_arrays.goose",
+        "--check"
+      ],
+      "source_sha256": "c7bc0f1b310d1184149ae49afad305fe9a9607173e59a95f5410a62fc888bd3d",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[3] vs i64[2]",
+      "exit_status": 1,
+      "stdout": "baseline-branch_join_arrays-21.stdout",
+      "stderr": "baseline-branch_join_arrays-21.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/branch_join_arrays_break.goose",
+        "--check"
+      ],
+      "source_sha256": "c01bc5a5bba9076050bc14ed56487be6e859e636c07ed23cadb7d6e60b1e110c",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[3] vs i64[2]",
+      "exit_status": 1,
+      "stdout": "baseline-branch_join_arrays_break-22.stdout",
+      "stderr": "baseline-branch_join_arrays_break-22.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/branch_join_arrays_function_value.goose",
+        "--check"
+      ],
+      "source_sha256": "a2f35d30c060da49a76f9c32e6082ab7da98b411fa5430408d4bc360ac601675",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[3] vs i64[2]",
+      "exit_status": 1,
+      "stdout": "baseline-branch_join_arrays_function_value-23.stdout",
+      "stderr": "baseline-branch_join_arrays_function_value-23.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/branch_join_arrays_match.goose",
+        "--check"
+      ],
+      "source_sha256": "825dd534f4b173ef67c6e6c7e87437876f7d61c642db34fce15022b8436eb093",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[3] vs i64[2]",
+      "exit_status": 1,
+      "stdout": "baseline-branch_join_arrays_match-24.stdout",
+      "stderr": "baseline-branch_join_arrays_match-24.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/branch_join_arrays_param.goose",
+        "--check"
+      ],
+      "source_sha256": "f1ac54334577e7d48e15c5deee47b27e6c52cb56b0636a122e2001c974eff96d",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[3] vs i64[2]",
+      "exit_status": 1,
+      "stdout": "baseline-branch_join_arrays_param-25.stdout",
+      "stderr": "baseline-branch_join_arrays_param-25.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/branch_join_arrays_receiver.goose",
+        "--check"
+      ],
+      "source_sha256": "78dbb94248f094e5b8fdedd71cb8560ccdd0584d569ed772c211e0ca16aa60b2",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[3] vs i64[2]",
+      "exit_status": 1,
+      "stdout": "baseline-branch_join_arrays_receiver-26.stdout",
+      "stderr": "baseline-branch_join_arrays_receiver-26.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/branch_join_arrays_untyped_param.goose",
+        "--check"
+      ],
+      "source_sha256": "416e6f1f69ece29f6274fb5df87c5b739d3410773f2b2685f3a0971ea5c1ea1e",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[3] vs i64[2]",
+      "exit_status": 1,
+      "stdout": "baseline-branch_join_arrays_untyped_param-27.stdout",
+      "stderr": "baseline-branch_join_arrays_untyped_param-27.stderr",
+      "passed": true
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/errors_tc/block_generic_array_join.goose",
+        "--check"
+      ],
+      "source_sha256": "3d6041a8014b2fdf0743316e966d2cad47a1c2331bf6348b8ec770d40b6041da",
+      "expected_exit_status": 1,
+      "expected_stdout": "",
+      "required_diagnostic": "branches have mismatched types: i64[2] vs i64[3]",
+      "exit_status": 1,
+      "stdout": "baseline-block_generic_array_join-28.stdout",
+      "stderr": "baseline-block_generic_array_join-28.stderr",
+      "passed": true
+    }
+  ]
+}
