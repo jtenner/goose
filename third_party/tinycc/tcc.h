@@ -1054,6 +1054,8 @@ struct filespec {
 #define VT_DOUBLE           9  /* IEEE double */
 #define VT_LDOUBLE         10  /* IEEE long double */
 #define VT_BOOL            11  /* ISOC99 boolean type */
+#define VT_QINT_SSE        12  /* x86-64 ABI: integer, then SSE eightbyte */
+#define VT_QSSE_INT        15  /* x86-64 ABI: SSE, then integer eightbyte */
 #define VT_QLONG           13  /* 128-bit integer. Only used for x86-64 ABI */
 #define VT_QFLOAT          14  /* 128-bit float. Only used for x86-64 ABI */
 

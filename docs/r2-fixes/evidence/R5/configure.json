@@ -1,0 +1,19 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "build-r5",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DGOOSE_BUILTIN_LIBS=",
+    "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g0",
+    "-DCMAKE_C_FLAGS_DEBUG=-O0 -g0"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+  "exit_status": 0,
+  "source_head": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "product_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

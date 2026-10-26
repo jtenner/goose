@@ -17,6 +17,13 @@ License: LGPL 2.1 (`COPYING`), with the relicensing notes in `RELICENSING`.
 
 Local changes:
 
+- `x86_64-gen.c`, `tccgen.c`, `tcc.h`: classify SysV aggregate eightbytes
+  separately and use mixed integer/SSE register pairs for arguments and
+  returns. Allocate both register banks together, including fixed parameters
+  of variadic functions. Keep unaligned aggregate fields on the stack.
+  `test/extern_mixed_abi.py` checks native C calls and callbacks at both Goose
+  optimization levels, including register exhaustion and scalar controls.
+
 - `arm64-gen.c`: use Apple's natural stack size and alignment for fixed
   floating-point arguments, including homogeneous float aggregates. This
   fixes a trailing float being passed at offset 16 instead of 12 after a

@@ -2435,6 +2435,17 @@ def main():
     if cc or jit:
         r.show_task(extern_types)
 
+    def mixed_abi():
+        from extern_mixed_abi import check_mixed_abi
+        try:
+            count = check_mixed_abi(exe, cc, gendir, jit=jit, runtime=r.runtime, extra=extra)
+            if count:
+                r.ok(f"SysV mixed integer/SSE ABI: {count} execution checks")
+        except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+            r.fail("SysV mixed integer/SSE ABI", str(e))
+    if cc:
+        r.show_task(mixed_abi)
+
     def extern_dylib():
         from extern_dylib import check_extern_dylib
         try:
