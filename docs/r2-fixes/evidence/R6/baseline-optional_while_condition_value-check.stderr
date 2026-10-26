@@ -1,0 +1,4 @@
+parsed ok: 5 top-level declarations, 1 file(s)
+/home/dev/.t3/worktrees/goose/t3-226e1e8d/test/errors_tc/optional_while_condition_value.goose:12: error: operator + cannot be applied to i64? and i64
+    while opt + i < 43 && apply(clear) { i++; }
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-226e1e8d/test/errors_tc/optional_while_condition_value.goose:9

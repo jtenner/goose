@@ -1,0 +1,127 @@
+[
+  {
+    "source": "test/typing/optional_while_condition_calls.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/typing/optional_while_condition_calls.goose",
+    "action": "-O0",
+    "passed": true
+  },
+  {
+    "source": "test/typing/optional_while_condition_calls.goose",
+    "action": "-O2",
+    "passed": true
+  },
+  {
+    "source": "test/typing/optional_while_false_equality.goose",
+    "action": "check",
+    "passed": false
+  },
+  {
+    "source": "test/typing/optional_while_false_exit.goose",
+    "action": "check",
+    "passed": false
+  },
+  {
+    "source": "test/typing/optional_while_false_join.goose",
+    "action": "check",
+    "passed": false
+  },
+  {
+    "source": "test/errors_tc/break_value_while.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/errors_tc/let_assign_in_while.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/errors_tc/optional_while_condition_value.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/errors_tc/optional_while_false_break.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/errors_tc/optional_while_false_equality_break.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/errors_tc/while_break_narrowing.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/errors_tc/while_exit_unassigned.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/typing/break_exit_flow.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/typing/break_exit_flow.goose",
+    "action": "-O0",
+    "passed": true
+  },
+  {
+    "source": "test/typing/break_exit_flow.goose",
+    "action": "-O2",
+    "passed": true
+  },
+  {
+    "source": "test/typing/optional_call_flow.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/typing/optional_call_flow.goose",
+    "action": "-O0",
+    "passed": true
+  },
+  {
+    "source": "test/typing/optional_call_flow.goose",
+    "action": "-O2",
+    "passed": true
+  },
+  {
+    "source": "test/typing/flow_scope_projection.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/typing/flow_scope_projection.goose",
+    "action": "-O0",
+    "passed": true
+  },
+  {
+    "source": "test/typing/flow_scope_projection.goose",
+    "action": "-O2",
+    "passed": true
+  },
+  {
+    "source": "test/typing/global_optional_flow.goose",
+    "action": "check",
+    "passed": true
+  },
+  {
+    "source": "test/typing/global_optional_flow.goose",
+    "action": "-O0",
+    "passed": true
+  },
+  {
+    "source": "test/typing/global_optional_flow.goose",
+    "action": "-O2",
+    "passed": true
+  }
+]
