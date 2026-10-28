@@ -1,0 +1,127 @@
+{
+  "binary_sha256": "a6bd0ce4e23dd7a4df961ac297585b7707d2da5a592a004e6e0b6f725c149eb0",
+  "product_commit": "88482fc2c974820178d026fd0508fe339da3de52",
+  "passed": 5033,
+  "failed": 5,
+  "sections": [
+    {
+      "name": "lexer and shader compiler",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "name": "parse, roundtrip and typecheck",
+      "passed": 1304,
+      "failed": 0
+    },
+    {
+      "name": "optimizer, stack report and C shapes",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "name": "bounds-check annotations",
+      "passed": 63,
+      "failed": 0
+    },
+    {
+      "name": "generated C, built and run at -O0 and -O2",
+      "passed": 620,
+      "failed": 0
+    },
+    {
+      "name": "dump-runtime programs",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "GS_DEBUG programs",
+      "passed": 145,
+      "failed": 0
+    },
+    {
+      "name": "compiler roots, runtime lifecycle and clang",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "name": "builder return alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "worker packet alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "library headers",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "driver, diagnostics and language server",
+      "passed": 52,
+      "failed": 5
+    },
+    {
+      "name": "native example acceptance",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "native builds, packages and runtime I/O",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "goose_in_goose bootstrap",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "name": "JIT (TinyCC) runs",
+      "passed": 711,
+      "failed": 0
+    },
+    {
+      "name": "parse errors (errors/)",
+      "passed": 88,
+      "failed": 0
+    },
+    {
+      "name": "typecheck errors (errors_tc/ and native modules' rejection tests)",
+      "passed": 1873,
+      "failed": 0
+    },
+    {
+      "name": "recovery (errors_tc/recovery/)",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "name": "long call chains and guard runs",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "language reference examples (docs/reference.md)",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "samples",
+      "passed": 52,
+      "failed": 0
+    }
+  ],
+  "failure_names": [
+    "benchmark declarations",
+    "benchmark runtime",
+    "benchmark checksums",
+    "benchmark thermal",
+    "benchmark compatibility"
+  ],
+  "returncode": 1,
+  "classification": "Five shared-native lock contention failures; baseline checks recorded separately. No product failure inferred from lock contention."
+}

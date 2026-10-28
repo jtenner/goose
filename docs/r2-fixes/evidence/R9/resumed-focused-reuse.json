@@ -1,0 +1,185 @@
+{
+  "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "baseline_source_check": {
+    "command": [
+      "git",
+      "-C",
+      "/home/dev/.t3/worktrees/goose/t3-cd2fa659",
+      "diff",
+      "--exit-code",
+      "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib",
+      "scripts",
+      "samples"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "focused": {
+    "file": "focused-complete-runs.json",
+    "passed": 24,
+    "total": 24,
+    "binary_sha256": "a6bd0ce4e23dd7a4df961ac297585b7707d2da5a592a004e6e0b6f725c149eb0",
+    "runs": [
+      {
+        "name": "relative_composite_equality",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_composite_equality",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_bytes_equality",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_bytes_equality",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_equality_controls",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_equality_controls",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "scalar_struct_equality",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "scalar_struct_equality",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "float_equality",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "float_equality",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "bytes_value_equality",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "bytes_value_equality",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "byte_run_equality",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "byte_run_equality",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "self_relative_adt_payloads",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "self_relative_adt_payloads",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_operands",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_operands",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_copy_forms",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_copy_forms",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_default_values",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_default_values",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_elements",
+        "level": "0",
+        "returncode": 0,
+        "passed": true
+      },
+      {
+        "name": "relative_elements",
+        "level": "2",
+        "returncode": 0,
+        "passed": true
+      }
+    ]
+  },
+  "baseline_regressions": {
+    "file": "retry-master-final-runs.json",
+    "passed": 0,
+    "total": 6,
+    "binary_sha256": "934401a7de32bbf35434722c1f12836f8baba747dacb5eb524be03bc9305a58d",
+    "all_program_statuses_zero": true,
+    "all_direct_identity_control_lines_pass": true,
+    "specific_wrong_equality_lines_verified": true
+  }
+}

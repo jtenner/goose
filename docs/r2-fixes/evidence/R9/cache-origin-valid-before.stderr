@@ -1,0 +1,4 @@
+parsed ok: 8 top-level declarations, 1 file(s)
+docs/r2-fixes/evidence/R9/cache-origin-check.goose:44: error: cannot construct a value of type BytesBytesGroup<i64&<varint>?> with a literal
+    let v0 .= vs.push(VariableLinks { value: 7, group: BytesBytesGroup<i64&<varint>?> { next: null, refs: [null] }, item: Choice<i64&<varint>?>.End {} });
+  in fn main() instantiated from docs/r2-fixes/evidence/R9/cache-origin-check.goose:22

@@ -1314,9 +1314,28 @@ inline string CodeGen::EqX(TypeExpr *t, const string &a, const string &b) {
 
 inline string CodeGen::EqFn(TypeExpr *t) {
     auto m = Mangle(t);
-    // Reference mangles omit the origin. Pool offsets are unsigned and
-    // share an origin; self-relative offsets decode from each field.
-    if (IsRelRef(t)) m += t->ref->pool ? "_pool" : "_self";
+    // C type mangles omit reference origins, including those in array
+    // elements and generic arguments. Equality must keep those origins:
+    // pool offsets share a base; self-relative offsets use each field.
+    // Nominal types already identify their declared fields, so inspect
+    // their arguments rather than walking possibly recursive fields.
+    auto origins = [&](auto &&visit, TypeExpr *x) -> void {
+        switch (x->kind) {
+            case TY_REF:
+                if (IsRelRef(x)) m += x->ref->pool ? "_pool" : "_self";
+                break;
+            case TY_ARRAY: visit(visit, x->arr->sub); break;
+            case TY_STRUCT:
+                for (auto arg : x->struc->args) visit(visit, arg);
+                break;
+            case TY_ENUM:
+                for (auto arg : x->enu->args) visit(visit, arg);
+                break;
+            case TY_VARIANT: visit(visit, x->var->adt); break;
+            default: break;
+        }
+    };
+    origins(origins, t);
     auto name = cat("gs_eq_", m);
     if (eqfns.count(m)) return name;
     eqfns.insert(m);
