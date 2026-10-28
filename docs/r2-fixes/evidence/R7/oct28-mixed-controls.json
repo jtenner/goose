@@ -1,0 +1,35 @@
+{
+  "executable_sha256": "26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143",
+  "checks": 2,
+  "passed": 2,
+  "results": [
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "--roundtrip",
+        "-O0",
+        "test/errors_tc/break_value_mixed_bare_first.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\nroundtrip ok: 133 bytes of dump\ntest/errors_tc/break_value_mixed_bare_first.goose:6: error: this construct mixes valueless and valued breaks\n        break 3;\n  in fn mixed(bool) instantiated from test/errors_tc/break_value_mixed_bare_first.goose:9\n  in fn main() instantiated from test/errors_tc/break_value_mixed_bare_first.goose:9\n",
+      "passed": true,
+      "fixture_sha256": "6ea0e6ede28c125b11c66eda16044fb117d41ecb9acf8dcf32e448edc4adfe22"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "--roundtrip",
+        "-O0",
+        "test/errors_tc/break_value_mixed_valued_first.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\nroundtrip ok: 133 bytes of dump\ntest/errors_tc/break_value_mixed_valued_first.goose:6: error: this construct mixes valueless and valued breaks\n        break;\n  in fn mixed(bool) instantiated from test/errors_tc/break_value_mixed_valued_first.goose:9\n  in fn main() instantiated from test/errors_tc/break_value_mixed_valued_first.goose:9\n",
+      "passed": true,
+      "fixture_sha256": "626bd1c96e4c3e656af3cc23cd774796505e9ddbb69a918feecc3dd6654b8230"
+    }
+  ]
+}
