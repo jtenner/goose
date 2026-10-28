@@ -1,0 +1,369 @@
+{
+  "compiler_sha256": "41b58452ddfc8f1215af8394e1f168490355a8c1cefd0bc0806eab206b5c2cbf",
+  "cases": [
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_push_recheck.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out = [];\n    let x: i64;\n    out.push((block { x = 2; 1 }));\n    print(out, x);\n}\n",
+      "source_sha256": "08a1fd7da8c231d515e471980725f89ce2a8ac1127ad48bbb538acbc1096ae55",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_push_recheck.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out = [];\n    let x: i64;\n    out.push((block { x = 2; 1 }));\n    print(out, x);\n}\n",
+      "source_sha256": "08a1fd7da8c231d515e471980725f89ce2a8ac1127ad48bbb538acbc1096ae55",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_append_recheck.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out = [];\n    let x: i64;\n    out.append((block { x = 2; [1] }));\n    print(out, x);\n}\n",
+      "source_sha256": "2605d7c0c1c1f6af8b2783e9c9f34d2c341e19003cf3a7ae9145b7ebfacaa4b7",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_append_recheck.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out = [];\n    let x: i64;\n    out.append((block { x = 2; [1] }));\n    print(out, x);\n}\n",
+      "source_sha256": "2605d7c0c1c1f6af8b2783e9c9f34d2c341e19003cf3a7ae9145b7ebfacaa4b7",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/typed_push_control.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out: i64[>..] = [];\n    let x: i64;\n    out.push((block { x = 2; 1 }));\n    print(out, x);\n}\n",
+      "source_sha256": "cdebaa3e7067c419771dbc0ad9f687d1ed51a29ea8607af95ab9b944f2553aa5",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/typed_push_control.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out: i64[>..] = [];\n    let x: i64;\n    out.push((block { x = 2; 1 }));\n    print(out, x);\n}\n",
+      "source_sha256": "cdebaa3e7067c419771dbc0ad9f687d1ed51a29ea8607af95ab9b944f2553aa5",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/typed_append_control.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out: i64[>..] = [];\n    let x: i64;\n    out.append((block { x = 2; [1] }));\n    print(out, x);\n}\n",
+      "source_sha256": "0d23686b34e2f00fc81c6d2973b7fd59705df2430a8d44474c42661bc2393958",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/typed_append_control.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "fn main() {\n    var out: i64[>..] = [];\n    let x: i64;\n    out.append((block { x = 2; [1] }));\n    print(out, x);\n}\n",
+      "source_sha256": "0d23686b34e2f00fc81c6d2973b7fd59705df2430a8d44474c42661bc2393958",
+      "status": 0,
+      "stdout": "[1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_array_argument_effects.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// The inference check must leave each argument's assignment to its final check.\nfn main() {\n    var literals = [];\n    let a: i64;\n    let b: i64;\n    literals.append([(block { a = 5; 6 }), (block { b = a + 2; b })]);\n    print(literals, \" \", a, \" \", b);\n\n    // The final check must retain narrowing and assignment for later code.\n    var option: i64? = null;\n    option .= 8;\n    var narrowed = [];\n    let c: i64;\n    narrowed.push((block { option .= null; c = 9; c }));\n    if !option { print(narrowed, \" \", c); }\n\n    // Typed receivers follow the same source order without inference.\n    var typed: i64[>..] = [];\n    let d: i64;\n    typed.append([(block { d = 10; d }), d + 1]);\n    print(typed, \" \", d);\n}\n",
+      "source_sha256": "71f2d072176bf95a615cc002753cd878568ca08486683dd915b763fb027adfc6",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_array_argument_effects.goose:11: error: expected a value of type i64?, got i64\n    option .= 8;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_array_argument_effects.goose:2\n",
+      "matched": false
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_array_argument_effects.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// The inference check must leave each argument's assignment to its final check.\nfn main() {\n    var literals = [];\n    let a: i64;\n    let b: i64;\n    literals.append([(block { a = 5; 6 }), (block { b = a + 2; b })]);\n    print(literals, \" \", a, \" \", b);\n\n    // The final check must retain narrowing and assignment for later code.\n    var option: i64? = null;\n    option .= 8;\n    var narrowed = [];\n    let c: i64;\n    narrowed.push((block { option .= null; c = 9; c }));\n    if !option { print(narrowed, \" \", c); }\n\n    // Typed receivers follow the same source order without inference.\n    var typed: i64[>..] = [];\n    let d: i64;\n    typed.append([(block { d = 10; d }), d + 1]);\n    print(typed, \" \", d);\n}\n",
+      "source_sha256": "71f2d072176bf95a615cc002753cd878568ca08486683dd915b763fb027adfc6",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_array_argument_effects.goose:11: error: expected a value of type i64?, got i64\n    option .= 8;\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_array_argument_effects.goose:2\n",
+      "matched": false
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_pool_elements.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// A pool declared with `= []` takes its element type from what first goes\n// into it, as any `var x = []` does (\u00a74.2): an allocation, a push or an\n// append, which give it the fixed-size element a pool needs (\u00a75.4), as\n// an annotation would.\n\nstruct P { x: i32, y: i32 }\n\nfn main() {\n    reusable var pool = [];\n    let i = pool.alloc_index(5);\n    let j = pool.alloc_index(6);\n    pool.free(i);\n    let k = pool.alloc_index(7);\n    print(i, \" \", j, \" \", k, \" \", pool);                      // 0 1 0 [7, 6]\n    reusable var pts = [];\n    pts.push(P { x: 1, y: 2 });\n    let r .= pts.alloc_ref(P { x: 3, y: 4 });\n    pts.free(0);\n    print(pts.alloc_index(P { x: 5, y: 6 }), \" \", r.y, \" \", pts);   // 0 4 [P { 5, 6 }, P { 3, 4 }]\n    reusable[] var runs = [];\n    runs.append([1, 2]);\n    let s = runs.alloc_slice(2);\n    s[1] = 9;\n    runs.free_slice(s);\n    print(runs.alloc_slice(1).len, \" \", runs);                // 1 [1, 2, 0, 9]\n}\n",
+      "source_sha256": "d279d5aaa829d87cc09f4a164ed2de3a4e9c49f03967cf745fb549e0e9bb2e62",
+      "status": 0,
+      "stdout": "0 1 0 [7, 6]\n0 4 [P { 5, 6 }, P { 3, 4 }]\n1 [1, 2, 0, 9]\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_pool_elements.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// A pool declared with `= []` takes its element type from what first goes\n// into it, as any `var x = []` does (\u00a74.2): an allocation, a push or an\n// append, which give it the fixed-size element a pool needs (\u00a75.4), as\n// an annotation would.\n\nstruct P { x: i32, y: i32 }\n\nfn main() {\n    reusable var pool = [];\n    let i = pool.alloc_index(5);\n    let j = pool.alloc_index(6);\n    pool.free(i);\n    let k = pool.alloc_index(7);\n    print(i, \" \", j, \" \", k, \" \", pool);                      // 0 1 0 [7, 6]\n    reusable var pts = [];\n    pts.push(P { x: 1, y: 2 });\n    let r .= pts.alloc_ref(P { x: 3, y: 4 });\n    pts.free(0);\n    print(pts.alloc_index(P { x: 5, y: 6 }), \" \", r.y, \" \", pts);   // 0 4 [P { 5, 6 }, P { 3, 4 }]\n    reusable[] var runs = [];\n    runs.append([1, 2]);\n    let s = runs.alloc_slice(2);\n    s[1] = 9;\n    runs.free_slice(s);\n    print(runs.alloc_slice(1).len, \" \", runs);                // 1 [1, 2, 0, 9]\n}\n",
+      "source_sha256": "d279d5aaa829d87cc09f4a164ed2de3a4e9c49f03967cf745fb549e0e9bb2e62",
+      "status": 0,
+      "stdout": "0 1 0 [7, 6]\n0 4 [P { 5, 6 }, P { 3, 4 }]\n1 [1, 2, 0, 9]\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/literal_array_arguments.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// An array literal whose elements are all integer constants, or all floats\n// of literals, meets a parameter as its elements would (\u00a73.1, \u00a76.3, \u00a77.1):\n// at an array or slice parameter of its shape with other integer or float\n// elements they fit, it is a value of that type, ranking as a coercion.\nfn color(c: u8[4]) -> i64 {\n    let r: i64 = c[0];\n    r * 1000 + c[3]\n}\nfn bytes(s: const u8[:]) -> i64 {\n    var t = 0;\n    for b in s { t += b; }\n    t\n}\nfn grow(xs: u8[]) -> i64 { xs.len }\nfn grid(g: i16[2][2]) -> i16 { g[0][0] + g[1][1] }\nfn halves(a: f32[2]) -> f32 { a[0] + a[1] }\nfn reals(a: f64[3]) -> f64 { a[0] + a[1] + a[2] }\nfn pick(c: u8[2]) -> i64 { 8 }\nfn pick(c: i64[2]) -> i64 { 64 }\nfn first<T>(a: T[4]) -> T { a[0] }\nfn pair<T>(a: T[2], b: T) -> T[2] { [a[1], b] }\nfn shade(c: u8[4] = [10, 20, 30, 40]) -> i64 { c[3] }\n\nfn main() {\n    print(color([255, 0, 0, 7]));\n    print(bytes([1, 2, 250]));\n    print(grow([1, 2, 3]));\n    print(grid([[1, -2], [3, -4]]));\n    print(halves([0.5, 2]));\n    print(reals([1, 2, 3]));\n    print(color([9; 4]));\n    // An exact match wins over the coercion, as a scalar literal's does.\n    print(pick([1, 2]));\n    let small: u8[2] = [1, 2];\n    print(pick(small));\n    // Alone a literal binds T to its own type; beside a typed argument\n    // it adapts to the type that gives T.\n    let big = first([300, 2, 3, 4]);\n    print(big);\n    let b: u8 = 200;\n    let p: u8[2] = pair([1, 2], b);\n    let p0: i64 = p[0];\n    print(p0 + p[1]);\n    print(shade());\n    // Constructs whose branches are all such literals of one type adapt as one.\n    let c = big > 0;\n    print(color(if c { [1, 2, 3, 4] } else { [5, 6, 7, 8] }));\n    print(color({ [4, 3, 2, 1] }));\n}\n",
+      "source_sha256": "f22f51a8b5f4880b8ec0fcf34d27e8f5d542d407c05c8f89be67ddeab9fcc61a",
+      "status": 0,
+      "stdout": "255007\n253\n3\n-3\n2.5\n6.0\n9009\n64\n8\n300\n202\n40\n1004\n4001\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/literal_array_arguments.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// An array literal whose elements are all integer constants, or all floats\n// of literals, meets a parameter as its elements would (\u00a73.1, \u00a76.3, \u00a77.1):\n// at an array or slice parameter of its shape with other integer or float\n// elements they fit, it is a value of that type, ranking as a coercion.\nfn color(c: u8[4]) -> i64 {\n    let r: i64 = c[0];\n    r * 1000 + c[3]\n}\nfn bytes(s: const u8[:]) -> i64 {\n    var t = 0;\n    for b in s { t += b; }\n    t\n}\nfn grow(xs: u8[]) -> i64 { xs.len }\nfn grid(g: i16[2][2]) -> i16 { g[0][0] + g[1][1] }\nfn halves(a: f32[2]) -> f32 { a[0] + a[1] }\nfn reals(a: f64[3]) -> f64 { a[0] + a[1] + a[2] }\nfn pick(c: u8[2]) -> i64 { 8 }\nfn pick(c: i64[2]) -> i64 { 64 }\nfn first<T>(a: T[4]) -> T { a[0] }\nfn pair<T>(a: T[2], b: T) -> T[2] { [a[1], b] }\nfn shade(c: u8[4] = [10, 20, 30, 40]) -> i64 { c[3] }\n\nfn main() {\n    print(color([255, 0, 0, 7]));\n    print(bytes([1, 2, 250]));\n    print(grow([1, 2, 3]));\n    print(grid([[1, -2], [3, -4]]));\n    print(halves([0.5, 2]));\n    print(reals([1, 2, 3]));\n    print(color([9; 4]));\n    // An exact match wins over the coercion, as a scalar literal's does.\n    print(pick([1, 2]));\n    let small: u8[2] = [1, 2];\n    print(pick(small));\n    // Alone a literal binds T to its own type; beside a typed argument\n    // it adapts to the type that gives T.\n    let big = first([300, 2, 3, 4]);\n    print(big);\n    let b: u8 = 200;\n    let p: u8[2] = pair([1, 2], b);\n    let p0: i64 = p[0];\n    print(p0 + p[1]);\n    print(shade());\n    // Constructs whose branches are all such literals of one type adapt as one.\n    let c = big > 0;\n    print(color(if c { [1, 2, 3, 4] } else { [5, 6, 7, 8] }));\n    print(color({ [4, 3, 2, 1] }));\n}\n",
+      "source_sha256": "f22f51a8b5f4880b8ec0fcf34d27e8f5d542d407c05c8f89be67ddeab9fcc61a",
+      "status": 0,
+      "stdout": "255007\n253\n3\n-3\n2.5\n6.0\n9009\n64\n8\n300\n202\n40\n1004\n4001\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/empty_array_slice_args.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// A [] passed to a slice parameter is a temporary array of the parameter's\n// elements that the slice views whole (\u00a74.2), as a literal with elements is:\n// an empty one, whatever the element type, at every kind of call. Overload\n// resolution finds the parameter's type; the argument is checked at it\n// before the specialization is keyed on where the slice points.\nstruct P { x: i64, y: i64 }\nenum Shape { Circle { r: i64 }, Square { s: i64 } }\n\nfn n(xs: const i64[:]) -> i64 { xs.len }\nfn sum(xs: i64[:]) -> i64 {\n    var t = 0;\n    for x in xs { t += x; }\n    t\n}\nfn text(s: const u8[:]) -> i64 { s.len }\nfn points(ps: const P[:]) -> i64 { ps.len }\nfn rows(rs: const i64[3][:]) -> i64 { rs.len }\nfn floats(fs: const f32[:]) -> i64 { fs.len }\nfn refs(rs: (const i64&)[:]) -> i64 {\n    var t = 0;\n    for r in rs { t += r; }\n    rs.len * 100 + t\n}\nfn words(ws: (const u8[:])[:]) -> i64 {\n    var t = 0;\n    for w in ws { t += w.len; }\n    ws.len * 100 + t\n}\nfn two(a: const i64[:], b: const i64[:]) -> i64 { a.len * 10 + b.len }\nfn none(xs: const i64[:] = []) -> i64 { xs.len + 100 }\nfn size<T>(xs: const T[:]) -> i64 { xs.len + 200 }\nfn id(xs: const i64[:]) -> const i64[:] { xs }\nfn area(c: Shape.Circle, xs: const i64[:]) -> i64 { c.r * 3 + xs.len }\nfn area(q: Shape.Square, xs: const i64[:]) -> i64 { q.s * q.s + xs.len }\nrecursive fn down(xs: const i64[:], k: i64) -> i64 {\n    if k == 0 { return xs.len; }\n    down([], k - 1) + xs.len\n}\nfn apply<F>() -> i64 { F([]) * 10 + F([4, 5]) }\n\nfn main() {\n    let a = 5;\n    let ra: (const i64&)[2] = [a, a];\n    print(n([]), \" \", sum([]), \" \", text([]), \" \", points([]), \" \", rows([]), \" \",\n          floats([]));                                               // 0 0 0 0 0 0\n    print(refs([]), \" \", refs(ra), \" \", words([]), \" \", words([\"ab\", \"c\"]));   // 0 210 0 203\n    print(two([], [1, 2]), \" \", two([3], []), \" \", two([], []));      // 2 10 0\n    print(sum([]), \" \", [].sum(), \" \", sum([4, 5]));                  // 0 0 9\n    print(none(), \" \", none([]), \" \", size<i64>([]), \" \", size<P>([]));   // 100 100 200 200\n    print(id([]).len, \" \", n([n([]), n([7])]));                       // 0 2\n    let c = Shape.Circle { r: 2 };\n    let q = Shape.Square { s: 3 };\n    print(area(c, []), \" \", area(q, []), \" \", area(q, [1]));          // 6 9 10\n    print(down([1, 2, 3], 3), \" \", down([], 2));                        // 3 0\n    print(apply() { v: const i64[:] => v.len });                       // 2\n    fn inner(xs: const u8[:], k: i64) -> i64 { xs.len + k }\n    print(inner([], a), \" \", inner(\"abc\", a));                          // 5 8\n}\n",
+      "source_sha256": "e010566faab70105aad46f6f1e85839b1511839e39fd2cfda95571a39a453232",
+      "status": 0,
+      "stdout": "0 0 0 0 0 0\n0 210 0 203\n2 10 0\n0 0 9\n100 100 200 200\n0 2\n6 9 10\n3 0\n2\n5 8\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/empty_array_slice_args.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// A [] passed to a slice parameter is a temporary array of the parameter's\n// elements that the slice views whole (\u00a74.2), as a literal with elements is:\n// an empty one, whatever the element type, at every kind of call. Overload\n// resolution finds the parameter's type; the argument is checked at it\n// before the specialization is keyed on where the slice points.\nstruct P { x: i64, y: i64 }\nenum Shape { Circle { r: i64 }, Square { s: i64 } }\n\nfn n(xs: const i64[:]) -> i64 { xs.len }\nfn sum(xs: i64[:]) -> i64 {\n    var t = 0;\n    for x in xs { t += x; }\n    t\n}\nfn text(s: const u8[:]) -> i64 { s.len }\nfn points(ps: const P[:]) -> i64 { ps.len }\nfn rows(rs: const i64[3][:]) -> i64 { rs.len }\nfn floats(fs: const f32[:]) -> i64 { fs.len }\nfn refs(rs: (const i64&)[:]) -> i64 {\n    var t = 0;\n    for r in rs { t += r; }\n    rs.len * 100 + t\n}\nfn words(ws: (const u8[:])[:]) -> i64 {\n    var t = 0;\n    for w in ws { t += w.len; }\n    ws.len * 100 + t\n}\nfn two(a: const i64[:], b: const i64[:]) -> i64 { a.len * 10 + b.len }\nfn none(xs: const i64[:] = []) -> i64 { xs.len + 100 }\nfn size<T>(xs: const T[:]) -> i64 { xs.len + 200 }\nfn id(xs: const i64[:]) -> const i64[:] { xs }\nfn area(c: Shape.Circle, xs: const i64[:]) -> i64 { c.r * 3 + xs.len }\nfn area(q: Shape.Square, xs: const i64[:]) -> i64 { q.s * q.s + xs.len }\nrecursive fn down(xs: const i64[:], k: i64) -> i64 {\n    if k == 0 { return xs.len; }\n    down([], k - 1) + xs.len\n}\nfn apply<F>() -> i64 { F([]) * 10 + F([4, 5]) }\n\nfn main() {\n    let a = 5;\n    let ra: (const i64&)[2] = [a, a];\n    print(n([]), \" \", sum([]), \" \", text([]), \" \", points([]), \" \", rows([]), \" \",\n          floats([]));                                               // 0 0 0 0 0 0\n    print(refs([]), \" \", refs(ra), \" \", words([]), \" \", words([\"ab\", \"c\"]));   // 0 210 0 203\n    print(two([], [1, 2]), \" \", two([3], []), \" \", two([], []));      // 2 10 0\n    print(sum([]), \" \", [].sum(), \" \", sum([4, 5]));                  // 0 0 9\n    print(none(), \" \", none([]), \" \", size<i64>([]), \" \", size<P>([]));   // 100 100 200 200\n    print(id([]).len, \" \", n([n([]), n([7])]));                       // 0 2\n    let c = Shape.Circle { r: 2 };\n    let q = Shape.Square { s: 3 };\n    print(area(c, []), \" \", area(q, []), \" \", area(q, [1]));          // 6 9 10\n    print(down([1, 2, 3], 3), \" \", down([], 2));                        // 3 0\n    print(apply() { v: const i64[:] => v.len });                       // 2\n    fn inner(xs: const u8[:], k: i64) -> i64 { xs.len + k }\n    print(inner([], a), \" \", inner(\"abc\", a));                          // 5 8\n}\n",
+      "source_sha256": "e010566faab70105aad46f6f1e85839b1511839e39fd2cfda95571a39a453232",
+      "status": 0,
+      "stdout": "0 0 0 0 0 0\n0 210 0 203\n2 10 0\n0 0 9\n100 100 200 200\n0 2\n6 9 10\n3 0\n2\n5 8\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_pool_index_recheck.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// Pool allocation uses the same pending element inference as push.\nfn main() {\n    reusable var out = [];\n    let x: i64;\n    let i = out.alloc_index((block { x = 2; 1 }));\n    print(i, \" \", out, x);\n}\n",
+      "source_sha256": "cabaab09db1784141bf4ddf9ffb8589fc2046fc89406f820aa5e37c09567207e",
+      "status": 0,
+      "stdout": "0 [1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_pool_index_recheck.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// Pool allocation uses the same pending element inference as push.\nfn main() {\n    reusable var out = [];\n    let x: i64;\n    let i = out.alloc_index((block { x = 2; 1 }));\n    print(i, \" \", out, x);\n}\n",
+      "source_sha256": "cabaab09db1784141bf4ddf9ffb8589fc2046fc89406f820aa5e37c09567207e",
+      "status": 0,
+      "stdout": "0 [1]2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_pool_ref_recheck.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// Returning a pool reference must retain the argument's single assignment.\nfn main() {\n    reusable var out = [];\n    let x: i64;\n    let r .= out.alloc_ref((block { x = 2; 1 }));\n    print(out, \" \", r + 0, \" \", x);\n}\n",
+      "source_sha256": "9e12e9c8be05357368e6e4c6261d5506e3a1d18e5a3a5e8bd178e582462618b2",
+      "status": 0,
+      "stdout": "[1] 1 2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/pending_pool_ref_recheck.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// Returning a pool reference must retain the argument's single assignment.\nfn main() {\n    reusable var out = [];\n    let x: i64;\n    let r .= out.alloc_ref((block { x = 2; 1 }));\n    print(out, \" \", r + 0, \" \", x);\n}\n",
+      "source_sha256": "9e12e9c8be05357368e6e4c6261d5506e3a1d18e5a3a5e8bd178e582462618b2",
+      "status": 0,
+      "stdout": "[1] 1 2\n",
+      "stderr": "",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_push_double_assignment.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// error: cannot assign to let x\nfn main() {\n    var out = [];\n    let x: i64;\n    out.push((block { x = 2; x = 3; 1 }));\n}\n",
+      "source_sha256": "c86aacdd7291ad45f32264764a12f7374fbc1eb11457fbaab7e9b0824073b11d",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_push_double_assignment.goose:5: error: cannot assign to let x (\u00a74.4)\n    out.push((block { x = 2; x = 3; 1 }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_push_double_assignment.goose:2\n",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_push_double_assignment.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// error: cannot assign to let x\nfn main() {\n    var out = [];\n    let x: i64;\n    out.push((block { x = 2; x = 3; 1 }));\n}\n",
+      "source_sha256": "c86aacdd7291ad45f32264764a12f7374fbc1eb11457fbaab7e9b0824073b11d",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_push_double_assignment.goose:5: error: cannot assign to let x (\u00a74.4)\n    out.push((block { x = 2; x = 3; 1 }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_push_double_assignment.goose:2\n",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_append_double_assignment.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// error: cannot assign to let x\nfn main() {\n    var out = [];\n    let x: i64;\n    out.append((block { x = 2; x = 3; [1] }));\n}\n",
+      "source_sha256": "af7ceb6cd9d1a9c140c9a5f70323eac337e343a56e96b7c2e580c5382e2a1c15",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_append_double_assignment.goose:5: error: cannot assign to let x (\u00a74.4)\n    out.append((block { x = 2; x = 3; [1] }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_append_double_assignment.goose:2\n",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_append_double_assignment.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// error: cannot assign to let x\nfn main() {\n    var out = [];\n    let x: i64;\n    out.append((block { x = 2; x = 3; [1] }));\n}\n",
+      "source_sha256": "af7ceb6cd9d1a9c140c9a5f70323eac337e343a56e96b7c2e580c5382e2a1c15",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_append_double_assignment.goose:5: error: cannot assign to let x (\u00a74.4)\n    out.append((block { x = 2; x = 3; [1] }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_append_double_assignment.goose:2\n",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_argument_unassigned.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// error: variable x may be used before it is assigned\nfn main() {\n    var out = [];\n    let x: i64;\n    out.push((block { let y = x; x = 2; y }));\n}\n",
+      "source_sha256": "16a33a1cbd5c95141e330569843dd1a4f6d42cc90269f6c3145a6f008d25ebc9",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_argument_unassigned.goose:5: error: variable x may be used before it is assigned\n    out.push((block { let y = x; x = 2; y }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_argument_unassigned.goose:2\n",
+      "matched": true
+    },
+    {
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_argument_unassigned.goose",
+        "-O2"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "source": "// error: variable x may be used before it is assigned\nfn main() {\n    var out = [];\n    let x: i64;\n    out.push((block { let y = x; x = 2; y }));\n}\n",
+      "source_sha256": "16a33a1cbd5c95141e330569843dd1a4f6d42cc90269f6c3145a6f008d25ebc9",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_argument_unassigned.goose:5: error: variable x may be used before it is assigned\n    out.push((block { let y = x; x = 2; y }));\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-50f35138/test/errors_tc/pending_argument_unassigned.goose:2\n",
+      "matched": true
+    }
+  ]
+}

@@ -9,9 +9,10 @@ import subprocess
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--label', required=True)
 p.add_argument('--baseline', action='store_true')
+p.add_argument('--compiler', type=Path)
 a = p.parse_args()
 root = Path(__file__).resolve().parents[4]
-compiler = root / 'build-r2-r10/goose'
+compiler = (a.compiler or root / 'build-r2-r10/goose').resolve()
 evidence = Path(__file__).resolve().parent
 cases = []
 for name in ['pending_push_recheck', 'pending_append_recheck', 'typed_push_control',

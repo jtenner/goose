@@ -7,10 +7,11 @@ fn main() {
     print(literals, " ", a, " ", b);
 
     // The final check must retain narrowing and assignment for later code.
-    var option: i64? = 8;
+    var n = 8;
+    var option: i64? = n;
     var narrowed = [];
     let c: i64;
-    narrowed.push((block { option = null; c = 9; c }));
+    narrowed.push((block { option .= null; c = 9; c }));
     if !option { print(narrowed, " ", c); }
 
     // Typed receivers follow the same source order without inference.
