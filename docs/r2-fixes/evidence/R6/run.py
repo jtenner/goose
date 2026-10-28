@@ -8,6 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 EVIDENCE = Path(__file__).resolve().parent
+BASELINE = "3ef85aa33971632971c80665f4b3dca7d4131dbc"
 
 
 def capture(name, command):
@@ -62,8 +63,10 @@ def provenance(label):
               "build-r6/build.ninja", "build-r6/version/goose_version.h"]
     record = dict(
         head=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        baseline=BASELINE,
+        current_master=subprocess.check_output(["git", "rev-parse", "master"], cwd=ROOT, text=True).strip(),
         product_diff=subprocess.check_output(
-            ["git", "diff", "master", "--", "src", "cmake", "CMakeLists.txt", "third_party"],
+            ["git", "diff", BASELINE, "--", "src", "cmake", "CMakeLists.txt", "third_party"],
             cwd=ROOT, text=True),
         sha256={p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in paths})
     (EVIDENCE / (label + "-provenance.json")).write_text(json.dumps(record, indent=2) + "\n")
