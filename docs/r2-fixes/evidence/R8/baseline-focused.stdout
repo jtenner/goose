@@ -1,0 +1,125 @@
+u64_literal_block-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:6: error: branches have mismatched types: u64 vs i64
+    accept(block { if c { break 1; } 18446744073709551615 });
+  in fn blocked(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:9
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:8
+
+u64_literal_block-run-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:6: error: branches have mismatched types: u64 vs i64
+    accept(block { if c { break 1; } 18446744073709551615 });
+  in fn blocked(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:9
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:8
+
+u64_literal_block-run-O2: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:6: error: branches have mismatched types: u64 vs i64
+    accept(block { if c { break 1; } 18446744073709551615 });
+  in fn blocked(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:9
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_block.goose:8
+
+u64_literal_casts-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:3: error: branches have mismatched types: u64 vs i64
+    let n = (if c { 18446744073709551615 } else { 1 }) as u64;
+  in fn show(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
+
+u64_literal_casts-run-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:3: error: branches have mismatched types: u64 vs i64
+    let n = (if c { 18446744073709551615 } else { 1 }) as u64;
+  in fn show(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
+
+u64_literal_casts-run-O2: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:3: error: branches have mismatched types: u64 vs i64
+    let n = (if c { 18446744073709551615 } else { 1 }) as u64;
+  in fn show(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
+
+u64_literal_conditionals-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:5: error: branches have mismatched types: u64 vs i64
+    accept(if c { 18446744073709551615 } else { 1 });
+  in fn original(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:14
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:13
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:8: error: branches have mismatched types: i64 vs u64
+    accept(if c { 1 } else { 18446744073709551615 });
+  in fn reversed(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:7
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:11: error: branches have mismatched types: u64 vs i64
+    accept(if c { if d { 18446744073709551615 } else { 0 } } else { 2 });
+  in fn nested(bool, bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:10
+
+u64_literal_conditionals-run-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:5: error: branches have mismatched types: u64 vs i64
+    accept(if c { 18446744073709551615 } else { 1 });
+  in fn original(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:14
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:13
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:8: error: branches have mismatched types: i64 vs u64
+    accept(if c { 1 } else { 18446744073709551615 });
+  in fn reversed(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:7
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:11: error: branches have mismatched types: u64 vs i64
+    accept(if c { if d { 18446744073709551615 } else { 0 } } else { 2 });
+  in fn nested(bool, bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:10
+
+u64_literal_conditionals-run-O2: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:5: error: branches have mismatched types: u64 vs i64
+    accept(if c { 18446744073709551615 } else { 1 });
+  in fn original(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:14
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:13
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:8: error: branches have mismatched types: i64 vs u64
+    accept(if c { 1 } else { 18446744073709551615 });
+  in fn reversed(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:7
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:11: error: branches have mismatched types: u64 vs i64
+    accept(if c { if d { 18446744073709551615 } else { 0 } } else { 2 });
+  in fn nested(bool, bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_conditionals.goose:10
+
+u64_literal_loop-check-O0: PASS
+u64_literal_loop-run-O0: PASS
+u64_literal_loop-run-O2: PASS
+u64_literal_match-check-O0: PASS
+u64_literal_match-run-O0: PASS
+u64_literal_match-run-O2: PASS
+u64_literal_numeric-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:7: error: branches have mismatched types: u64 vs i64
+    accept(if c { if c { 18446744073709551615 } else { 1 } } else { typed });
+  in fn shared(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:16
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:15
+
+u64_literal_numeric-run-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:7: error: branches have mismatched types: u64 vs i64
+    accept(if c { if c { 18446744073709551615 } else { 1 } } else { typed });
+  in fn shared(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:16
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:15
+
+u64_literal_numeric-run-O2: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:7: error: branches have mismatched types: u64 vs i64
+    accept(if c { if c { 18446744073709551615 } else { 1 } } else { typed });
+  in fn shared(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:16
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_numeric.goose:15
+
+literal_conditionals-check-O0: PASS
+literal_conditionals-run-O0: PASS
+literal_conditionals-run-O2: PASS
+u64_branch_narrow_argument-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_narrow_argument.goose:5: error: branches have mismatched types: i64 vs u64
+    accept(if c { 0 } else { 9223372036854775808 });
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_narrow_argument.goose:3
+
+u64_branch_negative-check-O0: PASS
+u64_branch_negative_operand-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_negative_operand.goose:4: error: branches have mismatched types: u64 vs i64
+    print((if c { 18446744073709551615 } else { 1 }) + -1);
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_negative_operand.goose:2
+
+u64_branch_negative_reversed-check-O0: PASS
+u64_branch_nested_negative-check-O0: PASS
+u64_branch_signed_argument-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_signed_argument.goose:5: error: branches have mismatched types: u64 vs i64
+    accept(if c { 18446744073709551615 } else { 1 });
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_signed_argument.goose:3
+
+u64_break_signed_argument-check-O0: FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_break_signed_argument.goose:5: error: no matching overload for call to accept
+  candidate accept at /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_break_signed_argument.goose:2: argument 1: cannot pass u64 as i64
+    accept(block { if c { break 18446744073709551615; } 1 });
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_break_signed_argument.goose:3
+
+negated_u64_literal-check-O0: PASS
+13 passed; 16 failed

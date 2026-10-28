@@ -1,0 +1,129 @@
+{
+  "compiler": "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+  "compiler_sha256_before": "b5d8d1c77474f9c653069898918d1dfffd83079ef417206f08aa8c30c55ad2d5",
+  "compiler_sha256_after": "b5d8d1c77474f9c653069898918d1dfffd83079ef417206f08aa8c30c55ad2d5",
+  "compiler_unchanged": true,
+  "r8_confirmed": true,
+  "records": [
+    {
+      "name": "u64_branch_argument",
+      "mode": "check",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+      "fixture_sha256": "e17c99dfe15be7e05f397662c44d419864afcf9301181d3651af796065c4ee42",
+      "expected_exit_status": 0,
+      "expected_stdout": "",
+      "stderr_policy": "Allow normal compiler status; retain all stderr.",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:4: error: branches have mismatched types: u64 vs i64\n    accept(if c { 18446744073709551615 } else { 1 });\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:2\n",
+      "passed": false,
+      "finding_diagnostic": true
+    },
+    {
+      "name": "u64_branch_argument",
+      "mode": "run",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+        "run",
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+      "fixture_sha256": "e17c99dfe15be7e05f397662c44d419864afcf9301181d3651af796065c4ee42",
+      "expected_exit_status": 0,
+      "expected_stdout": "18446744073709551615\n",
+      "stderr_policy": "Allow normal compiler status; retain all stderr.",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:4: error: branches have mismatched types: u64 vs i64\n    accept(if c { 18446744073709551615 } else { 1 });\n  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:2\n",
+      "passed": false,
+      "finding_diagnostic": true
+    },
+    {
+      "name": "u64_branch_binding_control",
+      "mode": "check",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_binding_control.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+      "fixture_sha256": "7467e0ede46e7ce35c6299ad6bbf58783e8904ef14ee25830566cc6f83a24b4d",
+      "expected_exit_status": 0,
+      "expected_stdout": "",
+      "stderr_policy": "Allow normal compiler status; retain all stderr.",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true,
+      "finding_diagnostic": false
+    },
+    {
+      "name": "u64_branch_binding_control",
+      "mode": "run",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+        "run",
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_binding_control.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+      "fixture_sha256": "7467e0ede46e7ce35c6299ad6bbf58783e8904ef14ee25830566cc6f83a24b4d",
+      "expected_exit_status": 0,
+      "expected_stdout": "18446744073709551615\n",
+      "stderr_policy": "Allow normal compiler status; retain all stderr.",
+      "exit_status": 0,
+      "stdout": "18446744073709551615\n",
+      "stderr": "",
+      "passed": true,
+      "finding_diagnostic": false
+    },
+    {
+      "name": "u64_unsigned_argument_control",
+      "mode": "check",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+        "check",
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_unsigned_argument_control.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+      "fixture_sha256": "250a6251808cafa98734f45b1f21aa64993723322cf0914bfef8163acfb8e7c1",
+      "expected_exit_status": 0,
+      "expected_stdout": "",
+      "stderr_policy": "Allow normal compiler status; retain all stderr.",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "passed": true,
+      "finding_diagnostic": false
+    },
+    {
+      "name": "u64_unsigned_argument_control",
+      "mode": "run",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+        "run",
+        "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_unsigned_argument_control.goose",
+        "-O0"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+      "fixture_sha256": "250a6251808cafa98734f45b1f21aa64993723322cf0914bfef8163acfb8e7c1",
+      "expected_exit_status": 0,
+      "expected_stdout": "18446744073709551614\n",
+      "stderr_policy": "Allow normal compiler status; retain all stderr.",
+      "exit_status": 0,
+      "stdout": "18446744073709551614\n",
+      "stderr": "",
+      "passed": true,
+      "finding_diagnostic": false
+    }
+  ]
+}

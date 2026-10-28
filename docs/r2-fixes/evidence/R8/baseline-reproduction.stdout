@@ -1,0 +1,12 @@
+u64_branch_argument-check: exit 1; FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:4: error: branches have mismatched types: u64 vs i64
+    accept(if c { 18446744073709551615 } else { 1 });
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:2
+u64_branch_argument-run: exit 1; FAIL
+/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:4: error: branches have mismatched types: u64 vs i64
+    accept(if c { 18446744073709551615 } else { 1 });
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose:2
+u64_branch_binding_control-check: exit 0; PASS
+u64_branch_binding_control-run: exit 0; PASS
+u64_unsigned_argument_control-check: exit 0; PASS
+u64_unsigned_argument_control-run: exit 0; PASS

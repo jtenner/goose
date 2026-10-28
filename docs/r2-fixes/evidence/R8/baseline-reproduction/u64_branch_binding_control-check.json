@@ -1,0 +1,20 @@
+{
+  "name": "u64_branch_binding_control",
+  "mode": "check",
+  "command": [
+    "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose-r8-baseline",
+    "check",
+    "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_binding_control.goose",
+    "-O0"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+  "fixture_sha256": "7467e0ede46e7ce35c6299ad6bbf58783e8904ef14ee25830566cc6f83a24b4d",
+  "expected_exit_status": 0,
+  "expected_stdout": "",
+  "stderr_policy": "Allow normal compiler status; retain all stderr.",
+  "exit_status": 0,
+  "stdout": "",
+  "stderr": "",
+  "passed": true,
+  "finding_diagnostic": false
+}

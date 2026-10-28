@@ -1,0 +1,21 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "--",
+    "src",
+    "CMakeLists.txt",
+    "cmake",
+    "third_party"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+  "exit_status": 0,
+  "environment": {
+    "PATH": "/home/dev/.local/share/mise/installs/node/24.22.1/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+    "CC": null,
+    "CXX": null,
+    "CMAKE_BUILD_PARALLEL_LEVEL": null,
+    "GOOSE_HOME": null
+  }
+}
