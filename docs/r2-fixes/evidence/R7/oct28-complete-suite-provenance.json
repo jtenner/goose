@@ -1,0 +1,52 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD:src",
+      "HEAD:test",
+      "HEAD:third_party",
+      "HEAD:cmake"
+    ],
+    "status": 0,
+    "stdout": "59e1e774d0f0891c3fcb88de57ac62c30f18484d\n3a946b80296cbc7ddf9256e728d0d497f3312a44\n8135be8842c3066968a539dafc4d07f99b4751f9\n5f5ace61fe65b250ebce54e7bb5e2faf4ff2fab4\n28c8889fa27f13cdcb23013a446a02321d18de4d\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "acb4ed6e609aaabef76e1df85aad67192ef3a8d6",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "acb4ed6e609aaabef76e1df85aad67192ef3a8d6",
+      "--name-only",
+      "--",
+      "test"
+    ],
+    "status": 0,
+    "stdout": "test/errors_tc/break_value_mixed_bare_first.goose\ntest/errors_tc/break_value_mixed_valued_first.goose\n",
+    "stderr": ""
+  },
+  {
+    "path": "build-r2-r7/goose",
+    "sha256": "26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143"
+  },
+  {
+    "path": "src/typecheck_flow.h",
+    "sha256": "7d8a6a0d4a656fc9054d7cf2c3cedfa98ecf759e1eb9f36b15095ef61c07080f"
+  }
+]
