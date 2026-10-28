@@ -1,0 +1,3 @@
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_negative_operand.goose:4: error: branches have mismatched types: u64 vs i64
+    print((if c { 18446744073709551615 } else { 1 }) + -1);
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_negative_operand.goose:2

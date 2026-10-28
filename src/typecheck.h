@@ -2008,16 +2008,22 @@ struct TypeCheck {
         return v.type && v.type->kind == TY_FLT && (v.ck == CK_FLT || v.unsized || v.litfloat);
     }
     // The integer constants a value may be, lo to hi: a constant's value, or
-    // a construct's constants (Val::litint). A u64 constant above i64.max is
-    // left to the rules for constants alone.
-    static bool IntConsts(const Val &v, int64_t &lo, int64_t &hi) {
-        if (v.ck == CK_INT && !v.uns) { lo = hi = v.ival; return true; }
-        if (v.litint) { lo = v.litlo; hi = v.lithi; return true; }
+    // a construct's constants (Val::litint). Where uns, the endpoints' bits
+    // are unsigned and the range reaches above i64.max.
+    static bool IntConsts(const Val &v, int64_t &lo, int64_t &hi, bool &uns) {
+        if (v.ck == CK_INT) { lo = hi = v.ival; uns = v.uns; return true; }
+        if (v.litint) { lo = v.litlo; hi = v.lithi; uns = v.uns; return true; }
         return false;
+    }
+    // Signed-only consumers must not read a high unsigned endpoint as negative.
+    static bool IntConsts(const Val &v, int64_t &lo, int64_t &hi) {
+        bool uns;
+        return !v.uns && IntConsts(v, lo, hi, uns);
     }
     static bool ConstsFit(const Val &v, IntStorage s) {
         int64_t lo, hi;
-        return IntConsts(v, lo, hi) && FitsIntStorage(lo, false, s) && FitsIntStorage(hi, false, s);
+        bool uns;
+        return IntConsts(v, lo, hi, uns) && FitsIntStorage(lo, uns, s) && FitsIntStorage(hi, uns, s);
     }
     // The constants a value is computed from, lo to hi: IntConsts', or a
     // Val::flexint's.
@@ -2037,6 +2043,9 @@ struct TypeCheck {
             return cat("the constants ", v.litlo, " to ", v.lithi, " it is computed from do not "
                        "all fit ", TypeStr(t));
         if (!v.litint) return cat("constant ", ConstStr(v), " does not fit ", TypeStr(t));
+        if (v.uns)
+            return cat("the branches' constants ", (uint64_t)v.litlo, " to ", (uint64_t)v.lithi,
+                       " do not all fit ", TypeStr(t));
         return cat("the branches' constants ", v.litlo, " to ", v.lithi, " do not all fit ",
                    TypeStr(t));
     }

@@ -21,6 +21,7 @@ files += sorted((root/'test/errors_tc').glob('u64_branch_*.goose'))
 files += [root/'test/errors_tc/u64_break_signed_argument.goose', root/'test/errors_tc/negated_u64_literal.goose']
 for f in files:
     errors = re.findall(r'^// error: (.+)$', f.read_text(), re.M)
+    warnings = re.findall(r'^// warning: (.+)$', f.read_text(), re.M)
     modes = [('check', '0')] if errors else [('check', '0'), ('run', '0'), ('run', '2')]
     expected = None if errors else (root/'test/expected'/f.with_suffix('.out').name).read_text()
     for mode, level in modes:
@@ -28,8 +29,11 @@ for f in files:
         r = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
         passed = ((r.returncode == 1 and not r.stdout and all(e in r.stderr for e in errors)) if errors
                   else (r.returncode == 0 and r.stdout == (expected if mode == 'run' else '')))
+        actual_warnings = re.findall(r'^\S.*?: warning: (.*)$', r.stderr, re.M)
+        passed = passed and len(warnings) == len(actual_warnings) and all(
+            any(w in actual for actual in actual_warnings) for w in warnings)
         record = {'command': cmd, 'cwd': str(root), 'exit_status': r.returncode,
-                  'stdout': r.stdout, 'stderr': r.stderr, 'expected_errors': errors,
+                  'stdout': r.stdout, 'stderr': r.stderr, 'expected_errors': errors, 'expected_warnings': warnings,
                   'expected_stdout': expected if mode == 'run' else '', 'passed': passed,
                   'fixture_sha256': hashlib.sha256(f.read_bytes()).hexdigest()}
         stem = f.stem+'-'+mode+'-O'+level

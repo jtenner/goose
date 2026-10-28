@@ -998,15 +998,19 @@ inline Val TypeCheck::MergeVals(const Val &a, bool areach, const Val &b, bool br
         Error(at, "cannot infer the element type of []: a [] branch takes none from the other "
                   "branches (§6.4)");
     int64_t alo, ahi, blo, bhi;
-    if (IntConsts(a, alo, ahi) && IntConsts(b, blo, bhi)) {
+    bool auns, buns;
+    if (IntConsts(a, alo, ahi, auns) && IntConsts(b, blo, bhi, buns) &&
+        !(auns && !buns && blo < 0) && !(buns && !auns && alo < 0)) {
         // The construct no longer says which named constants it holds.
         RelyOnNamed(a, at);
         RelyOnNamed(b, at);
-        v.type = TypeEq(a.type, b.type) ? a.type : ast.inttypes[IS_I64];
+        v.uns = auns || buns;
+        v.type = v.uns ? ast.inttypes[IS_U64]
+                      : TypeEq(a.type, b.type) ? a.type : ast.inttypes[IS_I64];
         v.litint = true;
-        v.litlo = std::min(alo, blo);
-        v.lithi = std::max(ahi, bhi);
-        v.nonneg = v.litlo >= 0;
+        v.litlo = v.uns ? (int64_t)std::min((uint64_t)alo, (uint64_t)blo) : std::min(alo, blo);
+        v.lithi = v.uns ? (int64_t)std::max((uint64_t)ahi, (uint64_t)bhi) : std::max(ahi, bhi);
+        v.nonneg = v.uns || v.litlo >= 0;
     } else if (fltlit(a) && fltlit(b) && (LitFloat(a) || LitFloat(b))) {
         v.type = !LitFloat(a) ? b.type : !LitFloat(b) ? a.type
                                         : UnifyBranch(a.type, b.type, at, wantvalue);
@@ -2096,9 +2100,9 @@ inline void TypeCheck::CheckBreak(Break *b) {
         Val exit;
         exit.SetProv(v);
         exit.type = v.type;
-        if (IntConsts(v, exit.litlo, exit.lithi)) {
+        if (IntConsts(v, exit.litlo, exit.lithi, exit.uns)) {
             exit.litint = true;
-            exit.nonneg = exit.litlo >= 0;
+            exit.nonneg = exit.uns || exit.litlo >= 0;
         }
         exit.litfloat = LitFloat(v);
         exit.constfrom = v.constfrom;

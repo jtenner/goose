@@ -1,0 +1,13 @@
+test/typing/redundant_casts.goose:40: warning: redundant `as i32`: a is already i32
+test/typing/redundant_casts.goose:41: warning: redundant `as i64`: an i16 converts to i64 implicitly here
+test/typing/redundant_casts.goose:42: warning: redundant `as u32`: 17 fits u32 here
+test/typing/redundant_casts.goose:43: warning: redundant `as f32`: an i32 converts to f32 implicitly here
+test/typing/redundant_casts.goose:45: warning: redundant `as f64`: an f32 converts to f64 implicitly here
+test/typing/redundant_casts.goose:46: warning: redundant `as i64`: its constants 1 to 2 fit i64 here
+test/typing/redundant_casts.goose:47: warning: redundant `as f64`: (n * 0.5) is an f64 here
+test/typing/redundant_casts.goose:48: warning: redundant `as u32`: 1024 fits u32 here
+test/typing/redundant_casts.goose:49: warning: redundant `as i16`: the cast to i64 around it converts b as well
+test/typing/redundant_casts.goose:54: warning: redundant `as f32`: an i32 converts to f32 implicitly here
+test/typing/redundant_casts.goose:54: warning: redundant `as i32`: a is already i32
+test/typing/redundant_casts.goose:54: warning: redundant `as f32`: an i64 converts to f32 implicitly here
+test/typing/redundant_casts.goose:67: warning: redundant `as f32`: an i32 converts to f32 implicitly here

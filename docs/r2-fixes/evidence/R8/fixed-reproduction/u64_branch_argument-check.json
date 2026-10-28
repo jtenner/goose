@@ -1,0 +1,20 @@
+{
+  "name": "u64_branch_argument",
+  "mode": "check",
+  "command": [
+    "/home/dev/.t3/worktrees/goose/t3-d435d52d/build/goose",
+    "check",
+    "/home/dev/.t3/worktrees/goose/t3-d435d52d/docs/r2-fixes/evidence/R8/retained/fixtures/u64_branch_argument.goose",
+    "-O0"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-d435d52d",
+  "fixture_sha256": "e17c99dfe15be7e05f397662c44d419864afcf9301181d3651af796065c4ee42",
+  "expected_exit_status": 0,
+  "expected_stdout": "",
+  "stderr_policy": "Allow normal compiler status; retain all stderr.",
+  "exit_status": 0,
+  "stdout": "",
+  "stderr": "",
+  "passed": true,
+  "finding_diagnostic": false
+}

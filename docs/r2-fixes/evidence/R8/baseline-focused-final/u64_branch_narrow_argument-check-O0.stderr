@@ -1,0 +1,3 @@
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_narrow_argument.goose:5: error: branches have mismatched types: i64 vs u64
+    accept(if c { 0 } else { 9223372036854775808 });
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_narrow_argument.goose:3

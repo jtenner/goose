@@ -1670,7 +1670,7 @@ inline TypeExpr *TypeCheck::UnifyNumeric(Node *at, TType op, Val &lv, Val &rv, T
         if (lconst && rconst) {
             if (lv.uns || rv.uns) {
                 auto neg = [](const Val &x) {
-                    return (x.litint || x.flexint) ? x.litlo < 0 : !x.uns && x.ival < 0;
+                    return !x.uns && ((x.litint || x.flexint) ? x.litlo < 0 : x.ival < 0);
                 };
                 if (neg(lv) || neg(rv))
                     return fail("constant operands have no common type (one is above "
@@ -2176,8 +2176,8 @@ inline void TypeCheck::IntToFloat(Val &v, TypeExpr *ft) {
         v.ck = CK_FLT;
         v.fval = v.uns ? (double)(uint64_t)v.ival : (double)v.ival;
         if (IsF32(ft)) v.fval = v.uns ? (double)(float)(uint64_t)v.ival : (double)(float)v.ival;
-        v.uns = false;
     }
+    v.uns = false;
     v.unsized = false;
     v.unsizedparam = nullptr;
     v.litint = false;
@@ -2302,7 +2302,7 @@ inline bool TypeCheck::SameNumVal(const Val &a, const Val &b) {
     if (a.notconst && a.litlo != b.litlo) return false;
     if (a.ck == CK_INT && (a.ival != b.ival || a.uns != b.uns)) return false;
     if (a.ck == CK_FLT && a.fval != b.fval) return false;
-    return !a.litint || (a.litlo == b.litlo && a.lithi == b.lithi);
+    return !a.litint || (a.litlo == b.litlo && a.lithi == b.lithi && a.uns == b.uns);
 }
 
 // Whether the operand of the cast a follows, without the cast, reaches type
@@ -2484,6 +2484,9 @@ inline string TypeCheck::CastReason(const CastAlt &a, TypeExpr *reach, bool byca
         return cat(cv.constfrom ? cat(what, " is ", ConstStr(cv), ", which") : ConstStr(cv),
                    " fits ", TypeStr(reach), " here");
     if (cv.ck != CK_NONE || cv.litfloat) return cat(what, " is ", an(reach), " here");
+    if (cv.litint && cv.uns)
+        return cat("its constants ", (uint64_t)cv.litlo, " to ", (uint64_t)cv.lithi, " fit ",
+                   TypeStr(reach), " here");
     if (cv.litint)
         return cat("its constants ", cv.litlo, " to ", cv.lithi, " fit ", TypeStr(reach), " here");
     return cat(an(st), " converts to ", TypeStr(reach), " implicitly here");

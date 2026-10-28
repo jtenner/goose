@@ -702,7 +702,7 @@ struct Val : Prov {
     TypeExpr *type = nullptr;
     ConstKind ck = CK_NONE;
     int64_t ival = 0;
-    bool uns = false;            // CK_INT: ival's bits are a u64 above i64.max.
+    bool uns = false;            // CK_INT/litint: value/range uses u64 bits above i64.max.
     double fval = 0;
     bool strlit = false;         // String literal: adaptable to u8 array types.
     bool emptyarr = false;       // [] with as yet unknown element type.

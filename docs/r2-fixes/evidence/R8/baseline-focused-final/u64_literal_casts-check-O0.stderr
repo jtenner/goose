@@ -1,0 +1,4 @@
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:4: error: branches have mismatched types: u64 vs i64
+    accept((if c { 18446744073709551615 } else { 1 }) as u64);
+  in fn show(bool) instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/typing/u64_literal_casts.goose:6
