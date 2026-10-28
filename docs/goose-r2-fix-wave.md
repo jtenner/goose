@@ -1,6 +1,6 @@
 # Goose round 2 fix wave
 
-PROGRESS CHECKPOINT: 9 findings accepted; 3 worker reports pending. This is not the final wave verdict.
+PROGRESS CHECKPOINT: 10 findings accepted; 2 worker reports pending. This is not the final wave verdict.
 
 Report branch: `coordinate/goose-r2-fix-wave`. The final handoff will name the report commit.
 
@@ -10,7 +10,7 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 
 | Finding | Fix branch | Accepted head commit | Verdict |
 | --- | --- | --- | --- |
-| R5 | `fix/goose-r2-r5` | Pending final report | Pending worker validation and acceptance |
+| R5 | `fix/goose-r2-r5` | `3e7a2ba5c14559e2dc2cc0ca9d6f4ace2bc5400f` | fixed and READY TO MEASURE |
 | R9 | `fix/goose-r2-r9` | `d2347a9070f2c9097bd7ca8b812e16778c140a48` | fixed and READY TO MEASURE |
 | R11 | `fix/goose-r2-r11` | `b3565fb3b9594683df90ac0147a09e29fbdfe6d0` | fixed and READY TO MEASURE |
 | R12 | `fix/goose-r2-r12` | `0be7c226df0b418b91a512103ddafead8e9fb558` | fixed and READY TO MEASURE |
@@ -27,6 +27,7 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 
 | Finding | Recorded-baseline proof | Fixed focused/area checks | Completed full suite | Limits |
 | --- | --- | --- | --- | --- |
+| R5 | 32 expected JIT output failures; all programs exit 0 and all 48 native controls pass | 96 ABI execution checks pass | 5018 pass; 3 failed groups; status 1 | Runtime/checksums reproduced on baseline; fixed declarations remains lock-blocked although baseline passes 43 checks; unnamed mixed va_arg outside scope |
 | R9 | Eight programs exit 0 and fail exact output checks; includes cache regression on baseline and pre-cache fix | 28 focused pass | 5040 pass; 4 failed groups; status 1 | Same four lock failures on original baseline and final fix; blocked success paths unverified |
 | R11 | 252 pass; 2 exact R11 failures | 254 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
 | R12 | 30 pass; 3 exact R12 failures | 33 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
@@ -46,6 +47,7 @@ R1 and R2 use baseline `67ad0726167292029f3dce9c28e370db48e625cc`; the accepted 
 
 All accepted items are READY TO MEASURE. No implementation performance measurement was performed in this wave. These are source costs and proposed workloads, not measured performance claims. A later coordinator must obtain the global lease, compare against the stated baseline, and park a clear loss.
 
+- R5: classify each SysV eightbyte and allocate integer/SSE banks together; shared pair-register type selection/load/store/spill checks also change. Layout/array/union metadata traversal scales with fields/elements/nesting; no added heap allocation or copy pass. Workloads: scalar/homogeneous/mixed JIT calls and returns, register limits, nested/array/bitfield/union layouts and callbacks. ARM64/PE checks are host compile-only, not native runtime validation.
 - R9: decode reference targets at original storage; structural equality replaces byte comparison for affected layouts. Compiler cache keys visit array/generic-argument metadata and can allocate strings/helpers; runtime walks scale with visited fields/elements/encodings, with no new runtime heap allocation. Workloads: fixed/nested/variable composites, arrays/ranges, mixed pool/self origins in both cache orders, and scalar controls.
 - R12: qualifier OR work in the existing alias walk; constant local storage and no new traversal or heap allocation. Workloads: short/long chains, declaration order, conditional activation, and an alias-light compiler control.
 - R11: constant flag work on alias and generic enum conversions; no added allocation or copy, with an existing outer const-node copy avoided on one path. Workloads: enum-heavy compilation/editor checks, const/plain aliases, generic bindings and a general compiler control.
@@ -59,6 +61,8 @@ All accepted items are READY TO MEASURE. No implementation performance measureme
 ## Baseline and setup failures
 
 The following shared-native lock failures were observed on the unmodified original baseline and the corresponding fixed full runs: `benchmark declarations` (R3 and R4), `benchmark runtime` (R4, R6 and R9), `benchmark checksums` (R4, R6 and R9), `benchmark thermal` (R4, R6 and R9), and `benchmark compatibility` (R4, R6 and R9). The diagnostic is `shared-native benchmark lock unavailable or occupied`. These are environment limits, not introduced compiler defects. Checks after an early lock failure remain unavailable; the final full suites for R3, R4, R6 and R9 are not all-pass results. No lock was forced, removed or bypassed.
+
+R5 final lock failures are `benchmark declarations`, `benchmark runtime` and `benchmark checksums`. Runtime/checksums reproduce on the original baseline; compatibility also failed with the baseline lock diagnostic in an earlier attempt but passes in the final fixed suite. Declarations passes 43 baseline checks yet stays lock-blocked in fixed follow-up, so it is not claimed as an R5-observed baseline failure. That fixed functional check remains unavailable. No introduced compiler defect is inferred from the lock rejection.
 
 R7 had transient full-suite lock failures in `benchmark declarations` and `benchmark runtime`. Those failures did not recur in the original-baseline comparison. Both unchanged scripts then passed on baseline and fix, with 43 and 38 checks respectively. The fixed `bench_checksums.py`, `bench_thermal.py` and `bench_report.py` follow-ups also passed, completing checks skipped after the early runtime-group error. This is passing follow-up evidence, not a claim that R7 reproduced those failures on master.
 
