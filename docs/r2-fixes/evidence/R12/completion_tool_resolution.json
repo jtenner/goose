@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import json,os,shutil,subprocess; print(json.dumps({\"clang\":shutil.which(\"clang\"),\"gcc\":shutil.which(\"gcc\"),\"python3\":shutil.which(\"python3\"),\"CMAKE_BUILD_PARALLEL_LEVEL\":os.environ.get(\"CMAKE_BUILD_PARALLEL_LEVEL\")},indent=2)); subprocess.run([\"clang\",\"--version\"],check=True)"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-f5d71f39",
+  "compiler_sha256": "a942cf66147c8de88bf9b92ab05d256d443371439ddce4fd2a04ff605f4555da",
+  "exit_status": 0
+}
