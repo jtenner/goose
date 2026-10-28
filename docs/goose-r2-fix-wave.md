@@ -1,6 +1,6 @@
 # Goose round 2 fix wave
 
-PROGRESS CHECKPOINT: 5 findings accepted; 7 worker reports pending. This is not the final wave verdict.
+PROGRESS CHECKPOINT: 6 findings accepted; 6 worker reports pending. This is not the final wave verdict.
 
 Report branch: `coordinate/goose-r2-fix-wave`. The final handoff will name the report commit.
 
@@ -14,7 +14,7 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 | R9 | `fix/goose-r2-r9` | Pending final report | Pending worker validation and acceptance |
 | R11 | `fix/goose-r2-r11` | `b3565fb3b9594683df90ac0147a09e29fbdfe6d0` | fixed and READY TO MEASURE |
 | R12 | `fix/goose-r2-r12` | `0be7c226df0b418b91a512103ddafead8e9fb558` | fixed and READY TO MEASURE |
-| R7 | `fix/goose-r2-r7` | Pending final report | Pending worker validation and acceptance |
+| R7 | `fix/goose-r2-r7` | `4e1b9e5ea438d81a50893e567f0bf0259fb522fe` | fixed and READY TO MEASURE |
 | R6 | `fix/goose-r2-r6` | `fc7ce065a9e1baca023bea6810b246f5e4b96b7d` | fixed and READY TO MEASURE |
 | R3 | `fix/goose-r2-r3` | `4158ce65cb63efe8f57febfe6ecfa4ce022aa17b` | fixed and READY TO MEASURE |
 | R4 | `fix/goose-r2-r4` | `636fd5445715827b6795b4414b1b8ab28487b72b` | fixed and READY TO MEASURE |
@@ -29,6 +29,7 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 | --- | --- | --- | --- | --- |
 | R11 | 252 pass; 2 exact R11 failures | 254 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
 | R12 | 30 pass; 3 exact R12 failures | 33 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
+| R7 | Eight exact regression cases fail; controls pass | 29 focused pass; 2 mixed-break controls pass; 1974 area pass | 5058 pass; 2 failed groups; status 1 | Both named scripts later pass on baseline/fix (43 and 38 checks); three later fixed driver scripts pass |
 | R6 | 22 pass; 3 exact R6 positive-fixture failures | 31 pass | 5030 pass; 4 failed groups; status 1 | checks beyond each functional script's early lock failure remain unverified |
 | R3 | 6 positive runs and 1 const-diagnostic assertion fail for R3; controls pass | 11 pass; 206 area pass | 5038 pass; 1 failed groups; status 1 | declaration diagnostic assertion remains unavailable after early lock error |
 | R4 | 29 required observations, including 3 exact R4 failures | 29 pass | 5024 pass; 5 failed groups; status 1 | five lock-dependent success paths remain unavailable in the final suite |
@@ -41,6 +42,7 @@ All accepted items are READY TO MEASURE. No implementation performance measureme
 
 - R12: qualifier OR work in the existing alias walk; constant local storage and no new traversal or heap allocation. Workloads: short/long chains, declaration order, conditional activation, and an alias-light compiler control.
 - R11: constant flag work on alias and generic enum conversions; no added allocation or copy, with an existing outer const-node copy avoided on one path. Workloads: enum-heavy compilation/editor checks, const/plain aliases, generic bindings and a general compiler control.
+- R7: one reachability check; a mixed-break error now follows one necessary existing value check, which can scale and allocate with the expression. No new traversal or storage for reachable ordinary breaks. Workloads: ordinary valued/bare breaks, value joins, resizable joins and large typechecking sources.
 - R6: one condition/kill-list walk and existing type/flow storage for new facts. This can add TypeExpr/TypeRef/map allocations and retained AST state. Workloads: scalar/optional/compound while conditions, global facts, break joins and deferred editor checks.
 - R4: reads the already-resolved parameter kind; no new allocation, copy, substitution or traversal at the changed gate. Workloads: concrete/generic block calls, scalar/untyped/fixed-array/explicit-slice controls.
 - R3: one existing reference-adaptation call per untyped block argument; new reference metadata and possible rollback storage, with some work proportional to variant field count or field-path depth. No backing-array content copy. Workloads: block controls, field iteration/forwarding, nested field paths, variant fields and normal compiler workloads.
@@ -48,6 +50,8 @@ All accepted items are READY TO MEASURE. No implementation performance measureme
 ## Baseline and setup failures
 
 The following shared-native lock failures were observed on the unmodified original baseline and the corresponding fixed full runs: `benchmark declarations` (R3 and R4), `benchmark runtime` (R4 and R6), `benchmark checksums` (R4 and R6), `benchmark thermal` (R4 and R6), and `benchmark compatibility` (R4 and R6). The diagnostic is `shared-native benchmark lock unavailable or occupied`. These are environment limits, not introduced compiler defects. Checks after an early lock failure remain unavailable; the final full suites for R3, R4 and R6 are not all-pass results. No lock was forced, removed or bypassed.
+
+R7 had transient full-suite lock failures in `benchmark declarations` and `benchmark runtime`. Those failures did not recur in the original-baseline comparison. Both unchanged scripts then passed on baseline and fix, with 43 and 38 checks respectively. The fixed `bench_checksums.py`, `bench_thermal.py` and `bench_report.py` follow-ups also passed, completing checks skipped after the early runtime-group error. This is passing follow-up evidence, not a claim that R7 reproduced those failures on master.
 
 R12 ran a full suite on the unmodified original baseline and observed 18 setup failures from an installed but unset Clang mise shim. They are named below. Process-scoped Clang 23.1.3 selection corrected these failures; the final R12 and R11 suites pass. Earlier setup errors in other worker attempts were kept separate from product defects.
 
