@@ -1,0 +1,43 @@
+{
+  "branch": "fix/goose-r2-r4",
+  "head_before_final_report": "ac3b609fdc0de9b12c8f6c65fa6dfb5d2e44d083",
+  "frozen_product_and_test_revision": "320b5cc664b751e2e4dcf4ca1e5982db69c380cc",
+  "product_and_test_diff_from_frozen": "",
+  "fixed_compiler_sha256": "1e344df8e1b13cdcd21d448bd0b117712992e629516c3ad8ed52571cfbe43060",
+  "original_baseline_compiler_sha256": "57821e18c938f120d6175fddb7c594af8817a89f6c5b0f85ed045cd257926ae3",
+  "retained_focused_checks": 29,
+  "retained_focused_unique_fixture_count": 15,
+  "retained_focused_fixture_hashes_match": true,
+  "product_files_changed_from_original_baseline": [
+    "src/typecheck_calls.h"
+  ],
+  "original_baseline_source_after_checks": {
+    "command": [
+      "git",
+      "-C",
+      "/home/dev/.t3/worktrees/goose/t3-c011e083",
+      "diff",
+      "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "--",
+      "src",
+      "cmake",
+      "CMakeLists.txt",
+      "third_party",
+      "stdlib",
+      "scripts",
+      "test/run_tests.py",
+      "test/bench_declarations.py",
+      "test/bench_runtime.py",
+      "test/bench_checksums.py",
+      "test/bench_thermal.py",
+      "test/bench_thermal.cpp",
+      "test/bench_compatibility.py",
+      "test/bench_report.py",
+      "test/bench_report.cpp"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "no_new_product_build_or_executable_copy": true
+}

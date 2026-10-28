@@ -14,6 +14,7 @@ sys.path.insert(0, str(repo / "test"))
 import run_tests as suite
 
 label = sys.argv[1]
+pending = len(sys.argv) > 3 and sys.argv[3] == "pending"
 source = repo / "test/run_tests.py"
 tree = ast.parse(source.read_text(), filename=str(source))
 main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
@@ -56,13 +57,17 @@ def capture(command, *args, **kwargs):
 
 suite.tc.run_capture = capture
 runner.section("exact full-suite lock function recheck")
-for name in ("bench_declarations", "bench_runtime", "bench_compatibility"):
+selected = ("bench_declarations", "bench_runtime") if pending else (
+    "bench_declarations", "bench_runtime", "bench_compatibility")
+for name in selected:
     runner.show_task(scope[name])
 runner.flush()
 failures = [name for section, name in runner.failed]
 expected = ["FAIL benchmark declarations", "FAIL benchmark runtime",
             "FAIL benchmark checksums", "FAIL benchmark thermal", "FAIL benchmark compatibility"]
-ok = failures == expected and runner.failures == 5
+if pending:
+    expected = expected[:-1]
+ok = failures == expected and runner.failures == len(expected)
 for record in records:
     if record["exit_status"]:
         ok = ok and "shared-native benchmark lock unavailable or occupied" in (
@@ -74,6 +79,7 @@ result = {"suite_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest()
                           "GOOSE_GFX_HEADLESS": os.environ["GOOSE_GFX_HEADLESS"]},
           "compiler_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(),
           "functions": [ast.get_source_segment(source.read_text(), node) for node in definitions],
+          "selected_functions": selected,
           "expected_failures": expected, "observed_failures": failures,
           "failure_count": runner.failures, "matches_expected_lock_failures": ok, "records": records}
 (evidence / (label + "-lock-recheck.json")).write_text(json.dumps(result, indent=2) + "\n")

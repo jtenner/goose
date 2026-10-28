@@ -139,10 +139,16 @@
     "native example acceptance: FAIL conditional_shared_layout.py",
     "native example acceptance: FAIL native_config_definitions.py"
   ],
-  "baseline_comparison": "DEFERRED: F19 GLOBAL HOLD; no baseline rebuild or check started",
+  "baseline_comparison": "Completed on original baseline 3ef85aa33971632971c80665f4b3dca7d4131dbc; see closeout-failure-classification.json",
   "owned_active_build_test_pids": [],
   "queued_builds_tests": [],
   "corrected_clang_full_suite": {
+    "command_record": "closeout-full.json",
+    "exit_status": 1,
+    "passed": 5024,
+    "failed": 5
+  },
+  "prior_interrupted_clang_full_suite": {
     "command_record": "fixed-full-clang.json",
     "exit_status": -15,
     "shell_exit_status": 241,

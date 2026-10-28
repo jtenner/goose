@@ -1,0 +1,53 @@
+{
+  "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "excluded_current_master": "67ad0726167292029f3dce9c28e370db48e625cc",
+  "fixed_full_suite": {
+    "passed": 5024,
+    "failed": 5,
+    "exit_status": 1
+  },
+  "remaining_failure_names": [
+    "benchmark checksums",
+    "benchmark compatibility",
+    "benchmark declarations",
+    "benchmark runtime",
+    "benchmark thermal"
+  ],
+  "original_baseline_observed_failure_names": [
+    "benchmark checksums",
+    "benchmark compatibility",
+    "benchmark declarations",
+    "benchmark runtime",
+    "benchmark thermal"
+  ],
+  "all_remaining_failures_observed_on_original_baseline": true,
+  "classification": "Intermittent shared-native lock contention, not a product defect",
+  "first_comparison": {
+    "harness_exit_status": 1,
+    "scripts_passed": 5,
+    "scripts_failed": 1,
+    "observed_failures": [
+      "FAIL benchmark compatibility"
+    ]
+  },
+  "pending_comparison": {
+    "harness_exit_status": 0,
+    "scripts_passed": 1,
+    "scripts_failed": 4,
+    "observed_failures": [
+      "FAIL benchmark declarations",
+      "FAIL benchmark runtime",
+      "FAIL benchmark checksums",
+      "FAIL benchmark thermal"
+    ]
+  },
+  "baseline_script_processes": 11,
+  "baseline_script_passes": 6,
+  "baseline_script_failures": 5,
+  "environment_match": true,
+  "evidence": [
+    "original-master-closeout-lock-recheck.json",
+    "original-master-pending-lock-recheck.json"
+  ],
+  "limits": "Lock-dependent success cannot be asserted for the fixed full run; each exact failure was also observed with original baseline source and compiler. No lock was forced, bypassed, or removed."
+}

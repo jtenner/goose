@@ -1,0 +1,91 @@
+{
+  "suite_source_sha256": "1aa071ec456b1968d6158e6f2c73e7935dd118ebd50b8c4b774d81c683ff4816",
+  "compiler": "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose",
+  "cwd": "/home/dev/.t3/worktrees/goose/t3-7aa937f0",
+  "environment": {
+    "clang": "/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins/clang",
+    "gcc": "/usr/bin/gcc",
+    "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-7aa937f0/build/goose-home",
+    "GOOSE_GFX_HEADLESS": "1"
+  },
+  "compiler_sha256": "57821e18c938f120d6175fddb7c594af8817a89f6c5b0f85ed045cd257926ae3",
+  "functions": [
+    "def bench_declarations():\n        code, out, err = tc.run_capture([sys.executable, HERE / \"bench_declarations.py\", exe])\n        if code:\n            r.fail(\"benchmark declarations\", out + err)\n        else:\n            r.ok(out.strip())",
+    "def bench_runtime():\n            # These checks use the shared-native lock; run them in sequence.\n            for script, label in ((\"bench_runtime.py\", \"benchmark runtime\"),\n                                  (\"bench_checksums.py\", \"benchmark checksums\"),\n                                  (\"bench_thermal.py\", \"benchmark thermal\"),\n                                  (\"bench_report.py\", \"benchmark reports\")):\n                code, out, err = tc.run_capture([sys.executable, HERE / script, exe])\n                if code:\n                    r.fail(label, out + err)\n                else:\n                    r.ok(out.strip())",
+    "def bench_compatibility():\n            code, out, err = tc.run_capture([sys.executable, HERE / \"bench_compatibility.py\", exe])\n            if code:\n                r.fail(\"benchmark compatibility\", out + err)\n            else:\n                r.ok(out.strip())"
+  ],
+  "expected_failures": [
+    "FAIL benchmark declarations",
+    "FAIL benchmark runtime",
+    "FAIL benchmark checksums",
+    "FAIL benchmark thermal",
+    "FAIL benchmark compatibility"
+  ],
+  "observed_failures": [
+    "FAIL benchmark compatibility"
+  ],
+  "failure_count": 1,
+  "matches_expected_lock_failures": false,
+  "records": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/bench_declarations.py",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose"
+      ],
+      "exit_status": 0,
+      "stdout": "original-master-closeout-lock-command-0.stdout",
+      "stderr": "original-master-closeout-lock-command-0.stderr"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/bench_runtime.py",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose"
+      ],
+      "exit_status": 0,
+      "stdout": "original-master-closeout-lock-command-1.stdout",
+      "stderr": "original-master-closeout-lock-command-1.stderr"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/bench_checksums.py",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose"
+      ],
+      "exit_status": 0,
+      "stdout": "original-master-closeout-lock-command-2.stdout",
+      "stderr": "original-master-closeout-lock-command-2.stderr"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/bench_thermal.py",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose"
+      ],
+      "exit_status": 0,
+      "stdout": "original-master-closeout-lock-command-3.stdout",
+      "stderr": "original-master-closeout-lock-command-3.stderr"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/bench_report.py",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose"
+      ],
+      "exit_status": 0,
+      "stdout": "original-master-closeout-lock-command-4.stdout",
+      "stderr": "original-master-closeout-lock-command-4.stderr"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-7aa937f0/test/bench_compatibility.py",
+        "/home/dev/.t3/worktrees/goose/t3-c011e083/build-r2-verify/goose"
+      ],
+      "exit_status": 1,
+      "stdout": "original-master-closeout-lock-command-5.stdout",
+      "stderr": "original-master-closeout-lock-command-5.stderr"
+    }
+  ]
+}
