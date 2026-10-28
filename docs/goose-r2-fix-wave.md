@@ -1,6 +1,6 @@
 # Goose round 2 fix wave
 
-PROGRESS CHECKPOINT: 6 findings accepted; 6 worker reports pending. This is not the final wave verdict.
+PROGRESS CHECKPOINT: 7 findings accepted; 5 worker reports pending. This is not the final wave verdict.
 
 Report branch: `coordinate/goose-r2-fix-wave`. The final handoff will name the report commit.
 
@@ -11,7 +11,7 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 | Finding | Fix branch | Accepted head commit | Verdict |
 | --- | --- | --- | --- |
 | R5 | `fix/goose-r2-r5` | Pending final report | Pending worker validation and acceptance |
-| R9 | `fix/goose-r2-r9` | Pending final report | Pending worker validation and acceptance |
+| R9 | `fix/goose-r2-r9` | `d2347a9070f2c9097bd7ca8b812e16778c140a48` | fixed and READY TO MEASURE |
 | R11 | `fix/goose-r2-r11` | `b3565fb3b9594683df90ac0147a09e29fbdfe6d0` | fixed and READY TO MEASURE |
 | R12 | `fix/goose-r2-r12` | `0be7c226df0b418b91a512103ddafead8e9fb558` | fixed and READY TO MEASURE |
 | R7 | `fix/goose-r2-r7` | `4e1b9e5ea438d81a50893e567f0bf0259fb522fe` | fixed and READY TO MEASURE |
@@ -27,6 +27,7 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 
 | Finding | Original-baseline proof | Fixed focused/area checks | Completed full suite | Limits |
 | --- | --- | --- | --- | --- |
+| R9 | Eight programs exit 0 and fail exact output checks; includes cache regression on baseline and pre-cache fix | 28 focused pass | 5040 pass; 4 failed groups; status 1 | Same four lock failures on original baseline and final fix; blocked success paths unverified |
 | R11 | 252 pass; 2 exact R11 failures | 254 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
 | R12 | 30 pass; 3 exact R12 failures | 33 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
 | R7 | Eight exact regression cases fail; controls pass | 29 focused pass; 2 mixed-break controls pass; 1974 area pass | 5058 pass; 2 failed groups; status 1 | Both named scripts later pass on baseline/fix (43 and 38 checks); three later fixed driver scripts pass |
@@ -40,6 +41,7 @@ Each accepted head exists, remains on its named branch, descends from its record
 
 All accepted items are READY TO MEASURE. No implementation performance measurement was performed in this wave. These are source costs and proposed workloads, not measured performance claims. A later coordinator must obtain the global lease, compare against the stated baseline, and park a clear loss.
 
+- R9: decode reference targets at original storage; structural equality replaces byte comparison for affected layouts. Compiler cache keys visit array/generic-argument metadata and can allocate strings/helpers; runtime walks scale with visited fields/elements/encodings, with no new runtime heap allocation. Workloads: fixed/nested/variable composites, arrays/ranges, mixed pool/self origins in both cache orders, and scalar controls.
 - R12: qualifier OR work in the existing alias walk; constant local storage and no new traversal or heap allocation. Workloads: short/long chains, declaration order, conditional activation, and an alias-light compiler control.
 - R11: constant flag work on alias and generic enum conversions; no added allocation or copy, with an existing outer const-node copy avoided on one path. Workloads: enum-heavy compilation/editor checks, const/plain aliases, generic bindings and a general compiler control.
 - R7: one reachability check; a mixed-break error now follows one necessary existing value check, which can scale and allocate with the expression. No new traversal or storage for reachable ordinary breaks. Workloads: ordinary valued/bare breaks, value joins, resizable joins and large typechecking sources.
@@ -49,7 +51,7 @@ All accepted items are READY TO MEASURE. No implementation performance measureme
 
 ## Baseline and setup failures
 
-The following shared-native lock failures were observed on the unmodified original baseline and the corresponding fixed full runs: `benchmark declarations` (R3 and R4), `benchmark runtime` (R4 and R6), `benchmark checksums` (R4 and R6), `benchmark thermal` (R4 and R6), and `benchmark compatibility` (R4 and R6). The diagnostic is `shared-native benchmark lock unavailable or occupied`. These are environment limits, not introduced compiler defects. Checks after an early lock failure remain unavailable; the final full suites for R3, R4 and R6 are not all-pass results. No lock was forced, removed or bypassed.
+The following shared-native lock failures were observed on the unmodified original baseline and the corresponding fixed full runs: `benchmark declarations` (R3 and R4), `benchmark runtime` (R4, R6 and R9), `benchmark checksums` (R4, R6 and R9), `benchmark thermal` (R4, R6 and R9), and `benchmark compatibility` (R4, R6 and R9). The diagnostic is `shared-native benchmark lock unavailable or occupied`. These are environment limits, not introduced compiler defects. Checks after an early lock failure remain unavailable; the final full suites for R3, R4, R6 and R9 are not all-pass results. No lock was forced, removed or bypassed.
 
 R7 had transient full-suite lock failures in `benchmark declarations` and `benchmark runtime`. Those failures did not recur in the original-baseline comparison. Both unchanged scripts then passed on baseline and fix, with 43 and 38 checks respectively. The fixed `bench_checksums.py`, `bench_thermal.py` and `bench_report.py` follow-ups also passed, completing checks skipped after the early runtime-group error. This is passing follow-up evidence, not a claim that R7 reproduced those failures on master.
 
@@ -78,7 +80,7 @@ The expected baseline failures of newly added R3/R4/R6/R11/R12 regression tests 
 
 ## Worker and scope record
 
-The first R11 and R9 assignments failed during work because the selected model was at capacity. Each was retired and relaunched once in a fresh isolated worktree with GPT-6.1-Sol and high reasoning. Retained commits and evidence were preserved. R11 is now accepted; R9 remains pending. No Claude model was used.
+The first R11 and R9 assignments failed during work because the selected model was at capacity. Each was retired and relaunched once in a fresh isolated worktree with GPT-6.1-Sol and high reasoning. Retained commits and evidence were preserved. Both replacement workers are now accepted. No Claude model was used.
 
 F18, F19 and the Starshine/Binaryen comparison required heavy-work holds. Owned long commands were stopped, process/queue state was checked, and QUIET ACK was sent only after a clear scan and owner confirmations. Correctness work resumed only after each explicit window closure. Interrupted attempts do not supply full-suite counts.
 
