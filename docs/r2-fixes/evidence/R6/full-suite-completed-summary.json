@@ -1,0 +1,124 @@
+{
+  "status": 1,
+  "passed": 5030,
+  "failed": 4,
+  "sections": [
+    {
+      "section": "lexer and shader compiler",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "section": "parse, roundtrip and typecheck",
+      "passed": 1304,
+      "failed": 0
+    },
+    {
+      "section": "optimizer, stack report and C shapes",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "section": "bounds-check annotations",
+      "passed": 63,
+      "failed": 0
+    },
+    {
+      "section": "generated C, built and run at -O0 and -O2",
+      "passed": 620,
+      "failed": 0
+    },
+    {
+      "section": "dump-runtime programs",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "section": "GS_DEBUG programs",
+      "passed": 142,
+      "failed": 0
+    },
+    {
+      "section": "compiler roots, runtime lifecycle and clang",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "section": "builder return alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "section": "worker packet alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "section": "library headers",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "section": "driver, diagnostics and language server",
+      "passed": 53,
+      "failed": 4
+    },
+    {
+      "section": "native example acceptance",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "section": "native builds, packages and runtime I/O",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "section": "goose_in_goose bootstrap",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "section": "JIT (TinyCC) runs",
+      "passed": 708,
+      "failed": 0
+    },
+    {
+      "section": "parse errors (errors/)",
+      "passed": 88,
+      "failed": 0
+    },
+    {
+      "section": "typecheck errors (errors_tc/ and native modules' rejection tests)",
+      "passed": 1875,
+      "failed": 0
+    },
+    {
+      "section": "recovery (errors_tc/recovery/)",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "section": "long call chains and guard runs",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "section": "language reference examples (docs/reference.md)",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "section": "samples",
+      "passed": 52,
+      "failed": 0
+    }
+  ],
+  "failures": [
+    "FAIL benchmark runtime",
+    "FAIL benchmark checksums",
+    "FAIL benchmark thermal",
+    "FAIL benchmark compatibility"
+  ],
+  "stderr_bytes": 0
+}

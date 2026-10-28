@@ -1,0 +1,59 @@
+{
+  "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "current_master": "67ad0726167292029f3dce9c28e370db48e625cc",
+  "product_source_commit": "977ee9c21937e3ad68efe9b73e0a366df762580a",
+  "binary_sha256": "95e6fc9a0e3bb6192ba1f4bc4d1f5d74ebd7693b99ff53a2d640572fcfded299",
+  "source_binary_build_hashes_match": true,
+  "test_hashes": {
+    "test/typing/optional_while_false_equality.goose": "33d2f5353ecc1ee3c5869ba1d676406fa1e75a65f7d2524c922125fba9153998",
+    "test/typing/optional_while_false_exit.goose": "9ff182912b815dc2f6aada42ca696c11cb9d2b9704118f933aa77af160a161da",
+    "test/typing/optional_while_false_join.goose": "cf64b5306698b19e4a4b41212db117693faf1db41ec3ff15e475413fa24e133e",
+    "test/errors_tc/optional_while_false_break.goose": "5204ff69c89a523b4cc410f179f73ada5e8b2876ca5bc5a521b9ee93f9cbbe45",
+    "test/errors_tc/optional_while_false_equality_break.goose": "9ed79810b75b3e43f16b8a22d76d6aacdeb601547826adba9820d169b03cd10e",
+    "test/expected/optional_while_false_equality.out": "5ba5657a570780b27763de89bd6aff1e1671835ac990fc99f8929be6bf041957",
+    "test/expected/optional_while_false_exit.out": "cca605c1ee276c0225581ccbf0a77ca20eee607f8bf913b82dc9221f6caa744d",
+    "test/expected/optional_while_false_join.out": "037c561065cd6c2febb05b845947a8422d7e805efbfc7223f3be06ed210f4690"
+  },
+  "focused": {
+    "passed": 31,
+    "failed": 0,
+    "status": 0,
+    "reused": true
+  },
+  "full_suite": {
+    "passed": 5030,
+    "failed": 4,
+    "status": 1
+  },
+  "baseline_same_script_failures": [
+    {
+      "label": "benchmark runtime",
+      "script": "test/bench_runtime.py",
+      "status": 1,
+      "exact_failure_reproduced": true
+    },
+    {
+      "label": "benchmark checksums",
+      "script": "test/bench_checksums.py",
+      "status": 1,
+      "exact_failure_reproduced": true
+    },
+    {
+      "label": "benchmark thermal",
+      "script": "test/bench_thermal.py",
+      "status": 1,
+      "exact_failure_reproduced": true
+    },
+    {
+      "label": "benchmark compatibility",
+      "script": "test/bench_compatibility.py",
+      "status": 1,
+      "exact_failure_reproduced": true
+    }
+  ],
+  "remaining_owned_heavy_processes": [],
+  "queued_heavy_work": [],
+  "handoff": "READY TO MEASURE; no performance measurement performed",
+  "limits": "Four functional groups blocked by the shared-native lock on fixed and original baseline; normal native-package/platform/JIT skips",
+  "product_diff": "diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h\nindex 210c5571..ce7ae536 100644\n--- a/src/typecheck_flow.h\n+++ b/src/typecheck_flow.h\n@@ -1831,6 +1831,7 @@ inline void TypeCheck::CheckWhile(While *x) {\n         CheckLoopBody(x->body);\n     });\n     RestoreFlow(exit);\n+    NarrowCond(x->cond, false);\n     JoinBreakFlow(sc, true);\n }\n \n"
+}

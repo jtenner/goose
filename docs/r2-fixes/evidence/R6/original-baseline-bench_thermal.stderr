@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/t3-226e1e8d/test/bench_thermal.py", line 65, in <module>
+    assert result.returncode == code, (scenario, result.stdout, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('wait', '', "bench: shared-native benchmark lock unavailable or occupied\ndriver: /home/dev/.t3/worktrees/goose/t3-226e1e8d/test/bench_thermal.cpp:73: int main(int, char**): Assertion `waits == 2' failed.\n")

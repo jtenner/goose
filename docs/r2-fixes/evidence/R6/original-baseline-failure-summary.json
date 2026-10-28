@@ -1,0 +1,26 @@
+[
+  {
+    "label": "benchmark runtime",
+    "script": "test/bench_runtime.py",
+    "status": 1,
+    "exact_failure_reproduced": true
+  },
+  {
+    "label": "benchmark checksums",
+    "script": "test/bench_checksums.py",
+    "status": 1,
+    "exact_failure_reproduced": true
+  },
+  {
+    "label": "benchmark thermal",
+    "script": "test/bench_thermal.py",
+    "status": 1,
+    "exact_failure_reproduced": true
+  },
+  {
+    "label": "benchmark compatibility",
+    "script": "test/bench_compatibility.py",
+    "status": 1,
+    "exact_failure_reproduced": true
+  }
+]
