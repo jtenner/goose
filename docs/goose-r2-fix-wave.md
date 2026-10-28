@@ -1,81 +1,87 @@
 # Goose round 2 fix wave
 
-PROGRESS CHECKPOINT: 11 findings accepted; 1 worker report pending. This is not the final wave verdict.
+All twelve findings are fixed and **READY TO MEASURE**. All twelve final worker reports were collected and accepted after commit, diff, test-evidence and provenance checks. No final worker item failed or remains pending. This is a correctness and measurement handoff, not a landing decision.
 
-Report branch: `coordinate/goose-r2-fix-wave`. The final handoff will name the report commit.
+Report branch: `coordinate/goose-r2-fix-wave`. The final handoff gives its head commit. To resolve the report commit from this branch, use `git log -1 --format=%H -- docs/goose-r2-fix-wave.md`.
 
-Manifest: `aeef7d0f:docs/goose-r2-verification-wave.md`, read before any fix worker started. All twelve workers have started in manifest order, with at most eight active. One finding is assigned to each worker. No item remains queued.
+Manifest read before any worker launch: `aeef7d0f:docs/goose-r2-verification-wave.md`. Launch order was R5, R9, R11, R12, R7, R6, R3, R4, R1, R2, R10, R8. At most eight workers were active. Each worker owned one finding and one fix branch. No queue remains.
 
-The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7d4131dbc`. After the required measurement holds closed, current master was `67ad0726167292029f3dce9c28e370db48e625cc`; the last four workers were told to start there and reproduce their finding before changing code. Their final reports must give the exact baseline used. The existing eight branches were not rebased.
+## Fix branches and verdicts
 
-| Finding | Fix branch | Accepted head commit | Verdict |
-| --- | --- | --- | --- |
-| R5 | `fix/goose-r2-r5` | `3e7a2ba5c14559e2dc2cc0ca9d6f4ace2bc5400f` | fixed and READY TO MEASURE |
-| R9 | `fix/goose-r2-r9` | `d2347a9070f2c9097bd7ca8b812e16778c140a48` | fixed and READY TO MEASURE |
-| R11 | `fix/goose-r2-r11` | `b3565fb3b9594683df90ac0147a09e29fbdfe6d0` | fixed and READY TO MEASURE |
-| R12 | `fix/goose-r2-r12` | `0be7c226df0b418b91a512103ddafead8e9fb558` | fixed and READY TO MEASURE |
-| R7 | `fix/goose-r2-r7` | `4e1b9e5ea438d81a50893e567f0bf0259fb522fe` | fixed and READY TO MEASURE |
-| R6 | `fix/goose-r2-r6` | `fc7ce065a9e1baca023bea6810b246f5e4b96b7d` | fixed and READY TO MEASURE |
-| R3 | `fix/goose-r2-r3` | `4158ce65cb63efe8f57febfe6ecfa4ce022aa17b` | fixed and READY TO MEASURE |
-| R4 | `fix/goose-r2-r4` | `636fd5445715827b6795b4414b1b8ab28487b72b` | fixed and READY TO MEASURE |
-| R1 | `fix/goose-r2-r1` | `dd8c82c55e65706e5f3d54f0befc57a4dbd8a129` | fixed and READY TO MEASURE |
-| R2 | `fix/goose-r2-r2` | `e63e314fd468962a054050c67462a61fc92628bd` | fixed and READY TO MEASURE |
-| R10 | `fix/goose-r2-r10` | Pending final report | Pending worker validation and acceptance |
-| R8 | `fix/goose-r2-r8` | `276bfa4b6ea0e83b9bd9c916a25a8815f98f0673` | fixed and READY TO MEASURE |
+Baseline A is `3ef85aa33971632971c80665f4b3dca7d4131dbc`, the original master. Baseline B is `67ad0726167292029f3dce9c28e370db48e625cc`, current master when the last four workers started after the measurement holds. The first eight fixes retain baseline A. R1, R2, R10 and R8 start from B and each reproduced its finding there. The first eight branches were not rebased.
 
-## Accepted test evidence
-
-| Finding | Recorded-baseline proof | Fixed focused/area checks | Completed full suite | Limits |
+| Finding | Fix branch | Final head commit | Baseline | Verdict |
 | --- | --- | --- | --- | --- |
-| R5 | 32 expected JIT output failures; all programs exit 0 and all 48 native controls pass | 96 ABI execution checks pass | 5018 pass; 3 failed groups; status 1 | Runtime/checksums reproduced on baseline; fixed declarations remains lock-blocked although baseline passes 43 checks; unnamed mixed va_arg outside scope |
-| R9 | Eight programs exit 0 and fail exact output checks; includes cache regression on baseline and pre-cache fix | 28 focused pass | 5040 pass; 4 failed groups; status 1 | Same four lock failures on original baseline and final fix; blocked success paths unverified |
-| R11 | 252 pass; 2 exact R11 failures | 254 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
-| R12 | 30 pass; 3 exact R12 failures | 33 pass | 5030 pass; 0 failed groups; status 0 | Normal native-layer, JIT, platform and GPU skips; see retained report |
-| R7 | Eight exact regression cases fail; controls pass | 29 focused pass; 2 mixed-break controls pass; 1974 area pass | 5058 pass; 2 failed groups; status 1 | Both named scripts later pass on baseline/fix (43 and 38 checks); three later fixed driver scripts pass |
-| R6 | 22 pass; 3 exact R6 positive-fixture failures | 31 pass | 5030 pass; 4 failed groups; status 1 | checks beyond each functional script's early lock failure remain unverified |
-| R3 | 6 positive runs and 1 const-diagnostic assertion fail for R3; controls pass | 11 pass; 206 area pass | 5038 pass; 1 failed groups; status 1 | declaration diagnostic assertion remains unavailable after early lock error |
-| R4 | 29 required observations, including 3 exact R4 failures | 29 pass | 5024 pass; 5 failed groups; status 1 | five lock-dependent success paths remain unavailable in the final suite |
+| R5 | `fix/goose-r2-r5` | `3e7a2ba5c14559e2dc2cc0ca9d6f4ace2bc5400f` | A | fixed and READY TO MEASURE |
+| R9 | `fix/goose-r2-r9` | `d2347a9070f2c9097bd7ca8b812e16778c140a48` | A | fixed and READY TO MEASURE |
+| R11 | `fix/goose-r2-r11` | `b3565fb3b9594683df90ac0147a09e29fbdfe6d0` | A | fixed and READY TO MEASURE |
+| R12 | `fix/goose-r2-r12` | `0be7c226df0b418b91a512103ddafead8e9fb558` | A | fixed and READY TO MEASURE |
+| R7 | `fix/goose-r2-r7` | `4e1b9e5ea438d81a50893e567f0bf0259fb522fe` | A | fixed and READY TO MEASURE |
+| R6 | `fix/goose-r2-r6` | `fc7ce065a9e1baca023bea6810b246f5e4b96b7d` | A | fixed and READY TO MEASURE |
+| R3 | `fix/goose-r2-r3` | `4158ce65cb63efe8f57febfe6ecfa4ce022aa17b` | A | fixed and READY TO MEASURE |
+| R4 | `fix/goose-r2-r4` | `636fd5445715827b6795b4414b1b8ab28487b72b` | A | fixed and READY TO MEASURE |
+| R1 | `fix/goose-r2-r1` | `dd8c82c55e65706e5f3d54f0befc57a4dbd8a129` | B | fixed and READY TO MEASURE |
+| R2 | `fix/goose-r2-r2` | `e63e314fd468962a054050c67462a61fc92628bd` | B | fixed and READY TO MEASURE |
+| R10 | `fix/goose-r2-r10` | `db99287e9f09314e1c08a1c8fae39e0d747a6eed` | B | fixed and READY TO MEASURE |
+| R8 | `fix/goose-r2-r8` | `276bfa4b6ea0e83b9bd9c916a25a8815f98f0673` | B | fixed and READY TO MEASURE |
 
-| R1 | Current-baseline reproduction and four positive regression fixtures fail with the repeated-assignment diagnostic; controls pass | 48 pass on final rebuilt compiler | 5089 pass; 1 failed group; status 1 | Declaration lock error reproduced on baseline; fixed retry passes 43 checks; tracked build inputs/config match after restoration |
-| R2 | Primary checker 8/14 pass and 6 exact failures; expanded forms 10 intended failures and 2 controls pass | 26 pass | 5069 pass; 5 failed groups; status 1 | All five fixed scripts later pass; baseline checksums/thermal reproduce lock error, other three pass |
+Each head exists, is retained by its named branch, descends from its stated baseline, contains its report and intended diff, and has a clean primary worker worktree. Source/test diff whitespace checks pass. Captured raw logs and cache files are preserved byte for byte; their output whitespace is not rewritten. The orchestrator inspected every source diff and final report and checked final command/status/provenance records. It did not independently rerun the worker suites. No combined fix branch was built or tested.
 
-| R8 | Recorded baseline 67ad0726: reproduction has 2 expected failures/4 passing controls; final focused fixtures have 14 passes/17 exact expected failures | 6 reproduction and 31 focused checks pass | 5100 pass; 0 failed; status 0 | Normal platform/native-layer/JIT skips |
+## Test evidence
 
-Each accepted head exists, remains on its named branch, descends from its recorded baseline, and contains the intended source diff plus focused tests and evidence. The orchestrator read the source diff, worker report and final status/provenance records. It did not rerun worker tests. The complete test commands, streams, statuses, exact normal skips and source/binary identities remain in each immutable worker head at `docs/r2-fixes/RN.md` and `docs/r2-fixes/evidence/RN/`. Read them with `git show HEAD:PATH`, substituting the table head and path.
+All workers made a normal compiler build and completed the normal `test/run_tests.py` attempt. Builds used one job and process-scoped Clang 23.1.3 where needed. Exact CMake flags, tool paths, commands, streams, statuses, source revisions, binary hashes and normal skip names are in each retained report. Counts are each runner or focused checker's reported entries; they are not one common test inventory and must not be added as distinct tests.
 
-R1, R2 and R8 use baseline `67ad0726167292029f3dce9c28e370db48e625cc`; the accepted earlier eight use `3ef85aa33971632971c80665f4b3dca7d4131dbc`. Test totals differ with the baseline, fixtures and build configuration. Branches were validated independently; this wave has not tested a combined fix branch.
+| Finding | Failing-first evidence on recorded baseline | Fixed focused/area checks | Completed full suite | Follow-up and remaining limit |
+| --- | --- | --- | --- | --- |
+| R5 | 32 JIT output mismatches; programs exit 0; all 48 native controls pass | 96 ABI execution checks passed | 5018 pass; 3 failed groups; exit 1 | Runtime/checksums lock failures reproduce on A. Fixed declarations stays lock-blocked although A passes 43 checks. |
+| R9 | 8 programs exit 0 and fail exact output checks; includes cache case on baseline and pre-cache fix | 28 passed | 5040 pass; 4 failed groups; exit 1 | All four lock failures reproduce on A; corresponding success paths remain unverified. |
+| R11 | 252 checks pass; 2 prohibited-write regression assertions fail | 254 passed | 5030 pass; 0 failed groups; exit 0 | All pass, with normal skips. |
+| R12 | 30 checks pass; 3 const-write regression assertions fail | 33 passed | 5030 pass; 0 failed groups; exit 0 | All pass, with normal skips. |
+| R7 | 8 regression cases fail for the required exit/join reasons; controls pass | 29 + 2 mixed-break controls; 1974 area passed | 5058 pass; 2 failed groups; exit 1 | Two lock failures do not recur on A/fix follow-up; both scripts pass (43/38 checks), and three later fixed scripts pass. |
+| R6 | 22 checks pass; 3 positive fixtures fail with the optional-type diagnostic | 31 passed | 5030 pass; 4 failed groups; exit 1 | All four lock failures reproduce on A; checks after their early failures remain unverified. |
+| R3 | 6 positive runs and 1 const-diagnostic assertion fail for R3; controls pass | 11; 206 area passed | 5038 pass; 1 failed groups; exit 1 | Declaration lock failure reproduces on A; expected declaration diagnostic remains unavailable in that run. |
+| R4 | 29 required observations, including 3 exact regression failures | 29 passed | 5024 pass; 5 failed groups; exit 1 | All five lock failures reproduce on A; lock-dependent success paths remain unavailable in the fixed run. |
+| R1 | Original reproduction and 4 positive fixtures fail with repeated-assignment diagnostic; controls pass | 48 on final restored compiler passed | 5089 pass; 1 failed groups; exit 1 | Declaration lock failure reproduces on B; fixed retry passes all 43 checks. |
+| R2 | Primary checker: 8 pass/6 exact failures; expanded forms: 10 defect runs/2 passing controls | 26 passed | 5069 pass; 5 failed groups; exit 1 | All five fixed scripts pass in follow-up. B reproduces checksums/thermal; the other three baseline scripts pass. |
+| R10 | 10 expected defect runs, 12 accepted controls, 6 exact rejection controls | 28 passed | 5098 pass; 0 failed groups; exit 0 | All pass, including repaired cast-warning regression; normal skips. |
+| R8 | Reproduction: 2 defects/4 controls; final focused set: 14 pass/17 exact expected failures | 6 reproduction; 31 focused passed | 5100 pass; 0 failed groups; exit 0 | All pass, with normal skips. |
 
-## Performance handoff
+The R11, R12, R10 and R8 full suites have exit 0. Other suite attempts retain exit 1 from stated lock failures, even where targeted fixed follow-ups later pass. No interrupted suite is counted as completed validation. R5/R9 ABI and equality output failures on baseline are regression proof, not passing executions.
 
-All accepted items are READY TO MEASURE. No implementation performance measurement was performed in this wave. These are source costs and proposed workloads, not measured performance claims. A later coordinator must obtain the global lease, compare against the stated baseline, and park a clear loss.
+Normal execution limits include 31 optional native-layer/GPU fixtures, 45 TinyCC-unsupported fixtures, two JIT samples, five native-layer samples, unavailable huge-page checks and a Windows-only commit-limit check. Reports give exact names. Validation is Linux x86-64 unless stated otherwise. R5 also has successful host compile-only checks for ARM64 and x86-64 PE TinyCC targets; these are not native runtime measurements or execution on those targets. Unnamed mixed aggregate `va_arg` fetching is outside the R5 fix.
 
-- R5: classify each SysV eightbyte and allocate integer/SSE banks together; shared pair-register type selection/load/store/spill checks also change. Layout/array/union metadata traversal scales with fields/elements/nesting; no added heap allocation or copy pass. Workloads: scalar/homogeneous/mixed JIT calls and returns, register limits, nested/array/bitfield/union layouts and callbacks. ARM64/PE checks are host compile-only, not native runtime validation.
-- R9: decode reference targets at original storage; structural equality replaces byte comparison for affected layouts. Compiler cache keys visit array/generic-argument metadata and can allocate strings/helpers; runtime walks scale with visited fields/elements/encodings, with no new runtime heap allocation. Workloads: fixed/nested/variable composites, arrays/ranges, mixed pool/self origins in both cache orders, and scalar controls.
-- R12: qualifier OR work in the existing alias walk; constant local storage and no new traversal or heap allocation. Workloads: short/long chains, declaration order, conditional activation, and an alias-light compiler control.
-- R11: constant flag work on alias and generic enum conversions; no added allocation or copy, with an existing outer const-node copy avoided on one path. Workloads: enum-heavy compilation/editor checks, const/plain aliases, generic bindings and a general compiler control.
-- R7: one reachability check; a mixed-break error now follows one necessary existing value check, which can scale and allocate with the expression. No new traversal or storage for reachable ordinary breaks. Workloads: ordinary valued/bare breaks, value joins, resizable joins and large typechecking sources.
-- R6: one condition/kill-list walk and existing type/flow storage for new facts. This can add TypeExpr/TypeRef/map allocations and retained AST state. Workloads: scalar/optional/compound while conditions, global facts, break joins and deferred editor checks.
-- R4: reads the already-resolved parameter kind; no new allocation, copy, substitution or traversal at the changed gate. Workloads: concrete/generic block calls, scalar/untyped/fixed-array/explicit-slice controls.
-- R1: every equality check saves flow, including scalar/optional/same-type controls. Snapshot scans/copies grow with visible locals, globals and kill state and can allocate beyond inline capacities; adapted operands are restored/rechecked to retain storage safety. Workloads must include many comparisons with large flow state as well as array/slice adaptation.
-- R2: snapshot and restore for inferred generic struct checks only; scans/copies grow with visible flow state, can allocate and can remain live in nested literals. Workloads: pure/side-effecting named and positional inferred literals, explicit controls, many locals/globals/kills and nested/generic uses.
-- R8: constant flag and signed/unsigned bound checks in shared joins, break metadata and numeric adaptation/diagnostics; no added Val storage, container, loop, copy or heap allocation. Newly accepted named constants can use existing dependency tracking. Workloads: common signed joins, comparable high/high u64 controls, nested match/break joins and numeric-heavy compiler inputs.
-- R3: one existing reference-adaptation call per untyped block argument; new reference metadata and possible rollback storage, with some work proportional to variant field count or field-path depth. No backing-array content copy. Workloads: block controls, field iteration/forwarding, nested field paths, variant fields and normal compiler workloads.
+## Per-finding cost and measurement handoff
 
-## Baseline and setup failures
+Every finding is **READY TO MEASURE**, with the test limits above. No performance comparison, calibration, allocation experiment or extra benchmark workload was performed for these fixes. Existing benchmark-driver functional fixtures ran as required correctness tests; their printed timing values are not performance evidence. The global lease was not used or transferred. A later coordinator must obtain the lease, compare against the stated baseline with matching build settings, and park a clear loss. A baseline diagnostic exit is not comparable successful work.
 
-The following shared-native lock failures were observed on the unmodified original baseline and the corresponding fixed full runs: `benchmark declarations` (R3 and R4), `benchmark runtime` (R4, R6 and R9), `benchmark checksums` (R4, R6 and R9), `benchmark thermal` (R4, R6 and R9), and `benchmark compatibility` (R4, R6 and R9). The diagnostic is `shared-native benchmark lock unavailable or occupied`. These are environment limits, not introduced compiler defects. Checks after an early lock failure remain unavailable; the final full suites for R3, R4, R6 and R9 are not all-pass results. No lock was forced, removed or bypassed.
+- **R5:** Classify each SysV eightbyte and commit GP/SSE bank allocation together. Shared pair-register selection, load/store/spill and type-size paths also change. Layout queries and traversal grow with fields, array elements, union members and nesting; the supported register aggregate is at most 16 bytes. No added heap allocation or copy pass. Measure scalar/homogeneous/mixed JIT compilation, arguments/returns, register limits, nested/array/bitfield/union layouts, callbacks, code size and memory.
+- **R9:** Decode targets from each original field address and separate pool/self origins in equality cache keys. Structural equality replaces raw byte comparison for affected layouts. Runtime work grows with visited fields/elements/encoded widths. Compiler origin-key visits, strings and distinct cached helpers can allocate. No new runtime heap allocation or element buffer. Measure fixed/nested/variable composites, arrays/ranges, nulls/mismatches, mixed pool/self cache forms in both orders, many generic types, and scalar controls.
+- **R11:** Constant qualifier OR/store work on existing alias/generic enum-mode nodes. No added heap allocation or vector copy; one explicit-const conversion can avoid an existing outer const-node copy. Measure enum-heavy compiler/editor checks, const/plain aliases, generic enum arguments and a general compiler control.
+- **R12:** Accumulate qualifiers in the existing alias traversal. Boolean work grows with the unresolved links already visited; storage is constant, with no added lookup, traversal or heap allocation. Measure short/long forward chains, reverse declaration controls, conditional activation and alias-light compiler inputs.
+- **R7:** One reachability test for ordinary valued breaks; unreachable values stop before existing exit/join records. The mixed-break check must follow one existing value check, so rejected mixed cases can now perform expression-sized checking and its existing allocations. No new container or second traversal. Measure ordinary valued/bare breaks, scalar/resizable joins, returning break values and large typechecking workloads.
+- **R6:** One false-condition/kill-list walk after while analysis. New narrowing facts can allocate TypeExpr/TypeRef/map and AST tracking storage and participate in existing snapshots/joins/deferred-editor copies. Measure scalar/optional/compound loops, globals, break joins and editor checks, including memory and allocations.
+- **R3:** One existing RefArg adaptation per untyped block argument. Variant size checks and resizable-field paths can be walked repeatedly. New references need AST/type/detail metadata; deferred rollback can copy variable metadata. No backing-array content copy. Measure scalar/fixed-array controls, field iteration/forwarding, nested paths, variant fields and normal compiler workloads.
+- **R4:** Read the already-resolved block parameter kind in the existing gate. No added allocation, copy, resolution, traversal or new array-length work. Newly accepted joins use existing slice conversion. Measure concrete/generic block calls with scalar, untyped, fixed-array and explicit-slice controls.
+- **R1:** Every ==/!= check, including scalar/optional/same-type controls, now saves flow. Snapshot work grows with visible locals, global/narrowing state, frame discovery and kill records; capacities can spill to heap. Adaptation restores flow and rechecks operands to retain storage safety. Measure many comparisons with few/many locals and globals, nested frames, kill state, and array/slice joins. This is a broad compiler-path cost despite the narrow correctness trigger.
+- **R2:** One snapshot/restore per inferred generic struct check only. Scans/copies grow with visible locals, globals, frames and kill state and can allocate; nested literal snapshots can stay live. Measure named/positional/nested/default inferred literals, explicit-type controls, generic calls and large flow state.
+- **R10:** Snapshot/restore only when pending push/append/alloc_index/alloc_ref first learns an element type. Existing two argument traversals remain. Visible-state copies can allocate; named-frame membership work and many first operations in a growing scope can cause quadratic total work. Provisional growth-log truncation can destroy storage. Measure first pending operations at 1/16/64/many locals, outer frames/globals/kills, pool allocation and direct append literals, with typed receivers as controls.
+- **R8:** Constant signed/unsigned range tests in joins, breaks, numeric adaptation/equivalence and diagnostics. No added Val field, container, heap allocation, data copy or AST walk. Newly accepted named constants can reach existing dependency tracking. Measure common signed joins, comparable high/high u64 controls, nested match/break joins and numeric-heavy compiler inputs.
 
-R5 final lock failures are `benchmark declarations`, `benchmark runtime` and `benchmark checksums`. Runtime/checksums reproduce on the original baseline; compatibility also failed with the baseline lock diagnostic in an earlier attempt but passes in the final fixed suite. Declarations passes 43 baseline checks yet stays lock-blocked in fixed follow-up, so it is not claimed as an R5-observed baseline failure. That fixed functional check remains unavailable. No introduced compiler defect is inferred from the lock rejection.
+## Failures observed on unmodified baselines
 
-R7 had transient full-suite lock failures in `benchmark declarations` and `benchmark runtime`. Those failures did not recur in the original-baseline comparison. Both unchanged scripts then passed on baseline and fix, with 43 and 38 checks respectively. The fixed `bench_checksums.py`, `bench_thermal.py` and `bench_report.py` follow-ups also passed, completing checks skipped after the early runtime-group error. This is passing follow-up evidence, not a claim that R7 reproduced those failures on master.
+These are environment/setup failures, not confirmed unrelated compiler defects. The exact shared-native diagnostic is `shared-native benchmark lock unavailable or occupied`. Locks were not forced, removed or bypassed. The table names every distinct lock-failure group actually seen on an unmodified baseline.
 
-On baseline `67ad0726167292029f3dce9c28e370db48e625cc`, R1 also reproduced `benchmark declarations`; R2 reproduced `benchmark checksums` and `benchmark thermal`. R1 then passed the fixed 43-check declaration retry. All five R2 affected scripts passed on the fixed follow-up; its baseline declaration/runtime/compatibility scripts passed and are not claimed as reproduced baseline failures.
+| Failure name | Baseline evidence |
+| --- | --- |
+| `benchmark declarations` | A: R3 and R4. B: R1. R5 baseline declarations passes and is not claimed as another reproduction. |
+| `benchmark runtime` | A: R4, R5, R6 and R9. |
+| `benchmark checksums` | A: R4, R5, R6 and R9. B: R2. |
+| `benchmark thermal` | A: R4, R6 and R9. B: R2. |
+| `benchmark compatibility` | A: R4, R6 and R9, plus an earlier R5 attempt. Final R5 compatibility passes. |
 
-R1 and R2 also repaired local CMake/toolchain setup before their successful builds. R1 initial configuration could not find `-lstdc++`; a scoped C++ wrapper selected host headers/libraries. R2 first lacked its Clang C++ driver on PATH, then could not link host C++ libraries through the package sysroot; explicit installed driver/toolchain/sysroot flags corrected this. Raw configure/build statuses and stderr are retained in their reports. These setup failures are not product defects.
+R7 baseline declarations/runtime pass, so its transient full-run failures are not called reproduced baseline failures. Its fixed follow-ups pass both scripts and the later checksums/thermal/report scripts. R2 baseline declarations/runtime/compatibility also pass; all five affected fixed scripts later pass. R10 baseline checks for its first candidate failures pass, and final R10 full validation passes.
 
-R8 also corrected local Clang driver/configuration setup: an initial Clang 19/23 driver mismatch was interrupted and excluded; a cached configuration lost C++ include settings, and another mixed host/Conda library setup failed to link. A fresh explicit Clang 23 C/C++ configuration with host toolchain/sysroot flags built successfully in the same directory. Those setup attempts are not validation or product failures. Final R8 full-suite and post-suite focused checks pass.
-
-R12 ran a full suite on the unmodified original baseline and observed 18 setup failures from an installed but unset Clang mise shim. They are named below. Process-scoped Clang 23.1.3 selection corrected these failures; the final R12 and R11 suites pass. Earlier setup errors in other worker attempts were kept separate from product defects.
+R12 observed the following 18 unset-Clang-shim failures in its unmodified A full suite. The diagnostic was `mise ERROR No version is set for shim: clang`. Process-scoped Clang 23.1.3 corrected them. The exact names also occur in earlier fixed attempts; those earlier logs are retained.
 
 - `native memory backend`
 - `cgen-clang-release codegen_exec.goose`
@@ -96,12 +102,32 @@ R12 ran a full suite on the unmodified original baseline and observed 18 setup f
 - `conditional_shared_layout.py`
 - `native_config_definitions.py`
 
-The expected baseline failures of newly added R3/R4/R6/R11/R12 regression tests prove the assigned findings. They are not additional pre-existing suite failures. Initial fixture/harness mistakes and interrupted suites are recorded in each worker report and are not accepted validation.
+Additional local baseline-build setup failures were repaired before valid builds. They are not product defects:
 
-## Worker and scope record
+| Worker | Failed setup and correction |
+| --- | --- |
+| R1 | CMake could not find `-lstdc++`; a scoped C++ wrapper selected host headers/libraries. |
+| R2 | C++ driver missing from PATH, then host/Conda C++ library/sysroot link failures; explicit installed driver and host toolchain/sysroot flags corrected the same build directory. |
+| R8 | Initial Clang 19/23 driver mismatch was interrupted; cached settings caused missing headers and mixed host/Conda linking. Fresh explicit Clang 23 C/C++ settings with host toolchain/sysroot built successfully. |
+| R10 | Wrong/nonexistent unversioned C++ driver, missing bundled C++ link libraries and mixed C/C++ sysroot link failures; explicit versioned drivers and a host root for both languages corrected them. |
 
-The first R11 and R9 assignments failed during work because the selected model was at capacity. Each was retired and relaunched once in a fresh isolated worktree with GPT-6.1-Sol and high reasoning. Retained commits and evidence were preserved. Both replacement workers are now accepted. No Claude model was used.
+Expected newly added baseline regression failures prove the twelve assigned findings. They are distinct from the unrelated setup/lock failures above. Fixture/harness errors are not regression proof. R10 found and corrected a false redundant-cast warning in an intermediate candidate using the existing `appended_literals.goose` test; final focused and full tests pass without changing expected-warning markers. All initial mistakes, their stderr/statuses, and corrected evidence remain in the worker reports.
 
-F18, F19 and the Starshine/Binaryen comparison required heavy-work holds. Owned long commands were stopped, process/queue state was checked, and QUIET ACK was sent only after a clear scan and owner confirmations. Correctness work resumed only after each explicit window closure. Interrupted attempts do not supply full-suite counts.
+## Evidence access and retention
 
-Nothing was landed on master by this wave. No PR, push, or upstream filing was made. The global measurement lease was not used or transferred. The consolidated branch changes only this report.
+Each worker head in the verdict table contains `docs/r2-fixes/RN.md` and `docs/r2-fixes/evidence/RN/`. These paths remain on the worker branches and are not copied into the report branch. For example:
+
+```sh
+git show 3e7a2ba5c14559e2dc2cc0ca9d6f4ace2bc5400f:docs/r2-fixes/R5.md
+git show db99287e9f09314e1c08a1c8fae39e0d747a6eed:docs/r2-fixes/R10.md
+```
+
+Every accepted report states the frozen tested source, exact compiler identity, build configuration, fixture hashes, and any later evidence-only commits. Source/binary differences caused by generated version labels are explained rather than treated as code failures. No sole working copy was deleted. Required source/tests/reports/raw evidence are retained in inspected commits reachable from the named fix refs. No further worker validation or heavy command is queued by this wave.
+
+## Worker failures, holds and scope
+
+The first R11 and R9 assignments failed during implementation/validation because GPT-6.1-Sol was at capacity. Each was retired and relaunched once in a fresh isolated worktree with the same model and high reasoning. Existing checkpoints/evidence were retained, and only the replacement wrote the branch. Both replacement reports are accepted. No other worker failed or never started. No final item is failed.
+
+All workers used GPT-6.1-Sol with high reasoning. No Claude model was used. F18, F19 and the Starshine/Binaryen comparison imposed heavy-work holds. Owned commands were completed or stopped, owner/queue/process state was checked, and QUIET ACK was sent only after clear checks. Work resumed only after explicit window closure. Those interrupted attempts do not supply completed-suite counts. No lease was requested, used, granted or transferred for this wave.
+
+**Nothing was landed on master by this wave. Nothing was filed upstream. No PR or push was made.** The consolidated branch changes only this report. The independent fix branches still require a later authorized measurement and landing process.
