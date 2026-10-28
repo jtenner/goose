@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/t3-415e07af/test/bench_checksums.py", line 25, in <module>
+    assert result.returncode == (0 if case == 'finite' else 1), (kind, case, result.stdout, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('f32', 'inf', 'Benchmark source: /tmp/goose-bench-checksums-s5332ec_/entry.goose\nGoose/toolchain: {"path":"/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose","sha256":"1ad370c1fe2b1b4eed472ffe1a7f6b3966fa11381be3af3e486a1cf5aa1de4dc","version":"goose runtime 0ec98ba49118"} / null\nWarmups: 1; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n', 'benchmark artifacts: /tmp/goose-bench-dVswOa\nbench: shared-native benchmark lock unavailable or occupied\n')

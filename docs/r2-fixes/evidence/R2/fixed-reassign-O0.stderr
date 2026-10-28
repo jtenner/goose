@@ -1,0 +1,3 @@
+test/errors_tc/struct_infer_flow_reassign.goose:7: error: cannot assign to let x (§4.4)
+    x = 3;
+  in fn main() instantiated from test/errors_tc/struct_infer_flow_reassign.goose:4

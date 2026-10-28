@@ -1,0 +1,123 @@
+{
+  "passed": 5069,
+  "failed": 5,
+  "sections": [
+    {
+      "name": "lexer and shader compiler",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "name": "parse, roundtrip and typecheck",
+      "passed": 1312,
+      "failed": 0
+    },
+    {
+      "name": "optimizer, stack report and C shapes",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "name": "bounds-check annotations",
+      "passed": 63,
+      "failed": 0
+    },
+    {
+      "name": "generated C, built and run at -O0 and -O2",
+      "passed": 624,
+      "failed": 0
+    },
+    {
+      "name": "dump-runtime programs",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "name": "GS_DEBUG programs",
+      "passed": 142,
+      "failed": 0
+    },
+    {
+      "name": "compiler roots, runtime lifecycle and clang",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "name": "builder return alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "worker packet alignment",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "library headers",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "driver, diagnostics and language server",
+      "passed": 52,
+      "failed": 5
+    },
+    {
+      "name": "native example acceptance",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "native builds, packages and runtime I/O",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "goose_in_goose bootstrap",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "name": "JIT (TinyCC) runs",
+      "passed": 712,
+      "failed": 0
+    },
+    {
+      "name": "parse errors (errors/)",
+      "passed": 92,
+      "failed": 0
+    },
+    {
+      "name": "typecheck errors (errors_tc/ and native modules' rejection tests)",
+      "passed": 1891,
+      "failed": 0
+    },
+    {
+      "name": "recovery (errors_tc/recovery/)",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "name": "long call chains and guard runs",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "language reference examples (docs/reference.md)",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "samples",
+      "passed": 52,
+      "failed": 0
+    }
+  ],
+  "failure_names": [
+    "driver, diagnostics and language server: FAIL benchmark declarations",
+    "driver, diagnostics and language server: FAIL benchmark runtime",
+    "driver, diagnostics and language server: FAIL benchmark checksums",
+    "driver, diagnostics and language server: FAIL benchmark thermal",
+    "driver, diagnostics and language server: FAIL benchmark compatibility"
+  ]
+}

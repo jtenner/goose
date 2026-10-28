@@ -1,0 +1,187 @@
+{
+  "results": [
+    {
+      "name": "named",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-named.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-named.goose:8: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-named.goose:6\n",
+      "expected_stdout": "12\n",
+      "passed": false,
+      "source_sha256": "39010da1730b0a82f631dcbd72049ad4ba195e72854341666329949ee58f7c75"
+    },
+    {
+      "name": "named",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-named.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-named.goose:8: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-named.goose:6\n",
+      "expected_stdout": "12\n",
+      "passed": false,
+      "source_sha256": "39010da1730b0a82f631dcbd72049ad4ba195e72854341666329949ee58f7c75"
+    },
+    {
+      "name": "positional",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-positional.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-positional.goose:8: error: cannot assign to let y (\u00a74.4)\n    let positional = Box { (block { y = 3; 2 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-positional.goose:6\n",
+      "expected_stdout": "23\n",
+      "passed": false,
+      "source_sha256": "6e0c42602a50372bf669e76bb085d77f2975e864ce71edd079bd14dae23b9794"
+    },
+    {
+      "name": "positional",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-positional.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-positional.goose:8: error: cannot assign to let y (\u00a74.4)\n    let positional = Box { (block { y = 3; 2 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-positional.goose:6\n",
+      "expected_stdout": "23\n",
+      "passed": false,
+      "source_sha256": "6e0c42602a50372bf669e76bb085d77f2975e864ce71edd079bd14dae23b9794"
+    },
+    {
+      "name": "ordered",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-ordered.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-ordered.goose:8: error: cannot assign to let z (\u00a74.4)\n    let pair = Pair { first: (block { z = 4; 3 }), second: z };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-ordered.goose:6\n",
+      "expected_stdout": "344\n",
+      "passed": false,
+      "source_sha256": "661c5001d7f8e48f52b2507232151f44aaf5e961dce35b533c4bb9a61dd94c81"
+    },
+    {
+      "name": "ordered",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-ordered.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-ordered.goose:8: error: cannot assign to let z (\u00a74.4)\n    let pair = Pair { first: (block { z = 4; 3 }), second: z };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-ordered.goose:6\n",
+      "expected_stdout": "344\n",
+      "passed": false,
+      "source_sha256": "661c5001d7f8e48f52b2507232151f44aaf5e961dce35b533c4bb9a61dd94c81"
+    },
+    {
+      "name": "nested",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-nested.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-nested.goose:8: error: cannot assign to let n (\u00a74.4)\n    let nested = Box { value: Box { value: (block { n = 5; 4 }) } };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-nested.goose:6\n",
+      "expected_stdout": "45\n",
+      "passed": false,
+      "source_sha256": "54db625f1ceee41eec0216eeb0105c5c6a0fcc0797afb863ef9973cd20e830c7"
+    },
+    {
+      "name": "nested",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-nested.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-nested.goose:8: error: cannot assign to let n (\u00a74.4)\n    let nested = Box { value: Box { value: (block { n = 5; 4 }) } };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-nested.goose:6\n",
+      "expected_stdout": "45\n",
+      "passed": false,
+      "source_sha256": "54db625f1ceee41eec0216eeb0105c5c6a0fcc0797afb863ef9973cd20e830c7"
+    },
+    {
+      "name": "default",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-default.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-default.goose:8: error: cannot assign to let d (\u00a74.4)\n    let defaults = WithDefault { value: (block { d = 6; 5 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-default.goose:6\n",
+      "expected_stdout": "567\n",
+      "passed": false,
+      "source_sha256": "485cd974ec8ad4f59728775ca3b014c1e15bd0b2d20e9910c0b2d4fc36675888"
+    },
+    {
+      "name": "default",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-default.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/variant-default.goose:8: error: cannot assign to let d (\u00a74.4)\n    let defaults = WithDefault { value: (block { d = 6; 5 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-default.goose:6\n",
+      "expected_stdout": "567\n",
+      "passed": false,
+      "source_sha256": "485cd974ec8ad4f59728775ca3b014c1e15bd0b2d20e9910c0b2d4fc36675888"
+    },
+    {
+      "name": "controls",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-controls.goose",
+        "-O0"
+      ],
+      "exit": 0,
+      "stdout": "67\n78\n",
+      "stderr": "",
+      "expected_stdout": "67\n78\n",
+      "passed": true,
+      "source_sha256": "c052cb1520a6e7de1230b659bc95b885aa6c6067518798aeeea75a31ed8b15bf"
+    },
+    {
+      "name": "controls",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/variant-controls.goose",
+        "-O2"
+      ],
+      "exit": 0,
+      "stdout": "67\n78\n",
+      "stderr": "",
+      "expected_stdout": "67\n78\n",
+      "passed": true,
+      "source_sha256": "c052cb1520a6e7de1230b659bc95b885aa6c6067518798aeeea75a31ed8b15bf"
+    }
+  ],
+  "passed": 2,
+  "failed": 10,
+  "compiler_sha256": "1ad370c1fe2b1b4eed472ffe1a7f6b3966fa11381be3af3e486a1cf5aa1de4dc"
+}

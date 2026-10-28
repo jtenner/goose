@@ -1,0 +1,3 @@
+docs/r2-fixes/evidence/R2/variant-ordered.goose:8: error: cannot assign to let z (§4.4)
+    let pair = Pair { first: (block { z = 4; 3 }), second: z };
+  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-ordered.goose:6

@@ -1,0 +1,3 @@
+docs/r2-fixes/evidence/R2/variant-positional.goose:8: error: cannot assign to let y (§4.4)
+    let positional = Box { (block { y = 3; 2 }) };
+  in fn main() instantiated from docs/r2-fixes/evidence/R2/variant-positional.goose:6

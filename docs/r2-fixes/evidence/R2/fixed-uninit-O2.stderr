@@ -1,0 +1,3 @@
+test/errors_tc/struct_infer_flow_uninit.goose:6: error: variable x may be used before it is assigned
+    let p = Pair { first: x, second: (block { x = 2; 1 }) };
+  in fn main() instantiated from test/errors_tc/struct_infer_flow_uninit.goose:4
