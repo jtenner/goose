@@ -512,14 +512,23 @@ inline Val TypeCheck::CheckBuiltin(Call *c, const BuiltinDef &d, vector<Node *> 
     if (elem && elem->kind == TY_VOID) {
         auto rt = rv.type;
         if (IsPlainRef(rt)) rt = rt->ref->sub;
-        if (d.args[0] == 'e') {
+        if (d.args[0] == 'e' || d.args[0] == 'a') {
+            // Learn only the element type here. The final check below applies
+            // the argument's flow effects, after the receiver's growth and at
+            // its construction destination, as for an annotated array.
+            auto entry = SaveFlow();
+            auto warnbase = cur.pendingwarnings.size();
+            auto growbase = cur.growlog.size();
+            Saved<int> probe(cur.joinprobes, cur.joinprobes + 1);
             auto av = DecayRef(CheckV(args[1], nullptr));
             // The element's own type is what completes the array (JudgeCastAt).
-            JudgeCastAt(args[1], nullptr, av);
-            CompletePending(rt, PendingElemFrom(av, args[1]), c->line);
-        } else if (d.args[0] == 'a') {
-            auto av = DecayRef(CheckV(args[1], nullptr));
-            CompletePending(rt, PendingElemFromSeq(av, c), c->line);
+            if (d.args[0] == 'e') JudgeCastAt(args[1], nullptr, av);
+            auto inferred = d.args[0] == 'e' ? PendingElemFrom(av, args[1])
+                                             : PendingElemFromSeq(av, c);
+            RestoreFlow(entry);
+            cur.pendingwarnings.resize(warnbase);
+            cur.growlog.resize(growbase);
+            CompletePending(rt, inferred, c->line);
         } else if (d.kind == B_FORMAT) {
             CompletePending(rt, ast.inttypes[IS_U8], c->line);
         } else {
