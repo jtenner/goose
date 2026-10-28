@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run the full suite's failed checks on the retained baseline compiler."""
+import argparse
 import hashlib
 import json
 import os
@@ -12,9 +13,14 @@ sys.path.insert(0, str(root / 'test'))
 import run_tests
 
 p = Path(__file__).resolve().parent
-compiler = root / 'build-r2-r10/baseline-goose'
-expected = json.loads((p / 'baseline-provenance.json').read_text())['compiler_sha256']
-assert hashlib.sha256(compiler.read_bytes()).hexdigest() == expected
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--compiler', type=Path, default=root / 'build-r2-r10/baseline-goose')
+parser.add_argument('--label', default='baseline')
+args = parser.parse_args()
+compiler = args.compiler.resolve()
+expected = hashlib.sha256(compiler.read_bytes()).hexdigest()
+if compiler.name == 'baseline-goose':
+    assert expected == json.loads((p / 'baseline-provenance.json').read_text())['compiler_sha256']
 os.environ['GOOSE_HOME'] = str(root / 'build/goose-home')
 os.environ['GOOSE_GFX_HEADLESS'] = '1'
 records = []
@@ -34,4 +40,6 @@ for name, cmd in [
     print(name, 'status', r.returncode, 'lock contention', 'shared-native benchmark lock unavailable or occupied' in r.stderr)
     print(r.stderr[-1500:])
     records.append(record)
-(p / 'baseline-suite-failures.json').write_text(json.dumps({'compiler_sha256':expected,'checks':records},indent=2)+'\n')
+(p / (args.label + '-suite-checks.json')).write_text(json.dumps({'compiler_sha256':expected,'checks':records},indent=2)+'\n')
+
+raise SystemExit(0 if all(r['status'] == 0 and r.get('suite_warning_check_passed', True) for r in records) else 1)

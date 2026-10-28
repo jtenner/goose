@@ -1,0 +1,77 @@
+{
+  "compiler_sha256": "61390070e4ec17509eafed79df64d0d16bf687a84a4a7fb37b32c80226ae2d2b",
+  "checks": [
+    {
+      "name": "expected-warnings appended_literals.goose",
+      "argv": [
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose",
+        "--stats",
+        "--roundtrip",
+        "--check",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/typing/appended_literals.goose"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "env": {
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-50f35138/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      },
+      "status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 11 top-level declarations, 1 file(s)\nroundtrip ok: 2513 bytes of dump\ntypechecked ok: 7 specialization(s), 2 struct/0 enum instance(s); optimized -O2: 7 inlined, 0 base case(s), 3 folded, 3 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 9/9 index and 0/0 slice checks\n",
+      "suite_warning_check_passed": true,
+      "suite_failures": 0
+    },
+    {
+      "name": "benchmark declarations",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/bench_declarations.py",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "env": {
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-50f35138/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      },
+      "status": 0,
+      "stdout": "benchmark declarations: 43 checks passed\n",
+      "stderr": ""
+    },
+    {
+      "name": "benchmark runtime",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/bench_runtime.py",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "env": {
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-50f35138/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      },
+      "status": 0,
+      "stdout": "benchmark runtime: 38 checks passed\n",
+      "stderr": ""
+    },
+    {
+      "name": "benchmark checksums",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/test/bench_checksums.py",
+        "/home/dev/.t3/worktrees/goose/t3-50f35138/build-r2-r10/goose"
+      ],
+      "cwd": "/home/dev/.t3/worktrees/goose/t3-50f35138",
+      "env": {
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-50f35138/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      },
+      "status": 0,
+      "stdout": "benchmark checksums: 6 complete-result cases passed\n",
+      "stderr": ""
+    }
+  ]
+}

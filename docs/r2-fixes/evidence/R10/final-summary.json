@@ -1,0 +1,213 @@
+{
+  "frozen_source": "70c29b0d5841882541e97e90cec59021f855c641",
+  "compiler_sha256": "61390070e4ec17509eafed79df64d0d16bf687a84a4a7fb37b32c80226ae2d2b",
+  "unchanged_checks": {
+    "compiler_sha256": true,
+    "baseline_compiler_sha256": true,
+    "cache_sha256": true,
+    "build_ninja_sha256": true,
+    "version_header": true,
+    "source_hashes": true,
+    "test_hashes": true
+  },
+  "full_suite_status": 0,
+  "full_suite_sections": [
+    {
+      "name": "lexer and shader compiler",
+      "passed": 5
+    },
+    {
+      "name": "parse, roundtrip and typecheck",
+      "passed": 1324
+    },
+    {
+      "name": "optimizer, stack report and C shapes",
+      "passed": 14
+    },
+    {
+      "name": "bounds-check annotations",
+      "passed": 63
+    },
+    {
+      "name": "generated C, built and run at -O0 and -O2",
+      "passed": 630
+    },
+    {
+      "name": "dump-runtime programs",
+      "passed": 13
+    },
+    {
+      "name": "GS_DEBUG programs",
+      "passed": 142
+    },
+    {
+      "name": "compiler roots, runtime lifecycle and clang",
+      "passed": 23
+    },
+    {
+      "name": "builder return alignment",
+      "passed": 1
+    },
+    {
+      "name": "worker packet alignment",
+      "passed": 1
+    },
+    {
+      "name": "library headers",
+      "passed": 1
+    },
+    {
+      "name": "driver, diagnostics and language server",
+      "passed": 57
+    },
+    {
+      "name": "native example acceptance",
+      "passed": 12
+    },
+    {
+      "name": "native builds, packages and runtime I/O",
+      "passed": 12
+    },
+    {
+      "name": "goose_in_goose bootstrap",
+      "passed": 23
+    },
+    {
+      "name": "JIT (TinyCC) runs",
+      "passed": 718
+    },
+    {
+      "name": "parse errors (errors/)",
+      "passed": 92
+    },
+    {
+      "name": "typecheck errors (errors_tc/ and native modules' rejection tests)",
+      "passed": 1891
+    },
+    {
+      "name": "recovery (errors_tc/recovery/)",
+      "passed": 17
+    },
+    {
+      "name": "long call chains and guard runs",
+      "passed": 6
+    },
+    {
+      "name": "language reference examples (docs/reference.md)",
+      "passed": 1
+    },
+    {
+      "name": "samples",
+      "passed": 52
+    }
+  ],
+  "full_suite_passed": 5098,
+  "full_suite_failures": [],
+  "focused_checks": 28,
+  "focused_matched": 28,
+  "baseline_suite_failure_names": [],
+  "baseline_targeted_checks": [
+    {
+      "name": "expected-warnings appended_literals.goose",
+      "status": 0,
+      "suite_warning_check_passed": true
+    },
+    {
+      "name": "benchmark declarations",
+      "status": 0,
+      "suite_warning_check_passed": null
+    },
+    {
+      "name": "benchmark runtime",
+      "status": 0,
+      "suite_warning_check_passed": null
+    },
+    {
+      "name": "benchmark checksums",
+      "status": 0,
+      "suite_warning_check_passed": null
+    }
+  ],
+  "baseline_expected_R10_failure_names": [
+    "pending_push_recheck",
+    "pending_append_recheck",
+    "pending_pool_index_recheck",
+    "pending_pool_ref_recheck",
+    "pending_array_argument_effects"
+  ],
+  "baseline_expected_R10_failure_runs": 10,
+  "baseline_focused_checks": 28,
+  "baseline_focused_matched": 28,
+  "final_targeted_functional_checks": [
+    {
+      "name": "expected-warnings appended_literals.goose",
+      "status": 0,
+      "stdout": "",
+      "suite_warning_check_passed": true
+    },
+    {
+      "name": "benchmark declarations",
+      "status": 0,
+      "stdout": "benchmark declarations: 43 checks passed\n",
+      "suite_warning_check_passed": null
+    },
+    {
+      "name": "benchmark runtime",
+      "status": 0,
+      "stdout": "benchmark runtime: 38 checks passed\n",
+      "suite_warning_check_passed": null
+    },
+    {
+      "name": "benchmark checksums",
+      "status": 0,
+      "stdout": "benchmark checksums: 6 complete-result cases passed\n",
+      "suite_warning_check_passed": null
+    }
+  ],
+  "retained_fixture_matches": {
+    "pending_push_recheck": {
+      "argv": [
+        "git",
+        "show",
+        "76233242c4513cb43a3c9bd141c05b1de00f7755:test/bug_hunt_r2/types_exprs/pending_push_recheck.goose"
+      ],
+      "status": 0,
+      "stderr": "",
+      "matches": true,
+      "sha256": "08a1fd7da8c231d515e471980725f89ce2a8ac1127ad48bbb538acbc1096ae55"
+    },
+    "pending_append_recheck": {
+      "argv": [
+        "git",
+        "show",
+        "76233242c4513cb43a3c9bd141c05b1de00f7755:test/bug_hunt_r2/types_exprs/pending_append_recheck.goose"
+      ],
+      "status": 0,
+      "stderr": "",
+      "matches": true,
+      "sha256": "2605d7c0c1c1f6af8b2783e9c9f34d2c341e19003cf3a7ae9145b7ebfacaa4b7"
+    },
+    "typed_push_control": {
+      "argv": [
+        "git",
+        "show",
+        "76233242c4513cb43a3c9bd141c05b1de00f7755:test/bug_hunt_r2/types_exprs/typed_push_control.goose"
+      ],
+      "status": 0,
+      "stderr": "",
+      "matches": true,
+      "sha256": "cdebaa3e7067c419771dbc0ad9f687d1ed51a29ea8607af95ab9b944f2553aa5"
+    },
+    "typed_append_control": {
+      "argv": [
+        "git",
+        "show",
+        "76233242c4513cb43a3c9bd141c05b1de00f7755:test/bug_hunt_r2/types_exprs/typed_append_control.goose"
+      ],
+      "status": 0,
+      "stderr": "",
+      "matches": true,
+      "sha256": "0d23686b34e2f00fc81c6d2973b7fd59705df2430a8d44474c42661bc2393958"
+    }
+  }
+}
