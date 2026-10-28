@@ -1,0 +1,76 @@
+{
+  "head_before_closeout": "d11d28483a66194a300917c60827160114787ae4",
+  "branch": "fix/goose-r2-r12",
+  "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "current_master": "67ad0726167292029f3dce9c28e370db48e625cc",
+  "product_commit": "831c6623a7b4ba1fb6b1e2959437c6f2e2b17cf2",
+  "compiler_sha256": "a942cf66147c8de88bf9b92ab05d256d443371439ddce4fd2a04ff605f4555da",
+  "resolver_sha256": "efe863e896d8aa39f45684551c300d6dd0c2ebfa29c15f7dd3b32943af167ea8",
+  "version_header": "#define GOOSE_VERSION \"v2026.3-441-g831c6623\"\n",
+  "frozen_product_and_tests": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "831c6623",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib",
+      "scripts",
+      "test"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "uncommitted_product_and_tests": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "HEAD",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib",
+      "scripts",
+      "test"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "original_baseline_product_patch": {
+    "command": [
+      "git",
+      "diff",
+      "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib",
+      "scripts"
+    ],
+    "status": 0,
+    "stdout": "diff --git a/src/resolve.h b/src/resolve.h\nindex 371d36f0..c67c0401 100644\n--- a/src/resolve.h\n+++ b/src/resolve.h\n@@ -189,9 +189,11 @@ inline void ResolveTypeNames(Ast &ast, const vector<TypeExpr *> *activated = nul\n         if (!use->args.empty())\n             ErrorAt(t, use, cat(\"type alias \", use->name, \" takes no type arguments\"));\n         auto target = t;\n+        auto cq = t->cq;\n         for (auto depth = 0; target->kind == TY_UNRESOLVED; depth++) {\n             assert(depth <= (int)ast.aliases.size());   // checkaliases ended every cycle.\n             target = ast.LookupAlias(target->named->name, target->named->ns)->type;\n+            cq = cq || target->cq;   // Keep qualifiers from every link in the chain.\n         }\n         auto varmode = use->varmode;\n         if (varmode && target->kind == TY_ENUM && target->enu->varmode) {\n@@ -214,10 +216,9 @@ inline void ResolveTypeNames(Ast &ast, const vector<TypeExpr *> *activated = nul\n             t->enu = d;\n         } else {\n             auto line = t->line;\n-            auto cq = t->cq;\n             *t = *target;\n             t->line = line;\n-            t->cq = t->cq || cq;   // `const Alias` keeps its qualifier.\n+            t->cq = cq;\n         }\n         t->aliasuse = true;\n     }\n",
+    "stderr": ""
+  },
+  "compiler_build_configuration": {
+    "CMAKE_BUILD_TYPE:STRING": "Release",
+    "CMAKE_CXX_COMPILER:FILEPATH": "/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_RELEASE:STRING": "-O2 -DNDEBUG",
+    "CMAKE_C_COMPILER:FILEPATH": "/usr/bin/cc",
+    "CMAKE_C_FLAGS_RELEASE:STRING": "-O2 -DNDEBUG",
+    "GOOSE_BUILD_LSP_TESTS:BOOL": "OFF",
+    "GOOSE_BUILTIN_LIBS:STRING": "",
+    "GOOSE_TCC_LIB_PATH:PATH": "/home/dev/.t3/worktrees/goose/t3-f5d71f39/build-r2-r12/tcclib",
+    "CMAKE_GENERATOR:INTERNAL": "Ninja"
+  }
+}
