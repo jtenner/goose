@@ -1,0 +1,277 @@
+{
+  "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "current_master_not_imported": "67ad0726167292029f3dce9c28e370db48e625cc",
+  "final_test_source_commit": "dc0e25072470b6312a9e165b43d3e6faaf26c175",
+  "product_build_source_commit": "0f801af559eaacfc393f5049e9e91133213ce628",
+  "compiler_sha256": "129d87ef2cd82d1bd297a27946b8c7d538d29222467cd195ca4f2ea8812a6b14",
+  "tcc_driver_sha256": "fb1765a399c130a775231eb2db579053164453acfedb672ab3bf95380d9ebfed",
+  "baseline_compiler_sha256": "25756220fd1aa979266b220982f263d8170c5809ebba0647da7f5a601a11d7d1",
+  "test_sha256": {
+    "test/extern_mixed_abi.py": "904a3c7f1f27208824d3a045474aba23d7637f3f8a4767ccdaf2d7ac54a35322",
+    "test/extern_mixed_abi.c": "cb4cedce5c5193375347d701870cc2c196c5a86c3baf2aaf0ecb017e296da1d1",
+    "test/extern_mixed_abi_types.h": "2a3c4588e813bf34f7571bfda65ab6e26712fb262ed6f0e95197311c79d22bf1",
+    "test/run_tests.py": "f3c74926f527dc2cbe9609d12f2bd714cb7957fb251322731200b36b7451385e"
+  },
+  "focused": {
+    "execution_checks": 96,
+    "failures": 0,
+    "failed_names": [],
+    "nonzero_program_exits": []
+  },
+  "baseline_expected_abi_failures": {
+    "execution_checks": 96,
+    "failures": 32,
+    "failed_names": [
+      "argument-O0-jit",
+      "argument-O2-jit",
+      "reverse-O0-jit",
+      "reverse-O2-jit",
+      "array-O0-jit",
+      "array-O2-jit",
+      "nested-O0-jit",
+      "nested-O2-jit",
+      "return-O0-jit",
+      "return-O2-jit",
+      "reverse_return-O0-jit",
+      "reverse_return-O2-jit",
+      "array_return-O0-jit",
+      "array_return-O2-jit",
+      "sse_full-O0-jit",
+      "sse_full-O2-jit",
+      "gp_edge-O0-jit",
+      "gp_edge-O2-jit",
+      "sse_edge-O0-jit",
+      "sse_edge-O2-jit",
+      "callback-O0-jit",
+      "callback-O2-jit",
+      "reverse_callback-O0-jit",
+      "reverse_callback-O2-jit",
+      "callback_sse_full-O0-jit",
+      "callback_sse_full-O2-jit",
+      "callback_variadic-O0-jit",
+      "callback_variadic-O2-jit",
+      "callback_bitfield-O0-jit",
+      "callback_bitfield-O2-jit",
+      "callback_union-O0-jit",
+      "callback_union-O2-jit"
+    ],
+    "nonzero_program_exits": []
+  },
+  "full_suite": {
+    "command_record": "expanded-full-suite.json",
+    "section_counts": [
+      {
+        "name": "lexer and shader compiler",
+        "ok": 5,
+        "failures": 0
+      },
+      {
+        "name": "parse, roundtrip and typecheck",
+        "ok": 1298,
+        "failures": 0
+      },
+      {
+        "name": "optimizer, stack report and C shapes",
+        "ok": 13,
+        "failures": 0
+      },
+      {
+        "name": "bounds-check annotations",
+        "ok": 63,
+        "failures": 0
+      },
+      {
+        "name": "generated C, built and run at -O0 and -O2",
+        "ok": 617,
+        "failures": 0
+      },
+      {
+        "name": "dump-runtime programs",
+        "ok": 12,
+        "failures": 0
+      },
+      {
+        "name": "GS_DEBUG programs",
+        "ok": 142,
+        "failures": 0
+      },
+      {
+        "name": "compiler roots, runtime lifecycle and clang",
+        "ok": 21,
+        "failures": 0
+      },
+      {
+        "name": "builder return alignment",
+        "ok": 1,
+        "failures": 0
+      },
+      {
+        "name": "worker packet alignment",
+        "ok": 1,
+        "failures": 0
+      },
+      {
+        "name": "library headers",
+        "ok": 1,
+        "failures": 0
+      },
+      {
+        "name": "driver, diagnostics and language server",
+        "ok": 54,
+        "failures": 3
+      },
+      {
+        "name": "native example acceptance",
+        "ok": 12,
+        "failures": 0
+      },
+      {
+        "name": "native builds, packages and runtime I/O",
+        "ok": 13,
+        "failures": 0
+      },
+      {
+        "name": "goose_in_goose bootstrap",
+        "ok": 23,
+        "failures": 0
+      },
+      {
+        "name": "JIT (TinyCC) runs",
+        "ok": 705,
+        "failures": 0
+      },
+      {
+        "name": "parse errors (errors/)",
+        "ok": 88,
+        "failures": 0
+      },
+      {
+        "name": "typecheck errors (errors_tc/ and native modules' rejection tests)",
+        "ok": 1873,
+        "failures": 0
+      },
+      {
+        "name": "recovery (errors_tc/recovery/)",
+        "ok": 17,
+        "failures": 0
+      },
+      {
+        "name": "long call chains and guard runs",
+        "ok": 6,
+        "failures": 0
+      },
+      {
+        "name": "language reference examples (docs/reference.md)",
+        "ok": 1,
+        "failures": 0
+      },
+      {
+        "name": "samples",
+        "ok": 52,
+        "failures": 0
+      }
+    ],
+    "successful_suite_checks": 5018,
+    "failed_suite_checks": 3,
+    "failed_names": [
+      "benchmark declarations",
+      "benchmark runtime",
+      "benchmark checksums"
+    ],
+    "skip_lines": [
+      "skip running 31 audio, gfx, physics or ui test(s) (no layer for them, or no GPU device): audio_errors.goose, audio_mixer.goose, gfx_compute.goose, gfx_events.goose, gfx_frames.goose, gfx_input_edges.goose, gfx_misuse.goose, gfx_mouse_capture.goose, gfx_render.goose, gfx_shader_sources.goose, gfx_textures.goose, physics_bodies.goose, physics_events.goose, physics_joints.goose, physics_misuse.goose, physics_queries.goose, physics_recording.goose, physics_shapes.goose, physics_world.goose, ui_charts.goose, ui_draw.goose, ui_edit.goose, ui_fonts.goose, ui_misuse.goose, ui_misuse_messages.goose, ui_popups.goose, ui_render.goose, ui_style.goose, ui_wants_input.goose, ui_widgets.goose, ui_windows.goose",
+      "skip huge pages (no transparent huge pages)",
+      "skip commit limit (not Windows)",
+      "skip 45 JIT test(s) the backend cannot run yet: append_limited_queue.goose, codegen_threads.goose, const_types.goose, large_fixed_thread.goose, namespaces.goose, parser_all.goose, qlimit_negative.goose, qlimit_zero.goose, qpoll_zero_padded.goose, queue_bounds.goose, queue_producers.goose, shared_atomics.goose, shared_borrow_ranges.goose, shared_cap_alignment.goose, shared_empty_bytes.goose, shared_mapping.goose, shared_memory.goose, shared_native_names.goose, thread_cap.goose, thread_const_globals.goose, thread_contained.goose, thread_contained_child.goose, thread_contained_main.goose, thread_contained_many.goose, thread_fn_plain_overload.goose, thread_format_globals.goose, thread_globals.goose, thread_resizable_arguments.goose, thread_spawn_discarded.goose, thread_spawn_modules.goose, thread_spawn_stack.goose, thread_stack_overflow.goose, thread_static_views.goose, thread_wait_self.goose, thread_wait_unknown.goose, trim_memory_threads.goose, unsafe_pointer.goose, unsafe_pointer_names.goose, unsafe_pointer_packed.goose, worker_packet_alias.goose, worker_packet_arguments.goose, worker_packet_counts.goose, worker_packet_fixed.goose, worker_packet_globals.goose, zero_size_messages.goose",
+      "skip JIT for sample(s) the backend cannot run yet: 23_mandelbrot_threads.goose, 32_shared_jobs.goose",
+      "skip audio, gfx, physics or ui sample(s) (no layer for them, or no GPU device): 27_gfx_cube.goose, 28_physics_boxes.goose, 29_ui_todo.goose, 30_mini_minecraft.goose, 31_mini_doom.goose"
+    ],
+    "stderr_empty": true,
+    "fixed_compiler_sha256_after": "129d87ef2cd82d1bd297a27946b8c7d538d29222467cd195ca4f2ea8812a6b14"
+  },
+  "baseline_failure_checks": {
+    "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "executable": "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+    "baseline_compiler_sha256": "25756220fd1aa979266b220982f263d8170c5809ebba0647da7f5a601a11d7d1",
+    "environment": {
+      "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+      "CMAKE_BUILD_PARALLEL_LEVEL": "1",
+      "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-81d62b91/build/goose-home",
+      "GOOSE_GFX_HEADLESS": "1"
+    },
+    "cwd": "/home/dev/.t3/worktrees/goose/t3-81d62b91",
+    "records": [
+      {
+        "name": "bench_declarations",
+        "command": [
+          "/usr/bin/python3",
+          "/home/dev/.t3/worktrees/goose/t3-81d62b91/test/bench_declarations.py",
+          "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose"
+        ],
+        "exit_status": 0,
+        "script_sha256": "c609e161ac9a46763b2f3eccbc4c1e2135383b9164f37ade0ae6bb90e6c9e1cf",
+        "script_matches_original_baseline": true,
+        "same_lock_diagnostic": false,
+        "classification": "passed on original baseline",
+        "stdout": "baseline-bench_declarations.stdout",
+        "stderr": "baseline-bench_declarations.stderr"
+      },
+      {
+        "name": "bench_runtime",
+        "command": [
+          "/usr/bin/python3",
+          "/home/dev/.t3/worktrees/goose/t3-81d62b91/test/bench_runtime.py",
+          "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose"
+        ],
+        "exit_status": 1,
+        "script_sha256": "a26dcf997d801c7ce672ef3d91ffca877ee0f5d7efe48c0a925e3861b98c9ae8",
+        "script_matches_original_baseline": true,
+        "same_lock_diagnostic": true,
+        "classification": "observed original-baseline lock contention",
+        "stdout": "baseline-bench_runtime.stdout",
+        "stderr": "baseline-bench_runtime.stderr"
+      },
+      {
+        "name": "bench_checksums",
+        "command": [
+          "/usr/bin/python3",
+          "/home/dev/.t3/worktrees/goose/t3-81d62b91/test/bench_checksums.py",
+          "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose"
+        ],
+        "exit_status": 1,
+        "script_sha256": "e38c0c2ea9079dc007a2b657c0772bb536327c5814011eefeefc15807e432311",
+        "script_matches_original_baseline": true,
+        "same_lock_diagnostic": true,
+        "classification": "observed original-baseline lock contention",
+        "stdout": "baseline-bench_checksums.stdout",
+        "stderr": "baseline-bench_checksums.stderr"
+      },
+      {
+        "name": "bench_compatibility",
+        "command": [
+          "/usr/bin/python3",
+          "/home/dev/.t3/worktrees/goose/t3-81d62b91/test/bench_compatibility.py",
+          "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose"
+        ],
+        "exit_status": 1,
+        "script_sha256": "f919c573a31a8dbd67c3d1608732587a10f94179b4dd6f7c9a7b275240be3071",
+        "script_matches_original_baseline": true,
+        "same_lock_diagnostic": true,
+        "classification": "observed original-baseline lock contention",
+        "stdout": "baseline-bench_compatibility.stdout",
+        "stderr": "baseline-bench_compatibility.stderr"
+      }
+    ],
+    "fixed_compiler_sha256_after": "129d87ef2cd82d1bd297a27946b8c7d538d29222467cd195ca4f2ea8812a6b14"
+  },
+  "baseline_declarations_final_status": 0,
+  "fixed_declarations_final_status": 1,
+  "classification": {
+    "benchmark declarations": "Fixed full suite and focused recheck rejected by shared-native lock. Original-baseline focused function passed 43 checks. Not claimed to be an observed baseline failure.",
+    "benchmark runtime": "Same lock rejection observed in original-baseline focused function.",
+    "benchmark checksums": "Same lock rejection observed in original-baseline focused function."
+  },
+  "handoff": "READY TO MEASURE, with stated functional-test lock limits. No R5 performance measurement performed.",
+  "remaining_owned_heavy_processes": [],
+  "queued_builds_tests_benchmarks": "NONE"
+}

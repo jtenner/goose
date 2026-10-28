@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/t3-81d62b91/test/bench_declarations.py", line 91, in <module>
+    result = invoke("bench", source, *options, ok=False,
+                    contains="bench results cannot be index-qualified integers")
+  File "/home/dev/.t3/worktrees/goose/t3-81d62b91/test/bench_declarations.py", line 25, in invoke
+    assert contains in result.stdout + result.stderr, (args, contains, result.stdout, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('bench', PosixPath('/tmp/goose-bench-declarations-hpbuepx6/entry.goose'), '--temperature', 'off'), 'bench results cannot be index-qualified integers', 'Benchmark source: /tmp/goose-bench-declarations-hpbuepx6/entry.goose\nGoose/toolchain: {"path":"/home/dev/.t3/worktrees/goose/t3-81d62b91/build-r5/goose","sha256":"129d87ef2cd82d1bd297a27946b8c7d538d29222467cd195ca4f2ea8812a6b14","version":"goose runtime cbc7bf48175d"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n', 'benchmark artifacts: /tmp/goose-bench-aHu2JB\nbench: shared-native benchmark lock unavailable or occupied\n')
