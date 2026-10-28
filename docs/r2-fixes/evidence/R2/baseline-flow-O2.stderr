@@ -1,0 +1,3 @@
+test/typing/struct_infer_flow.goose:8: error: cannot assign to let x (§4.4)
+    let b = Box { value: (block { x = 2; 1 }) };
+  in fn main() instantiated from test/typing/struct_infer_flow.goose:6

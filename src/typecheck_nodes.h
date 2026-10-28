@@ -354,6 +354,9 @@ inline Val StructLit::Check(TypeCheck &tc, TypeExpr *expected) {
             vector<pair<string_view, TypeExpr *>> b;
             auto named = !written.empty() && !written[0]->name.empty();
             auto pos = 0;
+            // Inference needs the effects between written fields, but
+            // CheckInits must apply them from the literal's entry state.
+            auto entry = tc.SaveFlow();
             for (auto fi : written) {
                 Field *field = nullptr;
                 if (named) {
@@ -380,6 +383,7 @@ inline Val StructLit::Check(TypeCheck &tc, TypeExpr *expected) {
                     if (at->kind == TY_ARRAY) tc.BindTypes(field->type->sub, at->arr->sub, b);
                 }
             }
+            tc.RestoreFlow(entry);
             vector<TypeExpr *> args;
             for (auto &g : st->generics) {
                 TypeExpr *bound = nullptr;

@@ -1,0 +1,245 @@
+{
+  "compiler_sha256": "229aefc1a654c19f0f3059c590864be5f2c0e4f21af6157c1f3adb191ff5638d",
+  "results": [
+    {
+      "name": "original-repro",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/original-repro.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/original-repro.goose:4: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/original-repro.goose:2\n",
+      "expected_stdout": "12\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": false,
+      "source_sha256": "e2d410edeb21646b0db8b74f0cb33319d8928271ebf0dfcd53497177f2916522"
+    },
+    {
+      "name": "original-explicit",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/original-explicit.goose",
+        "-O0"
+      ],
+      "exit": 0,
+      "stdout": "12\n",
+      "stderr": "",
+      "expected_stdout": "12\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "949c52e9b1c21740796f6aa2e5b019079cab45efc3b351b37c438fadda6fe2b1"
+    },
+    {
+      "name": "flow",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/typing/struct_infer_flow.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/typing/struct_infer_flow.goose:8: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from test/typing/struct_infer_flow.goose:6\n",
+      "expected_stdout": "12\n23\n344\n45\n567\n67\n78\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": false,
+      "source_sha256": "92b8bc8bbd3069d49ebb0764b2b4806ea0d51c8bc818a4ed2c3c28db7fe76f18"
+    },
+    {
+      "name": "reassign",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/errors_tc/struct_infer_flow_reassign.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/errors_tc/struct_infer_flow_reassign.goose:6: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from test/errors_tc/struct_infer_flow_reassign.goose:4\n",
+      "expected_stdout": null,
+      "expected_error": "cannot assign to let x",
+      "expected_errorline": "    x = 3;",
+      "passed": false,
+      "source_sha256": "233d9887314bac7b6d954ebd9946348419928eee1b5dd0ac8c26e087dc400f23"
+    },
+    {
+      "name": "double",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/errors_tc/struct_infer_flow_double.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/errors_tc/struct_infer_flow_double.goose:6: error: cannot assign to let x (\u00a74.4)\n    let p = Pair { first: (block { x = 2; 1 }), second: (block { x = 3; 2 }) };\n  in fn main() instantiated from test/errors_tc/struct_infer_flow_double.goose:4\n",
+      "expected_stdout": null,
+      "expected_error": "cannot assign to let x",
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "107eee718f204e3b3920557cd668a24d98425a8d3b22f3da2451ee8012b678e0"
+    },
+    {
+      "name": "uninit",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/errors_tc/struct_infer_flow_uninit.goose",
+        "-O0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/errors_tc/struct_infer_flow_uninit.goose:6: error: variable x may be used before it is assigned\n    let p = Pair { first: x, second: (block { x = 2; 1 }) };\n  in fn main() instantiated from test/errors_tc/struct_infer_flow_uninit.goose:4\n",
+      "expected_stdout": null,
+      "expected_error": "variable x may be used before it is assigned",
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "2cdf858db111109222d1774d1a2287f1412fb76ab02590dd5381934769ad48bd"
+    },
+    {
+      "name": "default-control",
+      "level": "0",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/typing/struct_literal_default_inference.goose",
+        "-O0"
+      ],
+      "exit": 0,
+      "stdout": "0.0 1.5 7\n1.0 2.5 7\n0.0 3.5 7\n3\n",
+      "stderr": "",
+      "expected_stdout": "0.0 1.5 7\n1.0 2.5 7\n0.0 3.5 7\n3\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "68fca04c0073090bae2f3e951d3f573fe0ec4612ab48722d64277ba6cf64bab5"
+    },
+    {
+      "name": "original-repro",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/original-repro.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "docs/r2-fixes/evidence/R2/original-repro.goose:4: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from docs/r2-fixes/evidence/R2/original-repro.goose:2\n",
+      "expected_stdout": "12\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": false,
+      "source_sha256": "e2d410edeb21646b0db8b74f0cb33319d8928271ebf0dfcd53497177f2916522"
+    },
+    {
+      "name": "original-explicit",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "docs/r2-fixes/evidence/R2/original-explicit.goose",
+        "-O2"
+      ],
+      "exit": 0,
+      "stdout": "12\n",
+      "stderr": "",
+      "expected_stdout": "12\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "949c52e9b1c21740796f6aa2e5b019079cab45efc3b351b37c438fadda6fe2b1"
+    },
+    {
+      "name": "flow",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/typing/struct_infer_flow.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/typing/struct_infer_flow.goose:8: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from test/typing/struct_infer_flow.goose:6\n",
+      "expected_stdout": "12\n23\n344\n45\n567\n67\n78\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": false,
+      "source_sha256": "92b8bc8bbd3069d49ebb0764b2b4806ea0d51c8bc818a4ed2c3c28db7fe76f18"
+    },
+    {
+      "name": "reassign",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/errors_tc/struct_infer_flow_reassign.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/errors_tc/struct_infer_flow_reassign.goose:6: error: cannot assign to let x (\u00a74.4)\n    let b = Box { value: (block { x = 2; 1 }) };\n  in fn main() instantiated from test/errors_tc/struct_infer_flow_reassign.goose:4\n",
+      "expected_stdout": null,
+      "expected_error": "cannot assign to let x",
+      "expected_errorline": "    x = 3;",
+      "passed": false,
+      "source_sha256": "233d9887314bac7b6d954ebd9946348419928eee1b5dd0ac8c26e087dc400f23"
+    },
+    {
+      "name": "double",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/errors_tc/struct_infer_flow_double.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/errors_tc/struct_infer_flow_double.goose:6: error: cannot assign to let x (\u00a74.4)\n    let p = Pair { first: (block { x = 2; 1 }), second: (block { x = 3; 2 }) };\n  in fn main() instantiated from test/errors_tc/struct_infer_flow_double.goose:4\n",
+      "expected_stdout": null,
+      "expected_error": "cannot assign to let x",
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "107eee718f204e3b3920557cd668a24d98425a8d3b22f3da2451ee8012b678e0"
+    },
+    {
+      "name": "uninit",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/errors_tc/struct_infer_flow_uninit.goose",
+        "-O2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test/errors_tc/struct_infer_flow_uninit.goose:6: error: variable x may be used before it is assigned\n    let p = Pair { first: x, second: (block { x = 2; 1 }) };\n  in fn main() instantiated from test/errors_tc/struct_infer_flow_uninit.goose:4\n",
+      "expected_stdout": null,
+      "expected_error": "variable x may be used before it is assigned",
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "2cdf858db111109222d1774d1a2287f1412fb76ab02590dd5381934769ad48bd"
+    },
+    {
+      "name": "default-control",
+      "level": "2",
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-415e07af/build-r2-fix/goose",
+        "test/typing/struct_literal_default_inference.goose",
+        "-O2"
+      ],
+      "exit": 0,
+      "stdout": "0.0 1.5 7\n1.0 2.5 7\n0.0 3.5 7\n3\n",
+      "stderr": "",
+      "expected_stdout": "0.0 1.5 7\n1.0 2.5 7\n0.0 3.5 7\n3\n",
+      "expected_error": null,
+      "expected_errorline": null,
+      "passed": true,
+      "source_sha256": "68fca04c0073090bae2f3e951d3f573fe0ec4612ab48722d64277ba6cf64bab5"
+    }
+  ],
+  "passed": 8,
+  "failed": 6
+}

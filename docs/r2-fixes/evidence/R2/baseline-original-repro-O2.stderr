@@ -1,0 +1,3 @@
+docs/r2-fixes/evidence/R2/original-repro.goose:4: error: cannot assign to let x (§4.4)
+    let b = Box { value: (block { x = 2; 1 }) };
+  in fn main() instantiated from docs/r2-fixes/evidence/R2/original-repro.goose:2
