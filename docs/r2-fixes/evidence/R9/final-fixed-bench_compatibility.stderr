@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/bench_compatibility.py", line 51, in <module>
+    invoke("bench", level, source, "--temperature", "off", "--samples", "5",
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           "--warmups", "1", "--json", report)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/bench_compatibility.py", line 17, in invoke
+    assert (result.returncode == 0) == ok, (args, result.stdout, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('bench', '-O0', PosixPath('/tmp/goose-bench-compatibility-n1ywubfw/entry.goose'), '--temperature', 'off', '--samples', '5', '--warmups', '1', '--json', PosixPath('/tmp/goose-bench-compatibility-n1ywubfw/result.json')), 'Benchmark source: /tmp/goose-bench-compatibility-n1ywubfw/entry.goose\nGoose/toolchain: {"path":"/home/dev/.t3/worktrees/goose/t3-ae46eafb/build/goose","sha256":"079169bd58d024706df9ff5d85817766de928017a4102cdc868bae02aff39626","version":"goose runtime cbc7bf48175d"} / null\nWarmups: 1; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n', 'benchmark artifacts: /tmp/goose-bench-WxIzhL\nbench: shared-native benchmark lock unavailable or occupied\n')

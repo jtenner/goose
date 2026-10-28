@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/bench_runtime.py", line 59, in <module>
+    gated = invoke(source, '--filter', 'ns::selected', '--samples', '5', '--warmups', '1',
+                   '--temperature', 'required', '--temp-sensor', str(sensor / 'temp1_input'))
+  File "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/bench_runtime.py", line 24, in invoke
+    assert result.returncode == code, (result.args, result.returncode, result.stdout, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['/home/dev/.t3/worktrees/goose/t3-ae46eafb/build/goose', 'bench', '/tmp/goose-bench-runtime-test-oci4bl_0/entry.goose', '--temperature', 'off', '--json', '/tmp/goose-bench-runtime-test-oci4bl_0/result-b8293830-3207-4642-bbf8-9aec88a01be1.json', '--filter', 'ns::selected', '--samples', '5', '--warmups', '1', '--temperature', 'required', '--temp-sensor', '/tmp/goose-bench-runtime-test-oci4bl_0/hwmon/temp1_input'], 2, 'Benchmark source: /tmp/goose-bench-runtime-test-oci4bl_0/entry.goose\nGoose/toolchain: {"path":"/home/dev/.t3/worktrees/goose/t3-ae46eafb/build/goose","sha256":"079169bd58d024706df9ff5d85817766de928017a4102cdc868bae02aff39626","version":"goose runtime cbc7bf48175d"} / null\nWarmups: 1; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n', 'benchmark artifacts: /tmp/goose-bench-bDo4Hq\nbench: shared-native benchmark lock unavailable or occupied\n')

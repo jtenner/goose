@@ -1,0 +1,174 @@
+{
+  "product_commit": "a13c57c5c5efaef6ebebe0f944c069ededd35d3c",
+  "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "source_tree": "0a64324eb6317e0a7218d4a65060ffc4bf9443ea",
+  "test_tree": "4c08e273f485b721bbbf7d7100beecc97924c978",
+  "checks": {
+    "build/goose": {
+      "sha256": "079169bd58d024706df9ff5d85817766de928017a4102cdc868bae02aff39626",
+      "matches_before": true
+    },
+    "build/CMakeCache.txt": {
+      "sha256": "a4e7da9e6ec8ce7d0c4b549c700f292c97b73fb5f92cc0a36a6ece7ec5d710ec",
+      "matches_before": true
+    },
+    "src/codegen_types.h": {
+      "sha256": "dd7924069eda4cbcf67d875dd861a89dd6779b5ac78614d1321a3c77e3fb8a28",
+      "matches_before": true
+    },
+    "src/codegen_nodes.h": {
+      "sha256": "1cf29b17974b2cf797580bfef96826b91ea4fa1f20fbc8cf5f0541a1be088b01",
+      "matches_before": true
+    },
+    "test/run_tests.py": {
+      "sha256": "1aa071ec456b1968d6158e6f2c73e7935dd118ebd50b8c4b774d81c683ff4816",
+      "matches_before": true
+    },
+    "scripts/toolchain.py": {
+      "sha256": "e7edc6c775de48b291bfe1cbd8124a368ca73b61cc2b62363e91b63375550e02",
+      "matches_before": true
+    },
+    "test/codegen/relative_composite_equality.goose": {
+      "sha256": "0fde5f053af0f32e4134e0c748ab83cda51e89e721ebc4ff07d9f0b9d9170456",
+      "matches_before": true
+    },
+    "test/expected/relative_composite_equality.out": {
+      "sha256": "88737f621c6dab7ebebcc49fd549d73479a1b104ebebe7aa75e3417c165c0a1b",
+      "matches_before": true
+    },
+    "test/codegen/relative_bytes_equality.goose": {
+      "sha256": "765977922f6c86f161fa191349bfcf1e0ed7d1ad31e215635b83c61859fd0cea",
+      "matches_before": true
+    },
+    "test/expected/relative_bytes_equality.out": {
+      "sha256": "4c03c63e595955055526d1d2fdfb8904ff530d98710234a1cb0a7c1afd7e3c49",
+      "matches_before": true
+    },
+    "test/codegen/relative_equality_controls.goose": {
+      "sha256": "489cfc5759a8301ea2dc75cec83864f493c8ff04340703fd862605ce95862bc0",
+      "matches_before": true
+    },
+    "test/expected/relative_equality_controls.out": {
+      "sha256": "4ca66fda5adbbe4c65f7f3d8d4057b6ce1b994d7064b31f21d596ac6e83f5292",
+      "matches_before": true
+    },
+    "test/codegen/scalar_struct_equality.goose": {
+      "sha256": "71921befa8e1c51cec23b4393d0a72344f97e76c549e321d6035011558f389e5",
+      "matches_before": true
+    },
+    "test/expected/scalar_struct_equality.out": {
+      "sha256": "afd1dc0c380daf4fe717fa530e343957b114d42c98cde5f527816da29f5bbcb0",
+      "matches_before": true
+    },
+    "test/codegen/float_equality.goose": {
+      "sha256": "33b25359ea011bf7326769bd9b09b6b24644efc2edd9b5a01a22c97187800dbc",
+      "matches_before": true
+    },
+    "test/expected/float_equality.out": {
+      "sha256": "cd08316009660feee7e0b4a396b862ea32fd043a3077bdc9751f841103ab2d7a",
+      "matches_before": true
+    },
+    "test/codegen/bytes_value_equality.goose": {
+      "sha256": "863966096a73762e209285614fcd3327fbda1ecdfb3fe3c4d3dc6ea5d14aa9de",
+      "matches_before": true
+    },
+    "test/expected/bytes_value_equality.out": {
+      "sha256": "348e93e8e35e8c0b4bae6ed589072dd1fe4ecfb8881be64ca5c72c14fc020ce2",
+      "matches_before": true
+    },
+    "test/codegen/byte_run_equality.goose": {
+      "sha256": "f07a4ac3f8772899379a72e72e4513e56e89ca2fd026c6fcfb415b710290a218",
+      "matches_before": true
+    },
+    "test/expected/byte_run_equality.out": {
+      "sha256": "7974457e08b63f1e39fcac38a8e267f022ac8bd7d2ffd8f1b3d11595f5691063",
+      "matches_before": true
+    },
+    "test/storage/self_relative_adt_payloads.goose": {
+      "sha256": "97c2bebe7f74ad5cb8d254e0d50cfe9bba4e4c6977da5a56c742ba833616c889",
+      "matches_before": true
+    },
+    "test/expected/self_relative_adt_payloads.out": {
+      "sha256": "fca276cfefe90d3cef39cfbd26eb9c6285531c64cee0d3f2c7591138e52f6b95",
+      "matches_before": true
+    },
+    "test/codegen/relative_operands.goose": {
+      "sha256": "a1f398325daaef863f69452d1bb99745f6f0f4d9085287d03171897e8b874a3d",
+      "matches_before": true
+    },
+    "test/expected/relative_operands.out": {
+      "sha256": "2d5f08ec2881a05472e44f4c8112bdb6c0fb9eadac9c7e11d33989665d3f83a5",
+      "matches_before": true
+    },
+    "test/storage/relative_copy_forms.goose": {
+      "sha256": "0662135ca87a14160bf185956d1c806d4db3f227eb176e723ebc1122fa64996a",
+      "matches_before": true
+    },
+    "test/expected/relative_copy_forms.out": {
+      "sha256": "4e2ebeac3f95ae82bef2c34fc20e4219b8432b7ae2c90d434c409e7b87b67f70",
+      "matches_before": true
+    },
+    "test/storage/relative_default_values.goose": {
+      "sha256": "fc35e901b80037051e2be681f726252e1a0d9ceea1a1b00d269e05f6beaa62d5",
+      "matches_before": true
+    },
+    "test/expected/relative_default_values.out": {
+      "sha256": "342178509f9f1de67e26f023817856cdbe9f00a20629fbf2b5768115f8b29178",
+      "matches_before": true
+    },
+    "test/storage/relative_elements.goose": {
+      "sha256": "36fce4e7921999d2df76a84a571e8685c15712e89afc40eee591047f05bf2a2a",
+      "matches_before": true
+    },
+    "test/expected/relative_elements.out": {
+      "sha256": "4ff2eeda61e2f1d7ca1a66e400bebcc99267510bc0adec7fcf79a55dfc10e3bf",
+      "matches_before": true
+    },
+    "test/codegen/relative_equality_cache.goose": {
+      "sha256": "e6541dd6c839d5dd3b4820b3b43c5c0a4b55260c8c99eb21e8c91c25a206625b",
+      "matches_before": true
+    },
+    "test/expected/relative_equality_cache.out": {
+      "sha256": "b8692bb8dd3b3686120e9350897c827eb12aa2b6991d7e0490c5a63997145a0e",
+      "matches_before": true
+    },
+    "test/codegen/mangle_collisions.goose": {
+      "sha256": "763a1655955e38da90af313a779a56331d46f889dc538d13094ed7a1060d1b67",
+      "matches_before": true
+    },
+    "test/expected/mangle_collisions.out": {
+      "sha256": "7bc89251411ff90bceb89ffc24ba7b535ac96c584d2185c69b6848130f01fee7",
+      "matches_before": true
+    }
+  },
+  "source_check": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "a13c57c5c5efaef6ebebe0f944c069ededd35d3c",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib",
+      "test",
+      "scripts",
+      "samples"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "focused_passed": 28,
+  "focused_total": 28,
+  "full_suite_passed": 5040,
+  "full_suite_failed": 4,
+  "full_suite_returncode": 1,
+  "full_suite_complete": true,
+  "remaining_failure_classification": "All four same-function failures reproduce with original-baseline and fixed compiler, status 1 and shared-native lock diagnostic. Setup failures; no full-suite pass claimed.",
+  "baseline_expected_regression_mismatches": 8,
+  "remaining_owned_heavy_pids": [],
+  "queued_heavy_commands": []
+}
