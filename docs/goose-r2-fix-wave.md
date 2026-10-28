@@ -1,6 +1,6 @@
 # Goose round 2 fix wave
 
-PROGRESS CHECKPOINT: 10 findings accepted; 2 worker reports pending. This is not the final wave verdict.
+PROGRESS CHECKPOINT: 11 findings accepted; 1 worker report pending. This is not the final wave verdict.
 
 Report branch: `coordinate/goose-r2-fix-wave`. The final handoff will name the report commit.
 
@@ -21,7 +21,7 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 | R1 | `fix/goose-r2-r1` | `dd8c82c55e65706e5f3d54f0befc57a4dbd8a129` | fixed and READY TO MEASURE |
 | R2 | `fix/goose-r2-r2` | `e63e314fd468962a054050c67462a61fc92628bd` | fixed and READY TO MEASURE |
 | R10 | `fix/goose-r2-r10` | Pending final report | Pending worker validation and acceptance |
-| R8 | `fix/goose-r2-r8` | Pending final report | Pending worker validation and acceptance |
+| R8 | `fix/goose-r2-r8` | `276bfa4b6ea0e83b9bd9c916a25a8815f98f0673` | fixed and READY TO MEASURE |
 
 ## Accepted test evidence
 
@@ -39,9 +39,11 @@ The first eight fixes retain original baseline `3ef85aa33971632971c80665f4b3dca7
 | R1 | Current-baseline reproduction and four positive regression fixtures fail with the repeated-assignment diagnostic; controls pass | 48 pass on final rebuilt compiler | 5089 pass; 1 failed group; status 1 | Declaration lock error reproduced on baseline; fixed retry passes 43 checks; tracked build inputs/config match after restoration |
 | R2 | Primary checker 8/14 pass and 6 exact failures; expanded forms 10 intended failures and 2 controls pass | 26 pass | 5069 pass; 5 failed groups; status 1 | All five fixed scripts later pass; baseline checksums/thermal reproduce lock error, other three pass |
 
+| R8 | Recorded baseline 67ad0726: reproduction has 2 expected failures/4 passing controls; final focused fixtures have 14 passes/17 exact expected failures | 6 reproduction and 31 focused checks pass | 5100 pass; 0 failed; status 0 | Normal platform/native-layer/JIT skips |
+
 Each accepted head exists, remains on its named branch, descends from its recorded baseline, and contains the intended source diff plus focused tests and evidence. The orchestrator read the source diff, worker report and final status/provenance records. It did not rerun worker tests. The complete test commands, streams, statuses, exact normal skips and source/binary identities remain in each immutable worker head at `docs/r2-fixes/RN.md` and `docs/r2-fixes/evidence/RN/`. Read them with `git show HEAD:PATH`, substituting the table head and path.
 
-R1 and R2 use baseline `67ad0726167292029f3dce9c28e370db48e625cc`; the accepted earlier eight use `3ef85aa33971632971c80665f4b3dca7d4131dbc`. Test totals differ with the baseline, fixtures and build configuration. Branches were validated independently; this wave has not tested a combined fix branch.
+R1, R2 and R8 use baseline `67ad0726167292029f3dce9c28e370db48e625cc`; the accepted earlier eight use `3ef85aa33971632971c80665f4b3dca7d4131dbc`. Test totals differ with the baseline, fixtures and build configuration. Branches were validated independently; this wave has not tested a combined fix branch.
 
 ## Performance handoff
 
@@ -56,6 +58,7 @@ All accepted items are READY TO MEASURE. No implementation performance measureme
 - R4: reads the already-resolved parameter kind; no new allocation, copy, substitution or traversal at the changed gate. Workloads: concrete/generic block calls, scalar/untyped/fixed-array/explicit-slice controls.
 - R1: every equality check saves flow, including scalar/optional/same-type controls. Snapshot scans/copies grow with visible locals, globals and kill state and can allocate beyond inline capacities; adapted operands are restored/rechecked to retain storage safety. Workloads must include many comparisons with large flow state as well as array/slice adaptation.
 - R2: snapshot and restore for inferred generic struct checks only; scans/copies grow with visible flow state, can allocate and can remain live in nested literals. Workloads: pure/side-effecting named and positional inferred literals, explicit controls, many locals/globals/kills and nested/generic uses.
+- R8: constant flag and signed/unsigned bound checks in shared joins, break metadata and numeric adaptation/diagnostics; no added Val storage, container, loop, copy or heap allocation. Newly accepted named constants can use existing dependency tracking. Workloads: common signed joins, comparable high/high u64 controls, nested match/break joins and numeric-heavy compiler inputs.
 - R3: one existing reference-adaptation call per untyped block argument; new reference metadata and possible rollback storage, with some work proportional to variant field count or field-path depth. No backing-array content copy. Workloads: block controls, field iteration/forwarding, nested field paths, variant fields and normal compiler workloads.
 
 ## Baseline and setup failures
@@ -69,6 +72,8 @@ R7 had transient full-suite lock failures in `benchmark declarations` and `bench
 On baseline `67ad0726167292029f3dce9c28e370db48e625cc`, R1 also reproduced `benchmark declarations`; R2 reproduced `benchmark checksums` and `benchmark thermal`. R1 then passed the fixed 43-check declaration retry. All five R2 affected scripts passed on the fixed follow-up; its baseline declaration/runtime/compatibility scripts passed and are not claimed as reproduced baseline failures.
 
 R1 and R2 also repaired local CMake/toolchain setup before their successful builds. R1 initial configuration could not find `-lstdc++`; a scoped C++ wrapper selected host headers/libraries. R2 first lacked its Clang C++ driver on PATH, then could not link host C++ libraries through the package sysroot; explicit installed driver/toolchain/sysroot flags corrected this. Raw configure/build statuses and stderr are retained in their reports. These setup failures are not product defects.
+
+R8 also corrected local Clang driver/configuration setup: an initial Clang 19/23 driver mismatch was interrupted and excluded; a cached configuration lost C++ include settings, and another mixed host/Conda library setup failed to link. A fresh explicit Clang 23 C/C++ configuration with host toolchain/sysroot flags built successfully in the same directory. Those setup attempts are not validation or product failures. Final R8 full-suite and post-suite focused checks pass.
 
 R12 ran a full suite on the unmodified original baseline and observed 18 setup failures from an installed but unset Clang mise shim. They are named below. Process-scoped Clang 23.1.3 selection corrected these failures; the final R12 and R11 suites pass. Earlier setup errors in other worker attempts were kept separate from product defects.
 
