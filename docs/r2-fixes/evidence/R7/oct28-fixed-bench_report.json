@@ -1,0 +1,54 @@
+{
+  "script": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_report.py",
+  "script_sha256": "b113bb22f7e9c9e15c159302307ce9930eb1c60da20f580790e3e99cbdb492cb",
+  "executable": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+  "executable_sha256": "26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143",
+  "status": 0,
+  "calls": [
+    {
+      "command": [
+        "c++",
+        "-std=c++20",
+        "-O0",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_report.cpp",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/src/bench_report.cpp",
+        "-o",
+        "/tmp/goose-report-test-efei3rwj/driver"
+      ],
+      "status": 0,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "command": [
+        "/tmp/goose-report-test-efei3rwj/driver",
+        "/tmp/goose-report-test-efei3rwj"
+      ],
+      "status": 0,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c",
+        "/tmp/goose-report-test-efei3rwj/runner.c",
+        "-o",
+        "/tmp/goose-report-test-efei3rwj/runner.o"
+      ],
+      "status": 0,
+      "stdout": null,
+      "stderr": null
+    }
+  ],
+  "environment": {
+    "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+    "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+    "GOOSE_GFX_HEADLESS": "1",
+    "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+  }
+}

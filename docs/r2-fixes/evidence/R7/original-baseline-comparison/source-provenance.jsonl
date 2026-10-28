@@ -1,0 +1,3 @@
+{"command": ["git", "rev-parse", "HEAD"], "status": 0, "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n", "stderr": ""}
+{"command": ["git", "status", "--porcelain=v1"], "status": 0, "stdout": "", "stderr": ""}
+{"command": ["git", "diff", "--exit-code", "3ef85aa33971632971c80665f4b3dca7d4131dbc", "--", "src", "third_party", "CMakeLists.txt", "cmake", "test"], "status": 0, "stdout": "", "stderr": ""}

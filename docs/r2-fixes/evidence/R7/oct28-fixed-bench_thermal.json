@@ -1,0 +1,205 @@
+{
+  "script": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_thermal.py",
+  "script_sha256": "e093b67964cd274cf2bdf020a07f0c2c3faed6f85bd6e226a8f55096331f052d",
+  "executable": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+  "executable_sha256": "26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143",
+  "status": 0,
+  "calls": [
+    {
+      "command": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_thermal.cpp",
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/src/bench_report.cpp",
+        "-o",
+        "/tmp/goose-thermal-test-e1ur7xzf/driver"
+      ],
+      "status": 0,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/adapter",
+        "adapter"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "Tctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/adapter label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/adapter/temp1_input (explicit sensor restriction)\nTctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/adapter label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/adapter/temp2_input (explicit sensor restriction)\nTctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/adapter label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/adapter/temp1_input (explicit sensor restriction)\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/wait",
+        "wait"
+      ],
+      "status": 0,
+      "stdout": "entry\tmedium\twarmup\t1\t12003 ns\ti64:1;\nentry\tmedium\tmeasure\t1\t5741 ns\ti64:1;\nentry\tmedium\tmeasure\t2\t3296 ns\ti64:1;\nentry\tmedium\tmeasure\t3\t4408 ns\ti64:1;\nentry\tmedium\tmeasure\t4\t3236 ns\ti64:1;\nentry\tmedium\tmeasure\t5\t3476 ns\ti64:1;\n",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1000000.000 ms\nthermal entry medium warmup slot=1 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=1000.000 ms gate_wait=2.000 s\nthermal entry medium measure slot=1 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=2 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=3 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=4 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=5 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/retry",
+        "retry"
+      ],
+      "status": 0,
+      "stdout": "entry\tmedium\twarmup\t1\t16942 ns\ti64:1;\nentry\tmedium\twarmup\t1\t8216 ns\ti64:1;\nentry\tmedium\tmeasure\t1\t3857 ns\ti64:1;\nentry\tmedium\tmeasure\t2\t7043 ns\ti64:1;\nentry\tmedium\tmeasure\t3\t2234 ns\ti64:1;\nentry\tmedium\tmeasure\t4\t2194 ns\ti64:1;\nentry\tmedium\tmeasure\t5\t6773 ns\ti64:1;\n",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1000000.000 ms\nthermal entry medium warmup slot=1 retry=0 status=thermal_rejected maximum_observed_Tctl=70.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium warmup slot=1 retry=1 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=1000.000 ms gate_wait=1.000 s\nthermal entry medium measure slot=1 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=2 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=3 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=4 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=5 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/retry-process",
+        "retry-process"
+      ],
+      "status": 0,
+      "stdout": "entry\tmedium\twarmup\t1\t12614 ns\ti64:1;\nentry\tmedium\twarmup\t1\t11672 ns\ti64:1;\nentry\tmedium\tmeasure\t1\t12954 ns\ti64:1;\nentry\tmedium\tmeasure\t2\t11512 ns\ti64:1;\nentry\tmedium\tmeasure\t3\t12182 ns\ti64:1;\nentry\tmedium\tmeasure\t4\t8586 ns\ti64:1;\nentry\tmedium\tmeasure\t5\t9157 ns\ti64:1;\n",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1000000.000 ms\nthermal entry medium warmup slot=1 retry=0 status=thermal_rejected maximum_observed_Tctl=70.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium warmup slot=1 retry=1 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=1000.000 ms gate_wait=1.000 s\nthermal entry medium measure slot=1 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=2 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=3 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=4 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=5 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/mid",
+        "mid"
+      ],
+      "status": 0,
+      "stdout": "entry\tmedium\twarmup\t1\t2191448 ns\ti64:1;\nentry\tmedium\twarmup\t1\t22672 ns\ti64:1;\nentry\tmedium\tmeasure\t1\t7223 ns\ti64:1;\nentry\tmedium\tmeasure\t2\t5891 ns\ti64:1;\nentry\tmedium\tmeasure\t3\t5490 ns\ti64:1;\nentry\tmedium\tmeasure\t4\t5851 ns\ti64:1;\nentry\tmedium\tmeasure\t5\t5200 ns\ti64:1;\n",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1.000 ms\nthermal entry medium warmup slot=1 retry=0 status=thermal_rejected maximum_observed_Tctl=70.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium warmup slot=1 retry=1 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=1 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=2 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=3 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=4 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nthermal entry medium measure slot=5 retry=0 status=accepted maximum_observed_Tctl=60.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/cancel",
+        "cancel"
+      ],
+      "status": 130,
+      "stdout": "",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1000000.000 ms\nbench: benchmark interrupted\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/exhaust",
+        "exhaust"
+      ],
+      "status": 1,
+      "stdout": "entry\tmedium\twarmup\t1\t13445 ns\ti64:1;\n",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1000000.000 ms\nthermal entry medium warmup slot=1 retry=0 status=thermal_rejected maximum_observed_Tctl=70.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nbench: thermal_retries exhausted\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/absent",
+        "absent"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "bench: no readable Tctl sensor\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/off",
+        "off"
+      ],
+      "status": 0,
+      "stdout": "entry\tmedium\twarmup\t1\t8666 ns\ti64:1;\nentry\tmedium\tmeasure\t1\t3235 ns\ti64:1;\nentry\tmedium\tmeasure\t2\t2044 ns\ti64:1;\nentry\tmedium\tmeasure\t3\t1653 ns\ti64:1;\nentry\tmedium\tmeasure\t4\t1613 ns\ti64:1;\nentry\tmedium\tmeasure\t5\t1453 ns\ti64:1;\n",
+      "stderr": "UNGATED thermal_mode=disabled reason=explicit --temperature off\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/loss",
+        "loss"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1000000.000 ms\nbench: temperature read failed: disappeared\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/mismatch",
+        "mismatch"
+      ],
+      "status": 1,
+      "stdout": "entry\tmedium\twarmup\t1\t12684 ns\ti64:1;\n",
+      "stderr": "thermal_mode=required gate=60.000 C ceiling=65.000 C poll=1000000.000 ms\nthermal entry medium warmup slot=1 retry=0 status=thermal_rejected maximum_observed_Tctl=70.000 C max_poll_gap=0.000 ms gate_wait=0.000 s\nbench: checksum disagreement for  ()\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/failure-crash",
+        "failure-crash"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Tctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/failure-crash label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/failure-crash/temp1_input (explicit sensor restriction)\nthermal_mode=required gate=60.000 C ceiling=65.000 C poll=1.000 ms\nbench: sample failed: child exited before response\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/failure-timeout",
+        "failure-timeout"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Tctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/failure-timeout label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/failure-timeout/temp1_input (explicit sensor restriction)\nthermal_mode=required gate=60.000 C ceiling=65.000 C poll=1.000 ms\nbench: sample timeout\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/failure-interrupt",
+        "failure-interrupt"
+      ],
+      "status": 130,
+      "stdout": "",
+      "stderr": "Tctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/failure-interrupt label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/failure-interrupt/temp1_input (explicit sensor restriction)\nthermal_mode=required gate=60.000 C ceiling=65.000 C poll=1.000 ms\nbench: benchmark interrupted\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/failure-protocol",
+        "failure-protocol"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Tctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/failure-protocol label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/failure-protocol/temp1_input (explicit sensor restriction)\nthermal_mode=required gate=60.000 C ceiling=65.000 C poll=1.000 ms\nbench: invalid benchmark timed result protocol\n"
+    },
+    {
+      "command": [
+        "/tmp/goose-thermal-test-e1ur7xzf/driver",
+        "/tmp/goose-thermal-test-e1ur7xzf/child",
+        "/tmp/goose-thermal-test-e1ur7xzf/failure-sensor",
+        "failure-sensor"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Tctl sensor: chip=scripted_cpu device=/tmp/goose-thermal-test-e1ur7xzf/failure-sensor label=Tctl input=/tmp/goose-thermal-test-e1ur7xzf/failure-sensor/temp1_input (explicit sensor restriction)\nthermal_mode=required gate=60.000 C ceiling=65.000 C poll=1.000 ms\nbench: temperature read failed: /tmp/goose-thermal-test-e1ur7xzf/failure-sensor/temp1_input\n"
+    }
+  ],
+  "environment": {
+    "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+    "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+    "GOOSE_GFX_HEADLESS": "1",
+    "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+  }
+}

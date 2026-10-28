@@ -1,0 +1,597 @@
+{
+  "script": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/test/bench_declarations.py",
+  "script_sha256": "c609e161ac9a46763b2f3eccbc4c1e2135383b9164f37ade0ae6bb90e6c9e1cf",
+  "executable": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+  "executable_sha256": "26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143",
+  "status": 0,
+  "calls": [
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-652e463d-1a61-47d6-a5e8-a0248bebb516.json"
+      ],
+      "status": 0,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nConfiguration medium 093f4e0403c412b80e2329eddd1484e43127ab2980665fbebcd852aa89abc73a: Goose [\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"]; native [\"-O2\",\"-fno-lto\"]\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nns::first\tline\\u000a\"quoted\"\\u0009\\u001b\tmedium\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64\nsecond\tsame\tmedium\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64, bool\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 5 top-level declarations, 2 file(s)\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"e39176cb-428d-4642-aed5-d58cdab21aa1\",\"status\":\"listed\",\"started_at\":\"2026-10-28T18:32:56Z\",\"finished_at\":\"2026-10-28T18:32:56Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\"},{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/helper.goose\",\"sha256\":\"b466002ae0bb27cccd30c66bc7a8ee56acc0ddda54ef4f96e6d8fc5f78873fbd\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[{\"id\":\"093f4e0403c412b80e2329eddd1484e43127ab2980665fbebcd852aa89abc73a\",\"size\":\"medium\",\"definitions\":[{\"name\":\"BENCH_SIZE\",\"type\":\"string\",\"value\":\"medium\"}],\"goose_flags\":[\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"],\"native_flags\":[\"-O2\",\"-fno-lto\"],\"executable_sha256\":null,\"generated_c_sha256\":null}],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":null,\"results\":[{\"key\":\"ns::first\",\"label\":\"line\\n\\\"quoted\\\"\\t\\u001b\",\"source_line\":5,\"size\":\"medium\",\"configuration_id\":\"093f4e0403c412b80e2329eddd1484e43127ab2980665fbebcd852aa89abc73a\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]},{\"key\":\"second\",\"label\":\"same\",\"source_line\":6,\"size\":\"medium\",\"configuration_id\":\"093f4e0403c412b80e2329eddd1484e43127ab2980665fbebcd852aa89abc73a\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]}]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--filter",
+        "second",
+        "--sizes",
+        "large,small",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-a03f1c0d-08d6-4564-af6c-99ed32a5f0bc.json"
+      ],
+      "status": 0,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nConfiguration small 1202d6b9605cc6374497ab734ffa4c94834b469474270b93425d0079d65de268: Goose [\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"]; native [\"-O2\",\"-fno-lto\"]\nConfiguration large e5f1ad0fcd4d10cf0089a35164f301a2385ee386c1ca99e5a30519436610dea3: Goose [\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"]; native [\"-O2\",\"-fno-lto\"]\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nsecond\tsame\tsmall\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64, bool\nsecond\tsame\tlarge\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64, bool\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 5 top-level declarations, 2 file(s)\nparsed ok: 5 top-level declarations, 2 file(s)\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"55bdd5f7-5217-4137-ac8a-8d2b48c48895\",\"status\":\"listed\",\"started_at\":\"2026-10-28T18:32:56Z\",\"finished_at\":\"2026-10-28T18:32:57Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\"},{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/helper.goose\",\"sha256\":\"b466002ae0bb27cccd30c66bc7a8ee56acc0ddda54ef4f96e6d8fc5f78873fbd\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[{\"id\":\"1202d6b9605cc6374497ab734ffa4c94834b469474270b93425d0079d65de268\",\"size\":\"small\",\"definitions\":[{\"name\":\"BENCH_SIZE\",\"type\":\"string\",\"value\":\"small\"}],\"goose_flags\":[\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"],\"native_flags\":[\"-O2\",\"-fno-lto\"],\"executable_sha256\":null,\"generated_c_sha256\":null},{\"id\":\"e5f1ad0fcd4d10cf0089a35164f301a2385ee386c1ca99e5a30519436610dea3\",\"size\":\"large\",\"definitions\":[{\"name\":\"BENCH_SIZE\",\"type\":\"string\",\"value\":\"large\"}],\"goose_flags\":[\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"],\"native_flags\":[\"-O2\",\"-fno-lto\"],\"executable_sha256\":null,\"generated_c_sha256\":null}],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":null,\"results\":[{\"key\":\"second\",\"label\":\"same\",\"source_line\":6,\"size\":\"small\",\"configuration_id\":\"1202d6b9605cc6374497ab734ffa4c94834b469474270b93425d0079d65de268\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]},{\"key\":\"second\",\"label\":\"same\",\"source_line\":6,\"size\":\"large\",\"configuration_id\":\"e5f1ad0fcd4d10cf0089a35164f301a2385ee386c1ca99e5a30519436610dea3\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]}]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--filter",
+        "same",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-f0c3ab8a-9397-4a4c-9299-b9d12e0c95c5.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 5 top-level declarations, 2 file(s)\nunknown benchmark key: same\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"6171288e-48c5-4992-bbf1-9f7a9533ae95\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:32:57Z\",\"finished_at\":\"2026-10-28T18:32:57Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"selection\",\"message\":\"unknown benchmark key: same\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--filter",
+        "helper::other",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-c87655c6-d186-4835-b11b-a9cd98030976.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 5 top-level declarations, 2 file(s)\nunknown benchmark key: helper::other\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"585a3a79-0939-4e54-85b4-ebc76fb0b9d4\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:32:57Z\",\"finished_at\":\"2026-10-28T18:32:58Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"8a4f4658ca154fe3d4672ffa6ec304aa9150e3628f37da3c017bd5047aaf1caf\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"selection\",\"message\":\"unknown benchmark key: helper::other\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--sizes",
+        "",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-7e782941-bd85-4ec3-b6ee-d8c5daa06c01.json"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "--sizes requires a nonempty duplicate-free subset of small,medium,large\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--sizes",
+        "small,small",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-f9332a58-bcca-4969-a684-48aefde0d64b.json"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "duplicate --sizes entry\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--sizes",
+        "SMALL",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-90c47ba5-d1b2-42d5-8971-902c27b413fa.json"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "--sizes requires a nonempty duplicate-free subset of small,medium,large\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--sizes",
+        "small,",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-932786e3-7414-4eeb-bf51-14b25f10a52a.json"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "--sizes requires a nonempty duplicate-free subset of small,medium,large\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--sizes",
+        ",small",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-304d301e-231e-40ff-91cd-408662d4b655.json"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "--sizes requires a nonempty duplicate-free subset of small,medium,large\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--define",
+        "BENCH_SIZE=\"small\"",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-f0e16762-5777-4032-815f-07a251481a45.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "--define BENCH_SIZE=\"medium\": duplicate definition\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--samples",
+        "4",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-ad2f2585-175f-4af4-83ab-cd28a4be8223.json"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "bench requires samples >= 5 and warmups >= 1\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--jit",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-743db875-f25f-4a98-9be5-f0ce180d7de6.json"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "bench --list requires checking without JIT, code generation or dump options\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--roundtrip"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 5 top-level declarations, 2 file(s)\nroundtrip ok: 256 bytes of dump\ntypechecked ok: 4 specialization(s), 0 struct/0 enum instance(s); optimized -O2: 1 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "--dump",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 0,
+      "stdout": "fn initialize() -> i64 {\n    abort(\"listing ran setup\");\n}\nlet setup = initialize();\nbench \"line\\n\\\"quoted\\\"\\t\\x1b\" fn ns::first() {\n    1\n}\nbench \"same\" fn second() -> i64, bool {\n    return 2, true;\n}\nbench \"imported\" fn helper::other() -> i64 {\n    4\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "--dump-docs",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 0,
+      "stdout": "fn ns::first\n    /// Entry documentation.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--filter",
+        "good",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-3338014b-3fff-4f9b-ac34-6da2635d6407.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 2 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:2: error: unknown identifier: missing_name\nbench \"bad\" fn bad() { missing_name }\n  in fn bad() instantiated from /tmp/goose-bench-declarations-ou0e_pwd/entry.goose:2\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"b5bccc1a-ff7e-47c4-9af4-183db92b66e4\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:32:58Z\",\"finished_at\":\"2026-10-28T18:32:59Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"affc1978784e99ad160fb4e60f70c762adf4fa14751825049a53f120a65a5aaf\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"affc1978784e99ad160fb4e60f70c762adf4fa14751825049a53f120a65a5aaf\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-4a2bc69c-08fc-4cc1-a69d-74d3ae3e9d9c.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 2 top-level declarations, 2 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/helper.goose:1: error: bench function takes no parameters\nbench \"bad\" fn other(x: i64) { x }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"c3d8ed4e-1bcd-4261-a47a-c4d9a47a4cdd\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:32:59Z\",\"finished_at\":\"2026-10-28T18:32:59Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"c41b92aaa9169f18f4f22c3f2841fb904de4b911ad4d608b156477bb8a973667\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"c41b92aaa9169f18f4f22c3f2841fb904de4b911ad4d608b156477bb8a973667\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-18566c78-5e55-4c25-b9c2-da3a29bc7151.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:1: error: bench results must be fixed-width integers, bool, f32 or f64\nbench \"configured\" fn configured() { build::BENCH_SIZE }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"bbff1493-364b-42ba-9b31-b3189199d312\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:32:59Z\",\"finished_at\":\"2026-10-28T18:33:00Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"1b881ae482dfba630f4faaab1c6aef95ac56ab4e1593ecd8d3513d42cf2385d7\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"1b881ae482dfba630f4faaab1c6aef95ac56ab4e1593ecd8d3513d42cf2385d7\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--sizes",
+        "large,medium,small",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-cd473377-d3c5-4ce1-8d34-3206de5462a0.json"
+      ],
+      "status": 0,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nConfiguration small c629f3bc24f3d7cd3cf7fb76d1cc01b0b0c162d2cb4f7425d409732d12cdbf88: Goose [\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"]; native [\"-O2\",\"-fno-lto\"]\nConfiguration medium 8d12fb75ef33da1365b7bda4635b95bc9334a469330e4e45cc21eb0ee28dd565: Goose [\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"]; native [\"-O2\",\"-fno-lto\"]\nConfiguration large c508cec26ce7a9455b7462418d7486bc54459ae2e2de97573cd9e9b6424e9d14: Goose [\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"]; native [\"-O2\",\"-fno-lto\"]\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nconfigured\tconfigured\tsmall\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64\nconfigured\tconfigured\tmedium\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64\nconfigured\tconfigured\tlarge\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\nparsed ok: 1 top-level declarations, 1 file(s)\nparsed ok: 1 top-level declarations, 1 file(s)\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"b90736b9-d4da-42b5-b215-9fd81bbec85b\",\"status\":\"listed\",\"started_at\":\"2026-10-28T18:33:00Z\",\"finished_at\":\"2026-10-28T18:33:00Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"6039820bd9e2f64a29daf152db9e782a833de71c57f0fdec6f169cd01fa5432c\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"6039820bd9e2f64a29daf152db9e782a833de71c57f0fdec6f169cd01fa5432c\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[{\"id\":\"c629f3bc24f3d7cd3cf7fb76d1cc01b0b0c162d2cb4f7425d409732d12cdbf88\",\"size\":\"small\",\"definitions\":[{\"name\":\"BENCH_SIZE\",\"type\":\"string\",\"value\":\"small\"}],\"goose_flags\":[\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"],\"native_flags\":[\"-O2\",\"-fno-lto\"],\"executable_sha256\":null,\"generated_c_sha256\":null},{\"id\":\"8d12fb75ef33da1365b7bda4635b95bc9334a469330e4e45cc21eb0ee28dd565\",\"size\":\"medium\",\"definitions\":[{\"name\":\"BENCH_SIZE\",\"type\":\"string\",\"value\":\"medium\"}],\"goose_flags\":[\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"],\"native_flags\":[\"-O2\",\"-fno-lto\"],\"executable_sha256\":null,\"generated_c_sha256\":null},{\"id\":\"c508cec26ce7a9455b7462418d7486bc54459ae2e2de97573cd9e9b6424e9d14\",\"size\":\"large\",\"definitions\":[{\"name\":\"BENCH_SIZE\",\"type\":\"string\",\"value\":\"large\"}],\"goose_flags\":[\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"],\"native_flags\":[\"-O2\",\"-fno-lto\"],\"executable_sha256\":null,\"generated_c_sha256\":null}],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":null,\"results\":[{\"key\":\"configured\",\"label\":\"configured\",\"source_line\":1,\"size\":\"small\",\"configuration_id\":\"c629f3bc24f3d7cd3cf7fb76d1cc01b0b0c162d2cb4f7425d409732d12cdbf88\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]},{\"key\":\"configured\",\"label\":\"configured\",\"source_line\":1,\"size\":\"medium\",\"configuration_id\":\"8d12fb75ef33da1365b7bda4635b95bc9334a469330e4e45cc21eb0ee28dd565\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]},{\"key\":\"configured\",\"label\":\"configured\",\"source_line\":1,\"size\":\"large\",\"configuration_id\":\"c508cec26ce7a9455b7462418d7486bc54459ae2e2de97573cd9e9b6424e9d14\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]}]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:1: error: unknown identifier: build::BENCH_SIZE\nbench \"configured\" fn configured() { if build::BENCH_SIZE == \"small\" { 1 } else { 2 } }\n  in fn configured() instantiated from /tmp/goose-bench-declarations-ou0e_pwd/entry.goose:1\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--define",
+        "BENCH_SIZE=\"medium\"",
+        "--roundtrip"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\nroundtrip ok: 118 bytes of dump\ntypechecked ok: 1 specialization(s), 0 struct/0 enum instance(s); optimized -O2: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "build",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--define",
+        "BENCH_SIZE=\"medium\""
+      ],
+      "status": 1,
+      "stdout": "parsed ok: 1 top-level declarations, 1 file(s)\n",
+      "stderr": "program needs exactly one global fn main()\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "run",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--define",
+        "BENCH_SIZE=\"medium\""
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\nprogram needs exactly one global fn main()\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-21383efe-3b92-41e5-8663-dcfee7f49242.json"
+      ],
+      "status": 0,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nConfiguration medium 3ab22b0005cf7fabcc8b01e8f68bc346dc0dcf6d2d7ca403aea170e883b8ccbd: Goose [\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"]; native [\"-O2\",\"-fno-lto\"]\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\ncontrols\t\\u007f\\u009b\tmedium\treuse\t0\tn/a\tn/a\tn/a\tn/a\tn/a\t0\tn/a\tn/a\tlisted\t() -> i64\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"f3e7f956-e839-4001-be68-32467385fab4\",\"status\":\"listed\",\"started_at\":\"2026-10-28T18:33:00Z\",\"finished_at\":\"2026-10-28T18:33:01Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"2808c7ad1370b6bbb984c09ec1ae91b49ef8dc4b4c04ba4a7c3986cfc44b57ed\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"2808c7ad1370b6bbb984c09ec1ae91b49ef8dc4b4c04ba4a7c3986cfc44b57ed\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[{\"id\":\"3ab22b0005cf7fabcc8b01e8f68bc346dc0dcf6d2d7ca403aea170e883b8ccbd\",\"size\":\"medium\",\"definitions\":[{\"name\":\"BENCH_SIZE\",\"type\":\"string\",\"value\":\"medium\"}],\"goose_flags\":[\"-O2\",\"--bounds-check=on\",\"--recursive-frame-check=on\",\"--backend=native\",\"--runtime=linked\"],\"native_flags\":[\"-O2\",\"-fno-lto\"],\"executable_sha256\":null,\"generated_c_sha256\":null}],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":null,\"results\":[{\"key\":\"controls\",\"label\":\"\u007f\u009b\",\"source_line\":1,\"size\":\"medium\",\"configuration_id\":\"3ab22b0005cf7fabcc8b01e8f68bc346dc0dcf6d2d7ca403aea170e883b8ccbd\",\"status\":\"listed\",\"isolation\":\"reuse\",\"checksum\":null,\"accepted_warmups\":0,\"accepted_samples\":0,\"thermal_rejections\":0,\"summary\":null,\"temperature_max_observed_c\":null,\"process_peak_rss_bytes\":null,\"memory_unavailable_reason\":\"no child exit RSS available\",\"error\":null,\"attempts\":[],\"children\":[]}]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-0e3349be-0fd0-4b03-9f63-9a928b6be28a.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 1 top-level declarations, 1 file(s)\nno benchmarks declared; add bench \"label\" to a scalar-returning function (main is not a benchmark)\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"afaf8d08-a1f9-4d47-b679-37b37c578d2e\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:01Z\",\"finished_at\":\"2026-10-28T18:33:01Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"selection\",\"message\":\"no benchmarks declared; add bench \\\"label\\\" to a scalar-returning function (main is not a benchmark)\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> NodeId { 0 as NodeId }\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-88daa66e-f707-45e3-8f7c-1042e4ab213f.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> NodeId { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"7d586c43-3a68-4d5b-bbe0-e82543d4c975\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:01Z\",\"finished_at\":\"2026-10-28T18:33:02Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"cf52fcaef959e1c716fbbfeb97fd37557c8182d243c8b61a78c619587b38dd15\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"cf52fcaef959e1c716fbbfeb97fd37557c8182d243c8b61a78c619587b38dd15\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--temperature",
+        "off",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-55cd9541-79a5-4488-b41a-7dd4979ba707.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "benchmark artifacts: /tmp/goose-bench-yKg1YV\nparsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> NodeId { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"91189875-da38-4349-98de-65607fb43f31\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:02Z\",\"finished_at\":\"2026-10-28T18:33:02Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"cf52fcaef959e1c716fbbfeb97fd37557c8182d243c8b61a78c619587b38dd15\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"cf52fcaef959e1c716fbbfeb97fd37557c8182d243c8b61a78c619587b38dd15\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"disabled\",\"reason\":\"explicit --temperature off; sensor discovery skipped\",\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() { 0 as NodeId }\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-1487f66e-fa63-43da-b627-ca6ebf26ea3e.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"b93b45f9-813a-4c38-bed4-e770050aaa45\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:02Z\",\"finished_at\":\"2026-10-28T18:33:03Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"6b419bac2230d22a104d4755aa24abd6c51e885b735de2250a43b5d59c13ee55\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"6b419bac2230d22a104d4755aa24abd6c51e885b735de2250a43b5d59c13ee55\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--temperature",
+        "off",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-178238ff-7aa3-433a-b45f-0e733c08720a.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "benchmark artifacts: /tmp/goose-bench-7IGYUb\nparsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"1b862ad1-59a1-449f-8fde-4c6f90a48446\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:03Z\",\"finished_at\":\"2026-10-28T18:33:04Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"6b419bac2230d22a104d4755aa24abd6c51e885b735de2250a43b5d59c13ee55\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"6b419bac2230d22a104d4755aa24abd6c51e885b735de2250a43b5d59c13ee55\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"disabled\",\"reason\":\"explicit --temperature off; sensor discovery skipped\",\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> i64, NodeId { return 7, 0 as NodeId; }\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-7feb4553-00e1-4d54-aae9-8b88ad24e965.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> i64, NodeId { return 7, 0 as NodeId; }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"3c858ff1-077a-47c2-9d8d-e758ab20977c\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:04Z\",\"finished_at\":\"2026-10-28T18:33:04Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"ca4f162f497650f028ede5889ffc2f92fc2ca3fc24f91b03e81a0f7904307df5\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"ca4f162f497650f028ede5889ffc2f92fc2ca3fc24f91b03e81a0f7904307df5\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--temperature",
+        "off",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-368939ca-c3b2-4a5f-8d06-6b94edfed91b.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "benchmark artifacts: /tmp/goose-bench-JL3ObJ\nparsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> i64, NodeId { return 7, 0 as NodeId; }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"cab01b76-2f77-486f-acaf-9bd384ac66e3\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:04Z\",\"finished_at\":\"2026-10-28T18:33:05Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"ca4f162f497650f028ede5889ffc2f92fc2ca3fc24f91b03e81a0f7904307df5\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"ca4f162f497650f028ede5889ffc2f92fc2ca3fc24f91b03e81a0f7904307df5\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"disabled\",\"reason\":\"explicit --temperature off; sensor discovery skipped\",\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> NodeId { 0 as NodeId }\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-3a783318-2bbe-471e-8747-143d87853cc7.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> NodeId { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"1f64a926-a095-4b26-8918-a50e28b5152a\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:05Z\",\"finished_at\":\"2026-10-28T18:33:05Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"9d53a2b3e6bad7278c2d00792b751036598921e3ce74fb0a97b11d18cd56bce6\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"9d53a2b3e6bad7278c2d00792b751036598921e3ce74fb0a97b11d18cd56bce6\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--temperature",
+        "off",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-7b1f0e03-9421-4a6d-ad71-becddf8b0aad.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "benchmark artifacts: /tmp/goose-bench-JoYsJl\nparsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> NodeId { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"075f5299-2b94-4188-bf45-3a5cb3609336\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:05Z\",\"finished_at\":\"2026-10-28T18:33:06Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"9d53a2b3e6bad7278c2d00792b751036598921e3ce74fb0a97b11d18cd56bce6\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"9d53a2b3e6bad7278c2d00792b751036598921e3ce74fb0a97b11d18cd56bce6\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"disabled\",\"reason\":\"explicit --temperature off; sensor discovery skipped\",\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() { 0 as NodeId }\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-3e6c567e-0c2c-4818-a8ed-f49d46d73c05.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"1af41eea-aa16-4e10-8226-e3f8aad85ef5\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:06Z\",\"finished_at\":\"2026-10-28T18:33:07Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"92e1d386cb2eefb9a5f1f6f3239ec535f4008a18eb6ac71adf6e68e1c552eed3\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"92e1d386cb2eefb9a5f1f6f3239ec535f4008a18eb6ac71adf6e68e1c552eed3\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--temperature",
+        "off",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-1e200915-94ae-4a39-a6ff-3a66134e559b.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "benchmark artifacts: /tmp/goose-bench-pJ4utw\nparsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() { 0 as NodeId }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"2b3dfdd2-5bc2-46ad-95c9-bd489503e4d5\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:07Z\",\"finished_at\":\"2026-10-28T18:33:07Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"92e1d386cb2eefb9a5f1f6f3239ec535f4008a18eb6ac71adf6e68e1c552eed3\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"92e1d386cb2eefb9a5f1f6f3239ec535f4008a18eb6ac71adf6e68e1c552eed3\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"disabled\",\"reason\":\"explicit --temperature off; sensor discovery skipped\",\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "check",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> i64, NodeId { return 7, 0 as NodeId; }\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--list",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-317b56c9-a9cd-45cb-9adf-1abca1a0e04e.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "parsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> i64, NodeId { return 7, 0 as NodeId; }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"35567be0-ec5c-404e-a26f-32a592544b07\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:07Z\",\"finished_at\":\"2026-10-28T18:33:08Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"e50c8507fb6e0ce7709ea9a6bdd241a3e01483a0268bb083ecfd2d4f8c43fd4b\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"e50c8507fb6e0ce7709ea9a6bdd241a3e01483a0268bb083ecfd2d4f8c43fd4b\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"required\",\"reason\":null,\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    },
+    {
+      "command": [
+        "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose",
+        "bench",
+        "/tmp/goose-bench-declarations-ou0e_pwd/entry.goose",
+        "--temperature",
+        "off",
+        "--json",
+        "/tmp/goose-bench-declarations-ou0e_pwd/listing-6e768bf8-e2e8-4c0a-b264-865a1f111b3c.json"
+      ],
+      "status": 2,
+      "stdout": "Benchmark source: /tmp/goose-bench-declarations-ou0e_pwd/entry.goose\nGoose/toolchain: {\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"} / null\nWarmups: 2; gate: 60 C; ceiling: 65 C; UNGATED\nkey\tlabel\tsize\tisolation\tcount\tmedian ms\tMAD %\tmin ms\tmax ms\tmax observed Tctl C\trejections\tprocess peak MiB\tchecksum\tstatus\tsignature\nRSS is the process lifetime high-water mark, including runtime and global fixtures.\n",
+      "stderr": "benchmark artifacts: /tmp/goose-bench-ru3Y8y\nparsed ok: 4 top-level declarations, 1 file(s)\n/tmp/goose-bench-declarations-ou0e_pwd/entry.goose:3: error: bench results cannot be index-qualified integers\nbench \"index\" fn indexed() -> i64, NodeId { return 7, 0 as NodeId; }\n",
+      "json_artifact": "{\"schema_version\":1,\"run_id\":\"fbaa188f-1e6c-4e79-97d0-0e12020be530\",\"status\":\"failed\",\"started_at\":\"2026-10-28T18:33:08Z\",\"finished_at\":\"2026-10-28T18:33:09Z\",\"source\":{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"e50c8507fb6e0ce7709ea9a6bdd241a3e01483a0268bb083ecfd2d4f8c43fd4b\",\"files\":[{\"path\":\"/tmp/goose-bench-declarations-ou0e_pwd/entry.goose\",\"sha256\":\"e50c8507fb6e0ce7709ea9a6bdd241a3e01483a0268bb083ecfd2d4f8c43fd4b\"}],\"git_commit\":null,\"git_dirty\":null},\"host\":{\"os\":\"Linux\",\"kernel\":\"6.12.113+deb13-amd64\",\"architecture\":\"x86_64\",\"cpu_model\":\"AMD Ryzen 7 8845HS w/ Radeon 780M Graphics\",\"logical_cpus\":16,\"affinity\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"clock\":\"CLOCK_MONOTONIC\",\"clock_resolution_ns\":\"1\",\"memory_metric\":\"linux_process_peak_rss\"},\"toolchain\":{\"goose\":{\"path\":\"/home/dev/.t3/worktrees/goose/t3-4fea4c89/build-r2-r7/goose\",\"sha256\":\"26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143\",\"version\":\"goose runtime cbc7bf48175d\"},\"cc\":null},\"configurations\":[],\"policy\":{\"samples\":7,\"warmups\":2,\"isolation\":\"reuse\",\"setup_timeout_seconds\":600,\"sample_timeout_seconds\":600,\"gate_timeout_seconds\":300,\"max_retries\":10,\"thermal\":{\"mode\":\"disabled\",\"reason\":\"explicit --temperature off; sensor discovery skipped\",\"gate_c\":60,\"ceiling_c\":65,\"poll_interval_ms\":50,\"sensors\":[]}},\"error\":{\"code\":\"compile\",\"message\":\"benchmark compilation failed\"},\"results\":[]}\n"
+    }
+  ],
+  "environment": {
+    "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+    "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+    "GOOSE_GFX_HEADLESS": "1",
+    "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "current_master": "67ad0726167292029f3dce9c28e370db48e625cc",
+  "full_suite": {
+    "status": 1,
+    "passed": 5058,
+    "failed": 2,
+    "failure_names": [
+      "benchmark declarations",
+      "benchmark runtime"
+    ],
+    "failure_reason": "shared-native benchmark lock unavailable or occupied"
+  },
+  "functional_followups": {
+    "bench_declarations": {
+      "status": 0,
+      "stdout": "benchmark declarations: 43 checks passed\n",
+      "captured_subprocesses": 43,
+      "script_sha256": "c609e161ac9a46763b2f3eccbc4c1e2135383b9164f37ade0ae6bb90e6c9e1cf",
+      "environment": {
+        "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      },
+      "original_baseline_status": 0,
+      "original_baseline_stdout": "benchmark declarations: 43 checks passed\n"
+    },
+    "bench_runtime": {
+      "status": 0,
+      "stdout": "benchmark runtime: 38 checks passed\n",
+      "captured_subprocesses": 27,
+      "script_sha256": "a26dcf997d801c7ce672ef3d91ffca877ee0f5d7efe48c0a925e3861b98c9ae8",
+      "environment": {
+        "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      },
+      "original_baseline_status": 0,
+      "original_baseline_stdout": "benchmark runtime: 38 checks passed\n"
+    },
+    "bench_checksums": {
+      "status": 0,
+      "stdout": "benchmark checksums: 6 complete-result cases passed\n",
+      "captured_subprocesses": 6,
+      "script_sha256": "e38c0c2ea9079dc007a2b657c0772bb536327c5814011eefeefc15807e432311",
+      "environment": {
+        "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      }
+    },
+    "bench_thermal": {
+      "status": 0,
+      "stdout": "benchmark thermal: 11 scripted scenarios, 5 failure-evidence scenarios, and monitor checks passed\n",
+      "captured_subprocesses": 17,
+      "script_sha256": "e093b67964cd274cf2bdf020a07f0c2c3faed6f85bd6e226a8f55096331f052d",
+      "environment": {
+        "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      }
+    },
+    "bench_report": {
+      "status": 0,
+      "stdout": "benchmark reports: statistics, hashes, canonical identity, JSON and CSV checks passed\n",
+      "captured_subprocesses": 3,
+      "script_sha256": "b113bb22f7e9c9e15c159302307ce9930eb1c60da20f580790e3e99cbdb492cb",
+      "environment": {
+        "PATH": "/home/dev/.local/share/vite-plus/bin:/home/dev/.local/bin:/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins:/home/dev/.local/share/mise/installs/claude/2.1.310:/home/dev/.local/share/mise/installs/erlang/latest/bin:/home/dev/.local/share/mise/installs/gh/2.103.2/gh_2.103.2_linux_amd64/bin:/home/dev/.local/share/mise/installs/github-web-assembly-binaryen/ersion_133/bin:/home/dev/.local/share/mise/installs/github-web-assembly-wabt/1.0.42/bin:/home/dev/.local/share/mise/installs/github-aardappel-goose/latest:/home/dev/.local/share/mise/installs/go/1.27.3/bin:/home/dev/.local/share/mise/installs/node/24/bin:/home/dev/.local/share/mise/installs/opencode/latest:/home/dev/.local/share/mise/installs/powershell/7.6.8:/home/dev/.local/share/mise/installs/tinygo/0.43.0/tinygo/bin:/home/dev/.local/share/mise/installs/wasm-tools/1.262.0/wasm-tools-1.262.0-x86_64-linux:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/dev/.local/share/vite-plus/fallback-bin",
+        "GOOSE_HOME": "/home/dev/.t3/worktrees/goose/t3-4fea4c89/build/goose-home",
+        "GOOSE_GFX_HEADLESS": "1",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+      }
+    }
+  },
+  "remaining_product_failures": [],
+  "original_baseline_failures_observed": [],
+  "original_lock_failure_reproduced_on_baseline": false,
+  "classification": "The full-suite resource failures did not recur on original baseline or fixed focused follow-up; no pre-existing product defect is claimed.",
+  "fixed_executable_sha256": "26d57bc9fcc3a4c65b4d4a826c741ba8c7086b95d38f093069a2840670c0e143",
+  "fixed_executable_inode": 58224300,
+  "product_source_sha256": "7d8a6a0d4a656fc9054d7cf2c3cedfa98ecf759e1eb9f36b15095ef61c07080f",
+  "remaining_owned_heavy_processes": [],
+  "queued_builds_tests_benchmarks": "NONE",
+  "provenance": [
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "status": 0,
+      "stdout": "fix/goose-r2-r7\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "master",
+        "HEAD:src",
+        "HEAD:test"
+      ],
+      "status": 0,
+      "stdout": "33e606ac43b934c72e4db8438356ec0a0af2f4a1\n67ad0726167292029f3dce9c28e370db48e625cc\n3a946b80296cbc7ddf9256e728d0d497f3312a44\n8135be8842c3066968a539dafc4d07f99b4751f9\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "59e1e774d0f0891c3fcb88de57ac62c30f18484d",
+        "--",
+        "src",
+        "third_party",
+        "CMakeLists.txt",
+        "cmake",
+        "test"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+        "--name-only",
+        "--",
+        "src",
+        "third_party",
+        "CMakeLists.txt",
+        "cmake"
+      ],
+      "status": 0,
+      "stdout": "src/typecheck_flow.h\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "master"
+    ],
+    "status": 0,
+    "stdout": "3ef85aa33971632971c80665f4b3dca7d4131dbc\n67ad0726167292029f3dce9c28e370db48e625cc\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "--"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "baseline_executable_sha256": "40212e7642b09c99a71965051cc9dfef2677541503f3ea87221a7d926dd98b98",
+    "baseline_version_header": "#define GOOSE_VERSION \"v2026.3-439-g3ef85aa3\"\n"
+  }
+]
