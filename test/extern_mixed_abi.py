@@ -39,12 +39,16 @@ extern "LIBRARY" {
     fn callback_gp_full(address: u64) -> i32;
     fn callback_sse_full(address: u64) -> i32;
     fn callback_variadic(address: u64) -> i32;
+    fn bitfield_callback(address: u64) -> i32;
+    fn union_callback(address: u64) -> i32;
 }
 extern fn mixed_callback_address() -> u64;
 extern fn reverse_callback_address() -> u64;
 extern fn gp_full_callback_address() -> u64;
 extern fn sse_full_callback_address() -> u64;
 extern fn variadic_callback_address() -> u64;
+extern fn bitfield_callback_address() -> u64;
+extern fn union_callback_address() -> u64;
 '''
 CASES = {
     'scalar': ('print(scalar_i(42)); print(scalar_f(3.5));', '1\n1\n'),
@@ -68,10 +72,17 @@ CASES = {
     'callback_gp_full': ('print(callback_gp_full(gp_full_callback_address()));', '1\n'),
     'callback_sse_full': ('print(callback_sse_full(sse_full_callback_address()));', '1\n'),
     'callback_variadic': ('print(callback_variadic(variadic_callback_address()));', '1\n'),
+    'callback_bitfield': ('print(bitfield_callback(bitfield_callback_address()));', '1\n'),
+    'callback_union': ('print(union_callback(union_callback_address()));', '1\n'),
     'negative': ('print(mixed(Mixed {41, 3.5}, 7.25)); print(mixed(Mixed {42, 4.5}, 7.25)); print(mixed(Mixed {42, 3.5}, 8.25));', '0\n0\n0\n'),
 }
 HEADER = '''
 #include <stdarg.h>
+#include "R5_RAW_TYPES"
+static R5Bits bitfield_callback_impl(R5Bits m) { m.x += 1; m.z ^= 1; m.y += 3.75; return m; }
+static R5Union union_callback_impl(R5Union m) { m.mixed.x += 1; m.mixed.y += 3.75; return m; }
+static uint64_t bitfield_callback_address(void) { return (uint64_t)(uintptr_t)bitfield_callback_impl; }
+static uint64_t union_callback_address(void) { return (uint64_t)(uintptr_t)union_callback_impl; }
 static Mixed_g mixed_callback(Mixed_g m) { m.x_g += 1; m.y_g += 3.75; return m; }
 static Reverse_g reverse_callback(Reverse_g m) { m.x_g += 1; m.y_g += 3.75; return m; }
 static int32_t gp_full_callback(int64_t a, int64_t b, int64_t c, int64_t d,
@@ -116,7 +127,7 @@ def check_mixed_abi(exe, cc, base, *, jit, runtime, extra=(), records=None):
     if not ok:
         raise RuntimeError('mixed ABI library build:\n' + log)
     header = base / 'callbacks.h'
-    tc.write_text(header, HEADER)
+    tc.write_text(header, HEADER.replace('R5_RAW_TYPES', Path(__file__).with_name('extern_mixed_abi_types.h').resolve().as_posix()))
     failures, checks = [], 0
 
     def run(name, argv, expected=None):

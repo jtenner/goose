@@ -76,3 +76,18 @@ int32_t callback_variadic(uint64_t address) {
     Mixed in = {42, 3.5};
     return fn(in, (int64_t)73, 7.25);
 }
+
+#include "extern_mixed_abi_types.h"
+int32_t bitfield_callback(uint64_t address) {
+    R5Bits (*fn)(R5Bits) = (void *)(uintptr_t)address;
+    R5Bits in = {17, UINT64_C(0x12345678912345), 3.5}, out = fn(in);
+    return out.x == 18 && out.z == (UINT64_C(0x12345678912345) ^ 1) && out.y == 7.25;
+}
+int32_t union_callback(uint64_t address) {
+    R5Union (*fn)(R5Union) = (void *)(uintptr_t)address;
+    R5Union in, out;
+    in.mixed.x = INT64_C(0x12345678912345);
+    in.mixed.y = 3.5;
+    out = fn(in);
+    return out.mixed.x == INT64_C(0x12345678912346) && out.mixed.y == 7.25;
+}

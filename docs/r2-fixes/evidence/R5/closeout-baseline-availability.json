@@ -1,0 +1,24 @@
+{
+  "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "retained_verification_commit": "015b9ceb9520436fd24259e9108b51ff6a743038",
+  "executable": "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/goose",
+  "sha256": "25756220fd1aa979266b220982f263d8170c5809ebba0647da7f5a601a11d7d1",
+  "recorded_sha256_matches": true,
+  "current_product_diff_against_original_baseline": "",
+  "matching_build_settings": {
+    "CMAKE_BUILD_TYPE:STRING": "Debug",
+    "CMAKE_CXX_COMPILER:FILEPATH": "/usr/bin/c++",
+    "CMAKE_CXX_FLAGS_DEBUG:STRING": "-O0 -g0",
+    "CMAKE_C_COMPILER:FILEPATH": "/usr/bin/cc",
+    "CMAKE_C_FLAGS_DEBUG:STRING": "-O0 -g0",
+    "GOOSE_BUILTIN_LIBS:STRING": ""
+  },
+  "different_setting": {
+    "CMAKE_HOME_DIRECTORY:INTERNAL": {
+      "baseline": "/home/dev/.t3/worktrees/goose/t3-ce497cf1",
+      "fix": "/home/dev/.t3/worktrees/goose/t3-81d62b91"
+    }
+  },
+  "runtime_archive": "/home/dev/.t3/worktrees/goose/t3-ce497cf1/build-r2-verify/tcclib/libtcc1.a",
+  "use": "Read-only existing verified compiler. Any calls will use the worker cwd and GOOSE_HOME, with the same process-scoped Clang environment. No copy or baseline build added."
+}
