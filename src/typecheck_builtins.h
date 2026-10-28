@@ -517,16 +517,13 @@ inline Val TypeCheck::CheckBuiltin(Call *c, const BuiltinDef &d, vector<Node *> 
             // the argument's flow effects, after the receiver's growth and at
             // its construction destination, as for an annotated array.
             auto entry = SaveFlow();
-            auto warnbase = cur.pendingwarnings.size();
             auto growbase = cur.growlog.size();
-            Saved<int> probe(cur.joinprobes, cur.joinprobes + 1);
             auto av = DecayRef(CheckV(args[1], nullptr));
             // The element's own type is what completes the array (JudgeCastAt).
             if (d.args[0] == 'e') JudgeCastAt(args[1], nullptr, av);
             auto inferred = d.args[0] == 'e' ? PendingElemFrom(av, args[1])
                                              : PendingElemFromSeq(av, c);
             RestoreFlow(entry);
-            cur.pendingwarnings.resize(warnbase);
             cur.growlog.resize(growbase);
             CompletePending(rt, inferred, c->line);
         } else if (d.kind == B_FORMAT) {

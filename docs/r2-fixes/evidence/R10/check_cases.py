@@ -18,7 +18,7 @@ cases = []
 for name in ['pending_push_recheck', 'pending_append_recheck', 'typed_push_control',
              'typed_append_control', 'pending_array_argument_effects',
              'pending_pool_elements', 'literal_array_arguments', 'empty_array_slice_args',
-             'pending_pool_index_recheck', 'pending_pool_ref_recheck']:
+             'pending_pool_index_recheck', 'pending_pool_ref_recheck', 'appended_literals']:
     cases.append((root / 'test/typing' / (name + '.goose'), False))
 for name in ['pending_push_double_assignment', 'pending_append_double_assignment',
              'pending_argument_unassigned']:
@@ -35,10 +35,12 @@ for fixture, negative in cases:
         else:
             expected = (root / 'test/expected' / (fixture.stem + '.out')).read_text()
             ok = r.returncode == 0 and r.stdout == expected and 'error:' not in r.stderr
+            if fixture.stem == 'appended_literals':
+                ok = ok and ': warning:' not in r.stderr
         if a.baseline and fixture.stem in ['pending_push_recheck', 'pending_append_recheck']:
             ok = r.returncode == 1 and not r.stdout and 'cannot assign to let x' in r.stderr
         if a.baseline and fixture.stem in ['pending_array_argument_effects',
-                                         'pending_pool_index_recheck', 'pending_pool_ref_recheck']:
+                                         'pending_pool_index_recheck', 'pending_pool_ref_recheck', 'appended_literals']:
             var = 'a' if fixture.stem == 'pending_array_argument_effects' else 'x'
             ok = r.returncode == 1 and not r.stdout and ('cannot assign to let ' + var) in r.stderr
         results.append({'argv':cmd,'cwd':str(root),'source':fixture.read_text(),
