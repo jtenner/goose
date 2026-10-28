@@ -1,0 +1,90 @@
+{
+  "head": "95749a7e3ad0263cc9571e1c5d8ad5f063182e33",
+  "current_master": "67ad0726167292029f3dce9c28e370db48e625cc",
+  "original_baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+  "product_commit": "88482fc2c974820178d026fd0508fe339da3de52",
+  "reuse_normal_build": true,
+  "checks": {
+    "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/goose": {
+      "sha256": "a6bd0ce4e23dd7a4df961ac297585b7707d2da5a592a004e6e0b6f725c149eb0",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/src/codegen_types.h": {
+      "sha256": "5bae13b5d379771f84b08c5977c8ea87611b3c5d20b3c0bf859929dfe788cc46",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/src/codegen_nodes.h": {
+      "sha256": "1cf29b17974b2cf797580bfef96826b91ea4fa1f20fbc8cf5f0541a1be088b01",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-fe2cc6d5/build/CMakeCache.txt": {
+      "sha256": "1b30b6d64a712524085a19d05d5a85f0ec2288fa7dc6fcd66cbded5f7f601218",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/codegen/relative_equality_controls.goose": {
+      "sha256": "489cfc5759a8301ea2dc75cec83864f493c8ff04340703fd862605ce95862bc0",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/codegen/relative_composite_equality.goose": {
+      "sha256": "0fde5f053af0f32e4134e0c748ab83cda51e89e721ebc4ff07d9f0b9d9170456",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/codegen/relative_bytes_equality.goose": {
+      "sha256": "765977922f6c86f161fa191349bfcf1e0ed7d1ad31e215635b83c61859fd0cea",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/expected/relative_bytes_equality.out": {
+      "sha256": "4c03c63e595955055526d1d2fdfb8904ff530d98710234a1cb0a7c1afd7e3c49",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/expected/relative_equality_controls.out": {
+      "sha256": "4ca66fda5adbbe4c65f7f3d8d4057b6ce1b994d7064b31f21d596ac6e83f5292",
+      "matches": true
+    },
+    "/home/dev/.t3/worktrees/goose/t3-ae46eafb/test/expected/relative_composite_equality.out": {
+      "sha256": "88737f621c6dab7ebebcc49fd549d73479a1b104ebebe7aa75e3417c165c0a1b",
+      "matches": true
+    }
+  },
+  "source_check": {
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "88482fc2c974820178d026fd0508fe339da3de52",
+      "--",
+      "src",
+      "third_party",
+      "CMakeLists.txt",
+      "cmake",
+      "stdlib",
+      "test",
+      "scripts",
+      "samples"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "baseline_binary": "/home/dev/.t3/worktrees/goose/t3-cd2fa659/build-r2-verify/goose",
+  "baseline_binary_sha256": "934401a7de32bbf35434722c1f12836f8baba747dacb5eb524be03bc9305a58d",
+  "tool_resolution": {
+    "command": [
+      "mise",
+      "exec",
+      "clang@23.1.3",
+      "--",
+      "sh",
+      "-c",
+      "command -v clang; clang --version; command -v cc; cc --version"
+    ],
+    "returncode": 0,
+    "stdout": "/home/dev/.local/share/mise/installs/clang/23.1.3/.mise-bins/clang\nclang version 23.1.3 (https://github.com/conda-forge/clangdev-feedstock 846d5eb2556c29463558d2bae20a3ef40192f71e)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: /home/dev/.local/share/mise/installs/clang/23.1.3/bin\nConfiguration file: /home/dev/.local/share/mise/installs/clang/23.1.3/bin/x86_64-conda-linux-gnu-clang.cfg\n/usr/bin/cc\ncc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "free_disk_bytes": 31720161280,
+  "build_environment": {
+    "CMAKE_BUILD_PARALLEL_LEVEL": "1"
+  },
+  "test_jobs": 1
+}
