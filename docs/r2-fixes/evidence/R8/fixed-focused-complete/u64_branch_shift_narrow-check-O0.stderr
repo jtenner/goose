@@ -1,0 +1,4 @@
+/home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_shift_narrow.goose:6: error: no matching overload for call to accept
+  candidate accept at /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_shift_narrow.goose:2: argument 1: cannot pass u64 as u8
+    accept((if c { 18446744073709551615 } else { 1 }) << shift);
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/t3-d435d52d/test/errors_tc/u64_branch_shift_narrow.goose:3

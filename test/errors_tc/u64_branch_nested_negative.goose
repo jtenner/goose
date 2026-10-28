@@ -2,5 +2,5 @@
 fn accept(n: u64) { print(n); }
 fn main() {
     var c = true;
-    accept(if c { if c { 18446744073709551615 } else { 1 } } else { -1 });
+    accept(if c { if c { 18446744073709551615 } else { 9223372036854775808 } } else { -1 });
 }
