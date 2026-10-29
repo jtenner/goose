@@ -1,0 +1,102 @@
+{
+  "item": "R3",
+  "frozen_at": "2026-10-29T04:09:50.478263+00:00",
+  "qualification_attempt": 0,
+  "cells": [
+    {
+      "name": "scalar",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/inputs/scalar.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": true
+    },
+    {
+      "name": "fixed_array",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/inputs/fixed_array.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": true
+    },
+    {
+      "name": "typed_resizable_control",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/inputs/typed_resizable_control.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": false
+    },
+    {
+      "name": "compiler_control",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/inputs/compiler_control.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": false
+    }
+  ],
+  "input_sha256": {
+    "scalar": "7da471e597380ae7505e88b25ca99dc99b3ea69bdc69c0c523109350dfa46b8b",
+    "fixed_array": "4aa732794ae165f31c8dc9ebc175d0db34c252fca95735aaa78cda3763dd8ecb",
+    "typed_resizable_control": "8e40c1c8aec0c46efd4c4f8e7599517b9a7944e3d6a27fd0c1aa5983c408ef02",
+    "compiler_control": "3a856af74b256b471c296b6790195b86890a3e3246c098338396be6cb2ec1115"
+  },
+  "builds": {
+    "A": {
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "tree": "56258f520d22a4c89f98b21b3ca35b89538d5237",
+      "archive_sha256": "068577b4965a22309c0dc6183aea2bb269ca11770104605596a76aa42e4e35da",
+      "source": "/tmp/goose-r2-measurements-20261029/R3/A",
+      "binary": "/tmp/goose-r2-measurements-20261029/R3/A/build-measure/goose",
+      "binary_sha256": "2b1c2985e0ff3d0cdb92e1698c54ae5ca2d575a1f8c6d64327c09f2cb18e1338",
+      "binary_bytes": 7161816,
+      "cmake_cache_sha256": "f72e379c6868b3121e9df0bb53f1c6d9c1697718ed9efe20f480c784f538a7f6"
+    },
+    "B": {
+      "commit": "4158ce65cb63efe8f57febfe6ecfa4ce022aa17b",
+      "tree": "ce233ca3d0f44ba659e5967b2bcdba35d3b24fe0",
+      "archive_sha256": "3f96fd24beffb6a8f08bbdb5247c1b9b57d1295174e27a3e7668af82ab0a80e3",
+      "source": "/tmp/goose-r2-measurements-20261029/R3/B",
+      "binary": "/tmp/goose-r2-measurements-20261029/R3/B/build-measure/goose",
+      "binary_sha256": "dd196134bbdbde2194f58112311ed9eb503021c9b68f7786ab6fe39cd43d47db",
+      "binary_bytes": 7161816,
+      "cmake_cache_sha256": "2f2346273e4f6da0ad4514fe66905c39f779e9926f22c7390fae33f4b09458e5"
+    }
+  },
+  "warmup_blocks": 2,
+  "rounds": 3,
+  "accepted_blocks_per_round": 10,
+  "max_attempts_per_round": 13,
+  "start_tctl_max_millicelsius": 60000,
+  "max_cooling_seconds": 600,
+  "controls": "A second/first and B second/first wall times, each in [0.90,1.10]",
+  "point": "exp(median(log(paired block ratio))) per cell; equal-weight geometric mean over primary cells",
+  "ci": "20000 bootstrap paired block resamples within each cell; percentile 95%; independent cell resamples for aggregate",
+  "bootstrap_seed": 20261029,
+  "early_stop": "round one only; every accepted comparison >1; median pooled ratio >1.10; every control in [0.95,1.05]",
+  "verdict": "GAIN if aggregate CI upper <1 and no primary cell CI lower >1; LOSS if aggregate CI lower >1 or any cell CI lower >1.10; otherwise NEUTRAL. Neutral and loss park.",
+  "harness_sha256": {
+    "lane.py": "a6771b8bfb189a32c82ef9977d5dd8ce88a2ca47b479213d9a826aab11d35394",
+    "workloads.py": "137326f345a7b8a622ac882408469be0d8c1361a5530c12355e9034e5c06f0c7",
+    "future_workloads.py": "a0ac1602b377c3d9d7f62bc2b08a0d248ffc0027040683b09126f166235c2e56",
+    "measure.c": "d61aed90a1c2c9cfc9725d8c5cb2f335c3c6b400fa8b9759bf690bc40e6e03a2",
+    "build_pair.py": "91537e0341543374bb9cda9db6f7e8d436f803215e9535b66bb8dc7c0cf2db72"
+  },
+  "dependency_sha256": {
+    "compiler_control.goose": "3a856af74b256b471c296b6790195b86890a3e3246c098338396be6cb2ec1115",
+    "fixed_array.goose": "4aa732794ae165f31c8dc9ebc175d0db34c252fca95735aaa78cda3763dd8ecb",
+    "typed_resizable_control.goose": "8e40c1c8aec0c46efd4c4f8e7599517b9a7944e3d6a27fd0c1aa5983c408ef02",
+    "scalar.goose": "7da471e597380ae7505e88b25ca99dc99b3ea69bdc69c0c523109350dfa46b8b",
+    "resizable_array.goose": "3facafb9dc5c5ebad911bba7ca521181218a3166284a1b6bc572272af4b112d1"
+  },
+  "primary_cells": [
+    "scalar",
+    "fixed_array"
+  ],
+  "stack_limit_bytes": 67108864
+}

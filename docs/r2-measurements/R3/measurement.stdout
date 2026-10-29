@@ -1,0 +1,60 @@
+measure-build exit 0
+COOLING 00017-warmup-scalar-A 61.25
+R3 scalar warmup 0 ACCEPT ratio 0.970917 controls [0.98455, 0.99385]
+R3 scalar warmup 1 ACCEPT ratio 0.993773 controls [0.97649, 1.02223]
+R3 fixed_array warmup 0 ACCEPT ratio 1.062048 controls [1.01114, 0.99392]
+R3 fixed_array warmup 1 ACCEPT ratio 0.980432 controls [0.93176, 1.01126]
+R3 typed_resizable_control warmup 0 ACCEPT ratio 0.997359 controls [1.09148, 0.98689]
+R3 typed_resizable_control warmup 1 REJECT ratio 0.86795 controls [1.2881, 0.95453]
+R3 typed_resizable_control warmup 2 ACCEPT ratio 1.037711 controls [1.02628, 0.93275]
+COOLING 00046-warmup-compiler_control-B 60.125
+COOLING 00048-warmup-compiler_control-A 64.75
+R3 compiler_control warmup 0 ACCEPT ratio 0.997654 controls [1.025, 1.00317]
+COOLING 00049-warmup-compiler_control-B 63.125
+COOLING 00051-warmup-compiler_control-A 61.625
+R3 compiler_control warmup 1 ACCEPT ratio 0.992085 controls [0.98989, 1.0001]
+COOLING 00053-round1-scalar-A 60.25
+R3 scalar round1 2 ACCEPT ratio 1.000485 controls [0.94837, 1.02026]
+R3 scalar round1 3 ACCEPT ratio 1.06201 controls [0.9593, 1.0839]
+R3 scalar round1 4 ACCEPT ratio 0.986482 controls [1.08385, 0.92085]
+R3 scalar round1 5 ACCEPT ratio 0.991826 controls [0.96153, 1.04363]
+R3 scalar round1 6 ACCEPT ratio 1.020976 controls [0.97484, 0.98653]
+R3 scalar round1 7 ACCEPT ratio 1.011486 controls [1.03804, 1.02094]
+R3 scalar round1 8 ACCEPT ratio 0.992964 controls [1.03354, 1.04561]
+COOLING 00083-round1-scalar-A 60.875
+R3 scalar round1 9 REJECT ratio 0.995832 controls [0.986, 0.86236]
+R3 scalar round1 10 ACCEPT ratio 0.987277 controls [0.93494, 1.09459]
+R3 scalar round1 11 REJECT ratio 1.071338 controls [1.03614, 1.17352]
+COOLING 00096-round1-scalar-A 61.125
+R3 scalar round1 12 REJECT ratio 1.01608 controls [0.83073, 0.98056]
+R3 scalar round1 13 ACCEPT ratio 1.057358 controls [1.01846, 0.97495]
+R3 scalar round1 14 ACCEPT ratio 0.948804 controls [0.99862, 0.94223]
+COOLING 00106-round1-fixed_array-B 61.125
+R3 fixed_array round1 2 ACCEPT ratio 0.96225 controls [0.9616, 0.91654]
+R3 fixed_array round1 3 REJECT ratio 1.001652 controls [0.92649, 1.10035]
+R3 fixed_array round1 4 ACCEPT ratio 1.024511 controls [0.99529, 0.92434]
+R3 fixed_array round1 5 ACCEPT ratio 1.028336 controls [1.02968, 0.97931]
+R3 fixed_array round1 6 ACCEPT ratio 0.99863 controls [0.95843, 1.02298]
+R3 fixed_array round1 7 REJECT ratio 1.039749 controls [1.01074, 0.84268]
+R3 fixed_array round1 8 ACCEPT ratio 1.015494 controls [0.9302, 1.00059]
+R3 fixed_array round1 9 ACCEPT ratio 1.007822 controls [1.05505, 1.00456]
+COOLING 00140-round1-fixed_array-A 60.875
+R3 fixed_array round1 10 REJECT ratio 0.960052 controls [0.87916, 0.96145]
+R3 fixed_array round1 11 ACCEPT ratio 0.990283 controls [0.98281, 0.9891]
+R3 fixed_array round1 12 ACCEPT ratio 1.000828 controls [1.01948, 0.9328]
+R3 fixed_array round1 13 ACCEPT ratio 0.996793 controls [0.94918, 1.07348]
+R3 fixed_array round1 14 ACCEPT ratio 1.007536 controls [1.0605, 1.03852]
+R3 typed_resizable_control round1 3 ACCEPT ratio 0.99346 controls [1.00735, 1.02403]
+R3 typed_resizable_control round1 4 ACCEPT ratio 1.015146 controls [0.99177, 1.00599]
+R3 typed_resizable_control round1 5 REJECT ratio 0.970852 controls [1.11027, 1.1696]
+COOLING 00171-round1-typed_resizable_control-B 60.75
+R3 typed_resizable_control round1 6 REJECT ratio 1.016599 controls [0.85426, 0.86607]
+R3 typed_resizable_control round1 7 ACCEPT ratio 0.982842 controls [1.04043, 0.99403]
+R3 typed_resizable_control round1 8 REJECT ratio 1.055627 controls [0.98267, 1.16455]
+R3 typed_resizable_control round1 9 REJECT ratio 1.032571 controls [0.98491, 0.88564]
+R3 typed_resizable_control round1 10 ACCEPT ratio 0.97112 controls [0.93215, 0.95695]
+R3 typed_resizable_control round1 11 ACCEPT ratio 1.003249 controls [1.02088, 1.00242]
+R3 typed_resizable_control round1 12 ACCEPT ratio 1.007196 controls [0.95232, 0.98172]
+R3 typed_resizable_control round1 13 ACCEPT ratio 0.989388 controls [1.03785, 1.01677]
+R3 typed_resizable_control round1 14 ACCEPT ratio 0.978918 controls [0.94894, 0.97204]
+R3 typed_resizable_control round1 15 ACCEPT ratio 1.003096 controls [1.07697, 1.02817]

@@ -1,0 +1,31 @@
+{
+  "exit_status": 1,
+  "wall_ns": 3986525,
+  "user_us": 0,
+  "system_us": 3884,
+  "peak_rss_kib": 10316,
+  "minor_faults": 945,
+  "major_faults": 0,
+  "id": "00005-qualification-resizable_array-A",
+  "utc": "2026-10-29T04:00:05.558276+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R3/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/samples/00005-qualification-resizable_array-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R3/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/inputs/resizable_array.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "3facafb9dc5c5ebad911bba7ca521181218a3166284a1b6bc572272af4b112d1",
+  "binary_sha256": "2b1c2985e0ff3d0cdb92e1698c54ae5ca2d575a1f8c6d64327c09f2cb18e1338",
+  "start_tctl_millicelsius": 58875,
+  "end_tctl_millicelsius": 58750,
+  "thermal": [],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4ea5945a8be5412639ebe8a108bfc0a02b892a7aa2d67cd0c39672831bc9074d",
+  "output_valid": false
+}

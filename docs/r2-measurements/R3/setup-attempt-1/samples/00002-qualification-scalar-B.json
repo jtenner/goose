@@ -1,0 +1,31 @@
+{
+  "exit_status": 0,
+  "wall_ns": 7226623,
+  "user_us": 7156,
+  "system_us": 0,
+  "peak_rss_kib": 11636,
+  "minor_faults": 1523,
+  "major_faults": 0,
+  "id": "00002-qualification-scalar-B",
+  "utc": "2026-10-29T04:00:05.501072+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R3/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/samples/00002-qualification-scalar-B.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R3/B/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R3/inputs/scalar.goose"
+  ],
+  "phase": "qualification",
+  "side": "B",
+  "source_sha256": "5f21bf46a0f75e8d708b5a0d6fafd51875bbe2756fdb213b5385b833a2c342be",
+  "binary_sha256": "dd196134bbdbde2194f58112311ed9eb503021c9b68f7786ab6fe39cd43d47db",
+  "start_tctl_millicelsius": 59125,
+  "end_tctl_millicelsius": 59125,
+  "thermal": [],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "93d772f9971a9093be4510aa1dadd150e0af38035186654da87ccc2a4e4afaff",
+  "output_valid": true
+}

@@ -1,0 +1,12 @@
+diff --git a/src/typecheck_calls.h b/src/typecheck_calls.h
+index dfba80ea..9e0ac84f 100644
+--- a/src/typecheck_calls.h
++++ b/src/typecheck_calls.h
+@@ -3807,6 +3807,7 @@ inline Val TypeCheck::CheckFunValCall(Call *c, const FnValBind &fb, TypeExpr *ex
+             ValidateType(t, c->line, VT_PARAM);
+             ptypes.push_back(t);
+         } else {
++            RefArg(c->args[i], argvals[i]);
+             auto nt = NaturalType(argvals[i]);
+             if (!nt || nt->kind == TY_VOID || nt == fntype)
+                 Error(c->args[i], "cannot infer a type for this argument");

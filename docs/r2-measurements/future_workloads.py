@@ -80,11 +80,13 @@ def r6(root,n=320):
 
 
 def r3(root,n=320):
+    n *= 8
     out=[]
     for name, data, body in [('scalar','var value = 4;','print(x);'),('fixed_array','var value: i64[2] = [1, 2];','print(x.len, x[0]);'),('resizable_array','var value: i64[>..] = [1, 2];','print(x.len, x[0]);')]:
         text='\n'.join(f'fn invoke_{i}<F>() {{ {data} F(value); }}' for i in range(n))
-        text+='\nfn main() {\n'+'\n'.join(f'invoke_{i}() {{ x => {body} }};' for i in range(n))+'\n}\n'
-        out.append(cell(root,name,text))
+        annotation=': i64[>..]&' if name=='resizable_array' else ''
+        text+='\nfn main() {\n'+'\n'.join(f'invoke_{i}() {{ x{annotation} => {body} }};' for i in range(n))+'\n}\n'
+        out.append(cell(root,('typed_resizable_control' if name=='resizable_array' else name),text,primary=name!='resizable_array'))
     return out+[control(root,n)]
 
 
