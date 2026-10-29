@@ -50,10 +50,18 @@ def r12(root, n=320):
 
 
 def r7(root,n=320):
-    return [
+    n *= 8
+    text='\n'.join(f'fn fallback_{i}(flag: bool) -> i64 {{ loop {{ break {{ return 7; 3 }}; }}; return 9; }}' for i in range(n))
+    text+='\nfn main() {\n'+'\n'.join(f'print(fallback_{i}(true));' for i in range(n))+'\n}\n'
+    import shutil
+    from build_pair import SCRATCH
+    corpus=root/'goose_in_goose'
+    shutil.copytree(SCRATCH/'R7'/'A'/'test'/'goose_in_goose',corpus,dirs_exist_ok=True)
+    large={'name':'goose_in_goose','source':str(corpus/'main.goose'),'flags':['--check'],'expected_stdout':'','primary':True}
+    return [cell(root,'return_break_fallback',text),large,
         functions(root,'valued_breaks',n,lambda i:'let x = block { if flag { break 1; } break 2; }; print(x);'),
         functions(root,'bare_breaks',n,lambda i:'block { if flag { break; } print(1); };'),
-        functions(root,'resizable_joins',n,lambda i:'var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len);'),
+        functions(root,'resizable_joins',n,lambda i:'var x: i64[>..] = block { if flag { break [1, 2]; } break [3]; }; print(x.len);'),
         functions(root,'nested_breaks',n,lambda i:'let x = block { if flag { break (block { if flag { break 1; } 2 }); } 3 }; print(x);'),
         control(root,n)]
 

@@ -177,6 +177,7 @@ class Lane:
                 for name in names:
                     shutil.copyfile(ROOT / name, harness / name)
                 plan['harness_sha256'] = {name: sha(harness / name) for name in names}
+                plan['dependency_sha256'] = {str(p.relative_to(input_root)): sha(p) for p in input_root.rglob('*') if p.is_file()}
                 plan['primary_cells'] = [c['name'] for c in cells if c['primary']]
                 plan['stack_limit_bytes'] = resource.getrlimit(resource.RLIMIT_STACK)[0]
                 save(self.record / 'plan.json', plan)
@@ -186,6 +187,8 @@ class Lane:
 
     def measure(self):
         plan = json.loads((self.record / 'plan.json').read_text())
+        for path, digest in plan.get('dependency_sha256', {}).items():
+            assert sha(self.record / 'inputs' / path) == digest
         for cell in plan['cells']:
             assert sha(cell['source']) == plan['input_sha256'][cell['name']]
         accepted = {c['name']: [] for c in plan['cells']}

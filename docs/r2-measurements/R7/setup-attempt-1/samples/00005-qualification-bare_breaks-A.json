@@ -1,0 +1,31 @@
+{
+  "exit_status": 0,
+  "wall_ns": 6666713,
+  "user_us": 0,
+  "system_us": 6551,
+  "peak_rss_kib": 10636,
+  "minor_faults": 1218,
+  "major_faults": 0,
+  "id": "00005-qualification-bare_breaks-A",
+  "utc": "2026-10-29T03:43:52.548859+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R7/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/samples/00005-qualification-bare_breaks-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R7/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/bare_breaks.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "20216d42ff4c680a1a1e6604c485d7ee7a512fc0ab9075114dedbc9b6059c6a6",
+  "binary_sha256": "ea4cd901dfb23ca200afcd26d4d2ae2c3bc10446c67d1183566dedad24b84404",
+  "start_tctl_millicelsius": 57000,
+  "end_tctl_millicelsius": 57000,
+  "thermal": [],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "36beff35a91308d52487d0d20de776ecc924f34e23c0e6d95b2ff81afb339976",
+  "output_valid": true
+}

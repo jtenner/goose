@@ -1,0 +1,36 @@
+{
+  "exit_status": 0,
+  "wall_ns": 91422255,
+  "user_us": 55550,
+  "system_us": 35710,
+  "peak_rss_kib": 53368,
+  "minor_faults": 12987,
+  "major_faults": 0,
+  "id": "00062-warmup-resizable_joins-B",
+  "utc": "2026-10-29T03:47:49.045557+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R7/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/samples/00062-warmup-resizable_joins-B.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R7/B/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose"
+  ],
+  "phase": "warmup",
+  "side": "B",
+  "source_sha256": "887ab6a2904bc5fd60589bf783af0e7d1a605c7ff9a06820249bae3886559f80",
+  "binary_sha256": "a361449e2f202b20b3b026d0c993a70afa083085d23dc9e91293d240931b8c52",
+  "start_tctl_millicelsius": 56500,
+  "end_tctl_millicelsius": 56750,
+  "thermal": [
+    {
+      "utc": "2026-10-29T03:47:49.145692+00:00",
+      "tctl_millicelsius": 56875
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "05ea304bc365315f3d99bd467116fa5048e1fe03955b9004a868252f072aef61",
+  "output_valid": true
+}

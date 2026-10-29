@@ -1,0 +1,81 @@
+measure-build exit 0
+R7 return_break_fallback warmup 0 ACCEPT ratio 0.890244 controls [1.0398, 1.00267]
+R7 return_break_fallback warmup 1 ACCEPT ratio 0.935126 controls [1.02573, 0.99381]
+COOLING 00039-warmup-goose_in_goose-B 60.5
+R7 goose_in_goose warmup 0 ACCEPT ratio 1.00628 controls [1.05379, 0.96209]
+R7 goose_in_goose warmup 1 ACCEPT ratio 0.996246 controls [1.01202, 1.05083]
+R7 valued_breaks warmup 0 ACCEPT ratio 1.008278 controls [0.9645, 1.02753]
+R7 valued_breaks warmup 1 ACCEPT ratio 0.986694 controls [1.02729, 0.95143]
+R7 bare_breaks warmup 0 ACCEPT ratio 0.978264 controls [0.93233, 0.96529]
+R7 bare_breaks warmup 1 ACCEPT ratio 1.070253 controls [1.00589, 1.08444]
+R7 resizable_joins warmup 0 ACCEPT ratio 1.022664 controls [0.97853, 1.01262]
+R7 resizable_joins warmup 1 ACCEPT ratio 1.000401 controls [1.06634, 0.94405]
+R7 nested_breaks warmup 0 ACCEPT ratio 0.944238 controls [0.94214, 1.03093]
+R7 nested_breaks warmup 1 ACCEPT ratio 0.999716 controls [1.02989, 0.97277]
+COOLING 00078-warmup-compiler_control-B 60.375
+R7 compiler_control warmup 0 ACCEPT ratio 1.003984 controls [1.00963, 0.9974]
+COOLING 00081-warmup-compiler_control-B 61.0
+COOLING 00084-warmup-compiler_control-B 61.25
+R7 compiler_control warmup 1 ACCEPT ratio 1.008568 controls [0.99919, 1.02341]
+R7 return_break_fallback round1 2 ACCEPT ratio 0.938229 controls [0.95037, 0.96946]
+R7 return_break_fallback round1 3 ACCEPT ratio 0.945537 controls [0.96354, 0.95632]
+R7 return_break_fallback round1 4 ACCEPT ratio 0.90997 controls [0.92171, 0.98127]
+R7 return_break_fallback round1 5 ACCEPT ratio 0.999965 controls [0.97521, 1.04113]
+R7 return_break_fallback round1 6 ACCEPT ratio 0.9459 controls [0.96931, 0.9829]
+COOLING 00108-round1-return_break_fallback-B 60.125
+R7 return_break_fallback round1 7 ACCEPT ratio 0.980048 controls [1.00597, 1.04819]
+R7 return_break_fallback round1 8 ACCEPT ratio 0.93106 controls [1.05964, 1.05149]
+R7 return_break_fallback round1 9 REJECT ratio 0.932196 controls [1.15495, 1.05042]
+R7 return_break_fallback round1 10 REJECT ratio 0.904004 controls [0.87638, 0.95502]
+R7 return_break_fallback round1 11 ACCEPT ratio 1.12737 controls [0.99534, 1.00863]
+R7 return_break_fallback round1 12 REJECT ratio 1.044414 controls [0.98922, 1.30897]
+R7 return_break_fallback round1 13 ACCEPT ratio 0.890609 controls [0.93844, 1.02784]
+R7 return_break_fallback round1 14 ACCEPT ratio 0.757835 controls [1.03788, 0.98219]
+COOLING 00140-round1-goose_in_goose-A 60.25
+R7 goose_in_goose round1 2 ACCEPT ratio 1.058194 controls [1.03819, 0.90126]
+R7 goose_in_goose round1 3 ACCEPT ratio 0.993371 controls [0.96081, 1.03607]
+R7 goose_in_goose round1 4 ACCEPT ratio 1.006981 controls [1.04262, 0.96993]
+COOLING 00149-round1-goose_in_goose-B 60.25
+R7 goose_in_goose round1 5 ACCEPT ratio 0.989265 controls [0.98818, 1.00343]
+COOLING 00153-round1-goose_in_goose-A 60.625
+R7 goose_in_goose round1 6 ACCEPT ratio 1.012686 controls [1.01818, 0.95183]
+COOLING 00157-round1-goose_in_goose-B 60.5
+COOLING 00159-round1-goose_in_goose-A 60.125
+R7 goose_in_goose round1 7 ACCEPT ratio 0.976259 controls [1.01262, 1.01719]
+COOLING 00161-round1-goose_in_goose-A 60.625
+COOLING 00163-round1-goose_in_goose-B 60.375
+R7 goose_in_goose round1 8 ACCEPT ratio 0.998337 controls [0.96346, 1.0124]
+COOLING 00166-round1-goose_in_goose-A 60.375
+COOLING 00168-round1-goose_in_goose-B 60.25
+R7 goose_in_goose round1 9 ACCEPT ratio 1.023561 controls [1.0124, 0.99483]
+COOLING 00170-round1-goose_in_goose-B 60.625
+COOLING 00172-round1-goose_in_goose-A 60.375
+R7 goose_in_goose round1 10 ACCEPT ratio 0.991053 controls [1.02332, 0.96819]
+COOLING 00175-round1-goose_in_goose-A 60.375
+R7 goose_in_goose round1 11 ACCEPT ratio 0.971886 controls [1.01291, 1.01592]
+COOLING 00177-round1-valued_breaks-A 60.25
+R7 valued_breaks round1 2 ACCEPT ratio 1.01017 controls [0.96881, 1.04679]
+R7 valued_breaks round1 3 ACCEPT ratio 0.987635 controls [0.94051, 1.02394]
+COOLING 00186-round1-valued_breaks-B 60.875
+R7 valued_breaks round1 4 REJECT ratio 0.895489 controls [0.84248, 0.96289]
+R7 valued_breaks round1 5 ACCEPT ratio 1.009033 controls [1.0478, 1.07916]
+R7 valued_breaks round1 6 ACCEPT ratio 1.029948 controls [1.06182, 0.9271]
+R7 valued_breaks round1 7 ACCEPT ratio 1.019987 controls [0.94779, 1.0834]
+R7 valued_breaks round1 8 ACCEPT ratio 1.032617 controls [0.94676, 1.04808]
+R7 valued_breaks round1 9 ACCEPT ratio 0.993658 controls [1.03263, 0.97774]
+R7 valued_breaks round1 10 ACCEPT ratio 1.006664 controls [0.97043, 1.08348]
+R7 valued_breaks round1 11 ACCEPT ratio 0.95197 controls [1.03936, 1.02145]
+R7 valued_breaks round1 12 ACCEPT ratio 0.974755 controls [0.96145, 1.0284]
+R7 bare_breaks round1 2 ACCEPT ratio 1.038383 controls [0.98435, 0.94231]
+R7 bare_breaks round1 3 ACCEPT ratio 0.959852 controls [0.98299, 1.01921]
+R7 bare_breaks round1 4 REJECT ratio 0.948832 controls [0.88682, 0.99818]
+R7 bare_breaks round1 5 ACCEPT ratio 1.040164 controls [0.99072, 0.93433]
+R7 bare_breaks round1 6 ACCEPT ratio 0.89615 controls [0.95643, 1.0051]
+R7 bare_breaks round1 7 REJECT ratio 1.113845 controls [0.98378, 1.186]
+R7 bare_breaks round1 8 REJECT ratio 0.873097 controls [1.25406, 1.01568]
+R7 bare_breaks round1 9 ACCEPT ratio 0.998068 controls [1.04358, 0.99479]
+R7 bare_breaks round1 10 ACCEPT ratio 1.054215 controls [1.00344, 0.97715]
+R7 bare_breaks round1 11 REJECT ratio 0.898182 controls [0.84712, 1.01756]
+R7 bare_breaks round1 12 ACCEPT ratio 1.012032 controls [1.05917, 1.0251]
+R7 bare_breaks round1 13 ACCEPT ratio 1.021413 controls [0.96846, 0.92325]
+R7 bare_breaks round1 14 REJECT ratio 0.947866 controls [0.89053, 0.9867]

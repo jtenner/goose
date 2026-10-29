@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 278, in <module>
+    main()
+    ~~~~^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 271, in main
+    getattr(lane, operation)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 217, in measure
+    raise RuntimeError('Too few stable blocks; no verdict')
+RuntimeError: Too few stable blocks; no verdict

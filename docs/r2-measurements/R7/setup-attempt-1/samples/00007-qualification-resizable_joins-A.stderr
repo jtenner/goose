@@ -1,0 +1,962 @@
+parsed ok: 321 top-level declarations, 1 file(s)
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:2: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_0(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_0(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:323
+  in fn main() instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:322
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:3: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_1(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_1(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:3
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:4: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_2(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_2(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:4
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:5: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_3(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_3(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:5
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:6: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_4(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_4(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:6
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:7: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_5(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_5(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:7
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:8: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_6(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_6(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:8
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:9: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_7(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_7(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:9
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:10: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_8(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_8(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:10
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:11: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_9(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_9(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:11
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:12: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_10(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_10(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:12
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:13: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_11(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_11(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:13
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:14: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_12(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_12(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:14
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:15: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_13(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_13(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:15
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:16: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_14(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_14(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:16
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:17: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_15(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_15(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:17
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:18: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_16(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_16(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:18
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:19: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_17(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_17(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:19
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:20: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_18(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_18(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:20
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:21: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_19(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_19(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:21
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:22: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_20(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_20(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:22
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:23: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_21(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_21(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:23
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:24: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_22(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_22(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:24
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:25: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_23(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_23(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:25
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:26: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_24(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_24(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:26
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:27: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_25(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_25(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:27
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:28: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_26(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_26(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:28
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:29: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_27(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_27(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:29
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:30: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_28(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_28(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:30
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:31: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_29(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_29(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:31
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:32: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_30(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_30(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:32
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:33: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_31(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_31(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:33
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:34: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_32(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_32(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:34
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:35: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_33(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_33(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:35
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:36: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_34(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_34(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:36
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:37: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_35(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_35(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:37
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:38: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_36(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_36(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:38
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:39: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_37(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_37(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:39
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:40: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_38(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_38(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:40
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:41: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_39(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_39(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:41
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:42: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_40(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_40(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:42
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:43: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_41(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_41(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:43
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:44: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_42(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_42(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:44
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:45: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_43(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_43(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:45
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:46: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_44(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_44(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:46
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:47: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_45(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_45(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:47
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:48: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_46(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_46(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:48
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:49: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_47(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_47(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:49
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:50: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_48(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_48(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:50
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:51: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_49(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_49(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:51
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:52: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_50(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_50(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:52
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:53: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_51(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_51(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:53
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:54: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_52(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_52(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:54
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:55: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_53(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_53(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:55
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:56: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_54(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_54(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:56
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:57: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_55(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_55(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:57
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:58: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_56(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_56(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:58
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:59: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_57(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_57(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:59
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:60: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_58(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_58(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:60
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:61: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_59(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_59(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:61
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:62: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_60(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_60(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:62
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:63: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_61(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_61(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:63
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:64: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_62(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_62(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:64
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:65: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_63(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_63(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:65
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:66: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_64(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_64(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:66
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:67: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_65(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_65(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:67
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:68: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_66(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_66(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:68
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:69: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_67(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_67(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:69
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:70: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_68(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_68(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:70
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:71: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_69(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_69(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:71
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:72: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_70(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_70(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:72
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:73: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_71(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_71(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:73
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:74: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_72(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_72(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:74
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:75: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_73(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_73(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:75
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:76: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_74(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_74(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:76
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:77: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_75(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_75(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:77
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:78: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_76(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_76(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:78
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:79: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_77(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_77(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:79
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:80: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_78(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_78(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:80
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:81: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_79(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_79(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:81
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:82: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_80(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_80(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:82
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:83: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_81(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_81(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:83
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:84: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_82(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_82(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:84
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:85: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_83(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_83(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:85
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:86: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_84(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_84(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:86
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:87: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_85(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_85(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:87
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:88: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_86(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_86(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:88
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:89: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_87(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_87(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:89
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:90: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_88(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_88(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:90
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:91: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_89(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_89(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:91
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:92: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_90(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_90(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:92
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:93: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_91(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_91(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:93
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:94: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_92(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_92(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:94
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:95: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_93(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_93(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:95
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:96: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_94(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_94(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:96
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:97: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_95(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_95(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:97
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:98: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_96(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_96(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:98
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:99: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_97(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_97(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:99
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:100: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_98(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_98(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:100
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:101: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_99(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_99(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:101
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:102: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_100(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_100(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:102
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:103: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_101(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_101(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:103
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:104: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_102(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_102(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:104
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:105: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_103(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_103(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:105
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:106: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_104(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_104(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:106
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:107: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_105(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_105(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:107
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:108: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_106(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_106(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:108
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:109: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_107(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_107(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:109
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:110: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_108(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_108(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:110
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:111: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_109(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_109(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:111
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:112: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_110(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_110(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:112
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:113: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_111(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_111(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:113
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:114: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_112(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_112(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:114
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:115: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_113(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_113(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:115
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:116: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_114(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_114(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:116
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:117: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_115(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_115(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:117
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:118: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_116(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_116(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:118
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:119: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_117(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_117(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:119
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:120: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_118(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_118(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:120
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:121: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_119(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_119(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:121
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:122: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_120(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_120(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:122
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:123: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_121(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_121(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:123
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:124: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_122(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_122(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:124
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:125: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_123(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_123(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:125
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:126: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_124(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_124(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:126
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:127: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_125(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_125(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:127
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:128: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_126(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_126(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:128
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:129: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_127(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_127(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:129
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:130: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_128(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_128(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:130
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:131: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_129(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_129(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:131
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:132: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_130(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_130(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:132
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:133: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_131(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_131(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:133
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:134: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_132(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_132(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:134
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:135: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_133(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_133(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:135
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:136: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_134(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_134(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:136
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:137: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_135(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_135(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:137
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:138: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_136(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_136(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:138
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:139: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_137(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_137(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:139
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:140: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_138(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_138(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:140
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:141: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_139(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_139(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:141
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:142: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_140(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_140(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:142
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:143: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_141(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_141(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:143
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:144: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_142(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_142(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:144
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:145: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_143(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_143(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:145
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:146: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_144(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_144(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:146
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:147: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_145(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_145(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:147
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:148: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_146(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_146(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:148
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:149: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_147(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_147(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:149
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:150: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_148(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_148(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:150
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:151: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_149(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_149(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:151
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:152: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_150(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_150(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:152
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:153: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_151(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_151(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:153
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:154: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_152(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_152(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:154
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:155: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_153(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_153(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:155
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:156: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_154(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_154(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:156
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:157: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_155(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_155(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:157
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:158: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_156(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_156(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:158
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:159: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_157(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_157(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:159
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:160: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_158(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_158(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:160
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:161: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_159(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_159(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:161
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:162: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_160(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_160(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:162
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:163: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_161(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_161(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:163
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:164: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_162(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_162(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:164
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:165: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_163(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_163(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:165
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:166: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_164(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_164(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:166
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:167: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_165(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_165(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:167
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:168: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_166(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_166(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:168
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:169: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_167(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_167(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:169
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:170: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_168(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_168(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:170
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:171: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_169(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_169(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:171
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:172: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_170(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_170(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:172
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:173: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_171(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_171(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:173
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:174: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_172(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_172(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:174
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:175: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_173(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_173(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:175
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:176: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_174(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_174(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:176
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:177: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_175(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_175(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:177
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:178: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_176(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_176(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:178
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:179: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_177(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_177(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:179
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:180: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_178(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_178(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:180
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:181: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_179(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_179(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:181
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:182: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_180(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_180(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:182
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:183: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_181(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_181(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:183
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:184: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_182(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_182(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:184
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:185: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_183(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_183(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:185
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:186: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_184(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_184(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:186
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:187: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_185(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_185(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:187
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:188: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_186(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_186(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:188
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:189: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_187(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_187(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:189
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:190: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_188(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_188(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:190
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:191: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_189(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_189(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:191
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:192: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_190(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_190(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:192
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:193: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_191(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_191(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:193
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:194: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_192(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_192(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:194
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:195: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_193(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_193(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:195
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:196: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_194(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_194(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:196
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:197: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_195(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_195(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:197
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:198: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_196(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_196(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:198
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:199: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_197(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_197(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:199
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:200: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_198(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_198(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:200
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:201: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_199(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_199(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:201
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:202: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_200(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_200(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:202
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:203: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_201(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_201(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:203
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:204: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_202(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_202(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:204
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:205: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_203(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_203(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:205
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:206: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_204(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_204(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:206
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:207: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_205(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_205(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:207
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:208: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_206(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_206(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:208
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:209: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_207(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_207(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:209
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:210: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_208(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_208(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:210
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:211: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_209(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_209(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:211
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:212: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_210(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_210(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:212
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:213: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_211(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_211(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:213
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:214: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_212(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_212(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:214
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:215: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_213(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_213(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:215
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:216: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_214(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_214(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:216
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:217: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_215(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_215(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:217
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:218: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_216(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_216(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:218
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:219: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_217(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_217(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:219
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:220: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_218(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_218(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:220
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:221: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_219(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_219(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:221
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:222: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_220(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_220(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:222
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:223: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_221(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_221(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:223
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:224: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_222(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_222(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:224
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:225: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_223(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_223(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:225
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:226: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_224(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_224(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:226
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:227: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_225(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_225(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:227
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:228: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_226(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_226(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:228
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:229: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_227(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_227(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:229
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:230: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_228(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_228(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:230
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:231: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_229(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_229(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:231
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:232: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_230(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_230(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:232
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:233: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_231(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_231(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:233
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:234: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_232(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_232(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:234
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:235: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_233(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_233(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:235
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:236: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_234(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_234(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:236
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:237: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_235(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_235(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:237
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:238: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_236(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_236(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:238
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:239: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_237(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_237(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:239
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:240: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_238(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_238(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:240
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:241: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_239(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_239(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:241
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:242: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_240(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_240(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:242
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:243: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_241(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_241(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:243
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:244: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_242(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_242(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:244
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:245: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_243(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_243(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:245
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:246: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_244(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_244(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:246
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:247: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_245(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_245(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:247
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:248: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_246(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_246(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:248
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:249: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_247(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_247(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:249
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:250: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_248(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_248(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:250
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:251: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_249(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_249(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:251
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:252: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_250(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_250(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:252
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:253: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_251(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_251(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:253
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:254: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_252(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_252(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:254
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:255: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_253(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_253(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:255
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:256: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_254(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_254(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:256
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:257: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_255(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_255(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:257
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:258: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_256(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_256(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:258
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:259: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_257(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_257(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:259
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:260: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_258(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_258(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:260
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:261: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_259(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_259(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:261
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:262: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_260(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_260(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:262
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:263: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_261(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_261(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:263
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:264: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_262(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_262(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:264
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:265: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_263(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_263(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:265
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:266: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_264(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_264(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:266
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:267: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_265(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_265(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:267
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:268: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_266(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_266(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:268
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:269: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_267(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_267(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:269
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:270: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_268(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_268(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:270
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:271: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_269(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_269(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:271
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:272: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_270(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_270(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:272
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:273: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_271(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_271(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:273
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:274: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_272(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_272(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:274
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:275: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_273(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_273(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:275
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:276: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_274(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_274(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:276
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:277: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_275(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_275(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:277
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:278: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_276(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_276(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:278
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:279: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_277(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_277(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:279
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:280: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_278(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_278(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:280
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:281: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_279(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_279(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:281
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:282: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_280(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_280(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:282
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:283: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_281(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_281(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:283
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:284: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_282(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_282(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:284
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:285: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_283(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_283(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:285
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:286: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_284(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_284(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:286
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:287: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_285(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_285(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:287
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:288: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_286(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_286(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:288
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:289: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_287(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_287(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:289
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:290: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_288(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_288(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:290
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:291: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_289(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_289(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:291
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:292: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_290(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_290(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:292
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:293: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_291(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_291(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:293
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:294: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_292(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_292(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:294
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:295: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_293(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_293(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:295
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:296: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_294(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_294(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:296
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:297: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_295(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_295(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:297
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:298: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_296(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_296(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:298
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:299: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_297(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_297(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:299
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:300: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_298(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_298(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:300
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:301: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_299(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_299(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:301
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:302: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_300(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_300(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:302
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:303: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_301(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_301(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:303
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:304: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_302(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_302(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:304
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:305: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_303(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_303(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:305
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:306: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_304(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_304(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:306
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:307: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_305(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_305(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:307
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:308: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_306(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_306(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:308
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:309: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_307(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_307(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:309
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:310: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_308(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_308(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:310
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:311: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_309(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_309(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:311
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:312: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_310(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_310(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:312
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:313: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_311(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_311(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:313
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:314: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_312(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_312(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:314
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:315: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_313(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_313(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:315
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:316: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_314(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_314(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:316
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:317: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_315(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_315(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:317
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:318: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_316(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_316(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:318
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:319: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_317(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_317(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:319
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:320: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_318(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_318(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:320
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:321: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+fn work_319(flag: bool) { var a: i64[>..] = [1, 2]; var b: i64[>..] = [3]; let x = block { if flag { break a; } break b; }; print(x.len); }
+  in fn work_319(bool) instantiated from /home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R7/inputs/resizable_joins.goose:321

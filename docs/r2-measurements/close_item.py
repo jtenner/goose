@@ -38,7 +38,7 @@ def render():
         'R5':'O0 JIT common ABI paths; mixed external ABI cost unmeasured.',
         'R9':'O0 JIT, u32 fixed pool links and null self links; other layouts unmeasured.',
         'R11':'Compiler checks; editor and allocation counts unmeasured.',
-        'R12':'Alias chains 2/32; editor and allocation counts unmeasured.',
+        'R12':'Alias chains 2/16/32 and conditional activation; editor/allocations unmeasured.',
         'R7':'Accepted breaks; baseline-rejected return forms excluded.',
         'R6':'Compiler checks; editor and allocation counts unmeasured.',
         'R3':'Read-only block bindings; variant/editor paths unmeasured.',
@@ -138,12 +138,15 @@ def checkpoint_cleanup(item,record,result,builds):
     for path,digest in index.items():
         raw=subprocess.check_output(['git','show',f'{commit}:docs/r2-measurements/{item}/{path}'],cwd=REPO)
         assert hashlib.sha256(raw).hexdigest()==digest,path
+    retained_refs={}
     for side,b in builds.items():
+        retained_refs[side]=subprocess.check_output(['git','for-each-ref','--contains',b['commit'],'--format=%(refname)','refs/heads','refs/tags'],cwd=REPO,text=True).splitlines()
+        assert retained_refs[side], 'source commit lacks a retained ref'
         assert subprocess.run(['git','cat-file','-e',b['commit']+'^{commit}'],cwd=REPO).returncode==0
     scratch=SCRATCH/item
     assert scratch.resolve().parent==SCRATCH.resolve()
     shutil.rmtree(scratch)
-    save(record/'cleanup.json',{'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'evidence_commit':commit,'inspected_blob_count':len(index),'scratch_removed':str(scratch),'scratch_absent':not scratch.exists(),'source_commits_retained':[b['commit'] for b in builds.values()]})
+    save(record/'cleanup.json',{'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'evidence_commit':commit,'inspected_blob_count':len(index),'scratch_removed':str(scratch),'scratch_absent':not scratch.exists(),'source_commits_retained':[b['commit'] for b in builds.values()],'retained_refs':retained_refs})
     print(item,result['verdict'],result['ratio'],result['ci95'],'checkpoint',commit,'scratch removed',flush=True)
 
 

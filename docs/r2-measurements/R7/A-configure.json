@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "/tmp/goose-r2-measurements-20261029/R7/A",
+    "-B",
+    "/tmp/goose-r2-measurements-20261029/R7/A/build-measure",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_C_COMPILER=/usr/bin/clang-19",
+    "-DCMAKE_CXX_COMPILER=/usr/bin/clang++-19",
+    "-DCMAKE_C_FLAGS_RELEASE=-O2 -DNDEBUG",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O2 -DNDEBUG",
+    "-DGOOSE_BUILTIN_LIBS=",
+    "-DGOOSE_VERSION=r2-measurement"
+  ],
+  "cwd": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements",
+  "exit_status": 0,
+  "utc": "2026-10-29T03:41:28.169666+00:00"
+}
