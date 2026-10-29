@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "ssh",
+    "-G",
+    "-F",
+    "/dev/null",
+    "-o",
+    "IdentitiesOnly=yes",
+    "-i",
+    "/home/dev/.ssh/id_ed25519_box",
+    "jtenner@100.125.110.128"
+  ],
+  "utc": "2026-10-29T02:39:02.650138+00:00",
+  "exit_status": 0,
+  "timeout_seconds": 25
+}

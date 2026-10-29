@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "StrictHostKeyChecking=accept-new",
+    "-o",
+    "UserKnownHostsFile=/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/access/known_hosts",
+    "-o",
+    "ProxyCommand=/home/dev/.local/bin/tailscale --socket=/home/dev/.local/share/tailscale/tailscaled.sock nc %h %p",
+    "-o",
+    "IdentitiesOnly=yes",
+    "-i",
+    "/home/dev/.ssh/id_ed25519_box",
+    "jtenner@100.125.110.128",
+    "hostname; id; uname -a"
+  ],
+  "utc": "2026-10-29T02:38:00.695000+00:00",
+  "exit_status": 255,
+  "timeout_seconds": 25
+}

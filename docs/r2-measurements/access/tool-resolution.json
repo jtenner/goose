@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "command -v ssh; ssh -V; command -v tailscale; tailscale version; ps -eo pid,args | rg \"[t]ailscaled --tun\""
+  ],
+  "utc": "2026-10-29T02:39:02.654573+00:00",
+  "exit_status": 0,
+  "timeout_seconds": 25
+}

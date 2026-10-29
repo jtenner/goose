@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "rg --files /home/dev/.t3/worktrees/goose/coordinate-goose-fix-landing/docs /home/dev/Projects/goose-review-snapshot-performance/bench /home/dev/Projects/starshine-goose-perf-v20/bench | rg '(measure|perf|landing|protocol|lease)' | head -70"
+  ],
+  "utc": "2026-10-29T02:39:02.703481+00:00",
+  "exit_status": 0,
+  "timeout_seconds": 25
+}
