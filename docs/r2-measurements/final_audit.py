@@ -118,7 +118,13 @@ for item in manifest:
         assert hashlib.sha256(packed[pos:pos + size]).hexdigest() == digest, (name, file)
         pos += size + 1
     assert pos == len(packed), name
-    results[name] = {'verdict': result['verdict'], 'noise_park': result.get('noise_park', False), 'samples': len(rows), 'blocks': len(blocks), 'rejected_blocks': sum(not b['accepted'] for b in blocks), 'max_start_tctl_c': max(x['start_tctl_millicelsius'] for x in rows) / 1000, 'checkpoint': commit, 'preserved_blobs': len(index), 'scratch_absent': True}
+    retained_starts = []
+    for file in r.rglob('*.json'):
+        value = read(file)
+        if isinstance(value, dict) and 'start_tctl_millicelsius' in value:
+            retained_starts.append(value['start_tctl_millicelsius'])
+    assert retained_starts and all(0 < t <= 60000 for t in retained_starts), name
+    results[name] = {'verdict': result['verdict'], 'noise_park': result.get('noise_park', False), 'samples': len(rows), 'blocks': len(blocks), 'rejected_blocks': sum(not b['accepted'] for b in blocks), 'max_start_tctl_c': max(x['start_tctl_millicelsius'] for x in rows) / 1000, 'retained_sample_records_including_setup': len(retained_starts), 'max_retained_start_tctl_c': max(retained_starts) / 1000, 'checkpoint': commit, 'preserved_blobs': len(index), 'scratch_absent': True}
     print(name, 'PASS', results[name], flush=True)
 
 (ROOT / 'final-audit.json').write_text(json.dumps({'all_passed': True, 'items': results}, indent=2) + '\n')

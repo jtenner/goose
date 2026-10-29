@@ -1,0 +1,552 @@
+{
+  "method": "Same accepted timing blocks; paired geometric RSS ratios; 20,000 within-cell paired block bootstrap resamples and equal-weight primary-cell aggregate, seed 20261029. Memory does not change the runtime verdict.",
+  "limits": "wait4 peak RSS is process peak memory, not allocation count or retained heap. RSS is page-quantized and includes process startup, source input size, parsing, and compilation. Observed ranges include qualification and warmups. No partial-block ratio is ranked for a noise park.",
+  "items": {
+    "R5": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7161904
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          15124,
+          18780
+        ],
+        "B": [
+          15216,
+          18772
+        ]
+      },
+      "ranked_memory_estimate": true,
+      "paired_ratio": 1.0005871017875083,
+      "ci95": [
+        0.9993063259255893,
+        1.00221932851241
+      ],
+      "cells": {
+        "scalar": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 15466.0,
+            "B": 15474.0
+          },
+          "paired_ratio": 1.0018208698166908,
+          "ci95": [
+            0.9974394278070139,
+            1.0045429231513716
+          ]
+        },
+        "integers": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 17348.0,
+            "B": 17314.0
+          },
+          "paired_ratio": 0.9980099749701458,
+          "ci95": [
+            0.996712895751718,
+            1.0005765686565986
+          ]
+        },
+        "floats": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 17476.0,
+            "B": 17506.0
+          },
+          "paired_ratio": 1.0022862947321933,
+          "ci95": [
+            0.9996614367250694,
+            1.0046283198301262
+          ]
+        },
+        "nested": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 18532.0,
+            "B": 18534.0
+          },
+          "paired_ratio": 0.9995692360627699,
+          "ci95": [
+            0.9960565013932839,
+            1.0039459555305044
+          ]
+        },
+        "array": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 18382.0,
+            "B": 18420.0
+          },
+          "paired_ratio": 1.0012554002325214,
+          "ci95": [
+            0.9989668386882534,
+            1.0048882982853533
+          ]
+        }
+      }
+    },
+    "R9": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7175488
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          12060,
+          12620
+        ],
+        "B": [
+          11928,
+          12628
+        ]
+      },
+      "ranked_memory_estimate": true,
+      "paired_ratio": 1.0018410999856944,
+      "ci95": [
+        1.0005672529562333,
+        1.003213923974441
+      ],
+      "cells": {
+        "pool_equal": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 12384.0,
+            "B": 12434.0
+          },
+          "paired_ratio": 1.0022661987236672,
+          "ci95": [
+            1.0002140695402935,
+            1.0044244976152445
+          ]
+        },
+        "pool_last_mismatch": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 12410.0,
+            "B": 12414.0
+          },
+          "paired_ratio": 1.001043576324572,
+          "ci95": [
+            0.9987161226232472,
+            1.0056118624986343
+          ]
+        },
+        "pool_null": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 12370.0,
+            "B": 12404.0
+          },
+          "paired_ratio": 1.000405969250231,
+          "ci95": [
+            0.9984359960364871,
+            1.0028298813150518
+          ]
+        },
+        "self_null": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 12334.0,
+            "B": 12366.0
+          },
+          "paired_ratio": 1.0036517265068332,
+          "ci95": [
+            1.000480931681139,
+            1.0062313469971633
+          ]
+        },
+        "scalar_control": {
+          "primary": false,
+          "median_peak_rss_kib": {
+            "A": 12290.0,
+            "B": 12318.0
+          },
+          "paired_ratio": 1.0035909721142147,
+          "ci95": [
+            0.9985715344342313,
+            1.0056783687581292
+          ]
+        }
+      }
+    },
+    "R11": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7161816
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          13772,
+          193812
+        ],
+        "B": [
+          13800,
+          193736
+        ]
+      },
+      "ranked_memory_estimate": false,
+      "limit": "Control replacement limit exhausted. No memory ratio is ranked from partial blocks."
+    },
+    "R12": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7161816
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          32976,
+          54536
+        ],
+        "B": [
+          33336,
+          54488
+        ]
+      },
+      "ranked_memory_estimate": false,
+      "limit": "Control replacement limit exhausted. No memory ratio is ranked from partial blocks."
+    },
+    "R7": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7161816
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          34640,
+          380944
+        ],
+        "B": [
+          34612,
+          380956
+        ]
+      },
+      "ranked_memory_estimate": false,
+      "limit": "Control replacement limit exhausted. No memory ratio is ranked from partial blocks."
+    },
+    "R6": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7161816
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          39560,
+          380984
+        ],
+        "B": [
+          39944,
+          381020
+        ]
+      },
+      "ranked_memory_estimate": false,
+      "limit": "Control replacement limit exhausted. No memory ratio is ranked from partial blocks."
+    },
+    "R3": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7161816
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          44404,
+          381012
+        ],
+        "B": [
+          44340,
+          380968
+        ]
+      },
+      "ranked_memory_estimate": false,
+      "limit": "Control replacement limit exhausted. No memory ratio is ranked from partial blocks."
+    },
+    "R4": {
+      "compiler_file_bytes": {
+        "A": 7161816,
+        "B": 7161816
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          127860,
+          381068
+        ],
+        "B": [
+          127956,
+          381112
+        ]
+      },
+      "ranked_memory_estimate": true,
+      "paired_ratio": 0.9998528559173605,
+      "ci95": [
+        0.9996478995639019,
+        1.0000814392292812
+      ],
+      "cells": {
+        "scalar": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 128190.0,
+            "B": 128228.0
+          },
+          "paired_ratio": 0.9998597050236517,
+          "ci95": [
+            0.999625582334297,
+            1.0004679115078015
+          ]
+        },
+        "fixed": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 155554.0,
+            "B": 155540.0
+          },
+          "paired_ratio": 0.9996089326433302,
+          "ci95": [
+            0.9993060009567997,
+            1.0000514709461976
+          ]
+        },
+        "slice": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 135666.0,
+            "B": 135672.0
+          },
+          "paired_ratio": 1.0000951017691835,
+          "ci95": [
+            0.9991992753131514,
+            1.0006859291337047
+          ]
+        },
+        "untyped": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 128230.0,
+            "B": 128220.0
+          },
+          "paired_ratio": 0.9999686704908439,
+          "ci95": [
+            0.9996176833972782,
+            1.000390015115376
+          ]
+        },
+        "generic_explicit_slice": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 148978.0,
+            "B": 148996.0
+          },
+          "paired_ratio": 0.9997319428014897,
+          "ci95": [
+            0.9996304573298106,
+            1.0003155369300818
+          ]
+        },
+        "compiler_control": {
+          "primary": false,
+          "median_peak_rss_kib": {
+            "A": 380864.0,
+            "B": 380892.0
+          },
+          "paired_ratio": 1.0000682831479704,
+          "ci95": [
+            0.9999343552110986,
+            1.000152275889532
+          ]
+        }
+      }
+    },
+    "R1": {
+      "compiler_file_bytes": {
+        "A": 7214784,
+        "B": 7215056
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          24572,
+          56868
+        ],
+        "B": [
+          24584,
+          56952
+        ]
+      },
+      "ranked_memory_estimate": true,
+      "paired_ratio": 1.000733379313505,
+      "ci95": [
+        0.999755022675902,
+        1.001425244397301
+      ],
+      "cells": {
+        "equality_locals_1": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 24844.0,
+            "B": 24914.0
+          },
+          "paired_ratio": 1.0009829229780494,
+          "ci95": [
+            0.9987444298701732,
+            1.003394743739464
+          ]
+        },
+        "equality_locals_16": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 26600.0,
+            "B": 26608.0
+          },
+          "paired_ratio": 1.0009734722304908,
+          "ci95": [
+            0.9994016656299265,
+            1.0017669165096508
+          ]
+        },
+        "equality_locals_64": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 32304.0,
+            "B": 32300.0
+          },
+          "paired_ratio": 1.0007105917596535,
+          "ci95": [
+            0.9983953638870203,
+            1.0017025161878432
+          ]
+        },
+        "equality_locals_256": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 56594.0,
+            "B": 56598.0
+          },
+          "paired_ratio": 1.0002666992990403,
+          "ci95": [
+            0.999326519711464,
+            1.0007269452578005
+          ]
+        },
+        "compiler_control": {
+          "primary": false,
+          "median_peak_rss_kib": {
+            "A": 53504.0,
+            "B": 53502.0
+          },
+          "paired_ratio": 1.000073672597954,
+          "ci95": [
+            0.9992179820255488,
+            1.0006864266406892
+          ]
+        }
+      }
+    },
+    "R2": {
+      "compiler_file_bytes": {
+        "A": 7214784,
+        "B": 7214784
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          60628,
+          381112
+        ],
+        "B": [
+          60668,
+          381028
+        ]
+      },
+      "ranked_memory_estimate": false,
+      "limit": "Control replacement limit exhausted. No memory ratio is ranked from partial blocks."
+    },
+    "R10": {
+      "compiler_file_bytes": {
+        "A": 7214784,
+        "B": 7214864
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          29900,
+          381056
+        ],
+        "B": [
+          29832,
+          381248
+        ]
+      },
+      "ranked_memory_estimate": false,
+      "limit": "Control replacement limit exhausted. No memory ratio is ranked from partial blocks."
+    },
+    "R8": {
+      "compiler_file_bytes": {
+        "A": 7214784,
+        "B": 7215200
+      },
+      "observed_peak_rss_kib": {
+        "A": [
+          154968,
+          381056
+        ],
+        "B": [
+          155024,
+          381072
+        ]
+      },
+      "ranked_memory_estimate": true,
+      "paired_ratio": 1.0001067289718324,
+      "ci95": [
+        0.9997956600644748,
+        1.0003587678268457
+      ],
+      "cells": {
+        "signed_joins": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 166108.0,
+            "B": 166152.0
+          },
+          "paired_ratio": 1.000222724678346,
+          "ci95": [
+            0.9996690217537961,
+            1.000614084573433
+          ]
+        },
+        "u64_joins": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 166134.0,
+            "B": 166134.0
+          },
+          "paired_ratio": 0.9999037503870364,
+          "ci95": [
+            0.9995668510722054,
+            1.0002470443709304
+          ]
+        },
+        "nested_match_break": {
+          "primary": true,
+          "median_peak_rss_kib": {
+            "A": 155260.0,
+            "B": 155280.0
+          },
+          "paired_ratio": 1.0001937429622145,
+          "ci95": [
+            0.999614026709294,
+            1.0007153368027146
+          ]
+        },
+        "compiler_control": {
+          "primary": false,
+          "median_peak_rss_kib": {
+            "A": 380240.0,
+            "B": 380270.0
+          },
+          "paired_ratio": 1.0001025976485565,
+          "ci95": [
+            0.999950059845855,
+            1.0001422317975845
+          ]
+        }
+      }
+    }
+  }
+}

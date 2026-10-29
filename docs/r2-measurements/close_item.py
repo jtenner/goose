@@ -70,7 +70,8 @@ def render():
         else:
             recommendation='Wait for measurement.';ratio='unavailable';record=f'[source report](r2-measurements/{item["id"]}/fix-report.md)'
         lines.append(f'| {item["id"]} | `{item["branch"]}` | `{item["head"]}` | {"A" if item["baseline"].startswith("3ef") else "B"} | {item["status"]} | {item["verdict"] or ""} | {ratio} | {record} | {item.get("limits", "Not measured.")} | {recommendation} |')
-    lines+=['',f'Audited dispositions: {complete}/12 (ranked results or noise parks). Remaining items have no performance verdict. Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.']
+    remaining = ' No items remain unattempted.' if complete == 12 else ' Remaining items have no performance verdict.'
+    lines+=['',f'Audited dispositions: {complete}/12 (ranked results or noise parks).'+remaining+' Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.']
     (REPO/'docs/goose-r2-measurements.md').write_text('\n'.join(lines)+'\n')
     save(ROOT/'manifest.json',manifest)
 

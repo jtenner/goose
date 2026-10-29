@@ -25,4 +25,58 @@ Lease and quiet-window evidence: [lease](r2-measurements/lease.json), [owner ack
 | R10 | `fix/goose-r2-r10` | `db99287e9f09314e1c08a1c8fae39e0d747a6eed` | B | MEASURED_NOISE | NEUTRAL | unavailable: control gate | [record](r2-measurements/R10/measurement.md) | Control replacement limit exhausted; partial pairs are not ranked. | Park as unproven. |
 | R8 | `fix/goose-r2-r8` | `276bfa4b6ea0e83b9bd9c916a25a8815f98f0673` | B | MEASURED | NEUTRAL | 0.998862 [0.994996, 1.002792] | [record](r2-measurements/R8/measurement.md) | Accepted numeric joins; baseline-rejected forms excluded. | Park as unproven. |
 
-Audited dispositions: 12/12 (ranked results or noise parks). Remaining items have no performance verdict. Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.
+Audited dispositions: 12/12 (ranked results or noise parks). No items remain unattempted. Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.
+
+## Final audit and checkpoints
+
+All twelve items have a retained disposition. The final audit recalculates controls and paired ratios from raw subprocess times, checks every active child status and stream hash, checks thermal starts, verifies frozen input and harness hashes, repeats the ranked bootstrap calculation, and checks each indexed evidence blob in its checkpoint commit. Source and binary audits ran before scratch cleanup. All twelve scratch directories are absent. No fix was landed or pushed.
+
+The checkpoint below preserves the evidence before cleanup. The next checkpoint, or the final report commit, also preserves its cleanup record. Full audit results are in [final-audit.json](r2-measurements/final-audit.json).
+
+| ID | Evidence checkpoint | Recorded samples | Rejected blocks | Highest recorded start Tctl |
+| --- | --- | ---: | ---: | ---: |
+| R5 | `27ffe7c52dc3eefcad074faca8e3c70a6dc29f6e` | 652 | 3 | 60.000 C |
+| R9 | `d62b282f75ba9715c539cb9ba9ea96c1539e5b07` | 696 | 9 | 60.000 C |
+| R11 | `74f9cedaa93ac6c547f68e0901c9dc4124d643e5` | 130 | 6 | 60.000 C |
+| R12 | `c3f33b0943f872d753b18f40919d3ba2b5084ffa` | 254 | 14 | 60.000 C |
+| R7 | `953d12dc13117a4844cc48a236f73563aabac9c4` | 258 | 9 | 60.000 C |
+| R6 | `1d52938a2845b824cb65be9961240ad6b1ff00e0` | 196 | 6 | 60.000 C |
+| R3 | `39815991f443e758ec39b0fc13633960e39eaacf` | 200 | 11 | 60.000 C |
+| R4 | `3091e0afa78f6dc647da38ded537fc0721a58b12` | 808 | 7 | 60.000 C |
+| R1 | `ac0ce91e6cfb93ed73a060305d8c592e41d2d22f` | 710 | 15 | 60.000 C |
+| R2 | `b872140aedbafb3c1afbba0ac2a7d08d09b52f00` | 568 | 8 | 60.000 C |
+| R10 | `114950e9563412022760f48c44e0474a3051d4c3` | 690 | 7 | 60.000 C |
+| R8 | `c9d1a64843044ea3ad3499200583e809035afb72` | 556 | 9 | 60.000 C |
+
+## Memory and compiler size
+
+A is baseline; B is candidate. Compiler file size is from the frozen build. ELF text, data, and BSS sizes are in each record. Peak RSS is process peak memory, including parsing and compilation. It is not an allocation count or retained heap measure. The paired memory estimate uses the same accepted timing blocks, primary-cell weights, and 20,000 paired bootstrap resamples as the runtime estimate. It does not change the runtime verdict. Noise parks have no ranked memory ratio. Raw ranges include qualification and warmups. Details and cell medians are in [memory-summary.json](r2-measurements/memory-summary.json).
+
+| ID | Compiler bytes A / B | Peak RSS KiB A range / B range | Paired RSS B/A [95% CI] |
+| --- | ---: | --- | --- |
+| R5 | 7161816 / 7161904 | 15124 to 18780 / 15216 to 18772 | 1.000587 [0.999306, 1.002219] |
+| R9 | 7161816 / 7175488 | 12060 to 12620 / 11928 to 12628 | 1.001841 [1.000567, 1.003214] |
+| R11 | 7161816 / 7161816 | 13772 to 193812 / 13800 to 193736 | unavailable: control gate |
+| R12 | 7161816 / 7161816 | 32976 to 54536 / 33336 to 54488 | unavailable: control gate |
+| R7 | 7161816 / 7161816 | 34640 to 380944 / 34612 to 380956 | unavailable: control gate |
+| R6 | 7161816 / 7161816 | 39560 to 380984 / 39944 to 381020 | unavailable: control gate |
+| R3 | 7161816 / 7161816 | 44404 to 381012 / 44340 to 380968 | unavailable: control gate |
+| R4 | 7161816 / 7161816 | 127860 to 381068 / 127956 to 381112 | 0.999853 [0.999648, 1.000081] |
+| R1 | 7214784 / 7215056 | 24572 to 56868 / 24584 to 56952 | 1.000733 [0.999755, 1.001425] |
+| R2 | 7214784 / 7214784 | 60628 to 381112 / 60668 to 381028 | unavailable: control gate |
+| R10 | 7214784 / 7214864 | 29900 to 381056 / 29832 to 381248 | unavailable: control gate |
+| R8 | 7214784 / 7215200 | 154968 to 381056 / 155024 to 381072 | 1.000107 [0.999796, 1.000359] |
+
+## Limits
+
+These are scoped synthetic workloads and the accepted application input named in each plan. They do not prove performance for all paths in a correctness report. Diagnostic exits and wrong baseline results are excluded from ranked comparisons. No new full correctness-suite result is claimed by this measurement task.
+
+Local-count labels count generated base mutable locals. Parameters, counters, and result or receiver bindings add visible entries. These inputs do not isolate the exact inline-capacity boundary. Global state, holder kills, and deep named-frame costs remain outside these local-count tests.
+
+R1 gain covers scalar equality and inequality inside if statements at four base-local counts. Adapted array and slice equality, equality used as an ordinary value, and global or deep-frame snapshot costs are unmeasured. The result does not prove a gain on those paths.
+
+R5 and R9 measure whole O0 JIT processes, including compilation and execution. The other items measure whole compiler check processes. Generated-program runtime is unmeasured for those compiler-only changes. Standalone TinyCC pass cost, JIT native code size, allocation counts, editor latency, and non-x86 execution are unmeasured.
+
+R5 inherited its stack limit; that value was not captured. Later plans record a 64 MiB stack limit. Known competing heavy jobs were held. Normal host services remained active. Controls rejected unstable blocks, and hardware throttle counters were not available. A noise park has no ranked ratio or confidence interval and does not establish zero cost.
+
+Thermal start checks passed for every retained sample record, including saved setup attempts. Cooling waits happen before process launch. No sample was paused for cooling. The first R5 attempt stopped on competing work and remains excluded. Setup errors and short qualification attempts remain in their record directories.
