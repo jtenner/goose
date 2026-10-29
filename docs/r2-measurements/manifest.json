@@ -14,7 +14,8 @@
       1.0029229840809986
     ],
     "record": "docs/r2-measurements/R5",
-    "fix_report_sha256": "f5bcb464659a2813aef7bf3698aa829baf64aaa9892188af27937e98f44e4a2b"
+    "fix_report_sha256": "f5bcb464659a2813aef7bf3698aa829baf64aaa9892188af27937e98f44e4a2b",
+    "limits": "O0 JIT common ABI paths; mixed external ABI cost unmeasured."
   },
   {
     "id": "R9",
@@ -31,7 +32,8 @@
       2.2601751981410536
     ],
     "record": "docs/r2-measurements/R9",
-    "fix_report_sha256": "6f4ffe00981464bfe69dd272bcd0c84b067485cd0e2d87b05369f07bec468893"
+    "fix_report_sha256": "6f4ffe00981464bfe69dd272bcd0c84b067485cd0e2d87b05369f07bec468893",
+    "limits": "O0 JIT, u32 fixed pool links and null self links; other layouts unmeasured."
   },
   {
     "id": "R11",
@@ -40,12 +42,13 @@
     "baseline": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
     "ref_matches": true,
     "baseline_ancestor": true,
-    "status": "UNMEASURED",
-    "verdict": null,
+    "status": "MEASURED_NOISE",
+    "verdict": "NEUTRAL",
     "ratio": null,
     "ci": null,
     "record": "docs/r2-measurements/R11",
-    "fix_report_sha256": "d6cb166ec59bbee47fcbcd7e78708f0eb8481ddee7e76d179c0416e1a3789188"
+    "fix_report_sha256": "d6cb166ec59bbee47fcbcd7e78708f0eb8481ddee7e76d179c0416e1a3789188",
+    "limits": "Control replacement limit exhausted; partial pairs are not ranked."
   },
   {
     "id": "R12",

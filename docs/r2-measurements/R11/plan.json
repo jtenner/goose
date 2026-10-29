@@ -1,0 +1,107 @@
+{
+  "item": "R11",
+  "frozen_at": "2026-10-29T03:18:20.299061+00:00",
+  "qualification_attempt": 2,
+  "cells": [
+    {
+      "name": "plain_alias",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R11/inputs/plain_alias.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": true
+    },
+    {
+      "name": "const_alias",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R11/inputs/const_alias.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": true
+    },
+    {
+      "name": "generic_const_plain",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R11/inputs/generic_const_plain.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": true
+    },
+    {
+      "name": "explicit_const_generic",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R11/inputs/explicit_const_generic.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": true
+    },
+    {
+      "name": "compiler_control",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R11/inputs/compiler_control.goose",
+      "flags": [
+        "--check"
+      ],
+      "expected_stdout": "",
+      "primary": false
+    }
+  ],
+  "input_sha256": {
+    "plain_alias": "133580249ddc666e55f74f9be0b1226b7bb077d4720660959e0567f4ff103da9",
+    "const_alias": "8b4fc009bf1d60b330cdf965a59fa27f20c2cf0248a5b793391a6a792308f40b",
+    "generic_const_plain": "9c1cce10584ea2551707ce085c21f10cc4e7d826027630a04c278a903e655a13",
+    "explicit_const_generic": "d9638f60d38234861c1807b5e7dae78a1dc67fa2f992485d5234db70be9f4e32",
+    "compiler_control": "7db690151312da6f476681cbc0903f0f543bf1cb2b08f8fec22c2ec11e981666"
+  },
+  "builds": {
+    "A": {
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "tree": "56258f520d22a4c89f98b21b3ca35b89538d5237",
+      "archive_sha256": "068577b4965a22309c0dc6183aea2bb269ca11770104605596a76aa42e4e35da",
+      "source": "/tmp/goose-r2-measurements-20261029/R11/A",
+      "binary": "/tmp/goose-r2-measurements-20261029/R11/A/build-measure/goose",
+      "binary_sha256": "685fba5ec318c1e7215673df5aed122215c92a828e2614d0885fe36ee0b9dcd5",
+      "binary_bytes": 7161816,
+      "cmake_cache_sha256": "c869f65c1561bbdfa59f878a57491c8aba7eca21e2ca55d98ba5ee22d70f028b"
+    },
+    "B": {
+      "commit": "b3565fb3b9594683df90ac0147a09e29fbdfe6d0",
+      "tree": "2692140a08fc880194e1f94a55afc600f51d22cd",
+      "archive_sha256": "fd388b8e16f03a793d7832a78a60a5f93955ef540ffcb5cc329cc14290fa9e12",
+      "source": "/tmp/goose-r2-measurements-20261029/R11/B",
+      "binary": "/tmp/goose-r2-measurements-20261029/R11/B/build-measure/goose",
+      "binary_sha256": "d4b7ca7a0537564ec6eb8af2ea81334abe2016e3887fe1913426ec50da3b49ac",
+      "binary_bytes": 7161816,
+      "cmake_cache_sha256": "ee232f711aacd3259ac0b21ac7e83f9186ddf491071ed135d3ef00e81c28b5e3"
+    }
+  },
+  "warmup_blocks": 2,
+  "rounds": 3,
+  "accepted_blocks_per_round": 10,
+  "max_attempts_per_round": 13,
+  "start_tctl_max_millicelsius": 60000,
+  "max_cooling_seconds": 600,
+  "controls": "A second/first and B second/first wall times, each in [0.90,1.10]",
+  "point": "exp(median(log(paired block ratio))) per cell; equal-weight geometric mean over primary cells",
+  "ci": "20000 bootstrap paired block resamples within each cell; percentile 95%; independent cell resamples for aggregate",
+  "bootstrap_seed": 20261029,
+  "early_stop": "round one only; every accepted comparison >1; median pooled ratio >1.10; every control in [0.95,1.05]",
+  "verdict": "GAIN if aggregate CI upper <1 and no primary cell CI lower >1; LOSS if aggregate CI lower >1 or any cell CI lower >1.10; otherwise NEUTRAL. Neutral and loss park.",
+  "harness_sha256": {
+    "lane.py": "0e0a6f303d97a7ac9a739da0db7711c08289a5b9b9dc390a136f088de6763d05",
+    "workloads.py": "137326f345a7b8a622ac882408469be0d8c1361a5530c12355e9034e5c06f0c7",
+    "future_workloads.py": "2dc26c4b35885227ad7c89cd92784d74cfde9c79155c2b114625dad5dc8aacb6",
+    "measure.c": "d61aed90a1c2c9cfc9725d8c5cb2f335c3c6b400fa8b9759bf690bc40e6e03a2",
+    "build_pair.py": "91537e0341543374bb9cda9db6f7e8d436f803215e9535b66bb8dc7c0cf2db72"
+  },
+  "primary_cells": [
+    "plain_alias",
+    "const_alias",
+    "generic_const_plain",
+    "explicit_const_generic"
+  ],
+  "stack_limit_bytes": 67108864
+}

@@ -1,0 +1,36 @@
+measure-build exit 0
+COOLING 00061-warmup-plain_alias-A 60.125
+R11 plain_alias warmup 0 ACCEPT ratio 1.077265 controls [1.09406, 1.07874]
+R11 plain_alias warmup 1 ACCEPT ratio 1.082563 controls [1.02109, 1.0782]
+R11 const_alias warmup 0 ACCEPT ratio 1.040912 controls [0.94306, 0.9218]
+R11 const_alias warmup 1 ACCEPT ratio 1.008832 controls [0.95658, 1.0253]
+COOLING 00080-warmup-generic_const_plain-A 60.25
+R11 generic_const_plain warmup 0 ACCEPT ratio 1.005856 controls [0.97265, 1.07263]
+COOLING 00083-warmup-generic_const_plain-A 60.125
+R11 generic_const_plain warmup 1 REJECT ratio 1.012425 controls [1.19288, 1.21216]
+R11 generic_const_plain warmup 2 ACCEPT ratio 1.015936 controls [1.00143, 0.96034]
+COOLING 00089-warmup-explicit_const_generic-A 60.25
+R11 explicit_const_generic warmup 0 REJECT ratio 0.931905 controls [0.82488, 1.00335]
+COOLING 00096-warmup-explicit_const_generic-B 60.625
+R11 explicit_const_generic warmup 1 ACCEPT ratio 1.08868 controls [1.01042, 0.92996]
+R11 explicit_const_generic warmup 2 ACCEPT ratio 1.001317 controls [1.01624, 0.99308]
+COOLING 00102-warmup-compiler_control-B 61.625
+COOLING 00103-warmup-compiler_control-B 61.125
+R11 compiler_control warmup 0 ACCEPT ratio 1.00091 controls [1.00294, 1.01687]
+COOLING 00105-warmup-compiler_control-B 62.125
+COOLING 00106-warmup-compiler_control-A 60.625
+COOLING 00108-warmup-compiler_control-B 60.25
+R11 compiler_control warmup 1 ACCEPT ratio 1.045102 controls [0.98929, 0.9686]
+R11 plain_alias round1 2 REJECT ratio 1.00377 controls [0.99349, 1.10974]
+R11 plain_alias round1 3 ACCEPT ratio 1.005709 controls [1.02706, 1.0438]
+R11 plain_alias round1 4 REJECT ratio 0.982527 controls [0.89304, 1.06316]
+R11 plain_alias round1 5 ACCEPT ratio 0.952688 controls [1.04901, 1.01158]
+R11 plain_alias round1 6 REJECT ratio 1.113805 controls [1.01419, 0.84412]
+R11 plain_alias round1 7 ACCEPT ratio 0.956676 controls [0.97449, 0.98655]
+R11 plain_alias round1 8 REJECT ratio 0.865323 controls [0.87967, 0.99263]
+R11 plain_alias round1 9 ACCEPT ratio 1.088838 controls [0.98445, 1.04621]
+R11 plain_alias round1 10 ACCEPT ratio 0.987779 controls [1.0011, 1.0078]
+R11 plain_alias round1 11 ACCEPT ratio 1.008538 controls [1.03477, 0.94393]
+R11 plain_alias round1 12 ACCEPT ratio 0.998124 controls [1.02813, 1.05134]
+R11 plain_alias round1 13 ACCEPT ratio 0.98351 controls [1.08607, 1.03725]
+R11 plain_alias round1 14 ACCEPT ratio 1.039429 controls [0.98726, 1.02919]

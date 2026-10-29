@@ -1,0 +1,128 @@
+{
+  "A": {
+    "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+    "checked_files": 269,
+    "mismatches": [],
+    "binary_hash_matches": true
+  },
+  "B": {
+    "commit": "b3565fb3b9594683df90ac0147a09e29fbdfe6d0",
+    "checked_files": 269,
+    "mismatches": [],
+    "binary_hash_matches": true
+  },
+  "source_and_binary_verified": true,
+  "all_recorded_starts_at_or_below_60": true,
+  "ranked": false,
+  "reason": "RuntimeError('Too few stable blocks; no verdict')",
+  "samples": 130,
+  "cells": {
+    "plain_alias": {
+      "attempts": 13,
+      "accepted": 9,
+      "rejected": 4,
+      "paired_ratios": [
+        1.0037697326767114,
+        1.0057093084374786,
+        0.9825265605254714,
+        0.9526878553468936,
+        1.1138045380380315,
+        0.9566757072113472,
+        0.8653225049523949,
+        1.088838270712971,
+        0.9877789752040783,
+        1.0085383662617975,
+        0.9981237921631954,
+        0.9835104137302647,
+        1.0394286479195634
+      ],
+      "controls": [
+        [
+          0.9934890182982974,
+          1.109740999450879
+        ],
+        [
+          1.0270634800239846,
+          1.0438032986560986
+        ],
+        [
+          0.8930361373448403,
+          1.063161776608802
+        ],
+        [
+          1.0490122351051112,
+          1.0115824104680207
+        ],
+        [
+          1.0141883230541953,
+          0.8441222370917172
+        ],
+        [
+          0.9744851732296397,
+          0.9865497381478975
+        ],
+        [
+          0.8796669132090827,
+          0.9926307792542577
+        ],
+        [
+          0.9844456182881981,
+          1.0462059459311213
+        ],
+        [
+          1.0011010543364982,
+          1.0077978853456984
+        ],
+        [
+          1.0347738678675131,
+          0.9439342895914039
+        ],
+        [
+          1.028129081932741,
+          1.051336262802865
+        ],
+        [
+          1.0860713763519896,
+          1.03725345756748
+        ],
+        [
+          0.9872640989121942,
+          1.029188016365608
+        ]
+      ],
+      "ranked": false
+    },
+    "const_alias": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    },
+    "generic_const_plain": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    },
+    "explicit_const_generic": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    },
+    "compiler_control": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    }
+  }
+}

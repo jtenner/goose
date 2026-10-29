@@ -1,0 +1,123 @@
+{
+  "verdict": "NEUTRAL",
+  "noise_park": true,
+  "ratio": null,
+  "ci95": null,
+  "cells": {
+    "plain_alias": {
+      "attempts": 13,
+      "accepted": 9,
+      "rejected": 4,
+      "paired_ratios": [
+        1.0037697326767114,
+        1.0057093084374786,
+        0.9825265605254714,
+        0.9526878553468936,
+        1.1138045380380315,
+        0.9566757072113472,
+        0.8653225049523949,
+        1.088838270712971,
+        0.9877789752040783,
+        1.0085383662617975,
+        0.9981237921631954,
+        0.9835104137302647,
+        1.0394286479195634
+      ],
+      "controls": [
+        [
+          0.9934890182982974,
+          1.109740999450879
+        ],
+        [
+          1.0270634800239846,
+          1.0438032986560986
+        ],
+        [
+          0.8930361373448403,
+          1.063161776608802
+        ],
+        [
+          1.0490122351051112,
+          1.0115824104680207
+        ],
+        [
+          1.0141883230541953,
+          0.8441222370917172
+        ],
+        [
+          0.9744851732296397,
+          0.9865497381478975
+        ],
+        [
+          0.8796669132090827,
+          0.9926307792542577
+        ],
+        [
+          0.9844456182881981,
+          1.0462059459311213
+        ],
+        [
+          1.0011010543364982,
+          1.0077978853456984
+        ],
+        [
+          1.0347738678675131,
+          0.9439342895914039
+        ],
+        [
+          1.028129081932741,
+          1.051336262802865
+        ],
+        [
+          1.0860713763519896,
+          1.03725345756748
+        ],
+        [
+          0.9872640989121942,
+          1.029188016365608
+        ]
+      ],
+      "ranked": false
+    },
+    "const_alias": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    },
+    "generic_const_plain": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    },
+    "explicit_const_generic": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    },
+    "compiler_control": {
+      "attempts": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "paired_ratios": [],
+      "controls": [],
+      "ranked": false
+    }
+  },
+  "early_stop": false,
+  "limit": "Control replacement limit exhausted; partial pairs are not ranked.",
+  "finished_utc": "2026-10-29T03:27:18.989943+00:00",
+  "stop": {
+    "utc": "2026-10-29T03:18:45.321160+00:00",
+    "cause": "RuntimeError('Too few stable blocks; no verdict')",
+    "owned_sample_processes": 0
+  }
+}

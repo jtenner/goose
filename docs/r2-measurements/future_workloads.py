@@ -25,6 +25,9 @@ def r11(root, n=320):
     generic = decl + '\n' + '\n'.join(f'fn read_{i}<T>() {{ var e: T.. = E_{i}.A {{ x: 3 }}; match e {{ A &a => {{ print(a.x); }}, B => {{}} }} }}' for i in range(n))
     generic += '\nfn main() {\n' + '\n'.join(f'read_{i}<const E_{i}>(); read_{i}<E_{i}>();' for i in range(n)) + '\n}\n'
     out.append(cell(root, 'generic_const_plain', generic))
+    explicit = decl + '\n' + '\n'.join(f'fn read_{i}<T>() {{ var e: const T.. = E_{i}.A {{ x: 3 }}; match e {{ A &a => {{ print(a.x); }}, B => {{}} }} }}' for i in range(n))
+    explicit += '\nfn main() {\n' + '\n'.join(f'read_{i}<E_{i}>(); read_{i}<const E_{i}>();' for i in range(n)) + '\n}\n'
+    out.append(cell(root, 'explicit_const_generic', explicit))
     return out + [control(root,n)]
 
 

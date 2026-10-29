@@ -34,27 +34,43 @@ def source_audit(build):
 
 def render():
     manifest=json.loads((ROOT/'manifest.json').read_text())
+    limits={
+        'R5':'O0 JIT common ABI paths; mixed external ABI cost unmeasured.',
+        'R9':'O0 JIT, u32 fixed pool links and null self links; other layouts unmeasured.',
+        'R11':'Compiler checks; editor and allocation counts unmeasured.',
+        'R12':'Alias chains 2/32; editor and allocation counts unmeasured.',
+        'R7':'Accepted breaks; baseline-rejected return forms excluded.',
+        'R6':'Compiler checks; editor and allocation counts unmeasured.',
+        'R3':'Read-only block bindings; variant/editor paths unmeasured.',
+        'R4':'Accepted block joins; baseline-rejected generic forms excluded.',
+        'R1':'1/16/64/256 locals; global/kill/editor paths unmeasured.',
+        'R2':'1/64 locals; globals and holder kills unmeasured.',
+        'R10':'First operations at 1/16/64 locals; globals/kills unmeasured.',
+        'R8':'Accepted numeric joins; baseline-rejected forms excluded.'
+    }
     lines=['# Goose R2 measurements','',
-           'Ratio is candidate / baseline. Less than 1 is faster. Only completed, audited pairs have a performance verdict. An empty verdict means unmeasured. Neutral or noisy results park as unproven. Losses park. A gain is only ready for owner review; this task lands and pushes nothing.','',
+           'Ratio is candidate / baseline. Less than 1 is faster. Only complete stable pairs have a ranked estimate. NEUTRAL with no ratio or CI is a measured control-noise park, not an estimate of zero effect. An empty verdict means unmeasured. Neutral or noisy results park as unproven. Losses park. A gain is only ready for owner review; this task lands and pushes nothing.','',
            'Source handoff: `9f5c5c89cf24793ae76ba5e082432a3da304fe84:docs/goose-r2-fix-wave.md`. All exact heads and baseline ancestry were checked. Baseline A is `3ef85aa33971632971c80665f4b3dca7d4131dbc`; B is `67ad0726167292029f3dce9c28e370db48e625cc`. Builds are separate archives of each exact commit, Clang 19.1.7, Release `-O2 -DNDEBUG`, no builtin packages, fixed version text `r2-measurement`. Build commands, cache, binary and archive hashes, sizes, and final source audits are in each record.','',
            'The user grants this work the single laptop lease. Local execution is in the Podman container on the Ryzen 7 8845HS laptop. k10temp Tctl is checked by device name and label before each sample. The start limit is 60 C, with up to 600 seconds of cooling. Processes run without suspension. CPU 2 is pinned; host settings are recorded in [environment.json](r2-measurements/environment.json). Allocation counts and hardware throttle counters are not available in this harness. Peak RSS is read by a small C parent with wait4, so a large Python parent does not impose its RSS floor.','',
            'Protocol: fresh processes; alternating ABBA/BAAB blocks; two accepted warmups and ten accepted measured blocks per round, at most three replacements; three rounds unless the user early-loss rule applies after round one. Each block has A second/first and B second/first controls; either ratio outside [0.90,1.10] rejects the block. A block ratio is sqrt(B1*B2/(A1*A2)). Cell points are exp(median(log(block ratio))). The primary aggregate is the equal-weight geometric mean of primary cell points. Paired bootstrap uses 20,000 within-cell block resamples and independent cell resamples for the aggregate, seed 20261029, percentile 95% intervals. Calibration is excluded. Each frozen plan gives exact commands and thresholds.','',
            'Lease and quiet-window evidence: [lease](r2-measurements/lease.json), [owner acknowledgements](r2-measurements/access/quiet-acks.json), [prior global ledger](r2-measurements/access/performance-lock-before.json), [retained block protocol](r2-measurements/access/retained-paired-protocol.md). SSH rejects the available key and Desktop Commander is offline; local sensor and project access are sufficient. R5 attempt 1 stopped at a start gate when new Doom builds appeared. That partial attempt has no complete round and is excluded from its restart. The Doom owner then held its task and both workers.','',
-           '| ID | Branch | Full head | Baseline | State | Verdict | Paired ratio [95% CI] | Record | Landing recommendation |',
-           '| --- | --- | --- | --- | --- | --- | --- | --- | --- |']
+           '| ID | Branch | Full head | Baseline | State | Verdict | Paired ratio [95% CI] | Record | Limits | Landing recommendation |',
+           '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
     complete=0
     for item in manifest:
         p=ROOT/item['id']/'result.json'
         if p.exists() and (ROOT/item['id']/'audit.json').exists():
             r=json.loads(p.read_text());complete+=1
-            item.update(status='MEASURED',verdict=r['verdict'],ratio=r['ratio'],ci=r['ci95'])
+            item.update(status=('MEASURED_NOISE' if r.get('noise_park') else 'MEASURED'),verdict=r['verdict'],ratio=r['ratio'],ci=r['ci95'],limits=limits[item['id']])
             recommendation='Park as unproven.' if r['verdict']=='NEUTRAL' else ('Park the loss.' if r['verdict']=='LOSS' else 'Ready for owner review; no landing here.')
-            ratio=f'{r["ratio"]:.6f} [{r["ci95"][0]:.6f}, {r["ci95"][1]:.6f}]'
+            ratio=(f'{r["ratio"]:.6f} [{r["ci95"][0]:.6f}, {r["ci95"][1]:.6f}]' if r['ratio'] is not None else 'unavailable: control gate')
+            if r.get('noise_park'):
+                item['limits']=r['limit']
             record=f'[record](r2-measurements/{item["id"]}/measurement.md)'
         else:
             recommendation='Wait for measurement.';ratio='unavailable';record=f'[source report](r2-measurements/{item["id"]}/fix-report.md)'
-        lines.append(f'| {item["id"]} | `{item["branch"]}` | `{item["head"]}` | {"A" if item["baseline"].startswith("3ef") else "B"} | {item["status"]} | {item["verdict"] or ""} | {ratio} | {record} | {recommendation} |')
-    lines+=['',f'Completed and audited: {complete}/12. Remaining items have no performance verdict. Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.']
+        lines.append(f'| {item["id"]} | `{item["branch"]}` | `{item["head"]}` | {"A" if item["baseline"].startswith("3ef") else "B"} | {item["status"]} | {item["verdict"] or ""} | {ratio} | {record} | {item.get("limits", "Not measured.")} | {recommendation} |')
+    lines+=['',f'Audited dispositions: {complete}/12 (ranked results or noise parks). Remaining items have no performance verdict. Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.']
     (REPO/'docs/goose-r2-measurements.md').write_text('\n'.join(lines)+'\n')
     save(ROOT/'manifest.json',manifest)
 
@@ -104,9 +120,14 @@ def main():
                 'The first attempt was stopped before a sample when uncoordinated Doom builds appeared. Its partial blocks and setup failures are in attempt-1-contention and are not pooled. Prior short qualification trials and the reserved-name generator error are retained; no diagnostic exit is compared with successful work.','']
     else:
         lines+=['Limits: these synthetic compiler-path or JIT inputs cover the named cells, not all programs or every path in the correctness report. Newly accepted programs that the baseline rejects are excluded from performance comparisons. No allocation-count or native non-x86 result is claimed.','']
+    lines += ['Measurement scope: ' + ('complete compiler check subprocesses; no generated-program runtime timing.' if all(c['flags']==['--check'] for c in plan['cells']) else 'complete O0 JIT subprocesses, including compilation and execution; no pass-only timing.'), '']
     lines.append('Landing recommendation: '+('park as unproven.' if result['verdict']=='NEUTRAL' else ('park the measured loss.' if result['verdict']=='LOSS' else 'ready for owner review; no landing in this task.')))
     (record/'measurement.md').write_text('\n'.join(lines)+'\n')
     render()
+    checkpoint_cleanup(item,record,result,builds)
+
+
+def checkpoint_cleanup(item,record,result,builds):
     index={str(p.relative_to(record)):sha(p) for p in record.rglob('*') if p.is_file() and p.name!='evidence-index.json' and not p.name.startswith('close.') and p.name!='cleanup.json'}
     save(record/'evidence-index.json',index)
     subprocess.run(['git','add','docs/goose-r2-measurements.md','docs/r2-measurements'],cwd=REPO,check=True)
