@@ -1,0 +1,123 @@
+measure-build exit 0
+COOLING 00025-warmup-global_optional_loops-A 64.125
+COOLING 00026-warmup-global_optional_loops-B 65.625
+COOLING 00027-warmup-global_optional_loops-B 65.625
+COOLING 00028-warmup-global_optional_loops-A 66.625
+R6 global_optional_loops warmup 0 REJECT ratio 0.930268 controls [1.14745, 0.99361]
+COOLING 00029-warmup-global_optional_loops-B 67.0
+COOLING 00030-warmup-global_optional_loops-A 67.375
+COOLING 00031-warmup-global_optional_loops-A 67.25
+COOLING 00032-warmup-global_optional_loops-B 65.0
+R6 global_optional_loops warmup 1 ACCEPT ratio 1.013876 controls [1.00793, 0.93548]
+COOLING 00033-warmup-global_optional_loops-A 64.375
+COOLING 00034-warmup-global_optional_loops-B 62.5
+COOLING 00035-warmup-global_optional_loops-B 61.75
+COOLING 00036-warmup-global_optional_loops-A 60.75
+R6 global_optional_loops warmup 2 ACCEPT ratio 1.008265 controls [1.0007, 0.9995]
+COOLING 00037-warmup-scalar_loops-A 60.625
+COOLING 00040-warmup-scalar_loops-A 62.125
+R6 scalar_loops warmup 0 ACCEPT ratio 0.987699 controls [0.9988, 0.98987]
+COOLING 00043-warmup-scalar_loops-A 61.25
+R6 scalar_loops warmup 1 ACCEPT ratio 1.034631 controls [1.01432, 1.01577]
+R6 optional_loops warmup 0 ACCEPT ratio 1.00086 controls [0.95663, 1.03696]
+R6 optional_loops warmup 1 ACCEPT ratio 1.049246 controls [1.03181, 0.96502]
+R6 compound_optional warmup 0 ACCEPT ratio 1.018516 controls [1.02323, 1.02759]
+COOLING 00057-warmup-compound_optional-B 60.25
+R6 compound_optional warmup 1 ACCEPT ratio 1.021128 controls [0.98876, 1.02619]
+R6 break_continue warmup 0 ACCEPT ratio 1.022321 controls [1.07499, 1.01418]
+R6 break_continue warmup 1 ACCEPT ratio 1.078896 controls [1.00392, 1.06044]
+COOLING 00070-warmup-compiler_control-B 61.875
+COOLING 00072-warmup-compiler_control-A 60.375
+R6 compiler_control warmup 0 ACCEPT ratio 1.002786 controls [1.01457, 0.98006]
+COOLING 00075-warmup-compiler_control-A 61.25
+R6 compiler_control warmup 1 ACCEPT ratio 1.002068 controls [0.99686, 1.02003]
+COOLING 00078-round1-global_optional_loops-A 65.75
+COOLING 00079-round1-global_optional_loops-A 62.5
+COOLING 00080-round1-global_optional_loops-B 60.875
+R6 global_optional_loops round1 3 ACCEPT ratio 0.984664 controls [1.00142, 1.00041]
+COOLING 00081-round1-global_optional_loops-A 60.375
+COOLING 00082-round1-global_optional_loops-B 60.75
+COOLING 00083-round1-global_optional_loops-B 60.625
+COOLING 00084-round1-global_optional_loops-A 60.625
+R6 global_optional_loops round1 4 ACCEPT ratio 0.997072 controls [1.00196, 1.02396]
+COOLING 00085-round1-global_optional_loops-B 60.5
+COOLING 00086-round1-global_optional_loops-A 60.75
+COOLING 00087-round1-global_optional_loops-A 60.125
+R6 global_optional_loops round1 5 ACCEPT ratio 0.989619 controls [1.02281, 1.01127]
+COOLING 00089-round1-global_optional_loops-A 65.625
+COOLING 00090-round1-global_optional_loops-B 62.375
+COOLING 00092-round1-global_optional_loops-A 65.5
+R6 global_optional_loops round1 6 ACCEPT ratio 0.997074 controls [1.0167, 0.98555]
+COOLING 00093-round1-global_optional_loops-B 62.25
+COOLING 00094-round1-global_optional_loops-A 60.625
+COOLING 00095-round1-global_optional_loops-A 60.375
+COOLING 00096-round1-global_optional_loops-B 60.875
+R6 global_optional_loops round1 7 ACCEPT ratio 1.000986 controls [0.99733, 1.01504]
+COOLING 00097-round1-global_optional_loops-A 60.625
+COOLING 00098-round1-global_optional_loops-B 60.75
+COOLING 00099-round1-global_optional_loops-B 65.625
+COOLING 00100-round1-global_optional_loops-A 65.75
+R6 global_optional_loops round1 8 ACCEPT ratio 1.012063 controls [1.02928, 1.00731]
+COOLING 00101-round1-global_optional_loops-B 65.0
+COOLING 00102-round1-global_optional_loops-A 66.375
+COOLING 00103-round1-global_optional_loops-A 65.875
+COOLING 00104-round1-global_optional_loops-B 66.125
+R6 global_optional_loops round1 9 ACCEPT ratio 1.013693 controls [1.00574, 1.02428]
+COOLING 00105-round1-global_optional_loops-A 66.25
+COOLING 00106-round1-global_optional_loops-B 64.5
+COOLING 00107-round1-global_optional_loops-B 63.125
+COOLING 00108-round1-global_optional_loops-A 61.125
+R6 global_optional_loops round1 10 ACCEPT ratio 1.000485 controls [1.00229, 0.99521]
+COOLING 00109-round1-global_optional_loops-B 60.75
+COOLING 00110-round1-global_optional_loops-A 62.75
+COOLING 00111-round1-global_optional_loops-A 61.875
+R6 global_optional_loops round1 11 ACCEPT ratio 0.994381 controls [1.0175, 1.01892]
+COOLING 00113-round1-global_optional_loops-A 65.5
+COOLING 00114-round1-global_optional_loops-B 62.625
+COOLING 00115-round1-global_optional_loops-B 60.625
+COOLING 00116-round1-global_optional_loops-A 60.75
+R6 global_optional_loops round1 12 ACCEPT ratio 0.975506 controls [0.95627, 0.98284]
+COOLING 00117-round1-scalar_loops-A 60.875
+COOLING 00120-round1-scalar_loops-A 61.5
+R6 scalar_loops round1 2 ACCEPT ratio 1.005856 controls [1.0049, 0.9986]
+COOLING 00123-round1-scalar_loops-A 61.375
+R6 scalar_loops round1 3 ACCEPT ratio 1.018707 controls [1.02261, 1.02227]
+COOLING 00125-round1-scalar_loops-A 62.75
+COOLING 00127-round1-scalar_loops-B 62.25
+R6 scalar_loops round1 4 ACCEPT ratio 1.010689 controls [0.99812, 1.01436]
+COOLING 00130-round1-scalar_loops-A 61.5
+R6 scalar_loops round1 5 ACCEPT ratio 0.989578 controls [0.99057, 1.00605]
+COOLING 00133-round1-scalar_loops-A 61.5
+COOLING 00136-round1-scalar_loops-A 61.375
+R6 scalar_loops round1 6 ACCEPT ratio 0.988438 controls [0.98958, 0.97849]
+COOLING 00139-round1-scalar_loops-A 61.75
+R6 scalar_loops round1 7 ACCEPT ratio 0.967249 controls [1.0639, 1.01031]
+COOLING 00141-round1-scalar_loops-A 63.5
+COOLING 00144-round1-scalar_loops-A 61.75
+R6 scalar_loops round1 8 ACCEPT ratio 1.017031 controls [0.97082, 0.98726]
+COOLING 00147-round1-scalar_loops-A 62.375
+R6 scalar_loops round1 9 ACCEPT ratio 1.011477 controls [0.98524, 1.01527]
+COOLING 00150-round1-scalar_loops-B 64.0
+R6 scalar_loops round1 10 ACCEPT ratio 1.01496 controls [0.99248, 0.91716]
+COOLING 00153-round1-scalar_loops-B 63.125
+COOLING 00155-round1-scalar_loops-A 60.25
+COOLING 00156-round1-scalar_loops-B 60.125
+R6 scalar_loops round1 11 ACCEPT ratio 0.993343 controls [0.98914, 1.01808]
+COOLING 00159-round1-optional_loops-B 60.25
+R6 optional_loops round1 2 REJECT ratio 0.995151 controls [0.76604, 0.86234]
+R6 optional_loops round1 3 ACCEPT ratio 1.03721 controls [0.96742, 1.00535]
+R6 optional_loops round1 4 ACCEPT ratio 1.055582 controls [1.01206, 1.02235]
+R6 optional_loops round1 5 REJECT ratio 1.016449 controls [1.11074, 0.98827]
+COOLING 00176-round1-optional_loops-A 60.625
+R6 optional_loops round1 6 REJECT ratio 1.03943 controls [1.06675, 1.10355]
+COOLING 00178-round1-optional_loops-A 61.125
+R6 optional_loops round1 7 REJECT ratio 0.961412 controls [1.08505, 0.87393]
+R6 optional_loops round1 8 ACCEPT ratio 1.087965 controls [0.97576, 1.05354]
+COOLING 00188-round1-optional_loops-B 61.25
+R6 optional_loops round1 9 REJECT ratio 0.948752 controls [1.12979, 0.97697]
+R6 optional_loops round1 10 ACCEPT ratio 1.006029 controls [0.91395, 0.99448]
+R6 optional_loops round1 11 ACCEPT ratio 1.008722 controls [1.06756, 1.09101]
+COOLING 00197-round1-optional_loops-A 61.75
+R6 optional_loops round1 12 ACCEPT ratio 1.011378 controls [0.93209, 1.02655]
+R6 optional_loops round1 13 ACCEPT ratio 0.998832 controls [1.08477, 0.96345]
+R6 optional_loops round1 14 ACCEPT ratio 1.03802 controls [0.99479, 1.03368]

@@ -67,13 +67,16 @@ def r7(root,n=320):
 
 
 def r6(root,n=320):
+    n *= 8
     bodies={
         'scalar_loops':'var x: i64 = 0; while x < 3 { x++; } print(x);',
         'optional_loops':'var value: i64 = 7; var x: i64? = null; while !x { x .= value; } print(x == null);',
         'compound_optional':'var value: i64 = 7; var x: i64? = null; var y: i64? = null; while !x || y == null { x .= value; y .= value; if flag { break; } } print(x == null, y == null);',
         'break_continue':'var value: i64 = 7; var x: i64? = null; while x == null { x .= value; if flag { break; } continue; } print(x == null);',
     }
-    return [functions(root,k,n,lambda i,b=b:b) for k,b in bodies.items()]+[control(root,n)]
+    globals_decl='\n'.join(f'var global_{i}: i64? = null;' for i in range(n))
+    global_cell=functions(root,'global_optional_loops',n,lambda i:f'while !global_{i} {{ return; }} print(global_{i} == null);',globals_decl)
+    return [global_cell]+[functions(root,k,n,lambda i,b=b:b) for k,b in bodies.items()]+[control(root,n)]
 
 
 def r3(root,n=320):

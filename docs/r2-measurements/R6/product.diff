@@ -1,0 +1,12 @@
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index 210c5571..ce7ae536 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -1831,6 +1831,7 @@ inline void TypeCheck::CheckWhile(While *x) {
+         CheckLoopBody(x->body);
+     });
+     RestoreFlow(exit);
++    NarrowCond(x->cond, false);
+     JoinBreakFlow(sc, true);
+ }
+ 
