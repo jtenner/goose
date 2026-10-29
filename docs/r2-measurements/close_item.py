@@ -131,6 +131,7 @@ def checkpoint_cleanup(item,record,result,builds):
     index={str(p.relative_to(record)):sha(p) for p in record.rglob('*') if p.is_file() and p.name!='evidence-index.json' and not p.name.startswith('close.') and p.name!='cleanup.json'}
     save(record/'evidence-index.json',index)
     subprocess.run(['git','add','docs/goose-r2-measurements.md','docs/r2-measurements'],cwd=REPO,check=True)
+    subprocess.run(['git','add','-f',str(record.relative_to(REPO))],cwd=REPO,check=True)
     subprocess.run(['git','commit','-q','-m',f'docs: record Goose {item} {result["verdict"]} measurement and raw evidence'],cwd=REPO,check=True)
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
     # Inspect the retained blobs before deleting the only build directory.

@@ -1,0 +1,16 @@
+fatal: path 'docs/r2-measurements/R11/build-pair.exit' exists on disk, but not in '83f690dae20fa815931e66e3861bc65b2eff8900'
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/close_noise.py", line 47, in <module>
+    checkpoint_cleanup(item,r,result,builds)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/close_item.py", line 138, in checkpoint_cleanup
+    raw=subprocess.check_output(['git','show',f'{commit}:docs/r2-measurements/{item}/{path}'],cwd=REPO)
+  File "/usr/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'show', '83f690dae20fa815931e66e3861bc65b2eff8900:docs/r2-measurements/R11/build-pair.exit']' returned non-zero exit status 128.
