@@ -1,0 +1,12 @@
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/scalar.goose:34: error: expected identifier in function declaration, found 'f32'
+fn f32(x: i64) -> i64 { return x + 1; }
+   ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/scalar.goose:66: error: expected identifier in function declaration, found 'f64'
+fn f64(x: i64) -> i64 { return x + 1; }
+   ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/scalar.goose:355: error: expression expected, found 'f32'
+v = f32(v);
+    ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/scalar.goose:387: error: expression expected, found 'f64'
+v = f64(v);
+    ^

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 257, in <module>
+    main()
+    ~~~~^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 250, in main
+    getattr(lane, operation)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 192, in measure
+    row = self.block(cell, round_*16+attempt, f'round{round_+1}')
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 146, in block
+    rows = [self.sample(cell, side, phase) for side in order]
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 106, in sample
+    start_temp = gate(self.record, label)
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 78, in gate
+    raise RuntimeError('Competing heavy processes found before sample: ' + repr(other))
+RuntimeError: Competing heavy processes found before sample: [{'pid': 1129408, 'comm': 'make', 'argv': 'make guest native '}, {'pid': 1129409, 'comm': 'make', 'argv': 'make guest-component '}]

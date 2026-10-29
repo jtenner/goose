@@ -1,0 +1,32 @@
+{
+  "exit_status": 0,
+  "wall_ns": 54248378,
+  "user_us": 34692,
+  "system_us": 19273,
+  "peak_rss_kib": 34252,
+  "minor_faults": 7240,
+  "major_faults": 0,
+  "id": "00025-qualification-integers-A",
+  "utc": "2026-10-29T02:50:11.790666+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R5/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/samples/00025-qualification-integers-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R5/A/build-measure/goose",
+    "-O0",
+    "--jit",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/integers.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "3245b1c25a8325783307143ea6d90de3cdc64dbda57b4794f6155d25e2d1c926",
+  "binary_sha256": "39b16cbee48216411b4ebee75442be6bb0585f19d0ef4f042ba5be75d4e92735",
+  "start_tctl_millicelsius": 46250,
+  "end_tctl_millicelsius": 47000,
+  "thermal": [],
+  "stdout_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+  "stderr_sha256": "be02199bbdf32a3874e38ecf697fc83a488c51d5edbf51c26f2504521dae9352",
+  "output_valid": true
+}

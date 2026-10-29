@@ -1,0 +1,107 @@
+{
+  "item": "R5",
+  "frozen_at": "2026-10-29T02:56:56.203867+00:00",
+  "qualification_attempt": 0,
+  "cells": [
+    {
+      "name": "scalar",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/scalar.goose",
+      "flags": [
+        "-O0",
+        "--jit"
+      ],
+      "expected_stdout": "true\n",
+      "primary": true
+    },
+    {
+      "name": "integers",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/integers.goose",
+      "flags": [
+        "-O0",
+        "--jit"
+      ],
+      "expected_stdout": "true\n",
+      "primary": true
+    },
+    {
+      "name": "floats",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/floats.goose",
+      "flags": [
+        "-O0",
+        "--jit"
+      ],
+      "expected_stdout": "true\n",
+      "primary": true
+    },
+    {
+      "name": "nested",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/nested.goose",
+      "flags": [
+        "-O0",
+        "--jit"
+      ],
+      "expected_stdout": "true\n",
+      "primary": true
+    },
+    {
+      "name": "array",
+      "source": "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R5/inputs/array.goose",
+      "flags": [
+        "-O0",
+        "--jit"
+      ],
+      "expected_stdout": "true\n",
+      "primary": true
+    }
+  ],
+  "input_sha256": {
+    "scalar": "9b07237a13436caa11583e8398e7c130c69783d0fc25e9d43cab4c4baf911354",
+    "integers": "20d3d81a8aa5f110e51b2db891369770ab640c110f537ff2ec9373ade9fba79b",
+    "floats": "09b73b18fb6e54745dab505ddcd4eeca38478f8184ea1c543b547a3c3e014052",
+    "nested": "3d19dfe21f9e7409806a2e6d9d19ffe86e176749e1fe2e7b79e25d7c4c95728a",
+    "array": "2c40559a34dec1cde8ba55377e5ebbef09ce7acc0895b4f2c41257c452ee7229"
+  },
+  "builds": {
+    "A": {
+      "commit": "3ef85aa33971632971c80665f4b3dca7d4131dbc",
+      "tree": "56258f520d22a4c89f98b21b3ca35b89538d5237",
+      "archive_sha256": "068577b4965a22309c0dc6183aea2bb269ca11770104605596a76aa42e4e35da",
+      "source": "/tmp/goose-r2-measurements-20261029/R5/A",
+      "binary": "/tmp/goose-r2-measurements-20261029/R5/A/build-measure/goose",
+      "binary_sha256": "39b16cbee48216411b4ebee75442be6bb0585f19d0ef4f042ba5be75d4e92735",
+      "binary_bytes": 7161816,
+      "cmake_cache_sha256": "663b063a00c052da7d9415b7818a4307ec6f4ac99cdf95d61c4b7c9c97b2563b"
+    },
+    "B": {
+      "commit": "3e7a2ba5c14559e2dc2cc0ca9d6f4ace2bc5400f",
+      "tree": "c6268c0e00bae75065d5afb8fc07ee1c049d594f",
+      "archive_sha256": "1efc6c51345d2aedf0278b63fb8e40a95cebc39f665090ee723b4461da135dad",
+      "source": "/tmp/goose-r2-measurements-20261029/R5/B",
+      "binary": "/tmp/goose-r2-measurements-20261029/R5/B/build-measure/goose",
+      "binary_sha256": "dfe5b87f9eeff5572aa7688633b2a9c6a4a38498e08f892027f392213a2612d2",
+      "binary_bytes": 7161904,
+      "cmake_cache_sha256": "2d57492e8434d29de003323abd8722e84d5bdaa570a6ba1e221a853bb765bfda"
+    }
+  },
+  "warmup_blocks": 2,
+  "rounds": 3,
+  "accepted_blocks_per_round": 10,
+  "max_attempts_per_round": 13,
+  "start_tctl_max_millicelsius": 60000,
+  "max_cooling_seconds": 600,
+  "controls": "A second/first and B second/first wall times, each in [0.90,1.10]",
+  "point": "exp(median(log(paired block ratio))) per cell; equal-weight geometric mean over primary cells",
+  "ci": "20000 bootstrap paired block resamples within each cell; percentile 95%; independent cell resamples for aggregate",
+  "bootstrap_seed": 20261029,
+  "early_stop": "round one only; every accepted comparison >1; median pooled ratio >1.10; every control in [0.95,1.05]",
+  "verdict": "GAIN if aggregate CI upper <1 and no primary cell CI lower >1; LOSS if aggregate CI lower >1 or any cell CI lower >1.10; otherwise NEUTRAL. Neutral and loss park.",
+  "protocol_record": "../access/retained-paired-protocol.md",
+  "supersedes": "setup-plan-unused.json; no paired block was sampled with that plan",
+  "harness_sha256": {
+    "lane.py": "babb6c6597840b8746172fc5bc344fb97e78f25e921c0abe7425801b72794f1c",
+    "workloads.py": "6c1f95760c39286e5676d07e39ea2af5c8ac81363c8a3ef462622551f2bd3a82",
+    "measure.c": "d61aed90a1c2c9cfc9725d8c5cb2f335c3c6b400fa8b9759bf690bc40e6e03a2",
+    "build_pair.py": "91537e0341543374bb9cda9db6f7e8d436f803215e9535b66bb8dc7c0cf2db72"
+  },
+  "run_id": "R5-attempt-2"
+}

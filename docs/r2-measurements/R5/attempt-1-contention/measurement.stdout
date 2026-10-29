@@ -1,0 +1,47 @@
+measure-build exit 0
+COOLING 00083-warmup-scalar-A 61.75
+COOLING 00085-warmup-scalar-B 60.375
+COOLING 00086-warmup-scalar-A 60.125
+R5 scalar warmup 0 ACCEPT ratio 0.967779 controls [1.06448, 1.01849]
+COOLING 00090-warmup-scalar-B 60.125
+R5 scalar warmup 1 ACCEPT ratio 0.967679 controls [0.98128, 0.99831]
+COOLING 00092-warmup-integers-B 60.125
+COOLING 00094-warmup-integers-A 61.125
+R5 integers warmup 0 ACCEPT ratio 0.973579 controls [1.02189, 1.02367]
+COOLING 00096-warmup-integers-A 60.625
+COOLING 00098-warmup-integers-B 61.25
+R5 integers warmup 1 ACCEPT ratio 1.003451 controls [1.00549, 0.98663]
+COOLING 00099-warmup-floats-A 60.375
+COOLING 00101-warmup-floats-B 61.5
+COOLING 00102-warmup-floats-A 60.625
+R5 floats warmup 0 ACCEPT ratio 0.997664 controls [1.01495, 1.01143]
+COOLING 00104-warmup-floats-A 60.375
+R5 floats warmup 1 ACCEPT ratio 0.979226 controls [0.97566, 1.00482]
+COOLING 00107-warmup-nested-A 60.375
+COOLING 00109-warmup-nested-B 61.375
+R5 nested warmup 0 ACCEPT ratio 0.987963 controls [1.00701, 0.99914]
+COOLING 00111-warmup-nested-B 61.0
+COOLING 00112-warmup-nested-A 60.125
+COOLING 00113-warmup-nested-A 60.625
+COOLING 00114-warmup-nested-B 60.625
+R5 nested warmup 1 REJECT ratio 1.049818 controls [1.00064, 1.10999]
+COOLING 00116-warmup-nested-B 63.0
+R5 nested warmup 2 ACCEPT ratio 0.997851 controls [0.98232, 1.00119]
+COOLING 00121-warmup-array-B 60.5
+R5 array warmup 0 ACCEPT ratio 1.004113 controls [1.00666, 0.99218]
+R5 array warmup 1 ACCEPT ratio 1.001046 controls [0.98713, 1.01272]
+COOLING 00127-round1-scalar-A 60.875
+R5 scalar round1 2 ACCEPT ratio 1.010483 controls [1.03454, 0.9634]
+R5 scalar round1 3 ACCEPT ratio 1.018021 controls [1.02677, 0.98901]
+R5 scalar round1 4 ACCEPT ratio 0.999762 controls [1.09747, 0.97483]
+COOLING 00141-round1-scalar-A 60.25
+R5 scalar round1 5 ACCEPT ratio 0.989892 controls [1.03418, 0.9682]
+R5 scalar round1 6 ACCEPT ratio 1.008514 controls [1.03338, 0.95681]
+R5 scalar round1 7 ACCEPT ratio 0.989209 controls [1.0708, 0.98291]
+COOLING 00153-round1-scalar-B 60.625
+R5 scalar round1 8 ACCEPT ratio 0.986322 controls [1.01867, 0.93518]
+R5 scalar round1 9 ACCEPT ratio 0.982003 controls [1.09357, 1.02521]
+R5 scalar round1 10 ACCEPT ratio 0.928939 controls [0.96828, 0.99722]
+COOLING 00165-round1-scalar-A 60.5
+R5 scalar round1 11 ACCEPT ratio 0.976876 controls [1.03814, 0.99512]
+R5 integers round1 2 ACCEPT ratio 1.003062 controls [0.99282, 1.00241]

@@ -1,12 +1,12 @@
 # Goose R2 measurements
 
-Status: preparation. No timing sample has started. No performance verdict is assigned.
+Status: R5 sampling in progress. The first partial attempt stopped at a start gate when new Doom builds appeared. That attempt has no complete round or verdict and is excluded from the restart. All other items remain unmeasured.
 
 Source handoff: `9f5c5c89cf24793ae76ba5e082432a3da304fe84:docs/goose-r2-fix-wave.md`. All 12 exact heads and baseline ancestry were checked. Original source reports are retained per item.
 
 The user grants this work the single laptop lease. Local execution is in the Podman container on the Ryzen 7 8845HS laptop. The host k10temp Tctl sensor is readable at `/sys/class/hwmon/hwmon8/temp1_input`; its label and device name are checked before each sample. SSH rejects the current key and Desktop Commander is offline. Those remote failures do not prevent local execution.
 
-The prior campaign ledger is `/home/dev/Projects/starshine-goose-campaign-20261023/performance-lock.json`. Its current owner and reservation are null, and all old leases are complete. The last Binaryen comparison lease is RELEASED. Snapshots are in `r2-measurements/access/`. Laptop quiet-window notices were sent to the two active Slipstream workers. Timing waits for quiet owner state.
+The prior campaign ledger is `/home/dev/Projects/starshine-goose-campaign-20261023/performance-lock.json`. Its current owner and reservation are null, and all old leases are complete. The last Binaryen comparison lease is RELEASED. Snapshots are in `r2-measurements/access/`. Laptop quiet-window acknowledgements are retained from OI, Slipstream box work, and Doom. Each reports active 0, queued 0, unreaped 0 and holds new laptop work until WINDOW CLOSED.
 
 Ratio is candidate / baseline. Less than 1 is faster. A blank verdict means unmeasured, not neutral. All fixes remain on their branches. Nothing is landed or pushed.
 
