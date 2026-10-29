@@ -5,8 +5,9 @@ sys.path.insert(0,str(root/'scripts'))
 import toolchain as tc
 os.environ.update(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1', UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1', GOOSE_HOME=str(root/'build/goose-home'))
 tc.use_sanitizer_suppressions()
-exe=root/'build18/goose'
-outdir=Path('/tmp/goose-pr131-diagnosis/results');outdir.mkdir(exist_ok=True)
+exe=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else root/'build18/goose'
+outdir=Path(sys.argv[3]).resolve() if len(sys.argv)>3 else Path('/tmp/goose-pr131-diagnosis/results')
+outdir.mkdir(parents=True,exist_ok=True)
 cc=tc.CC('clang','/usr/bin/clang-18','/usr/bin/clang++-18','gcc','Clang 18.1.8')
 runtime=tc.GooseRuntime(exe,outdir/'runtime')
 fixture=root/'test/codegen/forward_adaptation.goose'

@@ -1,0 +1,104 @@
+1252: typedef struct E_g E_g;
+1253: enum {
+1254:     E_g_A_g_k = 0,
+1255:     E_g_B_g_k = 1,
+1256: };
+1257: 
+1258: typedef struct E_g_A_p E_g_A_p;
+1259: struct E_g_A_p {
+1260:     gs_i64 n_g;
+1261: };
+1262: 
+1263: typedef struct E_g_B_p E_g_B_p;
+1264: struct E_g_B_p {
+1265:     gs_i64 s_g;
+1266: };
+1267: 
+1268: struct E_g {
+1269:     uint8_t tag;
+1270:     union {
+1271:         E_g_A_p v_A_g;
+1272:         E_g_B_p v_B_g;
+1273:     } u;
+1274: };
+1275: 
+
+1887:     for (gs_i64 k_g_2 = 0; k_g_2 < t25; k_g_2++) {
+1888:         t28 = fixed_g(k_g_2, &n_g, gs_sp + 0);
+1889:         e_g = t28;
+1890:         uint8_t *v_g = t172;
+1891:         uint8_t *t29 = t172;
+
+2856: static E_g fixed_g(gs_i64 k_g, gs_i64 *gs_r1, int64_t gs_sp) {
+2857:     E_g t0;
+2858:     to_fixed_g(k_g, 1, gs_sp + 0);
+2859:     if (gs_rf) {
+2860:         if (gs_rf == 5) {
+2861:             gs_rf = 0;
+2862:             *gs_r1 = gs_lret_5_1;
+2863:             return gs_lret_5_0;
+2864:         } else {
+2865:             gs_panic("unexpected long-distance return");
+2866:         }
+2867:     }
+2868:     GS_UNREACHABLE(gs_file0, 74);
+2869:     t0 = (E_g){0};
+2870:     return t0;
+2871: }
+2872: 
+2873: static void to_fixed_g(gs_i64 k_g, gs_i64 n_g, int64_t gs_sp) {
+2874:     E_g_B_p t0;
+2875:     E_g_B_p t1;
+2876:     E_g t2;
+2877:     gs_i64 t5;
+2878:     E_g t6;
+2879:     if ((uint8_t)((gs_i64)((gs_i64)(n_g)) > (gs_i64)(0))) {
+2880:         to_fixed_g(k_g, gs_sub_i64((gs_i64)(n_g), 1, gs_file0, 70), gs_sp + 0);
+2881:         if (gs_rf) {
+2882:             return;
+2883:         }
+2884:     }
+2885:     if ((uint8_t)((gs_i64)((gs_i64)(k_g)) == (gs_i64)(0))) {
+2886:         t1 = variant_g(&gs_lret_5_1);
+2887:         t2.tag = E_g_B_g_k;
+2888:         t2.u.v_B_g = t1;
+2889:         gs_lret_5_0 = t2;
+2890:         gs_rf = 5;
+2891:         return;
+2892:     }
+2893:     uint8_t *t3 = GS(gs_sp + 0)->top;
+2894:     uint8_t *t4 = GS(gs_sp + 0)->top;
+2895:     t5 = varadt_g(GS(gs_sp + 0), gs_sp + 1);
+2896:     t6.tag = *(uint8_t *)(t4);
+2897:     switch (t6.tag) {
+2898:     case E_g_A_g_k:
+2899:         GS_MEMCPY(&t6.u.v_A_g, t4 + 1, 8);
+2900:         break;
+2901:     case E_g_B_g_k:
+2902:         GS_MEMCPY(&t6.u.v_B_g, t4 + 1, 8);
+2903:         break;
+2904:     }
+2905:     gs_lret_5_0 = t6;
+2906:     gs_lret_5_1 = t5;
+2907:     GS(gs_sp + 0)->top = t3;
+2908:     gs_rf = 5;
+2909:     return;
+2910:     return;
+2911: }
+2912: 
+2913: static GS_INLINE E_g_B_p variant_g(gs_i64 *gs_r1) {
+2914:     E_g_B_p t0;
+2915:     E_g_B_p t1;
+2916:     gs_i64 t2;
+2917:     E_g_B_p t3;
+2918:     t1.s_g = 3;
+2919:     t0 = t1;
+2920:     t2 = 4;
+2921:     *gs_r1 = t2;
+2922:     return t0;
+2923:     GS_UNREACHABLE(gs_file0, 32);
+2924:     t3 = (E_g_B_p){0};
+2925:     return t3;
+2926: }
+2927: 
+2928: static GS_INLINE gs_i64 varadt_g(gs_stack *gs_dst0, int64_t gs_sp) {

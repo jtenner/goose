@@ -1,0 +1,122 @@
+[  9%] Building C object CMakeFiles/goose_shaderc.dir/src/shaderc.c.o
+[  9%] Building C object CMakeFiles/libtcc.dir/third_party/tinycc/libtcc.c.o
+[ 13%] Linking C static library libgoose_shaderc.a
+[ 18%] Linking C static library libtcc.a
+[ 18%] Built target goose_shaderc
+[ 18%] Built target libtcc
+[ 18%] Built target goose_version
+[ 22%] Building C object CMakeFiles/tcc_driver.dir/third_party/tinycc/tcc.c.o
+[ 27%] Linking C executable tcc/tcc
+[ 27%] Built target tcc_driver
+[ 36%] tcc lib/libtcc1.c
+[ 36%] tcc lib/dsohandle.c
+[ 45%] tcc lib/stdatomic.c
+[ 45%] tcc lib/va_list.c
+[ 50%] tcc lib/atomic.S
+[ 54%] tcc lib/builtin.c
+[ 59%] tcc lib/alloca.S
+[ 63%] tcc lib/alloca-bt.S
+[ 72%] tcc -ar libtcc1.a
+[ 72%] tcc lib/runmain.c
+[ 72%] Built target tcc_runtime
+[ 81%] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o
+[ 81%] Building CXX object CMakeFiles/goose.dir/src/process.cpp.o
+[ 86%] Building CXX object CMakeFiles/goose.dir/src/version.cpp.o
+[ 90%] Building CXX object CMakeFiles/goose.dir/src/progress.cpp.o
+[ 95%] Building C object CMakeFiles/goose.dir/src/jit_runtime.c.o
+In file included from /tmp/goose-pr131-diagnosis/pr131/src/jit_runtime.c:19:
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_impl.h:595:1: warning: function declared 'noreturn' should not return [-Winvalid-noreturn]
+  595 | }
+      | ^
+In file included from /tmp/goose-pr131-diagnosis/pr131/src/jit_runtime.c:18:
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:426:17: warning: unused function 'gs_bytemask' [-Wunused-function]
+  426 | static uint64_t gs_bytemask(int64_t k) {
+      |                 ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:466:13: warning: unused function 'gs_memmove' [-Wunused-function]
+  466 | static void gs_memmove(void *dst, const void *src, size_t n) {
+      |             ^~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:485:12: warning: unused function 'gs_memeq' [-Wunused-function]
+  485 | static int gs_memeq(const void *a, const void *b, size_t n) {
+      |            ^~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:749:17: warning: unused function 'gs_divu_gen' [-Wunused-function]
+  749 | static uint64_t gs_divu_gen(uint64_t d, uint8_t *more) {
+      |                 ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:775:17: warning: unused function 'gs_divu_q' [-Wunused-function]
+  775 | static uint64_t gs_divu_q(uint64_t x, uint64_t magic, uint8_t more) {
+      |                 ^~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:792:17: warning: unused function 'gs_divu32_gen' [-Wunused-function]
+  792 | static uint32_t gs_divu32_gen(uint32_t d, uint8_t *more) {
+      |                 ^~~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:813:17: warning: unused function 'gs_divu32_q' [-Wunused-function]
+  813 | static uint32_t gs_divu32_q(uint32_t x, uint32_t magic, uint8_t more) {
+      |                 ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:833:16: warning: unused function 'gs_f2iwrap' [-Wunused-function]
+  833 | static int64_t gs_f2iwrap(double d) {
+      |                ^~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:1110:28: warning: unused function 'gs_uleb_read_slow' [-Wunused-function]
+ 1110 | static GS_NOINLINE int64_t gs_uleb_read_slow(const uint8_t *p) {
+      |                            ^~~~~~~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:1114:28: warning: unused function 'gs_uleb_size_slow' [-Wunused-function]
+ 1114 | static GS_NOINLINE int64_t gs_uleb_size_slow(const uint8_t *p) {
+      |                            ^~~~~~~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:1131:16: warning: unused function 'gs_zig_read' [-Wunused-function]
+ 1131 | static int64_t gs_zig_read(const uint8_t *p) {
+      |                ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:1136:16: warning: unused function 'gs_zig_write' [-Wunused-function]
+ 1136 | static int64_t gs_zig_write(uint8_t *p, int64_t v) {
+      |                ^~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:1170:16: warning: unused function 'gs_zig_check' [-Wunused-function]
+ 1170 | static int64_t gs_zig_check(const uint8_t *p, const uint8_t *end, int64_t *out) {
+      |                ^~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime.h:1191:12: warning: unused function 'gs_is_le' [-Wunused-function]
+ 1191 | static int gs_is_le(void) {
+      |            ^~~~~~~~
+In file included from /tmp/goose-pr131-diagnosis/pr131/src/jit_runtime.c:19:
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_impl.h:574:12: warning: unused function 'gs_end_first' [-Wunused-function]
+  574 | static int gs_end_first(void) {
+      |            ^~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_impl.h:578:25: warning: unused function 'gs_park' [-Wunused-function]
+  578 | static GS_NORETURN void gs_park(void) {
+      |                         ^~~~~~~
+In file included from /tmp/goose-pr131-diagnosis/pr131/src/jit_runtime.c:21:
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:33:16: warning: unused function 'gs_ffi_cstr' [-Wunused-function]
+   33 | static uint8_t gs_ffi_cstr(uint64_t p, gs_rref out) {
+      |                ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:39:16: warning: unused function 'gs_ffi_bytes' [-Wunused-function]
+   39 | static uint8_t gs_ffi_bytes(uint64_t p, int64_t n, gs_rref out) {
+      |                ^~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:57:15: warning: unused function 'gs_sqrt' [-Wunused-function]
+   57 | static double gs_sqrt(double x) { return __builtin_elementwise_sqrt(x); }
+      |               ^~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:58:14: warning: unused function 'gs_sqrtf' [-Wunused-function]
+   58 | static float gs_sqrtf(float x) { return __builtin_elementwise_sqrt(x); }
+      |              ^~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:88:15: warning: unused function 'gs_mul_add' [-Wunused-function]
+   88 | static double gs_mul_add(double x, double y, double z) {
+      |               ^~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:91:14: warning: unused function 'gs_mul_addf' [-Wunused-function]
+   91 | static float gs_mul_addf(float x, float y, float z) {
+      |              ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:142:16: warning: unused function 'gs_find_any' [-Wunused-function]
+  142 | static int64_t gs_find_any(sl_u8 s, const void *set) { return gs_scan_any(s.data, s.len, set); }
+      |                ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:143:16: warning: unused function 'gs_find_pair' [-Wunused-function]
+  143 | static int64_t gs_find_pair(sl_u8 s, const void *a, int64_t d, const void *b) {
+      |                ^~~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:153:16: warning: unused function 'gs_popcount' [-Wunused-function]
+  153 | static int64_t gs_popcount(uint64_t x) {
+      |                ^~~~~~~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:167:16: warning: unused function 'gs_clz' [-Wunused-function]
+  167 | static int64_t gs_clz(uint64_t x) {
+      |                ^~~~~~
+/tmp/goose-pr131-diagnosis/pr131/src/runtime/runtime_ext.h:183:16: warning: unused function 'gs_ctz' [-Wunused-function]
+  183 | static int64_t gs_ctz(uint64_t x) {
+      |                ^~~~~~
+28 warnings generated.
+In file included from /tmp/goose-pr131-diagnosis/pr131/src/main.cpp:47:
+/tmp/goose-pr131-diagnosis/pr131/src/toolchain.h:117:14: warning: variable 'wait' set but not used [-Wunused-but-set-variable]
+  117 |     for (int wait = 1;; wait *= 2) {
+      |              ^
+1 warning generated.
+[100%] Linking CXX executable goose
+[100%] Built target goose
