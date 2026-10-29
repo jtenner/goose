@@ -91,12 +91,16 @@ def r3(root,n=320):
 
 
 def r4(root,n=320):
+    n *= 8
     out=[]
     for name, a, b, param, body in [('scalar','11','22','i64','print(x);'),('fixed','[1, 2]','[3, 4]','i64[2]','print(x.len);'),('slice','aa[..]','bb[..]','i64[:]','print(x.len);'),('untyped','11','22','','print(x);')]:
         text='\n'.join(f'fn values_{i}<F>(c: bool) {{ var aa = [1, 2]; var bb = [3, 4]; F(if c {{ {a} }} else {{ {b} }}); }}' for i in range(n))
         annotation=(': '+param) if param else ''
         text+='\nfn main() {\n'+'\n'.join(f'values_{i}(true) {{ x{annotation} => {body} }}; values_{i}(false) {{ x{annotation} => {body} }};' for i in range(n))+'\n}\n'
         out.append(cell(root,name,text))
+    text='\n'.join(f'fn arrays_{i}<F>(c: bool) {{ var a = [1, 2]; var b = [3, 4, 5]; F(if c {{ a[..] }} else {{ b[..] }}); }}\nfn generic_{i}<T>(sample: T, c: bool) {{ arrays_{i}(c) {{ x: T => print(x.len); }}; }}' for i in range(n))
+    text+='\nfn main() { var data = [7]; let sample: i64[:] = data;\n'+'\n'.join(f'generic_{i}(sample,true); generic_{i}(sample,false);' for i in range(n))+'\n}\n'
+    out.append(cell(root,'generic_explicit_slice',text))
     return out+[control(root,n)]
 
 
