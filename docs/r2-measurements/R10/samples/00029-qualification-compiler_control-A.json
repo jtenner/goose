@@ -1,0 +1,56 @@
+{
+  "exit_status": 0,
+  "wall_ns": 598823913,
+  "user_us": 429846,
+  "system_us": 168724,
+  "peak_rss_kib": 380884,
+  "minor_faults": 84081,
+  "major_faults": 0,
+  "id": "00029-qualification-compiler_control-A",
+  "utc": "2026-10-29T04:37:17.548113+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00029-qualification-compiler_control-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/compiler_control.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "3a856af74b256b471c296b6790195b86890a3e3246c098338396be6cb2ec1115",
+  "binary_sha256": "3b6b617f7432bfd22a0327a20fa75042321173833edcf8035860dc2fa26f2283",
+  "start_tctl_millicelsius": 59875,
+  "end_tctl_millicelsius": 62375,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:37:17.648212+00:00",
+      "tctl_millicelsius": 60125
+    },
+    {
+      "utc": "2026-10-29T04:37:17.748654+00:00",
+      "tctl_millicelsius": 60125
+    },
+    {
+      "utc": "2026-10-29T04:37:17.849097+00:00",
+      "tctl_millicelsius": 60500
+    },
+    {
+      "utc": "2026-10-29T04:37:17.949541+00:00",
+      "tctl_millicelsius": 60875
+    },
+    {
+      "utc": "2026-10-29T04:37:18.049999+00:00",
+      "tctl_millicelsius": 61125
+    },
+    {
+      "utc": "2026-10-29T04:37:18.151184+00:00",
+      "tctl_millicelsius": 62375
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

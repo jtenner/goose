@@ -30,6 +30,10 @@ for item in manifest:
     audit = read(r / 'audit.json')
     rows = jsonl(r / 'raw.jsonl')
     samples = {x['id']: x for x in rows}
+    cells_by_source = {x['source']: x for x in plan['cells']}
+    qualification_hashes = {}
+    for path in (r / 'qualification-inputs').glob('attempt-*/*.goose'):
+        qualification_hashes.setdefault(path.name, set()).add(sha(path))
     blocks = jsonl(r / 'blocks.jsonl')
     assert len(samples) == len(rows), name
     assert cleanup['scratch_absent'] and not (SCRATCH / name).exists(), name
@@ -48,6 +52,12 @@ for item in manifest:
         prefix = r / 'samples' / row['id']
         for stream in ['stdout', 'stderr']:
             assert sha(prefix.with_suffix('.' + stream)) == row[stream + '_sha256'], (name, row['id'], stream)
+        cell = cells_by_source[row['argv'][-1]]
+        assert prefix.with_suffix('.stdout').read_text() == cell['expected_stdout'], (name, row['id'])
+        if row['phase'] == 'qualification':
+            assert row['source_sha256'] in qualification_hashes[Path(cell['source']).name], (name, row['id'])
+        else:
+            assert row['source_sha256'] == plan['input_sha256'][cell['name']], (name, row['id'])
         metrics = read(prefix.with_suffix('.metrics.json'))
         for key, value in metrics.items():
             assert row[key] == value, (name, row['id'], key)

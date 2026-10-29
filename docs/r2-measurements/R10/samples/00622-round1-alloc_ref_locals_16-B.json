@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 854661869,
+  "user_us": 798149,
+  "system_us": 56151,
+  "peak_rss_kib": 80576,
+  "minor_faults": 20378,
+  "major_faults": 0,
+  "id": "00622-round1-alloc_ref_locals_16-B",
+  "utc": "2026-10-29T04:58:18.716808+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00622-round1-alloc_ref_locals_16-B.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/B/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/alloc_ref_locals_16.goose"
+  ],
+  "phase": "round1",
+  "side": "B",
+  "source_sha256": "16dac052faa4ad6c8e755bca86717b61551a929632458d0668d37fde9931d15d",
+  "binary_sha256": "ee7e0899a597b1f7f3f30cf807b56adcdcd1783ff943eee0fbe98440f02b85a1",
+  "start_tctl_millicelsius": 59000,
+  "end_tctl_millicelsius": 69250,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:58:18.816904+00:00",
+      "tctl_millicelsius": 59625
+    },
+    {
+      "utc": "2026-10-29T04:58:18.917338+00:00",
+      "tctl_millicelsius": 61375
+    },
+    {
+      "utc": "2026-10-29T04:58:19.017812+00:00",
+      "tctl_millicelsius": 62625
+    },
+    {
+      "utc": "2026-10-29T04:58:19.118233+00:00",
+      "tctl_millicelsius": 64375
+    },
+    {
+      "utc": "2026-10-29T04:58:19.218658+00:00",
+      "tctl_millicelsius": 65625
+    },
+    {
+      "utc": "2026-10-29T04:58:19.319083+00:00",
+      "tctl_millicelsius": 66875
+    },
+    {
+      "utc": "2026-10-29T04:58:19.419505+00:00",
+      "tctl_millicelsius": 68375
+    },
+    {
+      "utc": "2026-10-29T04:58:19.519998+00:00",
+      "tctl_millicelsius": 69125
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 850319756,
+  "user_us": 789919,
+  "system_us": 60146,
+  "peak_rss_kib": 88748,
+  "minor_faults": 22466,
+  "major_faults": 0,
+  "id": "00353-round1-append_locals_16-A",
+  "utc": "2026-10-29T04:47:52.527852+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00353-round1-append_locals_16-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/append_locals_16.goose"
+  ],
+  "phase": "round1",
+  "side": "A",
+  "source_sha256": "f1009a7159d017f2fc3aebd9a4873fb73a17f5c1b6a2fd95c895f595a2de1e60",
+  "binary_sha256": "3b6b617f7432bfd22a0327a20fa75042321173833edcf8035860dc2fa26f2283",
+  "start_tctl_millicelsius": 56625,
+  "end_tctl_millicelsius": 65750,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:47:52.627921+00:00",
+      "tctl_millicelsius": 56875
+    },
+    {
+      "utc": "2026-10-29T04:47:52.728326+00:00",
+      "tctl_millicelsius": 57875
+    },
+    {
+      "utc": "2026-10-29T04:47:52.828740+00:00",
+      "tctl_millicelsius": 59250
+    },
+    {
+      "utc": "2026-10-29T04:47:52.929142+00:00",
+      "tctl_millicelsius": 60875
+    },
+    {
+      "utc": "2026-10-29T04:47:53.029704+00:00",
+      "tctl_millicelsius": 61750
+    },
+    {
+      "utc": "2026-10-29T04:47:53.130036+00:00",
+      "tctl_millicelsius": 63375
+    },
+    {
+      "utc": "2026-10-29T04:47:53.230446+00:00",
+      "tctl_millicelsius": 64250
+    },
+    {
+      "utc": "2026-10-29T04:47:53.330853+00:00",
+      "tctl_millicelsius": 65375
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

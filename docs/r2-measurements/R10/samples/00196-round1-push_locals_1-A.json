@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 783124456,
+  "user_us": 730935,
+  "system_us": 51924,
+  "peak_rss_kib": 65792,
+  "minor_faults": 16046,
+  "major_faults": 0,
+  "id": "00196-round1-push_locals_1-A",
+  "utc": "2026-10-29T04:42:11.653337+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00196-round1-push_locals_1-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/push_locals_1.goose"
+  ],
+  "phase": "round1",
+  "side": "A",
+  "source_sha256": "1b5330856c7af17dfeef7acccb5629c99ae7eb387c551b91ef09f32c6d6d2951",
+  "binary_sha256": "3b6b617f7432bfd22a0327a20fa75042321173833edcf8035860dc2fa26f2283",
+  "start_tctl_millicelsius": 54625,
+  "end_tctl_millicelsius": 64375,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:42:11.753491+00:00",
+      "tctl_millicelsius": 54500
+    },
+    {
+      "utc": "2026-10-29T04:42:11.853927+00:00",
+      "tctl_millicelsius": 56750
+    },
+    {
+      "utc": "2026-10-29T04:42:11.954331+00:00",
+      "tctl_millicelsius": 58375
+    },
+    {
+      "utc": "2026-10-29T04:42:12.054759+00:00",
+      "tctl_millicelsius": 59625
+    },
+    {
+      "utc": "2026-10-29T04:42:12.155173+00:00",
+      "tctl_millicelsius": 61625
+    },
+    {
+      "utc": "2026-10-29T04:42:12.256411+00:00",
+      "tctl_millicelsius": 62375
+    },
+    {
+      "utc": "2026-10-29T04:42:12.356828+00:00",
+      "tctl_millicelsius": 63750
+    },
+    {
+      "utc": "2026-10-29T04:42:12.457306+00:00",
+      "tctl_millicelsius": 64500
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

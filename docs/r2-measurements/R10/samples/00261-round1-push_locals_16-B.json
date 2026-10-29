@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 816043650,
+  "user_us": 759864,
+  "system_us": 55990,
+  "peak_rss_kib": 80632,
+  "minor_faults": 20380,
+  "major_faults": 0,
+  "id": "00261-round1-push_locals_16-B",
+  "utc": "2026-10-29T04:44:31.393693+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00261-round1-push_locals_16-B.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/B/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/push_locals_16.goose"
+  ],
+  "phase": "round1",
+  "side": "B",
+  "source_sha256": "daa143fd7289eea82030aa1366345f3d7f18ed5ec251a90ce40c2a09f7270602",
+  "binary_sha256": "ee7e0899a597b1f7f3f30cf807b56adcdcd1783ff943eee0fbe98440f02b85a1",
+  "start_tctl_millicelsius": 54625,
+  "end_tctl_millicelsius": 64125,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:44:31.493787+00:00",
+      "tctl_millicelsius": 54500
+    },
+    {
+      "utc": "2026-10-29T04:44:31.594247+00:00",
+      "tctl_millicelsius": 56250
+    },
+    {
+      "utc": "2026-10-29T04:44:31.694645+00:00",
+      "tctl_millicelsius": 58125
+    },
+    {
+      "utc": "2026-10-29T04:44:31.795055+00:00",
+      "tctl_millicelsius": 59375
+    },
+    {
+      "utc": "2026-10-29T04:44:31.895468+00:00",
+      "tctl_millicelsius": 61250
+    },
+    {
+      "utc": "2026-10-29T04:44:31.995861+00:00",
+      "tctl_millicelsius": 62125
+    },
+    {
+      "utc": "2026-10-29T04:44:32.096289+00:00",
+      "tctl_millicelsius": 63500
+    },
+    {
+      "utc": "2026-10-29T04:44:32.196727+00:00",
+      "tctl_millicelsius": 64750
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

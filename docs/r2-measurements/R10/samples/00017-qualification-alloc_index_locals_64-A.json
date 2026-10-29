@@ -1,0 +1,68 @@
+{
+  "exit_status": 0,
+  "wall_ns": 910982803,
+  "user_us": 862831,
+  "system_us": 47935,
+  "peak_rss_kib": 127040,
+  "minor_faults": 32301,
+  "major_faults": 0,
+  "id": "00017-qualification-alloc_index_locals_64-A",
+  "utc": "2026-10-29T04:36:59.830088+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00017-qualification-alloc_index_locals_64-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/alloc_index_locals_64.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "83dbb15e8e052d789f80f3eaf3460adf3a13363c8163f22f95dcf550e0879ee4",
+  "binary_sha256": "3b6b617f7432bfd22a0327a20fa75042321173833edcf8035860dc2fa26f2283",
+  "start_tctl_millicelsius": 59625,
+  "end_tctl_millicelsius": 68750,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:36:59.930165+00:00",
+      "tctl_millicelsius": 60250
+    },
+    {
+      "utc": "2026-10-29T04:37:00.030611+00:00",
+      "tctl_millicelsius": 60625
+    },
+    {
+      "utc": "2026-10-29T04:37:00.131032+00:00",
+      "tctl_millicelsius": 62500
+    },
+    {
+      "utc": "2026-10-29T04:37:00.231445+00:00",
+      "tctl_millicelsius": 63375
+    },
+    {
+      "utc": "2026-10-29T04:37:00.331861+00:00",
+      "tctl_millicelsius": 64625
+    },
+    {
+      "utc": "2026-10-29T04:37:00.432277+00:00",
+      "tctl_millicelsius": 66125
+    },
+    {
+      "utc": "2026-10-29T04:37:00.532722+00:00",
+      "tctl_millicelsius": 66875
+    },
+    {
+      "utc": "2026-10-29T04:37:00.633152+00:00",
+      "tctl_millicelsius": 68375
+    },
+    {
+      "utc": "2026-10-29T04:37:00.733676+00:00",
+      "tctl_millicelsius": 68750
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

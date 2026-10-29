@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 801614924,
+  "user_us": 773382,
+  "system_us": 28050,
+  "peak_rss_kib": 65944,
+  "minor_faults": 16047,
+  "major_faults": 0,
+  "id": "00586-round1-alloc_ref_locals_1-A",
+  "utc": "2026-10-29T04:56:44.787990+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00586-round1-alloc_ref_locals_1-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/alloc_ref_locals_1.goose"
+  ],
+  "phase": "round1",
+  "side": "A",
+  "source_sha256": "b9d71a986b58bbce723ad8e7ad595f8c4e28551ec003df9b256d73eb53beba50",
+  "binary_sha256": "3b6b617f7432bfd22a0327a20fa75042321173833edcf8035860dc2fa26f2283",
+  "start_tctl_millicelsius": 58000,
+  "end_tctl_millicelsius": 67625,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:56:44.888085+00:00",
+      "tctl_millicelsius": 58625
+    },
+    {
+      "utc": "2026-10-29T04:56:44.988484+00:00",
+      "tctl_millicelsius": 59875
+    },
+    {
+      "utc": "2026-10-29T04:56:45.088893+00:00",
+      "tctl_millicelsius": 61500
+    },
+    {
+      "utc": "2026-10-29T04:56:45.189168+00:00",
+      "tctl_millicelsius": 63125
+    },
+    {
+      "utc": "2026-10-29T04:56:45.289572+00:00",
+      "tctl_millicelsius": 64125
+    },
+    {
+      "utc": "2026-10-29T04:56:45.389887+00:00",
+      "tctl_millicelsius": 65875
+    },
+    {
+      "utc": "2026-10-29T04:56:45.490307+00:00",
+      "tctl_millicelsius": 66750
+    },
+    {
+      "utc": "2026-10-29T04:56:45.590646+00:00",
+      "tctl_millicelsius": 67625
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 822702878,
+  "user_us": 790543,
+  "system_us": 31941,
+  "peak_rss_kib": 74076,
+  "minor_faults": 18133,
+  "major_faults": 0,
+  "id": "00325-round1-append_locals_1-B",
+  "utc": "2026-10-29T04:46:35.469362+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00325-round1-append_locals_1-B.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/B/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/append_locals_1.goose"
+  ],
+  "phase": "round1",
+  "side": "B",
+  "source_sha256": "76a902969e2b9c75bd525da34eaaa98fc51657d642cf3880074cb81c6f38da69",
+  "binary_sha256": "ee7e0899a597b1f7f3f30cf807b56adcdcd1783ff943eee0fbe98440f02b85a1",
+  "start_tctl_millicelsius": 54375,
+  "end_tctl_millicelsius": 63750,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:46:35.569467+00:00",
+      "tctl_millicelsius": 54375
+    },
+    {
+      "utc": "2026-10-29T04:46:35.669895+00:00",
+      "tctl_millicelsius": 56500
+    },
+    {
+      "utc": "2026-10-29T04:46:35.770299+00:00",
+      "tctl_millicelsius": 57625
+    },
+    {
+      "utc": "2026-10-29T04:46:35.870588+00:00",
+      "tctl_millicelsius": 59375
+    },
+    {
+      "utc": "2026-10-29T04:46:35.971003+00:00",
+      "tctl_millicelsius": 60625
+    },
+    {
+      "utc": "2026-10-29T04:46:36.071428+00:00",
+      "tctl_millicelsius": 61875
+    },
+    {
+      "utc": "2026-10-29T04:46:36.171820+00:00",
+      "tctl_millicelsius": 63500
+    },
+    {
+      "utc": "2026-10-29T04:46:36.272138+00:00",
+      "tctl_millicelsius": 64125
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

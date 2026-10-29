@@ -1,0 +1,68 @@
+{
+  "exit_status": 0,
+  "wall_ns": 887805546,
+  "user_us": 807611,
+  "system_us": 79961,
+  "peak_rss_kib": 127688,
+  "minor_faults": 32428,
+  "major_faults": 0,
+  "id": "00299-round1-push_locals_64-A",
+  "utc": "2026-10-29T04:45:46.455461+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00299-round1-push_locals_64-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/push_locals_64.goose"
+  ],
+  "phase": "round1",
+  "side": "A",
+  "source_sha256": "e0227249d8c00f2250cdcfe298718a816f6f6786342a2b9405dd1eaa63dbdaad",
+  "binary_sha256": "3b6b617f7432bfd22a0327a20fa75042321173833edcf8035860dc2fa26f2283",
+  "start_tctl_millicelsius": 56250,
+  "end_tctl_millicelsius": 64375,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:45:46.555559+00:00",
+      "tctl_millicelsius": 56250
+    },
+    {
+      "utc": "2026-10-29T04:45:46.655988+00:00",
+      "tctl_millicelsius": 57250
+    },
+    {
+      "utc": "2026-10-29T04:45:46.756405+00:00",
+      "tctl_millicelsius": 58250
+    },
+    {
+      "utc": "2026-10-29T04:45:46.856816+00:00",
+      "tctl_millicelsius": 59875
+    },
+    {
+      "utc": "2026-10-29T04:45:46.957242+00:00",
+      "tctl_millicelsius": 61125
+    },
+    {
+      "utc": "2026-10-29T04:45:47.057702+00:00",
+      "tctl_millicelsius": 62125
+    },
+    {
+      "utc": "2026-10-29T04:45:47.158117+00:00",
+      "tctl_millicelsius": 63750
+    },
+    {
+      "utc": "2026-10-29T04:45:47.258548+00:00",
+      "tctl_millicelsius": 64250
+    },
+    {
+      "utc": "2026-10-29T04:45:47.358966+00:00",
+      "tctl_millicelsius": 64500
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 838640113,
+  "user_us": 786281,
+  "system_us": 52151,
+  "peak_rss_kib": 79228,
+  "minor_faults": 20056,
+  "major_faults": 0,
+  "id": "00015-qualification-alloc_index_locals_16-A",
+  "utc": "2026-10-29T04:36:53.080388+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00015-qualification-alloc_index_locals_16-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/alloc_index_locals_16.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "35bdcbf70664c588d559494cbfbd99cded8a4544feab9f65635b1c6c9770a656",
+  "binary_sha256": "3b6b617f7432bfd22a0327a20fa75042321173833edcf8035860dc2fa26f2283",
+  "start_tctl_millicelsius": 57875,
+  "end_tctl_millicelsius": 68375,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:36:53.180496+00:00",
+      "tctl_millicelsius": 58500
+    },
+    {
+      "utc": "2026-10-29T04:36:53.280926+00:00",
+      "tctl_millicelsius": 59750
+    },
+    {
+      "utc": "2026-10-29T04:36:53.381356+00:00",
+      "tctl_millicelsius": 61875
+    },
+    {
+      "utc": "2026-10-29T04:36:53.481875+00:00",
+      "tctl_millicelsius": 63125
+    },
+    {
+      "utc": "2026-10-29T04:36:53.582302+00:00",
+      "tctl_millicelsius": 64500
+    },
+    {
+      "utc": "2026-10-29T04:36:53.682713+00:00",
+      "tctl_millicelsius": 66125
+    },
+    {
+      "utc": "2026-10-29T04:36:53.783149+00:00",
+      "tctl_millicelsius": 67000
+    },
+    {
+      "utc": "2026-10-29T04:36:53.883590+00:00",
+      "tctl_millicelsius": 68500
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}

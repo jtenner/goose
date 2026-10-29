@@ -1,0 +1,64 @@
+{
+  "exit_status": 0,
+  "wall_ns": 803913770,
+  "user_us": 763666,
+  "system_us": 39982,
+  "peak_rss_kib": 78952,
+  "minor_faults": 20052,
+  "major_faults": 0,
+  "id": "00478-round1-alloc_index_locals_16-B",
+  "utc": "2026-10-29T04:53:12.164241+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R10/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/samples/00478-round1-alloc_index_locals_16-B.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R10/B/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R10/inputs/alloc_index_locals_16.goose"
+  ],
+  "phase": "round1",
+  "side": "B",
+  "source_sha256": "35bdcbf70664c588d559494cbfbd99cded8a4544feab9f65635b1c6c9770a656",
+  "binary_sha256": "ee7e0899a597b1f7f3f30cf807b56adcdcd1783ff943eee0fbe98440f02b85a1",
+  "start_tctl_millicelsius": 55000,
+  "end_tctl_millicelsius": 66000,
+  "thermal": [
+    {
+      "utc": "2026-10-29T04:53:12.264342+00:00",
+      "tctl_millicelsius": 54875
+    },
+    {
+      "utc": "2026-10-29T04:53:12.364774+00:00",
+      "tctl_millicelsius": 56750
+    },
+    {
+      "utc": "2026-10-29T04:53:12.465181+00:00",
+      "tctl_millicelsius": 58375
+    },
+    {
+      "utc": "2026-10-29T04:53:12.565613+00:00",
+      "tctl_millicelsius": 59750
+    },
+    {
+      "utc": "2026-10-29T04:53:12.666000+00:00",
+      "tctl_millicelsius": 61750
+    },
+    {
+      "utc": "2026-10-29T04:53:12.766380+00:00",
+      "tctl_millicelsius": 63750
+    },
+    {
+      "utc": "2026-10-29T04:53:12.866772+00:00",
+      "tctl_millicelsius": 65500
+    },
+    {
+      "utc": "2026-10-29T04:53:12.967174+00:00",
+      "tctl_millicelsius": 66125
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_valid": true
+}
