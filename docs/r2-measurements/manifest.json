@@ -135,12 +135,16 @@
     "baseline": "67ad0726167292029f3dce9c28e370db48e625cc",
     "ref_matches": true,
     "baseline_ancestor": true,
-    "status": "UNMEASURED",
-    "verdict": null,
-    "ratio": null,
-    "ci": null,
+    "status": "MEASURED",
+    "verdict": "GAIN",
+    "ratio": 0.921954439258611,
+    "ci": [
+      0.9177380622313355,
+      0.9280323367791723
+    ],
     "record": "docs/r2-measurements/R1",
-    "fix_report_sha256": "f81aab3ec2012c0e8079b3d87b9a326c68882d3314bb01452e6456abb042c5c5"
+    "fix_report_sha256": "f81aab3ec2012c0e8079b3d87b9a326c68882d3314bb01452e6456abb042c5c5",
+    "limits": "1/16/64/256 locals; global/kill/editor paths unmeasured."
   },
   {
     "id": "R2",
