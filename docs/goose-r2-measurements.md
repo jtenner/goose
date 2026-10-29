@@ -80,3 +80,9 @@ R5 and R9 measure whole O0 JIT processes, including compilation and execution. T
 R5 inherited its stack limit; that value was not captured. Later plans record a 64 MiB stack limit. Known competing heavy jobs were held. Normal host services remained active. Controls rejected unstable blocks, and hardware throttle counters were not available. A noise park has no ranked ratio or confidence interval and does not establish zero cost.
 
 Thermal start checks passed for every retained sample record, including saved setup attempts. Cooling waits happen before process launch. No sample was paused for cooling. The first R5 attempt stopped on competing work and remains excluded. Setup errors and short qualification attempts remain in their record directories.
+
+## Lease closure
+
+The laptop window closed at 2026-10-29T05:12:54.466013+00:00. All owned child processes had exited and been reaped. The ledger owner was cleared under its lock. No next lease or landing permission was granted. The audited report checkpoint is `fa067a1cfa6a55cd1fb9db14e19cf00317d3c3ae`.
+
+Records: [release command and status](r2-measurements/access/lease-release-command.json), [ledger after release](r2-measurements/access/performance-lock-after.json), and [closure notices to held owners](r2-measurements/access/window-closed.json).

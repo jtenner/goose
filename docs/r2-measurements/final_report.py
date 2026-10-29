@@ -32,6 +32,11 @@ lines += ['', '## Limits', '',
           'R5 and R9 measure whole O0 JIT processes, including compilation and execution. The other items measure whole compiler check processes. Generated-program runtime is unmeasured for those compiler-only changes. Standalone TinyCC pass cost, JIT native code size, allocation counts, editor latency, and non-x86 execution are unmeasured.', '',
           'R5 inherited its stack limit; that value was not captured. Later plans record a 64 MiB stack limit. Known competing heavy jobs were held. Normal host services remained active. Controls rejected unstable blocks, and hardware throttle counters were not available. A noise park has no ranked ratio or confidence interval and does not establish zero cost.', '',
           'Thermal start checks passed for every retained sample record, including saved setup attempts. Cooling waits happen before process launch. No sample was paused for cooling. The first R5 attempt stopped on competing work and remains excluded. Setup errors and short qualification attempts remain in their record directories.', '']
+lease = json.loads((ROOT / 'lease.json').read_text())
+if lease['status'] == 'RELEASED':
+    lines += ['## Lease closure', '',
+              f'The laptop window closed at {lease["released_at"]}. All owned child processes had exited and been reaped. The ledger owner was cleared under its lock. No next lease or landing permission was granted. The audited report checkpoint is `{lease["evidence_checkpoint"]}`.', '',
+              'Records: [release command and status](r2-measurements/access/lease-release-command.json), [ledger after release](r2-measurements/access/performance-lock-after.json), and [closure notices to held owners](r2-measurements/access/window-closed.json).', '']
 report = REPO / 'docs/goose-r2-measurements.md'
 report.write_text(report.read_text() + '\n'.join(lines))
 print(report, flush=True)
