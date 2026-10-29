@@ -1,0 +1,13 @@
+[ 18%] Built target libtcc
+[ 18%] Built target goose_shaderc
+[ 27%] Built target tcc_driver
+[ 27%] Built target goose_version
+[ 72%] Built target tcc_runtime
+[ 77%] Building CXX object CMakeFiles/goose.dir/src/main.cpp.o
+In file included from /tmp/goose-pr131-diagnosis/pr131/src/main.cpp:47:
+/tmp/goose-pr131-diagnosis/pr131/src/toolchain.h:117:14: warning: variable 'wait' set but not used [-Wunused-but-set-variable]
+  117 |     for (int wait = 1;; wait *= 2) {
+      |              ^
+1 warning generated.
+[ 81%] Linking CXX executable goose
+[100%] Built target goose
