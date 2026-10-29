@@ -183,11 +183,15 @@
     "baseline": "67ad0726167292029f3dce9c28e370db48e625cc",
     "ref_matches": true,
     "baseline_ancestor": true,
-    "status": "UNMEASURED",
-    "verdict": null,
-    "ratio": null,
-    "ci": null,
+    "status": "MEASURED",
+    "verdict": "NEUTRAL",
+    "ratio": 0.9988621920273453,
+    "ci": [
+      0.9949960527490737,
+      1.0027916850456056
+    ],
     "record": "docs/r2-measurements/R8",
-    "fix_report_sha256": "9fb6f5135c0d565116db31aa7f96b7e983b231f15caa1f70a7eab8e2b346e719"
+    "fix_report_sha256": "9fb6f5135c0d565116db31aa7f96b7e983b231f15caa1f70a7eab8e2b346e719",
+    "limits": "Accepted numeric joins; baseline-rejected forms excluded."
   }
 ]

@@ -1,0 +1,139 @@
+diff --git a/src/ast.h b/src/ast.h
+index 4e8db589..cfd95041 100644
+--- a/src/ast.h
++++ b/src/ast.h
+@@ -702,7 +702,7 @@ struct Val : Prov {
+     TypeExpr *type = nullptr;
+     ConstKind ck = CK_NONE;
+     int64_t ival = 0;
+-    bool uns = false;            // CK_INT: ival's bits are a u64 above i64.max.
++    bool uns = false;            // CK_INT/litint: value/range uses u64 bits above i64.max.
+     double fval = 0;
+     bool strlit = false;         // String literal: adaptable to u8 array types.
+     bool emptyarr = false;       // [] with as yet unknown element type.
+diff --git a/src/typecheck.h b/src/typecheck.h
+index 5338baa7..8f89ff20 100644
+--- a/src/typecheck.h
++++ b/src/typecheck.h
+@@ -2008,16 +2008,22 @@ struct TypeCheck {
+         return v.type && v.type->kind == TY_FLT && (v.ck == CK_FLT || v.unsized || v.litfloat);
+     }
+     // The integer constants a value may be, lo to hi: a constant's value, or
+-    // a construct's constants (Val::litint). A u64 constant above i64.max is
+-    // left to the rules for constants alone.
+-    static bool IntConsts(const Val &v, int64_t &lo, int64_t &hi) {
+-        if (v.ck == CK_INT && !v.uns) { lo = hi = v.ival; return true; }
+-        if (v.litint) { lo = v.litlo; hi = v.lithi; return true; }
++    // a construct's constants (Val::litint). Where uns, the endpoints' bits
++    // are unsigned and the range reaches above i64.max.
++    static bool IntConsts(const Val &v, int64_t &lo, int64_t &hi, bool &uns) {
++        if (v.ck == CK_INT) { lo = hi = v.ival; uns = v.uns; return true; }
++        if (v.litint) { lo = v.litlo; hi = v.lithi; uns = v.uns; return true; }
+         return false;
+     }
++    // Signed-only consumers must not read a high unsigned endpoint as negative.
++    static bool IntConsts(const Val &v, int64_t &lo, int64_t &hi) {
++        bool uns;
++        return !v.uns && IntConsts(v, lo, hi, uns);
++    }
+     static bool ConstsFit(const Val &v, IntStorage s) {
+         int64_t lo, hi;
+-        return IntConsts(v, lo, hi) && FitsIntStorage(lo, false, s) && FitsIntStorage(hi, false, s);
++        bool uns;
++        return IntConsts(v, lo, hi, uns) && FitsIntStorage(lo, uns, s) && FitsIntStorage(hi, uns, s);
+     }
+     // The constants a value is computed from, lo to hi: IntConsts', or a
+     // Val::flexint's.
+@@ -2037,6 +2043,9 @@ struct TypeCheck {
+             return cat("the constants ", v.litlo, " to ", v.lithi, " it is computed from do not "
+                        "all fit ", TypeStr(t));
+         if (!v.litint) return cat("constant ", ConstStr(v), " does not fit ", TypeStr(t));
++        if (v.uns)
++            return cat("the branches' constants ", (uint64_t)v.litlo, " to ", (uint64_t)v.lithi,
++                       " do not all fit ", TypeStr(t));
+         return cat("the branches' constants ", v.litlo, " to ", v.lithi, " do not all fit ",
+                    TypeStr(t));
+     }
+diff --git a/src/typecheck_exprs.h b/src/typecheck_exprs.h
+index 469616ec..510f4d0d 100644
+--- a/src/typecheck_exprs.h
++++ b/src/typecheck_exprs.h
+@@ -1670,7 +1670,7 @@ inline TypeExpr *TypeCheck::UnifyNumeric(Node *at, TType op, Val &lv, Val &rv, T
+         if (lconst && rconst) {
+             if (lv.uns || rv.uns) {
+                 auto neg = [](const Val &x) {
+-                    return (x.litint || x.flexint) ? x.litlo < 0 : !x.uns && x.ival < 0;
++                    return !x.uns && ((x.litint || x.flexint) ? x.litlo < 0 : x.ival < 0);
+                 };
+                 if (neg(lv) || neg(rv))
+                     return fail("constant operands have no common type (one is above "
+@@ -2176,8 +2176,8 @@ inline void TypeCheck::IntToFloat(Val &v, TypeExpr *ft) {
+         v.ck = CK_FLT;
+         v.fval = v.uns ? (double)(uint64_t)v.ival : (double)v.ival;
+         if (IsF32(ft)) v.fval = v.uns ? (double)(float)(uint64_t)v.ival : (double)(float)v.ival;
+-        v.uns = false;
+     }
++    v.uns = false;
+     v.unsized = false;
+     v.unsizedparam = nullptr;
+     v.litint = false;
+@@ -2302,7 +2302,7 @@ inline bool TypeCheck::SameNumVal(const Val &a, const Val &b) {
+     if (a.notconst && a.litlo != b.litlo) return false;
+     if (a.ck == CK_INT && (a.ival != b.ival || a.uns != b.uns)) return false;
+     if (a.ck == CK_FLT && a.fval != b.fval) return false;
+-    return !a.litint || (a.litlo == b.litlo && a.lithi == b.lithi);
++    return !a.litint || (a.litlo == b.litlo && a.lithi == b.lithi && a.uns == b.uns);
+ }
+ 
+ // Whether the operand of the cast a follows, without the cast, reaches type
+@@ -2484,6 +2484,9 @@ inline string TypeCheck::CastReason(const CastAlt &a, TypeExpr *reach, bool byca
+         return cat(cv.constfrom ? cat(what, " is ", ConstStr(cv), ", which") : ConstStr(cv),
+                    " fits ", TypeStr(reach), " here");
+     if (cv.ck != CK_NONE || cv.litfloat) return cat(what, " is ", an(reach), " here");
++    if (cv.litint && cv.uns)
++        return cat("its constants ", (uint64_t)cv.litlo, " to ", (uint64_t)cv.lithi, " fit ",
++                   TypeStr(reach), " here");
+     if (cv.litint)
+         return cat("its constants ", cv.litlo, " to ", cv.lithi, " fit ", TypeStr(reach), " here");
+     return cat(an(st), " converts to ", TypeStr(reach), " implicitly here");
+diff --git a/src/typecheck_flow.h b/src/typecheck_flow.h
+index e7d7ee2b..b20788e4 100644
+--- a/src/typecheck_flow.h
++++ b/src/typecheck_flow.h
+@@ -998,15 +998,19 @@ inline Val TypeCheck::MergeVals(const Val &a, bool areach, const Val &b, bool br
+         Error(at, "cannot infer the element type of []: a [] branch takes none from the other "
+                   "branches (§6.4)");
+     int64_t alo, ahi, blo, bhi;
+-    if (IntConsts(a, alo, ahi) && IntConsts(b, blo, bhi)) {
++    bool auns, buns;
++    if (IntConsts(a, alo, ahi, auns) && IntConsts(b, blo, bhi, buns) &&
++        !(auns && !buns && blo < 0) && !(buns && !auns && alo < 0)) {
+         // The construct no longer says which named constants it holds.
+         RelyOnNamed(a, at);
+         RelyOnNamed(b, at);
+-        v.type = TypeEq(a.type, b.type) ? a.type : ast.inttypes[IS_I64];
++        v.uns = auns || buns;
++        v.type = v.uns ? ast.inttypes[IS_U64]
++                      : TypeEq(a.type, b.type) ? a.type : ast.inttypes[IS_I64];
+         v.litint = true;
+-        v.litlo = std::min(alo, blo);
+-        v.lithi = std::max(ahi, bhi);
+-        v.nonneg = v.litlo >= 0;
++        v.litlo = v.uns ? (int64_t)std::min((uint64_t)alo, (uint64_t)blo) : std::min(alo, blo);
++        v.lithi = v.uns ? (int64_t)std::max((uint64_t)ahi, (uint64_t)bhi) : std::max(ahi, bhi);
++        v.nonneg = v.uns || v.litlo >= 0;
+     } else if (fltlit(a) && fltlit(b) && (LitFloat(a) || LitFloat(b))) {
+         v.type = !LitFloat(a) ? b.type : !LitFloat(b) ? a.type
+                                         : UnifyBranch(a.type, b.type, at, wantvalue);
+@@ -2096,9 +2100,9 @@ inline void TypeCheck::CheckBreak(Break *b) {
+         Val exit;
+         exit.SetProv(v);
+         exit.type = v.type;
+-        if (IntConsts(v, exit.litlo, exit.lithi)) {
++        if (IntConsts(v, exit.litlo, exit.lithi, exit.uns)) {
+             exit.litint = true;
+-            exit.nonneg = exit.litlo >= 0;
++            exit.nonneg = exit.uns || exit.litlo >= 0;
+         }
+         exit.litfloat = LitFloat(v);
+         exit.constfrom = v.constfrom;
