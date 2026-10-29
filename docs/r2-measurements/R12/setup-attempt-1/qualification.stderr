@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 275, in <module>
+    main()
+    ~~~~^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 268, in main
+    getattr(lane, operation)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 169, in qualify
+    durations.extend([self.sample(cell, side, 'qualification')['wall_ns'] for side in ['A','B']])
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/lane.py", line 141, in sample
+    raise RuntimeError(f'{label}: exit {status}, expected {cell["expected_stdout"]!r}, got {actual!r}; stderr {prefix.with_suffix(".stderr").read_text()[-1800:]}')
+RuntimeError: 00007-qualification-conditional_activation-A: exit 1, expected '', got ''; stderr : expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:5930: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:5949: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:5968: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:5987: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:6006: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:6025: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:6044: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose:6063: error: expected identifier in global declaration, found 'if'
+const if true {
+      ^
+

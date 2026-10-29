@@ -39,7 +39,13 @@ def r12(root, n=320):
             declarations.append(f'struct Item_{i} {{ x: i64 }}')
             chain=[f'type Alias_{i}_{j} = ' + ('const ' if j==length//2 else '') + (f'Alias_{i}_{j+1};' if j+1<length else f'Item_{i};') for j in range(length)]
             declarations.extend(reversed(chain) if reverse else chain)
-        out.append(functions(root,name,n,lambda i:f'var value: Alias_{i}_0 = Item_{i} {{ x: 1 }}; print(value.x); value = Item_{i} {{ x: 2 }}; print(value.x);','\n'.join(declarations)))
+        out.append(functions(root,name,n,lambda i:'\n'.join(f'var value_{j}: Alias_{i}_0 = Item_{i} {{ x: 1 }}; print(value_{j}.x); value_{j} = Item_{i} {{ x: 2 }}; print(value_{j}.x);' for j in range(8)),'\n'.join(declarations)))
+    declarations=[]
+    for i in range(n):
+        declarations.append(f'struct ActiveItem_{i} {{ x: i64 }}')
+        chain=[f'type Active_{i}_{j} = ' + ('const ' if j==8 else '') + (f'Active_{i}_{j+1};' if j<15 else f'ActiveItem_{i};') for j in range(16)]
+        declarations.extend(chain)
+    out.append(functions(root,'conditional_activation',n,lambda i:'const if true {\n'+'\n'.join(f'var value_{j}: Active_{i}_0 = ActiveItem_{i} {{ x: 1 }}; print(value_{j}.x);' for j in range(8))+'\n}','\n'.join(declarations)))
     return out+[control(root,n)]
 
 

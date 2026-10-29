@@ -1,0 +1,31 @@
+{
+  "exit_status": 0,
+  "wall_ns": 25741580,
+  "user_us": 12775,
+  "system_us": 12775,
+  "peak_rss_kib": 19376,
+  "minor_faults": 3811,
+  "major_faults": 0,
+  "id": "00005-qualification-long_reverse-A",
+  "utc": "2026-10-29T03:33:20.324144+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R12/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/samples/00005-qualification-long_reverse-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R12/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/long_reverse.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "8fef547b5a994878fdc0f0cea326e34314938fd0c39cc1e6141b305a62eca41d",
+  "binary_sha256": "becedade3572d01841c8127866bf2ebc264e6de16dc54925efa42c059ac4d08c",
+  "start_tctl_millicelsius": 56625,
+  "end_tctl_millicelsius": 56625,
+  "thermal": [],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "55d3b39838598314807eeac3aab8c4d5a17172c52e95de64ce9189a83b888904",
+  "output_valid": true
+}

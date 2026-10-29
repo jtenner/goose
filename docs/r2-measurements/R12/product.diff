@@ -1,0 +1,28 @@
+diff --git a/src/resolve.h b/src/resolve.h
+index 371d36f0..c67c0401 100644
+--- a/src/resolve.h
++++ b/src/resolve.h
+@@ -189,9 +189,11 @@ inline void ResolveTypeNames(Ast &ast, const vector<TypeExpr *> *activated = nul
+         if (!use->args.empty())
+             ErrorAt(t, use, cat("type alias ", use->name, " takes no type arguments"));
+         auto target = t;
++        auto cq = t->cq;
+         for (auto depth = 0; target->kind == TY_UNRESOLVED; depth++) {
+             assert(depth <= (int)ast.aliases.size());   // checkaliases ended every cycle.
+             target = ast.LookupAlias(target->named->name, target->named->ns)->type;
++            cq = cq || target->cq;   // Keep qualifiers from every link in the chain.
+         }
+         auto varmode = use->varmode;
+         if (varmode && target->kind == TY_ENUM && target->enu->varmode) {
+@@ -214,10 +216,9 @@ inline void ResolveTypeNames(Ast &ast, const vector<TypeExpr *> *activated = nul
+             t->enu = d;
+         } else {
+             auto line = t->line;
+-            auto cq = t->cq;
+             *t = *target;
+             t->line = line;
+-            t->cq = t->cq || cq;   // `const Alias` keeps its qualifier.
++            t->cq = cq;
+         }
+         t->aliasuse = true;
+     }

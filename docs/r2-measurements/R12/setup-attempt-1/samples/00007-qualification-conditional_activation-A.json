@@ -1,0 +1,31 @@
+{
+  "exit_status": 1,
+  "wall_ns": 20122054,
+  "user_us": 12005,
+  "system_us": 8003,
+  "peak_rss_kib": 7368,
+  "minor_faults": 681,
+  "major_faults": 0,
+  "id": "00007-qualification-conditional_activation-A",
+  "utc": "2026-10-29T03:33:20.396421+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R12/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/samples/00007-qualification-conditional_activation-A.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R12/A/build-measure/goose",
+    "--check",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R12/inputs/conditional_activation.goose"
+  ],
+  "phase": "qualification",
+  "side": "A",
+  "source_sha256": "f6da08be1d90c1db82e3890773310c0c8a7fedbdab95095127054ccfd7157062",
+  "binary_sha256": "becedade3572d01841c8127866bf2ebc264e6de16dc54925efa42c059ac4d08c",
+  "start_tctl_millicelsius": 56750,
+  "end_tctl_millicelsius": 56875,
+  "thermal": [],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "3b5343535eb3e2744d0b6ac421724b88a67d3c9ab1b112e2df01a81fdef26c4c",
+  "output_valid": false
+}

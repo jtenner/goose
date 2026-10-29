@@ -20,6 +20,11 @@ for name,args in phases:
         (record/(name+'-command.json')).write_text(json.dumps({'argv':argv,'exit_status':p.returncode,'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()},indent=2)+'\n')
     print(item,name,'EXIT',p.returncode,flush=True)
     if p.returncode:
+        stop=record/'stop-measure.json'
+        if name=='measurement' and stop.exists() and 'Too few stable' in json.loads(stop.read_text())['cause']:
+            print(item,'CONTROL NOISE: park unproven, no ranked estimate',flush=True)
+            phases[-1]=('close',['close_noise.py',item])
+            continue
         print((record/(name+'.stderr')).read_text()[-4500:],flush=True)
         raise SystemExit(p.returncode)
     if name=='close':
