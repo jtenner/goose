@@ -21,3 +21,5 @@ def r5(root, n=320):
         path.write_text(text)
         cells.append({'name': name, 'source': str(path), 'flags': ['-O0', '--jit'], 'expected_stdout': 'true\n', 'primary': True})
     return cells
+
+from future_workloads import r9, r11, r12, r7, r6, r3, r4, r1, r2, r10, r8

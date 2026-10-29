@@ -114,6 +114,8 @@ def r10(root,n=320):
                     text+=f'{prefix}var out_{j} = []; out_{j}.{operation}({arg}); print(out_{j}.len);\n'
                 return text
             out.append(functions(root,f'{operation}_locals_{locals_}',max(1,n//4),body))
+    out.append(functions(root,'typed_push_control',max(1,n//4),lambda i:'var out: i64[>..] = []; out.push(1); out.push(2); print(out.len);',primary=False))
+    out.append(functions(root,'typed_append_control',max(1,n//4),lambda i:'var out: i64[>..] = []; out.append([1, 2]); out.append([3]); print(out.len);',primary=False))
     return out+[control(root,n)]
 
 
@@ -144,6 +146,6 @@ fn eq_node(a: Node&, b: Node&) -> bool { a == b }
         text=decl+f'\nfn main() {{ {setup} var hits: i64 = 0; for i in 0..{loops} {{ if {compare} {{ hits++; }} }} print(hits == {loops}); }}\n'
         out.append(cell(root,name,text,['-O0','--jit'],'true\n'))
     # No references: an ordinary code-generation and execution control.
-    text=f'fn main() {{ var sum: i64 = 0; for i in 0..{n*32768} {{ sum++; }} print(sum == {n*32768}); }}\n'
+    text=f'fn main() {{ var sum: i64 = 0; for i in 0..{n*131072} {{ sum++; }} print(sum == {n*131072}); }}\n'
     out.append(cell(root,'scalar_control',text,['-O0','--jit'],'true\n',False))
     return out

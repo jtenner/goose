@@ -1,0 +1,37 @@
+{
+  "exit_status": 0,
+  "wall_ns": 82868407,
+  "user_us": 82730,
+  "system_us": 0,
+  "peak_rss_kib": 12184,
+  "minor_faults": 1286,
+  "major_faults": 0,
+  "id": "00675-round3-scalar_control-B",
+  "utc": "2026-10-29T03:13:16.304170+00:00",
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "2",
+    "/tmp/goose-r2-measurements-20261029/R9/measure",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R9/samples/00675-round3-scalar_control-B.metrics.json",
+    "/tmp/goose-r2-measurements-20261029/R9/B/build-measure/goose",
+    "-O0",
+    "--jit",
+    "/home/dev/.t3/worktrees/goose/coordinate-goose-r2-measurements/docs/r2-measurements/R9/inputs/scalar_control.goose"
+  ],
+  "phase": "round3",
+  "side": "B",
+  "source_sha256": "81b5833492502053f3a846cb2dc09df4396d911ff0bdad4e4945442fc45b3bb5",
+  "binary_sha256": "05b9fb25d2937eb60c7d4b0249fa558cf234576bb7bffc65f78171f5cce6fe6a",
+  "start_tctl_millicelsius": 56125,
+  "end_tctl_millicelsius": 56250,
+  "thermal": [
+    {
+      "utc": "2026-10-29T03:13:16.404703+00:00",
+      "tctl_millicelsius": 56375
+    }
+  ],
+  "stdout_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+  "stderr_sha256": "3fece7c15ef9650f54470e944d751ecab892fd28daaa70a0c0a5df21a22d3db4",
+  "output_valid": true
+}

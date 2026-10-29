@@ -13,7 +13,7 @@ Lease and quiet-window evidence: [lease](r2-measurements/lease.json), [owner ack
 | ID | Branch | Full head | Baseline | State | Verdict | Paired ratio [95% CI] | Record | Landing recommendation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R5 | `fix/goose-r2-r5` | `3e7a2ba5c14559e2dc2cc0ca9d6f4ace2bc5400f` | A | MEASURED | NEUTRAL | 0.999828 [0.997826, 1.002923] | [record](r2-measurements/R5/measurement.md) | Park as unproven. |
-| R9 | `fix/goose-r2-r9` | `d2347a9070f2c9097bd7ca8b812e16778c140a48` | A | UNMEASURED |  | unavailable | [source report](r2-measurements/R9/fix-report.md) | Wait for measurement. |
+| R9 | `fix/goose-r2-r9` | `d2347a9070f2c9097bd7ca8b812e16778c140a48` | A | MEASURED | LOSS | 2.252057 [2.243906, 2.260175] | [record](r2-measurements/R9/measurement.md) | Park the loss. |
 | R11 | `fix/goose-r2-r11` | `b3565fb3b9594683df90ac0147a09e29fbdfe6d0` | A | UNMEASURED |  | unavailable | [source report](r2-measurements/R11/fix-report.md) | Wait for measurement. |
 | R12 | `fix/goose-r2-r12` | `0be7c226df0b418b91a512103ddafead8e9fb558` | A | UNMEASURED |  | unavailable | [source report](r2-measurements/R12/fix-report.md) | Wait for measurement. |
 | R7 | `fix/goose-r2-r7` | `4e1b9e5ea438d81a50893e567f0bf0259fb522fe` | A | UNMEASURED |  | unavailable | [source report](r2-measurements/R7/fix-report.md) | Wait for measurement. |
@@ -25,4 +25,4 @@ Lease and quiet-window evidence: [lease](r2-measurements/lease.json), [owner ack
 | R10 | `fix/goose-r2-r10` | `db99287e9f09314e1c08a1c8fae39e0d747a6eed` | B | UNMEASURED |  | unavailable | [source report](r2-measurements/R10/fix-report.md) | Wait for measurement. |
 | R8 | `fix/goose-r2-r8` | `276bfa4b6ea0e83b9bd9c916a25a8815f98f0673` | B | UNMEASURED |  | unavailable | [source report](r2-measurements/R8/fix-report.md) | Wait for measurement. |
 
-Completed and audited: 1/12. Remaining items have no performance verdict. Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.
+Completed and audited: 2/12. Remaining items have no performance verdict. Per-item reports state workload coverage, missing paths, runtime and memory results, binary size, control drift, rejections, thermal range, and cleanup evidence.

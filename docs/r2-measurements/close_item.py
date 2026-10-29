@@ -91,11 +91,12 @@ def main():
     rss={s:[r['peak_rss_kib'] for r in accepted if r['side']==s] for s in ['A','B']}
     temp=[r['start_tctl_millicelsius']/1000 for r in accepted]
     controls=[c for b in blocks if b['accepted'] for c in b['controls']]
+    roles={c['name']: ('primary' if c['primary'] else 'control') for c in plan['cells']}
     lines=[f'# {item} measurement','',f'{result["verdict"]}: candidate / baseline {result["ratio"]:.6f}, 95% paired bootstrap CI [{result["ci95"][0]:.6f}, {result["ci95"][1]:.6f}].','',
            'Exact builds and source checks: [builds.json](builds.json), [audit.json](audit.json). Frozen inputs, commands and protocol: [plan.json](plan.json). Raw samples, child streams, controls and thermal traces are retained beside this report. The source correction and its prior correctness limits are in [fix-report.md](fix-report.md).','',
-           '| Workload | Accepted blocks | Ratio | 95% CI |','| --- | ---: | ---: | --- |']
+           '| Workload | Role | Accepted blocks | Ratio | 95% CI |','| --- | --- | ---: | ---: | --- |']
     for name,c in result['cells'].items():
-        lines.append(f'| {name} | {c["blocks"]} | {c["ratio"]:.6f} | [{c["ci95"][0]:.6f}, {c["ci95"][1]:.6f}] |')
+        lines.append(f'| {name} | {roles[name]} | {c["blocks"]} | {c["ratio"]:.6f} | [{c["ci95"][0]:.6f}, {c["ci95"][1]:.6f}] |')
     lines+=['',f'Accepted start Tctl: {min(temp):.3f} to {max(temp):.3f} C. Accepted control range, including warmups: {min(controls):.6f} to {max(controls):.6f}. Rejected blocks: {audit["rejected_blocks"]}. Early stop: {result["early_stop"]}.',
             '',f'Process peak RSS range: A {min(rss["A"])} to {max(rss["A"])} KiB; B {min(rss["B"])} to {max(rss["B"])} KiB. Compiler file size: A {builds["A"]["binary_bytes"]} bytes; B {builds["B"]["binary_bytes"]} bytes. ELF section sizes are in A-size.stdout and B-size.stdout. RSS is process peak memory, not allocation count or retained heap.','']
     if item=='R5':
@@ -106,7 +107,7 @@ def main():
     lines.append('Landing recommendation: '+('park as unproven.' if result['verdict']=='NEUTRAL' else ('park the measured loss.' if result['verdict']=='LOSS' else 'ready for owner review; no landing in this task.')))
     (record/'measurement.md').write_text('\n'.join(lines)+'\n')
     render()
-    index={str(p.relative_to(record)):sha(p) for p in record.rglob('*') if p.is_file() and p.name!='evidence-index.json'}
+    index={str(p.relative_to(record)):sha(p) for p in record.rglob('*') if p.is_file() and p.name!='evidence-index.json' and not p.name.startswith('close.') and p.name!='cleanup.json'}
     save(record/'evidence-index.json',index)
     subprocess.run(['git','add','docs/goose-r2-measurements.md','docs/r2-measurements'],cwd=REPO,check=True)
     subprocess.run(['git','commit','-q','-m',f'docs: record Goose {item} {result["verdict"]} measurement and raw evidence'],cwd=REPO,check=True)

@@ -7,6 +7,8 @@ import math
 import os
 from pathlib import Path
 import random
+import resource
+import shutil
 import signal
 import statistics
 import subprocess
@@ -158,13 +160,25 @@ class Lane:
         for attempt in range(3):
             generator = getattr(workloads, self.item.lower())
             cells = generator(input_root, 320 * 2**attempt)
+            trial = self.record / 'qualification-inputs' / f'attempt-{attempt}'
+            trial.mkdir(parents=True, exist_ok=False)
+            for c in cells:
+                shutil.copyfile(c['source'], trial / Path(c['source']).name)
             durations = []
             for cell in cells:
                 durations.extend([self.sample(cell, side, 'qualification')['wall_ns'] for side in ['A','B']])
             if min(durations) >= 50000000:
-                if max(durations) > 3000000000:
-                    raise RuntimeError('Qualification duration exceeds 3 seconds')
+                if max(durations) > 120000000000:
+                    raise RuntimeError('Qualification duration exceeds 120 seconds')
                 plan = {'item': self.item, 'frozen_at': utc(), 'qualification_attempt': attempt, 'cells': cells, 'input_sha256': {c['name']: sha(c['source']) for c in cells}, 'builds': self.builds, 'warmup_blocks': 2, 'rounds': 3, 'accepted_blocks_per_round': 10, 'max_attempts_per_round': 13, 'start_tctl_max_millicelsius': 60000, 'max_cooling_seconds': 600, 'controls': 'A second/first and B second/first wall times, each in [0.90,1.10]', 'point': 'exp(median(log(paired block ratio))) per cell; equal-weight geometric mean over primary cells', 'ci': '20000 bootstrap paired block resamples within each cell; percentile 95%; independent cell resamples for aggregate', 'bootstrap_seed': SEED, 'early_stop': 'round one only; every accepted comparison >1; median pooled ratio >1.10; every control in [0.95,1.05]', 'verdict': 'GAIN if aggregate CI upper <1 and no primary cell CI lower >1; LOSS if aggregate CI lower >1 or any cell CI lower >1.10; otherwise NEUTRAL. Neutral and loss park.'}
+                harness = self.record / 'harness'
+                harness.mkdir(exist_ok=True)
+                names = ['lane.py', 'workloads.py', 'future_workloads.py', 'measure.c', 'build_pair.py']
+                for name in names:
+                    shutil.copyfile(ROOT / name, harness / name)
+                plan['harness_sha256'] = {name: sha(harness / name) for name in names}
+                plan['primary_cells'] = [c['name'] for c in cells if c['primary']]
+                plan['stack_limit_bytes'] = resource.getrlimit(resource.RLIMIT_STACK)[0]
                 save(self.record / 'plan.json', plan)
                 print(self.item, 'PLAN FROZEN', 'duration range ns', min(durations), max(durations), flush=True)
                 return
@@ -198,13 +212,13 @@ class Lane:
                 if count != 10:
                     save(self.record / 'incomplete.json', {'reason': 'Too few stable blocks', 'round': round_+1, 'cell': cell['name'], 'accepted': accepted})
                     raise RuntimeError('Too few stable blocks; no verdict')
-            ratios = [x['ratio'] for rows in accepted.values() for x in rows]
+            ratios = [x['ratio'] for name, rows in accepted.items() if name in plan.get('primary_cells', accepted.keys()) for x in rows]
             controls = [c for rows in accepted.values() for x in rows for c in x['controls']]
             if round_ == 0 and all(x > 1 for x in ratios) and statistics.median(ratios) > 1.10 and all(.95 <= c <= 1.05 for c in controls):
                 early = True
                 save(self.record / 'early-stop.json', {'ratios': ratios, 'controls': controls, 'median_ratio': statistics.median(ratios), 'median_loss_percent': (statistics.median(ratios)-1)*100})
                 break
-        result = analyze(accepted)
+        result = analyze(accepted, plan.get('primary_cells'))
         result['early_stop'] = early
         if early:
             result['verdict'] = 'LOSS'
@@ -214,23 +228,26 @@ class Lane:
         print(json.dumps(result), flush=True)
 
 
-def analyze(accepted):
+def analyze(accepted, primary_names=None):
+    if primary_names is None:
+        primary_names = list(accepted)
     rng = random.Random(SEED)
     cells = {}
     distributions = []
     for name, rows in accepted.items():
         values = [math.log(r['ratio']) for r in rows]
         samples = [statistics.median(rng.choices(values, k=len(values))) for _ in range(BOOTSTRAPS)]
-        distributions.append(samples)
+        if name in primary_names:
+            distributions.append(samples)
         ordered = sorted(samples)
         cells[name] = {'blocks': len(rows), 'ratio': math.exp(statistics.median(values)), 'ci95': [math.exp(ordered[499]), math.exp(ordered[19499])], 'paired_ratios': [r['ratio'] for r in rows], 'controls': [r['controls'] for r in rows]}
     aggregate = sorted(math.exp(statistics.mean(d[i] for d in distributions)) for i in range(BOOTSTRAPS))
-    point = math.exp(statistics.mean(math.log(c['ratio']) for c in cells.values()))
+    point = math.exp(statistics.mean(math.log(c['ratio']) for name, c in cells.items() if name in primary_names))
     ci = [aggregate[499], aggregate[19499]]
     verdict = 'NEUTRAL'
-    if ci[0] > 1 or any(c['ci95'][0] > 1.10 for c in cells.values()):
+    if ci[0] > 1 or any(c['ci95'][0] > 1.10 for name, c in cells.items() if name in primary_names):
         verdict = 'LOSS'
-    elif ci[1] < 1 and all(c['ci95'][0] <= 1 for c in cells.values()):
+    elif ci[1] < 1 and all(c['ci95'][0] <= 1 for name, c in cells.items() if name in primary_names):
         verdict = 'GAIN'
     return {'verdict': verdict, 'ratio': point, 'ci95': ci, 'cells': cells, 'bootstrap_seed': SEED, 'bootstrap_resamples': BOOTSTRAPS}
 
@@ -242,6 +259,7 @@ def main():
         print('paired bootstrap constant-ratio check passed')
         return
     operation, item = sys.argv[1:3]
+    resource.setrlimit(resource.RLIMIT_STACK, (67108864, resource.getrlimit(resource.RLIMIT_STACK)[1]))
     with (CAMPAIGN / 'performance.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         check_owner()
