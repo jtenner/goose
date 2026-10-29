@@ -1,0 +1,217 @@
+measure-build exit 0
+COOLING 00041-warmup-named_locals_1-A 60.75
+R2 named_locals_1 warmup 0 ACCEPT ratio 0.985845 controls [1.00815, 0.98931]
+R2 named_locals_1 warmup 1 ACCEPT ratio 1.006994 controls [0.98022, 1.05064]
+COOLING 00051-warmup-named_locals_64-B 60.25
+R2 named_locals_64 warmup 0 ACCEPT ratio 1.112211 controls [0.9968, 0.91322]
+R2 named_locals_64 warmup 1 ACCEPT ratio 1.024683 controls [0.9947, 0.98193]
+R2 positional_locals_1 warmup 0 ACCEPT ratio 1.009065 controls [1.06442, 0.97223]
+R2 positional_locals_1 warmup 1 ACCEPT ratio 0.989671 controls [1.00531, 1.00543]
+R2 positional_locals_64 warmup 0 ACCEPT ratio 1.025475 controls [1.00711, 0.97718]
+COOLING 00072-warmup-positional_locals_64-B 60.125
+R2 positional_locals_64 warmup 1 ACCEPT ratio 1.013773 controls [1.01903, 0.98967]
+R2 nested_locals_1 warmup 0 ACCEPT ratio 0.991724 controls [1.02818, 0.99907]
+R2 nested_locals_1 warmup 1 ACCEPT ratio 1.01679 controls [1.00338, 0.97916]
+R2 nested_locals_64 warmup 0 ACCEPT ratio 1.02908 controls [1.01152, 0.94285]
+COOLING 00085-warmup-nested_locals_64-B 60.625
+R2 nested_locals_64 warmup 1 ACCEPT ratio 0.989854 controls [0.92118, 0.98564]
+R2 defaults_locals_1 warmup 0 ACCEPT ratio 0.96384 controls [0.96945, 0.95083]
+R2 defaults_locals_1 warmup 1 ACCEPT ratio 1.008105 controls [1.00739, 1.0092]
+R2 defaults_locals_64 warmup 0 ACCEPT ratio 1.042834 controls [1.0171, 0.99867]
+R2 defaults_locals_64 warmup 1 ACCEPT ratio 1.021309 controls [1.02715, 0.99938]
+R2 explicit_locals_64 warmup 0 ACCEPT ratio 1.027185 controls [1.0105, 1.04545]
+R2 explicit_locals_64 warmup 1 ACCEPT ratio 0.995602 controls [1.03418, 1.00291]
+COOLING 00114-warmup-compiler_control-B 63.5
+COOLING 00115-warmup-compiler_control-B 60.375
+R2 compiler_control warmup 0 ACCEPT ratio 1.019443 controls [1.00887, 0.96519]
+COOLING 00117-warmup-compiler_control-B 60.875
+COOLING 00119-warmup-compiler_control-A 60.875
+R2 compiler_control warmup 1 ACCEPT ratio 1.002005 controls [1.00138, 1.00601]
+COOLING 00121-round1-named_locals_1-A 60.625
+R2 named_locals_1 round1 2 ACCEPT ratio 0.998981 controls [1.06237, 0.95884]
+R2 named_locals_1 round1 3 ACCEPT ratio 0.977828 controls [0.94362, 1.02667]
+R2 named_locals_1 round1 4 ACCEPT ratio 1.008006 controls [1.05913, 0.9147]
+R2 named_locals_1 round1 5 ACCEPT ratio 1.028628 controls [0.96041, 1.03693]
+R2 named_locals_1 round1 6 ACCEPT ratio 1.059053 controls [1.00259, 0.98873]
+R2 named_locals_1 round1 7 ACCEPT ratio 1.013183 controls [0.97353, 1.07101]
+R2 named_locals_1 round1 8 ACCEPT ratio 0.993101 controls [1.04142, 0.96683]
+R2 named_locals_1 round1 9 ACCEPT ratio 0.991051 controls [0.93979, 1.03815]
+R2 named_locals_1 round1 10 ACCEPT ratio 0.987187 controls [1.00149, 1.00182]
+R2 named_locals_1 round1 11 ACCEPT ratio 1.018203 controls [1.04702, 0.95795]
+COOLING 00164-round1-named_locals_64-A 60.25
+R2 named_locals_64 round1 2 ACCEPT ratio 1.00667 controls [1.00828, 0.99571]
+R2 named_locals_64 round1 3 ACCEPT ratio 1.029269 controls [0.98706, 0.99062]
+R2 named_locals_64 round1 4 ACCEPT ratio 0.959906 controls [1.05294, 1.00082]
+COOLING 00176-round1-named_locals_64-B 60.625
+R2 named_locals_64 round1 5 ACCEPT ratio 1.030399 controls [0.99187, 0.99714]
+COOLING 00179-round1-named_locals_64-B 60.625
+R2 named_locals_64 round1 6 ACCEPT ratio 1.001737 controls [1.0106, 0.98864]
+COOLING 00182-round1-named_locals_64-A 60.625
+COOLING 00184-round1-named_locals_64-B 60.25
+R2 named_locals_64 round1 7 ACCEPT ratio 1.021122 controls [1.01124, 1.0259]
+COOLING 00185-round1-named_locals_64-A 60.5
+COOLING 00187-round1-named_locals_64-B 60.125
+COOLING 00188-round1-named_locals_64-A 60.5
+R2 named_locals_64 round1 8 ACCEPT ratio 1.021826 controls [0.99674, 1.01559]
+COOLING 00191-round1-named_locals_64-A 60.75
+R2 named_locals_64 round1 9 ACCEPT ratio 1.002897 controls [1.01335, 1.00535]
+COOLING 00193-round1-named_locals_64-A 60.5
+COOLING 00195-round1-named_locals_64-B 60.375
+R2 named_locals_64 round1 10 ACCEPT ratio 1.024933 controls [1.00406, 1.008]
+COOLING 00197-round1-named_locals_64-B 60.5
+R2 named_locals_64 round1 11 ACCEPT ratio 1.018368 controls [1.03149, 1.03588]
+COOLING 00201-round1-positional_locals_1-A 61.0
+COOLING 00204-round1-positional_locals_1-A 60.25
+R2 positional_locals_1 round1 2 ACCEPT ratio 1.012146 controls [0.94414, 1.00876]
+R2 positional_locals_1 round1 3 ACCEPT ratio 1.044577 controls [0.98582, 0.90063]
+R2 positional_locals_1 round1 4 ACCEPT ratio 1.022572 controls [1.00303, 0.98975]
+R2 positional_locals_1 round1 5 REJECT ratio 0.909654 controls [0.85298, 1.02134]
+COOLING 00220-round1-positional_locals_1-A 60.125
+R2 positional_locals_1 round1 6 ACCEPT ratio 0.953391 controls [1.08643, 0.98769]
+R2 positional_locals_1 round1 7 ACCEPT ratio 1.01079 controls [1.00454, 1.01225]
+R2 positional_locals_1 round1 8 ACCEPT ratio 0.987975 controls [0.96803, 0.93713]
+R2 positional_locals_1 round1 9 ACCEPT ratio 0.992127 controls [0.94966, 1.04285]
+R2 positional_locals_1 round1 10 ACCEPT ratio 1.015594 controls [1.03948, 0.96615]
+R2 positional_locals_1 round1 11 ACCEPT ratio 0.999501 controls [1.00049, 0.98824]
+R2 positional_locals_1 round1 12 ACCEPT ratio 1.013726 controls [0.98346, 1.00946]
+COOLING 00247-round1-positional_locals_64-B 61.125
+R2 positional_locals_64 round1 2 ACCEPT ratio 1.015631 controls [1.00569, 1.03743]
+R2 positional_locals_64 round1 3 ACCEPT ratio 1.029974 controls [1.01274, 0.99856]
+R2 positional_locals_64 round1 4 ACCEPT ratio 1.026081 controls [0.99479, 0.99836]
+COOLING 00257-round1-positional_locals_64-B 60.25
+R2 positional_locals_64 round1 5 ACCEPT ratio 0.998406 controls [0.98077, 0.99269]
+R2 positional_locals_64 round1 6 ACCEPT ratio 1.033532 controls [1.00682, 1.00393]
+COOLING 00268-round1-positional_locals_64-B 60.25
+R2 positional_locals_64 round1 7 ACCEPT ratio 1.016865 controls [0.98481, 1.00136]
+COOLING 00271-round1-positional_locals_64-B 60.875
+R2 positional_locals_64 round1 8 ACCEPT ratio 1.022063 controls [0.99076, 1.01863]
+R2 positional_locals_64 round1 9 ACCEPT ratio 1.040826 controls [0.99333, 0.97774]
+R2 positional_locals_64 round1 10 ACCEPT ratio 1.025167 controls [1.01019, 0.99408]
+COOLING 00284-round1-positional_locals_64-B 60.25
+R2 positional_locals_64 round1 11 REJECT ratio 1.095647 controls [0.99371, 1.10651]
+R2 positional_locals_64 round1 12 REJECT ratio 0.976345 controls [0.89077, 0.9833]
+COOLING 00291-round1-positional_locals_64-A 60.125
+R2 positional_locals_64 round1 13 ACCEPT ratio 1.02904 controls [0.97152, 0.94553]
+R2 nested_locals_1 round1 2 ACCEPT ratio 1.058092 controls [1.02776, 1.0271]
+R2 nested_locals_1 round1 3 ACCEPT ratio 0.99035 controls [0.96412, 1.0021]
+R2 nested_locals_1 round1 4 ACCEPT ratio 1.036261 controls [1.04212, 1.05491]
+R2 nested_locals_1 round1 5 ACCEPT ratio 1.011765 controls [1.03137, 1.02551]
+R2 nested_locals_1 round1 6 ACCEPT ratio 0.98566 controls [1.057, 1.0294]
+R2 nested_locals_1 round1 7 ACCEPT ratio 1.012331 controls [0.99428, 0.99419]
+R2 nested_locals_1 round1 8 ACCEPT ratio 1.020662 controls [1.01294, 1.02758]
+R2 nested_locals_1 round1 9 ACCEPT ratio 1.014228 controls [1.04332, 0.96414]
+R2 nested_locals_1 round1 10 ACCEPT ratio 1.021698 controls [1.06774, 0.99052]
+R2 nested_locals_1 round1 11 ACCEPT ratio 0.969065 controls [1.01126, 1.00408]
+R2 nested_locals_64 round1 2 ACCEPT ratio 1.051604 controls [0.97275, 0.99798]
+COOLING 00338-round1-nested_locals_64-A 60.125
+R2 nested_locals_64 round1 3 ACCEPT ratio 1.081237 controls [1.01175, 0.96797]
+R2 nested_locals_64 round1 4 ACCEPT ratio 1.073296 controls [0.98055, 1.02375]
+R2 nested_locals_64 round1 5 ACCEPT ratio 1.066755 controls [1.01237, 0.96483]
+COOLING 00352-round1-nested_locals_64-A 60.875
+R2 nested_locals_64 round1 6 ACCEPT ratio 1.054544 controls [0.99594, 1.01131]
+R2 nested_locals_64 round1 7 ACCEPT ratio 0.971064 controls [1.06204, 1.0055]
+R2 nested_locals_64 round1 8 ACCEPT ratio 1.038919 controls [1.00268, 1.00524]
+R2 nested_locals_64 round1 9 ACCEPT ratio 1.026328 controls [0.99103, 1.00474]
+R2 nested_locals_64 round1 10 ACCEPT ratio 1.041434 controls [1.02653, 0.98485]
+R2 nested_locals_64 round1 11 ACCEPT ratio 1.040895 controls [1.04133, 1.00704]
+R2 defaults_locals_1 round1 2 ACCEPT ratio 0.957419 controls [0.9751, 1.05887]
+R2 defaults_locals_1 round1 3 ACCEPT ratio 0.961052 controls [0.93735, 0.9817]
+R2 defaults_locals_1 round1 4 ACCEPT ratio 1.023061 controls [1.01346, 0.90709]
+R2 defaults_locals_1 round1 5 ACCEPT ratio 1.046572 controls [1.01168, 0.9495]
+R2 defaults_locals_1 round1 6 ACCEPT ratio 1.03838 controls [1.00071, 0.96174]
+R2 defaults_locals_1 round1 7 ACCEPT ratio 0.989993 controls [0.96488, 1.00238]
+R2 defaults_locals_1 round1 8 ACCEPT ratio 0.978755 controls [1.02835, 0.99068]
+R2 defaults_locals_1 round1 9 ACCEPT ratio 0.9995 controls [1.06925, 0.99828]
+R2 defaults_locals_1 round1 10 ACCEPT ratio 1.077101 controls [1.01569, 1.05557]
+R2 defaults_locals_1 round1 11 ACCEPT ratio 1.016683 controls [1.08989, 1.07064]
+R2 defaults_locals_64 round1 2 ACCEPT ratio 1.013903 controls [1.02706, 0.98999]
+COOLING 00419-round1-defaults_locals_64-A 60.5
+R2 defaults_locals_64 round1 3 ACCEPT ratio 1.0415 controls [1.05067, 1.02935]
+R2 defaults_locals_64 round1 4 ACCEPT ratio 1.028541 controls [1.00054, 1.01891]
+R2 defaults_locals_64 round1 5 ACCEPT ratio 1.063098 controls [1.05134, 1.07827]
+COOLING 00430-round1-defaults_locals_64-B 60.375
+COOLING 00432-round1-defaults_locals_64-A 60.625
+R2 defaults_locals_64 round1 6 ACCEPT ratio 1.012389 controls [0.97095, 1.00069]
+COOLING 00434-round1-defaults_locals_64-A 60.75
+R2 defaults_locals_64 round1 7 ACCEPT ratio 1.055943 controls [0.99678, 0.93374]
+COOLING 00438-round1-defaults_locals_64-B 61.0
+COOLING 00439-round1-defaults_locals_64-B 60.25
+R2 defaults_locals_64 round1 8 ACCEPT ratio 1.040037 controls [1.00273, 1.01529]
+COOLING 00441-round1-defaults_locals_64-B 60.375
+COOLING 00443-round1-defaults_locals_64-A 60.5
+R2 defaults_locals_64 round1 9 ACCEPT ratio 1.02529 controls [0.98227, 0.99517]
+COOLING 00445-round1-defaults_locals_64-A 60.375
+COOLING 00446-round1-defaults_locals_64-B 60.5
+COOLING 00447-round1-defaults_locals_64-B 60.625
+COOLING 00448-round1-defaults_locals_64-A 60.5
+R2 defaults_locals_64 round1 10 ACCEPT ratio 0.987632 controls [0.92953, 0.9533]
+COOLING 00450-round1-defaults_locals_64-A 60.625
+R2 defaults_locals_64 round1 11 ACCEPT ratio 1.129423 controls [0.97283, 1.03185]
+COOLING 00454-round1-explicit_locals_64-B 60.5
+R2 explicit_locals_64 round1 2 ACCEPT ratio 1.007959 controls [0.99941, 0.98179]
+R2 explicit_locals_64 round1 3 ACCEPT ratio 1.020215 controls [0.98706, 0.98256]
+R2 explicit_locals_64 round1 4 ACCEPT ratio 1.029173 controls [1.03022, 1.03849]
+COOLING 00468-round1-explicit_locals_64-B 60.125
+R2 explicit_locals_64 round1 5 ACCEPT ratio 1.016592 controls [0.99159, 1.02971]
+R2 explicit_locals_64 round1 6 ACCEPT ratio 1.005286 controls [1.02258, 1.0228]
+R2 explicit_locals_64 round1 7 ACCEPT ratio 0.972847 controls [0.94095, 1.01308]
+R2 explicit_locals_64 round1 8 ACCEPT ratio 0.982815 controls [1.01887, 1.01094]
+COOLING 00484-round1-explicit_locals_64-B 60.125
+R2 explicit_locals_64 round1 9 ACCEPT ratio 1.017591 controls [1.02399, 1.00873]
+R2 explicit_locals_64 round1 10 ACCEPT ratio 1.022639 controls [1.02029, 1.06957]
+R2 explicit_locals_64 round1 11 ACCEPT ratio 0.985408 controls [0.97483, 0.93774]
+COOLING 00493-round1-compiler_control-A 60.75
+COOLING 00495-round1-compiler_control-B 60.5
+R2 compiler_control round1 2 ACCEPT ratio 0.992144 controls [0.97922, 0.9866]
+COOLING 00497-round1-compiler_control-B 60.875
+COOLING 00499-round1-compiler_control-A 61.875
+R2 compiler_control round1 3 REJECT ratio 1.022787 controls [0.97939, 1.10798]
+COOLING 00501-round1-compiler_control-A 62.0
+COOLING 00503-round1-compiler_control-B 62.125
+R2 compiler_control round1 4 ACCEPT ratio 0.983743 controls [1.00511, 1.01549]
+COOLING 00505-round1-compiler_control-B 61.125
+COOLING 00507-round1-compiler_control-A 61.375
+R2 compiler_control round1 5 ACCEPT ratio 0.968405 controls [0.94685, 0.99746]
+COOLING 00509-round1-compiler_control-A 61.0
+COOLING 00511-round1-compiler_control-B 60.625
+R2 compiler_control round1 6 ACCEPT ratio 0.987085 controls [1.02408, 0.97896]
+COOLING 00513-round1-compiler_control-B 61.875
+COOLING 00515-round1-compiler_control-A 66.125
+COOLING 00516-round1-compiler_control-B 61.75
+R2 compiler_control round1 7 ACCEPT ratio 1.013268 controls [0.96446, 1.05606]
+COOLING 00517-round1-compiler_control-A 64.875
+COOLING 00518-round1-compiler_control-B 60.75
+COOLING 00519-round1-compiler_control-B 64.5
+COOLING 00520-round1-compiler_control-A 60.5
+R2 compiler_control round1 8 ACCEPT ratio 1.036261 controls [1.01019, 0.94024]
+COOLING 00522-round1-compiler_control-A 62.5
+COOLING 00523-round1-compiler_control-A 61.25
+COOLING 00524-round1-compiler_control-B 61.125
+R2 compiler_control round1 9 ACCEPT ratio 1.005119 controls [1.02501, 1.0102]
+COOLING 00526-round1-compiler_control-B 60.875
+COOLING 00527-round1-compiler_control-B 62.875
+R2 compiler_control round1 10 ACCEPT ratio 0.991359 controls [0.98533, 0.98001]
+COOLING 00529-round1-compiler_control-B 63.375
+COOLING 00530-round1-compiler_control-A 66.875
+COOLING 00531-round1-compiler_control-A 63.5
+R2 compiler_control round1 11 ACCEPT ratio 0.98189 controls [0.93559, 0.95627]
+COOLING 00533-round1-compiler_control-A 62.625
+COOLING 00535-round1-compiler_control-B 61.5
+R2 compiler_control round1 12 ACCEPT ratio 1.004895 controls [0.99163, 1.00181]
+COOLING 00537-round2-named_locals_1-A 61.75
+R2 named_locals_1 round2 12 ACCEPT ratio 1.010247 controls [0.96333, 0.98441]
+R2 named_locals_1 round2 13 ACCEPT ratio 1.010154 controls [0.97901, 1.03566]
+R2 named_locals_1 round2 14 ACCEPT ratio 1.014771 controls [1.02708, 0.94887]
+R2 named_locals_1 round2 15 ACCEPT ratio 1.014638 controls [0.95776, 1.07262]
+R2 named_locals_1 round2 16 ACCEPT ratio 1.006925 controls [0.99077, 0.9916]
+COOLING 00558-round2-named_locals_1-A 60.125
+R2 named_locals_1 round2 17 REJECT ratio 1.068351 controls [0.97745, 1.18766]
+R2 named_locals_1 round2 18 ACCEPT ratio 1.004113 controls [1.01082, 0.99737]
+R2 named_locals_1 round2 19 ACCEPT ratio 1.108687 controls [0.95591, 1.09829]
+COOLING 00570-round2-named_locals_1-B 61.0
+R2 named_locals_1 round2 20 REJECT ratio 0.937586 controls [0.84117, 0.97868]
+R2 named_locals_1 round2 21 REJECT ratio 1.075989 controls [1.17668, 1.09489]
+COOLING 00579-round2-named_locals_1-B 60.375
+R2 named_locals_1 round2 22 REJECT ratio 1.01296 controls [0.86717, 0.89447]
+R2 named_locals_1 round2 23 ACCEPT ratio 0.962906 controls [0.99775, 1.04401]
+R2 named_locals_1 round2 24 ACCEPT ratio 0.989205 controls [1.01397, 0.98562]

@@ -116,6 +116,7 @@ def r1(root,n=320):
 
 
 def r2(root,n=320):
+    n *= 8
     out=[]
     declarations='struct Box<T> { value: T }\nstruct WithDefault<T> { value: T, extra: i64 = 7 }\n'
     for name, literal in [('named','Box { value: local_0 }'),('positional','Box { local_0 }'),('nested','Box { value: Box { value: local_0 } }'),('defaults','WithDefault { value: local_0 }'),('explicit','Box<i64> { value: local_0 }')]:
@@ -129,6 +130,7 @@ def r2(root,n=320):
 
 
 def r10(root,n=320):
+    n *= 8
     out=[]
     for operation in ['push','append','alloc_index','alloc_ref']:
         for locals_ in [1,16,64]:
@@ -140,12 +142,13 @@ def r10(root,n=320):
                     text+=f'{prefix}var out_{j} = []; out_{j}.{operation}({arg}); print(out_{j}.len);\n'
                 return text
             out.append(functions(root,f'{operation}_locals_{locals_}',max(1,n//4),body))
-    out.append(functions(root,'typed_push_control',max(1,n//4),lambda i:'var out: i64[>..] = []; out.push(1); out.push(2); print(out.len);',primary=False))
-    out.append(functions(root,'typed_append_control',max(1,n//4),lambda i:'var out: i64[>..] = []; out.append([1, 2]); out.append([3]); print(out.len);',primary=False))
+    out.append(functions(root,'typed_push_control',max(1,n//4),lambda i:'var out: i64[>..] = []; '+ ' '.join(f'out.push({j});' for j in range(8))+' print(out.len);',primary=False))
+    out.append(functions(root,'typed_append_control',max(1,n//4),lambda i:'var out: i64[>..] = []; '+ ' '.join(f'out.append([{j}, {j+1}]);' for j in range(8))+' print(out.len);',primary=False))
     return out+[control(root,n)]
 
 
 def r8(root,n=320):
+    n *= 8
     bodies={
         'signed_joins':'\n'.join(f'let value_{j}: i64 = if flag {{ {j} }} else {{ {j+1} }}; print(value_{j});' for j in range(32)),
         'u64_joins':'\n'.join(f'let value_{j}: u64 = if flag {{ 9223372036854775808 }} else {{ 18446744073709551615 }}; print(value_{j});' for j in range(32)),
