@@ -2,8 +2,9 @@
 
 Status: proposed; design only. Source observations below refer to fork master
 `f48d26c2cd77b144cbcb782d8525b129a1a2bf96`. No compiler changes are part of this
-branch. The structure follows `packed-word.md`. The requested companion
-`window_views_v1_trim.md` is absent from this revision.
+branch. The structure follows `packed-word.md` and the minimal-scope/cost
+treatment in `window_views_v1_trim.md`, read from `design/window-views` at
+`aeb9be82` because that companion document is absent from this revision.
 
 ## 1. Scope and cost model
 
@@ -34,7 +35,7 @@ These observations establish integration points, not existing support for calls.
 | Meaning of const | [`src/typecheck_flow.h:2509`](../../src/typecheck_flow.h#L2509) applies a const type qualifier to variable declarations. A forced-evaluation expression avoids changing every existing const initializer into mandatory compile-time execution. |
 | Build namespace | [`src/parser.h:372`](../../src/parser.h#L372) rejects declarations in `build`; [`src/ast.h:2967`](../../src/ast.h#L2967) looks up build definitions as AST nodes. Add a dedicated derived-definition declaration and lookup path, not unrestricted namespace declarations. |
 | Build uses | [`src/typecheck_nodes.h:85`](../../src/typecheck_nodes.h#L85) clones a build value and assigns the use location. Preserve that location behavior when materializing computed results. |
-| Integer constants | [`src/typecheck_exprs.h:2633`](../../src/typecheck_exprs.h#L2633) checks fill counts; lines 2653–2781 evaluate integer literals, names, unary/binary operations and extents. Calls and aggregate indexing need new evaluator dispatch. [`src/typecheck_exprs.h:1642`](../../src/typecheck_exprs.h#L1642) delegates integer folding to `FoldIntOp`; reuse numeric semantics rather than host C arithmetic. |
+| Integer constants | [`src/typecheck_exprs.h:2640`](../../src/typecheck_exprs.h#L2640) checks fill counts; lines 2653–2781 evaluate integer literals, names, unary/binary operations and extents. Calls and aggregate indexing need new evaluator dispatch. [`src/typecheck_exprs.h:1642`](../../src/typecheck_exprs.h#L1642) delegates integer folding to `FoldIntOp`; reuse numeric semantics rather than host C arithmetic. |
 | Name dependencies | [`src/typecheck.h:909`](../../src/typecheck.h#L909) walks identifiers, unary/binary expressions and selected dot expressions. Extend this to call arguments, indexed aggregates and transitive function dependencies while preserving local shadowing diagnostics. |
 | Conditional bodies | [`src/parser.h:1433`](../../src/parser.h#L1433) parses both branches. [`src/typecheck_expansion.h:179`](../../src/typecheck_expansion.h#L179) evaluates the condition; lines 251–267 select and resolve only the chosen body. Evaluation belongs before this selection, not in emission. |
 | Conditional fields | [`src/resolve.h:230`](../../src/resolve.h#L230) selects fields before resolving active field types. [`src/typecheck_expansion.h:200`](../../src/typecheck_expansion.h#L200) creates an early checker, selects fields, and rejects type-parameter conditions. Function evaluation needs an early dependency-aware checking entrypoint. |
@@ -115,7 +116,8 @@ ordinary `if` inside the function to branch on its arguments.
 
 Support bool and fixed-width i8/i16/i32/i64/u8/u16/u32/u64, fixed arrays of
 eligible values, and fixed non-generic structs whose active fields are eligible.
-Structs and arrays have value semantics: assignment and argument passing copy;
+Require ordinary non-root structs without pads or field defaults in v1;
+construct every field explicitly. Structs and arrays have value semantics: assignment and argument passing copy;
 local field/element writes never mutate inputs or another frame. Explicit
 constructors and fixed fill literals are supported. All elements must be
 initialized before a read. Result and local types cannot depend on arguments.
@@ -466,3 +468,8 @@ and lifetime complexity), floats (determinism), enums/packed words/reflection
 values/exports (extra roots), and configurable budgets (avoid unbounded builds).
 No external specification lookup or owner decision is required to implement
 this recommended v1. **Owner questions: none.**
+
+Design validation: read both precedents and the compiler sources cited in §2;
+checked citation targets, example arithmetic, branch ancestry and whitespace.
+Only this document differs from the base. No compiler implementation or runtime
+validation was performed, and nothing was pushed or published.
