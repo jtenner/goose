@@ -1050,7 +1050,9 @@ typedef enum X86_64_Mode {
   x86_64_mode_memory,
   x86_64_mode_integer,
   x86_64_mode_sse,
-  x86_64_mode_x87
+  x86_64_mode_x87,
+  x86_64_mode_integer_sse,
+  x86_64_mode_sse_integer
 } X86_64_Mode;
 
 static X86_64_Mode classify_x86_64_merge(X86_64_Mode a, X86_64_Mode b)
@@ -1071,14 +1073,22 @@ static X86_64_Mode classify_x86_64_merge(X86_64_Mode a, X86_64_Mode b)
         return x86_64_mode_sse;
 }
 
-static X86_64_Mode classify_x86_64_inner(CType *ty)
+static void classify_x86_64_inner(CType *ty, int offset, X86_64_Mode modes[2])
 {
     X86_64_Mode mode;
+    int align, size, first, last, i;
     Sym *f;
-    
+
+    if (ty->t & VT_ARRAY) {
+        size = type_size(&ty->ref->type, &align);
+        for (i = 0; i < ty->ref->c; ++i)
+            classify_x86_64_inner(&ty->ref->type, offset + i * size, modes);
+        return;
+    }
+
     switch (ty->t & VT_BTYPE) {
-    case VT_VOID: return x86_64_mode_none;
-    
+    case VT_VOID: return;
+
     case VT_INT:
     case VT_BYTE:
     case VT_SHORT:
@@ -1086,29 +1096,46 @@ static X86_64_Mode classify_x86_64_inner(CType *ty)
     case VT_BOOL:
     case VT_PTR:
     case VT_FUNC:
-        return x86_64_mode_integer;
-    
+        mode = x86_64_mode_integer;
+        break;
+
     case VT_FLOAT:
-    case VT_DOUBLE: return x86_64_mode_sse;
-    
-    case VT_LDOUBLE: return x86_64_mode_x87;
-      
+    case VT_DOUBLE:
+        mode = x86_64_mode_sse;
+        break;
+
+    case VT_LDOUBLE:
+        modes[0] = modes[1] = x86_64_mode_memory;
+        return;
+
     case VT_STRUCT:
         f = ty->ref;
-
-        mode = x86_64_mode_none;
         for (f = f->next; f; f = f->next)
-            mode = classify_x86_64_merge(mode, classify_x86_64_inner(&f->type));
-        
-        return mode;
+            classify_x86_64_inner(&f->type, offset + f->c, modes);
+        return;
+    default:
+        assert(0);
+        return;
     }
-    assert(0);
-    return 0;
+
+    size = type_size(ty, &align);
+    if ((offset & (align - 1)) != 0) {
+        modes[0] = modes[1] = x86_64_mode_memory;
+        return;
+    }
+    first = offset / 8;
+    last = (offset + size - 1) / 8;
+    if (last > 1) {
+        modes[0] = modes[1] = x86_64_mode_memory;
+        return;
+    }
+    for (; first <= last; ++first)
+        modes[first] = classify_x86_64_merge(modes[first], mode);
 }
 
 static X86_64_Mode classify_x86_64_arg(CType *ty, CType *ret, int *psize, int *palign, int *reg_count)
 {
-    X86_64_Mode mode;
+    X86_64_Mode mode, modes[2];
     int size, align, ret_t = 0;
     
     if (ty->t & (VT_BITFIELD|VT_ARRAY)) {
@@ -1126,8 +1153,24 @@ static X86_64_Mode classify_x86_64_arg(CType *ty, CType *ret, int *psize, int *p
         if (size > 16) {
             mode = x86_64_mode_memory;
         } else {
-            mode = classify_x86_64_inner(ty);
+            modes[0] = modes[1] = x86_64_mode_none;
+            classify_x86_64_inner(ty, 0, modes);
+            if (modes[0] == x86_64_mode_memory || modes[1] == x86_64_mode_memory)
+                mode = x86_64_mode_memory;
+            else if (modes[0] == x86_64_mode_integer && modes[1] == x86_64_mode_sse)
+                mode = x86_64_mode_integer_sse;
+            else if (modes[0] == x86_64_mode_sse && modes[1] == x86_64_mode_integer)
+                mode = x86_64_mode_sse_integer;
+            else
+                mode = classify_x86_64_merge(modes[0], modes[1]);
             switch (mode) {
+            case x86_64_mode_integer_sse:
+            case x86_64_mode_sse_integer:
+                *reg_count = 2;
+                ret_t = VT_QMIXED;
+                if (mode == x86_64_mode_sse_integer)
+                    ret_t |= VT_UNSIGNED;
+                break;
             case x86_64_mode_integer:
                 if (size > 8) {
                     *reg_count = 2;
@@ -1242,7 +1285,12 @@ void gfunc_call(int nb_args)
     for(i = nb_args - 1; i >= 0; i--) {
         mode = classify_x86_64_arg(&vtop[-i].type, NULL, &size, &align, &reg_count);
         if (size == 0) continue;
-        if (mode == x86_64_mode_sse && nb_sse_args + reg_count <= 8) {
+        if ((mode == x86_64_mode_integer_sse || mode == x86_64_mode_sse_integer) &&
+            nb_reg_args < REGN && nb_sse_args < 8) {
+            ++nb_reg_args;
+            ++nb_sse_args;
+            onstack[i] = 0;
+        } else if (mode == x86_64_mode_sse && nb_sse_args + reg_count <= 8) {
             nb_sse_args += reg_count;
 	    onstack[i] = 0;
 	} else if (mode == x86_64_mode_integer && nb_reg_args + reg_count <= REGN) {
@@ -1360,7 +1408,26 @@ void gfunc_call(int nb_args)
         if (size == 0) continue;
         /* Alter stack entry type so that gv() knows how to treat it */
         vtop->type = type;
-        if (mode == x86_64_mode_sse) {
+        if (mode == x86_64_mode_integer_sse || mode == x86_64_mode_sse_integer) {
+            int d, int_r, float_r;
+            --gen_reg;
+            --sse_reg;
+            gv(RC_INT | RC_FLOAT);
+            if (mode == x86_64_mode_integer_sse) {
+                int_r = vtop->r;
+                float_r = vtop->r2;
+            } else {
+                float_r = vtop->r;
+                int_r = vtop->r2;
+            }
+            d = arg_prepare_reg(gen_reg);
+            orex(1, d, int_r, 0x89);
+            o(0xc0 + REG_VALUE(int_r) * 8 + REG_VALUE(d));
+            if (sse_reg != REG_VALUE(float_r)) {
+                o(0x280f);
+                o(0xc0 + (sse_reg << 3) + REG_VALUE(float_r));
+            }
+        } else if (mode == x86_64_mode_sse) {
             if (reg_count == 2) {
                 sse_reg -= 2;
                 gv(RC_FRET); /* Use pair load into xmm0 & xmm1 */
@@ -1467,6 +1534,14 @@ void gfunc_prolog(Sym *func_sym)
 		    goto stack_arg;
 		seen_sse_num += reg_count;
                 break;
+
+            case x86_64_mode_integer_sse:
+            case x86_64_mode_sse_integer:
+                if (seen_reg_num == REGN || seen_sse_num == 8)
+                    goto stack_arg;
+                ++seen_reg_num;
+                ++seen_sse_num;
+                break;
             }
         }
 
@@ -1521,6 +1596,29 @@ void gfunc_prolog(Sym *func_sym)
         type = &sym->type;
         mode = classify_x86_64_arg(type, NULL, &size, &align, &reg_count);
         switch (mode) {
+        case x86_64_mode_integer_sse:
+        case x86_64_mode_sse_integer:
+            if (tcc_state->nosse)
+                tcc_error("SSE disabled but floating point arguments used");
+            if (reg_param_index < REGN && sse_param_index < 8) {
+                loc -= 16;
+                param_addr = loc;
+                if (mode == x86_64_mode_integer_sse) {
+                    gen_modrm64(0x89, arg_regs[reg_param_index], VT_LOCAL, NULL, param_addr);
+                    gen_modrm32(0xd60f66, sse_param_index, VT_LOCAL, NULL, param_addr + 8);
+                } else {
+                    gen_modrm32(0xd60f66, sse_param_index, VT_LOCAL, NULL, param_addr);
+                    gen_modrm64(0x89, arg_regs[reg_param_index], VT_LOCAL, NULL, param_addr + 8);
+                }
+                ++reg_param_index;
+                ++sse_param_index;
+            } else {
+                addr = (addr + align - 1) & -align;
+                param_addr = addr;
+                addr += size;
+            }
+            break;
+
         case x86_64_mode_sse:
 	    if (tcc_state->nosse)
 	        tcc_error("SSE disabled but floating point arguments used");

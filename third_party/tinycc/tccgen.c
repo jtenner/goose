@@ -232,6 +232,10 @@ static int btype_size(int bt)
 /* returns function return register from type */
 static int R_RET(int t)
 {
+#ifdef TCC_TARGET_X86_64
+    if ((t & VT_BTYPE) == VT_QMIXED)
+        return (t & VT_UNSIGNED) ? REG_FRET : REG_IRET;
+#endif
     if (!is_float(t))
         return REG_IRET;
 #ifdef TCC_TARGET_X86_64
@@ -247,17 +251,19 @@ static int R_RET(int t)
 /* returns 2nd function return register, if any */
 static int R2_RET(int t)
 {
-    t &= VT_BTYPE;
+    int bt = t & VT_BTYPE;
 #if PTR_SIZE == 4
-    if (t == VT_LLONG)
+    if (bt == VT_LLONG)
         return REG_IRE2;
 #elif defined TCC_TARGET_X86_64
-    if (t == VT_QLONG)
+    if (bt == VT_QMIXED)
+        return (t & VT_UNSIGNED) ? REG_IRET : REG_FRET;
+    if (bt == VT_QLONG)
         return REG_IRE2;
-    if (t == VT_QFLOAT)
+    if (bt == VT_QFLOAT)
         return REG_FRE2;
 #elif defined TCC_TARGET_RISCV64
-    if (t == VT_LDOUBLE)
+    if (bt == VT_LDOUBLE)
         return REG_IRE2;
 #endif
     return VT_CONST;
@@ -281,6 +287,10 @@ static int RC_RET(int t)
 /* returns generic register class for type t */
 static int RC_TYPE(int t)
 {
+#ifdef TCC_TARGET_X86_64
+    if ((t & VT_BTYPE) == VT_QMIXED)
+        return (t & VT_UNSIGNED) ? RC_FLOAT : RC_INT;
+#endif
     if (!is_float(t))
         return RC_INT;
 #ifdef TCC_TARGET_X86_64
@@ -300,6 +310,10 @@ static int RC2_TYPE(int t, int rc)
 {
     if (!USING_TWO_WORDS(t))
         return 0;
+#ifdef TCC_TARGET_X86_64
+    if ((t & VT_BTYPE) == VT_QMIXED)
+        return (t & VT_UNSIGNED) ? RC_INT : RC_FLOAT;
+#endif
 #ifdef RC_IRE2
     if (rc == RC_IRET)
         return RC_IRE2;
@@ -1911,7 +1925,7 @@ ST_FUNC int gv(int rc)
         if (bt == VT_LDOUBLE && rc == RC_FLOAT)
           rc = RC_INT;
 #endif
-        rc2 = RC2_TYPE(bt, rc);
+        rc2 = RC2_TYPE(vtop->type.t, rc);
 
         /* need to reload if:
            - constant
@@ -1935,7 +1949,12 @@ ST_FUNC int gv(int rc)
             }
 
             if (rc2) {
-                int load_type = (bt == VT_QFLOAT) ? VT_DOUBLE : VT_PTRDIFF_T;
+                int load_type = (bt == VT_QFLOAT ||
+                    (bt == VT_QMIXED && (vtop->type.t & VT_UNSIGNED)))
+                    ? VT_DOUBLE : VT_PTRDIFF_T;
+                int load_type2 = (bt == VT_QFLOAT ||
+                    (bt == VT_QMIXED && !(vtop->type.t & VT_UNSIGNED)))
+                    ? VT_DOUBLE : VT_PTRDIFF_T;
                 int original_type = vtop->type.t;
 
                 /* two register type load :
@@ -1958,6 +1977,7 @@ ST_FUNC int gv(int rc)
                     vtop[-1].r = r; /* save register value */
                     /* increment pointer to get second word */
                     incr_offset(PTR_SIZE);
+                    vtop->type.t = load_type2;
                 } else {
                     /* move registers */
                     if (!r_ok)
@@ -3541,7 +3561,7 @@ ST_FUNC int type_size(CType *type, int *a)
     } else if (bt == VT_SHORT) {
         *a = 2;
         return 2;
-    } else if (bt == VT_QLONG || bt == VT_QFLOAT) {
+    } else if (bt == VT_QLONG || bt == VT_QFLOAT || bt == VT_QMIXED) {
         *a = 8;
         return 16;
     } else {
@@ -3825,7 +3845,7 @@ ST_FUNC void vstore(void)
                 vswap();
             }
 #endif
-            gv(RC_TYPE(dbt)); /* generate value */
+            gv(RC_TYPE(vtop->type.t)); /* generate value */
 
             if (delayed_cast) {
                 vtop->r |= BFVAL(VT_MUSTCAST, (sbt == VT_LLONG) + 1);
@@ -3849,13 +3869,19 @@ ST_FUNC void vstore(void)
             /* two word case handling :
                store second register at word + 4 (or +8 for x86-64)  */
             if (USING_TWO_WORDS(dbt)) {
-                int load_type = (dbt == VT_QFLOAT) ? VT_DOUBLE : VT_PTRDIFF_T;
+                int load_type = (dbt == VT_QFLOAT ||
+                    (dbt == VT_QMIXED && (ft & VT_UNSIGNED)))
+                    ? VT_DOUBLE : VT_PTRDIFF_T;
+                int load_type2 = (dbt == VT_QFLOAT ||
+                    (dbt == VT_QMIXED && !(ft & VT_UNSIGNED)))
+                    ? VT_DOUBLE : VT_PTRDIFF_T;
                 vtop[-1].type.t = load_type;
                 store(r, vtop - 1);
                 vswap();
                 incr_offset(PTR_SIZE);
                 vswap();
                 /* XXX: it works because r2 is spilled last ! */
+                vtop[-1].type.t = load_type2;
                 store(vtop->r2, vtop - 1);
             } else {
                 /* single word */
@@ -6334,9 +6360,6 @@ special_math_val:
                 n = ret_nregs;
                 while (n > 1) {
                     int rc = reg_classes[ret.r] & ~(RC_INT | RC_FLOAT);
-                    /* We assume that when a structure is returned in multiple
-                       registers, their classes are consecutive values of the
-                       suite s(n) = 2^n */
                     rc <<= --n;
                     for (r = 0; r < NB_REGS; ++r)
                         if (reg_classes[r] & rc)
@@ -6868,10 +6891,10 @@ static void gfunc_return(CType *func_type)
                 gv(rc);
                 vswap();
                 incr_offset(regsize);
-                /* We assume that when a structure is returned in multiple
-                   registers, their classes are consecutive values of the
-                   suite s(n) = 2^n */
-                rc <<= 1;
+                if ((ret_type.t & VT_BTYPE) == VT_QMIXED)
+                    rc = reg_classes[R2_RET(ret_type.t)] & ~(RC_INT | RC_FLOAT);
+                else
+                    rc <<= 1;
             }
             gv(rc);
             vtop -= ret_nregs - 1;
