@@ -2437,6 +2437,17 @@ def main():
             r.ok(out.strip())
     r.section("native example acceptance")
     r.show_task(native_example_registration)
+    if cc and jit and sys.platform.startswith("linux") and platform.machine() == "x86_64":
+        def sysv_eightbyte_abi():
+            code, out, err = tc.run_capture([
+                sys.executable, HERE / "bug_hunt_r2" / "tinycc" / "check_mixed_abi.py",
+                "--goose", exe, "--cc", cc.cc,
+            ])
+            if code:
+                r.fail("SysV mixed-aggregate eightbytes", out + err)
+            else:
+                r.ok("SysV mixed-aggregate eightbytes: calls, returns and register exhaustion")
+        r.show_task(sysv_eightbyte_abi)
     from native_examples import register_acceptance
     if not register_acceptance(r, exe, cc, args.profile, capture=tc.run_capture):
         r.show_later(r.say, "skip native example execution (requires Linux native baseline with GCC/Clang)")

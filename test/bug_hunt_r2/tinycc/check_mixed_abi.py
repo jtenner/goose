@@ -15,6 +15,8 @@ if platform.system() != "Linux" or platform.machine() != "x86_64":
 root = pathlib.Path(__file__).resolve().parents[3]
 fixtures = pathlib.Path(__file__).resolve().parent
 goose = str(pathlib.Path(args.goose).resolve())
+tcc = pathlib.Path(goose).parent / "tcc" / ("tcc.exe" if platform.system() == "Windows" else "tcc")
+tcclib = pathlib.Path(goose).parent / "tcclib"
 declarations = (fixtures / "mixed_abi.goose").read_text().split("fn main()", 1)[0]
 cases = {
     "argument": ('''fn main() {
@@ -74,4 +76,43 @@ with tempfile.TemporaryDirectory(prefix="goose-r2-mixed-") as tmp:
             actual = run([binary])
             print(f"{name} native {level}: {actual.splitlines()!r}")
             failed |= actual != expected
+    tiny_library = work / "libmixed-tiny.so"
+    run([tcc, "-B", tcclib, "-shared", "-fPIC", fixtures / "mixed_abi.c",
+         "-o", tiny_library])
+    driver = work / "native_caller.c"
+    driver.write_text(r'''
+#include <stdint.h>
+#include <stdio.h>
+typedef struct { int64_t x; double y; } Mixed;
+typedef struct { double x; int64_t y; } Reverse;
+extern int32_t mixed_in(Mixed, double);
+extern Mixed mixed_out(void);
+extern int32_t reverse_in(Reverse);
+extern Reverse reverse_out(void);
+extern int32_t mixed_after_5(int64_t, int64_t, int64_t, int64_t, int64_t,
+                             Mixed, double);
+extern int32_t mixed_after_6(int64_t, int64_t, int64_t, int64_t, int64_t,
+                             int64_t, Mixed, double);
+extern int32_t mixed_after_8f(double, double, double, double, double, double,
+                              double, double, Mixed, int64_t);
+int main(void) {
+    Mixed m = {42, 3.5};
+    Reverse r = {3.5, 42};
+    Mixed mo = mixed_out();
+    Reverse ro = reverse_out();
+    printf("%d\n%d\n%d\n%d\n%d\n%d\n%d\n%d\n%d\n",
+           mixed_in(m, 7.25), reverse_in(r),
+           mo.x == 42, mo.y == 3.5, ro.x == 3.5, ro.y == 42,
+           mixed_after_5(1, 2, 3, 4, 5, m, 7.25),
+           mixed_after_6(1, 2, 3, 4, 5, 6, m, 7.25),
+           mixed_after_8f(1, 2, 3, 4, 5, 6, 7, 8, m, 9));
+}
+''')
+    native_caller = work / "native_caller"
+    run([args.cc, "-O2", driver, tiny_library, "-Wl,-rpath," + str(work),
+         "-o", native_caller])
+    actual = run([native_caller])
+    expected = "1\n" * 9
+    print(f"native caller / TinyCC callee: {actual.splitlines()!r}")
+    failed |= actual != expected
 raise SystemExit(int(failed))
