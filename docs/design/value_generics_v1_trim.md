@@ -341,9 +341,98 @@ records. This is a future validation gate, not permission to build in this
 document-only task. A failing existing path is a concrete finding to assess,
 not evidence that the full 1,300–2,100-line proposal is automatically necessary.
 
-## 6. Trimmed compiler estimate, per piece
+## 6. Code reuse opportunities
 
-The estimate is **0 new or substantively edited compiler lines**. It is not a
+### 6.1 Search scope and coverage accounting
+
+The addendum search covered `src/`, then repository-wide filenames and content
+for `const`, `FoldInt`, `fold`, `eval`, `interpret`, and `bytecode`, including
+samples, benchmarks, tests, and vendored sources. Generated `build/` output was
+excluded as a copy of implementation output, not an independent reuse candidate.
+The concrete functions below were read, not inferred from filenames. Source
+references remain pinned to the baseline in the introduction.
+
+Coverage means **the fraction of the stated functional job already performed**,
+not the fraction of hypothetical lines saved, test coverage, or proof of absence
+of bugs. `1/1 (100%)` applies to the *trimmed* job only. A partial candidate's
+denominator names its subjobs so the estimate does not imply false precision.
+For retained jobs the existing call paths already invoke the candidates: compiler
+adaptation is zero, not an unpriced “small integration.” Application/example
+rewrites are separate from compiler adaptation. No new machinery is reinstated.
+
+### 6.2 Retained machinery: candidates, coverage, and adaptation
+
+| Trimmed piece | Concrete reuse candidate and evidence | Coverage and gap | Compiler adaptation / new lines |
+|---|---|---|---:|
+| Parameters, arguments, and name resolution | `ParseGenerics`, [src/parser.h:535](../../src/parser.h#L535), 535–552; `TryParseTyArgs`, 1855–1876; `ResolveTypeNames`, [src/resolve.h:25](../../src/resolve.h#L25), 25–103 | **1/1 (100%)** of parsing/resolving the existing storage/record type syntax. No mixed value syntax is requested. | 0 / 0 |
+| Dump handling | `DumpGenerics`, [src/dump.h:36](../../src/dump.h#L36), 36–45; `TypeExpr::Dump`, 47–139, prints nominal argument lists and fixed array extents | **1/1 (100%)** of printing the actual types. It does not print a new value-argument representation. | 0 / 0 |
+| LSP handling | `GenericAt`, [src/lsp_features.h:323](../../src/lsp_features.h#L323), 323–337; `HoverType`, 551–570, shows generic type arguments; `HoverIdent`, 441–455, shows build constants | **1/1 (100%)** of retaining existing generic/type/build hover behavior. No new completion or recovery feature is promised. | 0 / 0 |
+| Lexical binding of the storage type | `LookupBinding`, [src/typecheck.h:1037](../../src/typecheck.h#L1037), 1037–1042; `Subst`/`SubstRaw`, 1059–1105; `BindGenerics`, [src/typecheck_types.h:24](../../src/typecheck_types.h#L24), 24–32 | **1/1 (100%)** of binding Storage/Record and substituting complete types. No lexical integer parameter remains. | 0 / 0 |
+| Constant globals and array extent evaluation | `ConstIntValue`, [src/typecheck_exprs.h:2653](../../src/typecheck_exprs.h#L2653), 2653–2777; `ConstIntOrError`/`ArraySize`, [src/typecheck.h:864](../../src/typecheck.h#L864), 864–880 | **1/1 (100%)** of existing accepted integer extent expressions, evaluation and caching. Uses existing arithmetic semantics, not the larger proposal's stricter evaluator. | 0 / 0 |
+| Constant scope and dependency safety | `ConstName`/`ConstNamesIn`, [src/typecheck_exprs.h:2588](../../src/typecheck_exprs.h#L2588), 2588–2608; `RelyOnConstant`, 1555–1568, tracks reliance and rejects an already exposed writable reference | **1/1 (100%)** of retaining existing constant-name eligibility/dependency tracking. No local-variable constant propagation is added. | 0 / 0 |
+| `build::` parsing, typing, and lookup | `AddBuildDefinition(s)`, [src/build_definitions.h:6](../../src/build_definitions.h#L6), 6–55; `LookupBuildDefinition`, [src/ast.h:2967](../../src/ast.h#L2967), 2967–2972; `ConstIntValue`, 2655–2657 | **1/1 (100%)** of feeding build values into existing extent/condition paths, including duplicate/range checks and namespace lookup. | 0 / 0 |
+| Build values in CLI and editor analyses | [src/main.cpp:1826](../../src/main.cpp#L1826); [src/lsp.h:281](../../src/lsp.h#L281), 281–287; [src/lsp_workspace.h:310](../../src/lsp_workspace.h#L310), 310–313, already call `AddBuildDefinitions` | **1/1 (100%)** of existing entry-point plumbing; no second configuration store or conversion pass. | 0 / 0 |
+| Instance fields and extents | `GetStructInst`, [src/typecheck_types.h:148](../../src/typecheck_types.h#L148), 148–172, substitutes `slots: Storage`; `SubstRaw`, [src/typecheck.h:1063](../../src/typecheck.h#L1063), 1063–1105 | **1/1 (100%)** of the concrete-array route. No new per-instance N-expression is evaluated. | 0 / 0 |
+| Function instantiation/specialization | [src/typecheck_calls.h:730](../../src/typecheck_calls.h#L730), 730–738, explicit type binding; 1623–1650, specialization reuse | **1/1 (100%)** of specialization on concrete array/record types, retaining the other context keys. | 0 / 0 |
+| Type identity and caches | `TypeEq`/`TypeArgsEq`/`BindingsEq`, [src/typecheck.h:947](../../src/typecheck.h#L947), 947–1030; `GetStructInst`, [src/typecheck_types.h:148](../../src/typecheck_types.h#L148), 148–168 | **1/1 (100%)** of distinct/equal fixed extents and nominal wrapper identity. No extra scalar identity key. | 0 / 0 |
+| Cloning and rollback | Existing specialization cloning is described at [src/clone.h:1](../../src/clone.h#L1), 1–7; `Checkpoint`, [src/typecheck.h:2926](../../src/typecheck.h#L2926), 2926–2952, tracks instances and array details; `CheckRoot`, 3291–3305, restores failed roots | **1/1 (100%)** of continuing to use existing state ownership/recovery. No new state requires additional undo entries. | 0 / 0 |
+| Instance guard | `MAXNESTEDSPECS`, [src/typecheck.h:2340](../../src/typecheck.h#L2340); function guard, [src/typecheck_calls.h:1738](../../src/typecheck_calls.h#L1738), 1738–1748; `LimitNestedInsts`, [src/typecheck_types.h:39](../../src/typecheck_types.h#L39), 39–51 | **1/1 (100%)** of the unchanged recursion policy. No new total cap or warning. | 0 / 0 |
+| Body `const if` for configured reader | `ConstBool`/`ConstIfCondition`, [src/typecheck_expansion.h:89](../../src/typecheck_expansion.h#L89), 89–183; `SelectConstIf`, 251–269 | **1/1 (100%)** of evaluating the existing build condition and selecting its body. Generic value conditions are absent. | 0 / 0 |
+| Constructor/default handling | `B_DEFAULT`, [src/typecheck_builtins.h:426](../../src/typecheck_builtins.h#L426), 426–450; emission, [src/codegen_builtins.h:268](../../src/codegen_builtins.h#L268), 268–284 | **1/1 (100%)** of zero/default initialization used by table/ring. No conditional constructor integration. | 0 / 0 |
+| C names | `Mangle`/`SameMangle`/`RawMangle`, [src/codegen_types.h:399](../../src/codegen_types.h#L399), 399–491; `CollectSpecs`, [src/codegen_frames.h:319](../../src/codegen_frames.h#L319), 319–330 | **1/1 (100%)** of extent-bearing type names, collision handling, and function specialization names. | 0 / 0 |
+| Fixed layout and length emission | [src/codegen_types.h:336](../../src/codegen_types.h#L336); `RawArrayView`, [src/codegen_values.h:355](../../src/codegen_values.h#L355), 355–374; `Dot::CgX`, [src/codegen_nodes.h:267](../../src/codegen_nodes.h#L267), 267–292 | **1/1 (100%)** of the no-capacity-field/no-length-load contract for supported fixed arrays, without requiring optimization. | 0 / 0 |
+| Record checking and emission | `CheckRecordRead`, [src/typecheck_record_read.h:6](../../src/typecheck_record_read.h#L6), 6–77; `EmitRecordRead`, [src/codegen_record_read.h:6](../../src/codegen_record_read.h#L6), 6–80 | **1/1 (100%)** of concrete schema substitution, validation, whole-record guard and decoding. The generic wrapper is ordinary Goose code. | 0 / 0 |
+| Diagnostics and instantiation traces | `Error`/`ErrorIn`, [src/typecheck.h:588](../../src/typecheck.h#L588), 588–620; chain formatting/`DumpInstance`, 689–740; `ConstStr`, [src/typecheck_exprs.h:1403](../../src/typecheck_exprs.h#L1403), 1403–1405 | **1/1 (100%)** of existing source locations, related instantiations and signed/unsigned constant formatting. No new diagnostic category is needed for old syntax. | 0 / 0 |
+| C emission audit | The fixed-length and record emission functions above, plus §5's source traces | **1/1 (100%)** of identifying the paths to inspect; **0/1 executed validation** so far. An audit is work, not an emitted-code implementation. | 0 / 0 |
+
+### 6.3 Folding and interpreter-like candidates elsewhere
+
+These additional candidates were inspected even when the trimmed design does
+not need them. Do not count them twice against the table above.
+
+| Candidate | Job covered and fraction | Reuse decision |
+|---|---|---|
+| `FoldIntOp`, [src/ast.h:187](../../src/ast.h#L187), 187–240; `TypeCheck::FoldInt`, [src/typecheck_exprs.h:1638](../../src/typecheck_exprs.h#L1638), 1638–1660 | **1/1** of integer folding already called by the retained evaluator. For a full expression evaluator, **1/3** of the subjobs arithmetic / name-dependency resolution / AST traversal. | Direct reuse through `ConstIntValue`; no copied arithmetic. Unsigned arithmetic wraps and shift counts are masked here. This does **not** cover the larger design's proposed all-intermediates-fit and invalid-shift rejection rules. Those rules are cut, not free reuse. |
+| `Binary::Opt` and `Dot::Opt`, [src/optimize.h:1195](../../src/optimize.h#L1195), 1195–1284 | **1/1** of their existing literal arithmetic/comparison/boolean/float and eligible direct-identifier length folds; **0/1** of establishing a new compile-time admissibility rule | Leave unchanged. `Dot::Opt` restricts length folding to an identifier receiver; do not claim it alone folds `r.slots.len`. The codegen fixed-array path establishes that example's literal extent even at O0. |
+| `ExpansionConstant`, [src/typecheck_expansion.h:271](../../src/typecheck_expansion.h#L271), 271–325 | **1/1** of the read constant-source materialization path: existing integer evaluation plus literal/build/global cloning, including bool/string/float cases; **0/1** of a general function interpreter | No use needed in v1. It is a concrete future reuse candidate for turning eligible constants into AST literals, not a reason to add an evaluator. |
+| `ExpansionBinder`, [src/expansion_bind.h:7](../../src/expansion_bind.h#L7), 7–47; `ExpansionArg`/`Node::Clone`, [src/clone.h:12](../../src/clone.h#L12), 12–65 | For a future value-generic binding system, **1/3** of the explicit jobs lexical identity/substitution, generic-call binding, specialization-key integration: the first has a substantial existing const-for implementation | No v1 adaptation. A future design must adapt the binder and cloning context rather than invent lexical hygiene from scratch; these are not already generic value arguments. |
+| `Ast::CloneExpansionType`, [src/clone.h:363](../../src/clone.h#L363), 363–415 | For future dependent extents, **2/3** of clone template details / reset extent cache / supply generic value bindings: the first two exist | No v1 adaptation; it already clones array size expressions and clears cached size. A later proposal should price binding/context integration, not a new clone walker. |
+| `ConstStrLit`, [src/typecheck_builtins.h:1152](../../src/typecheck_builtins.h#L1152), 1152–1174 | **1/1** of the existing literal/build/global string lookup path; **0/1** of generic string identity | Not needed for capacities or schema selection; no string parameter work. |
+| Bounds analysis, [src/bce.h:1](../../src/bce.h#L1), 1–23 | **1/1** of continuing existing bounds-analysis behavior; **0/1** of proving all example accesses unchecked | Existing difference-constraint analysis is not an interpreter. Do not add a proof engine or promise universal check removal. |
+| Stack VM, [samples/19_vm.goose:57](../../samples/19_vm.goose#L57), 57–81 | **0/1** of Goose compiler constant evaluation | Runtime dispatch over a sample instruction enum, not Goose AST/type checking. Reusing it would add a new interpreter boundary; reject. |
+| Calculator interpreter, [bench/kostya/goose/src/calculator_interpreter.goose:31](../../bench/kostya/goose/src/calculator_interpreter.goose#L31), 31–67; calculator/tree benchmarks, [bench/goose/calc.goose:152](../../bench/goose/calc.goose#L152), 152–163, and [bench/goose/interp.goose:41](../../bench/goose/interp.goose#L41), 41–44 | **0/1** of compiler constant evaluation; they evaluate unrelated benchmark ASTs with their own arithmetic/variables | No compiler reuse. These are useful examples of traversal, not implementations to port into the compiler. |
+| C calculator evaluator, [bench/cpp/calc.cpp:163](../../bench/cpp/calc.cpp#L163), 163–179; Brainfuck VM, [bench/kostya/goose/src/brainfuck_array.goose:71](../../bench/kostya/goose/src/brainfuck_array.goose#L71), 71–89 | **0/1** of Goose constant semantics and integration | Wrong AST/language, despite executable evaluators. Reject rather than charge “adaptation” for what would be a new subsystem. |
+| TinyCC `expr_preprocess`, [third_party/tinycc/tccpp.c:1434](../../third_party/tinycc/tccpp.c#L1434), 1434–1448 and 1498–1507; `gen_opic`, [third_party/tinycc/tccgen.c:2360](../../third_party/tinycc/tccgen.c#L2360), 2360–2385 | **0/1** of frontend Goose constant evaluation; works on TinyCC tokens/value stack and C types | Reject frontend reuse: it would introduce backend state and C semantics where the existing Goose evaluator already works. |
+| Shader preprocessor/folder, [third_party/cute_spirv/cute_spirv.h:1551](../../third_party/cute_spirv/cute_spirv.h#L1551), 1551–1568 and 1682–1691; `cspv_const_fold_scalar`, 5661–5703 | **0/1** of Goose i64/u64 constant evaluation; uses shader AST/context and 32-bit scalar bits | Reject. Its own constant globals and expression interpreter are not a reusable Goose semantic environment. |
+
+### 6.4 Search negatives and estimate consequences
+
+**No retained compiler piece lacks a reuse candidate.** The complete existing
+paths cover the restricted job; adaptation **0**, new implementation **0** per
+piece. This is an explicit priced result of removing the language extension,
+not a claim that arbitrary value generics can be implemented for zero lines.
+
+For the *deferred* feature, the search found **no drop-in generic value-argument
+parser/representation/cache-key integration**, and **no reusable general Goose
+compile-time function interpreter**. The generic structures remain type-only;
+the expansion binder/cloner are partial candidates, as quantified above.
+Runtime sample VMs and vendored C/shader evaluators do not fill those gaps.
+These are search findings for this tree, not claims about unavailable branches.
+
+The retained compiler estimate in §7 remains zero. A future nonzero proposal
+must itemize adaptation of `ExpansionBinder`, `CloneExpansionType`, the existing
+constant evaluator, and generic keys separately from genuinely new glue. Do not
+estimate those existing algorithms as new code; equally, do not subtract a reuse
+percentage from the old total and imply the missing integration was priced.
+Future execution/C inspection is still outstanding and is not converted into
+compiler lines. This addendum changes only the evidence and accounting, not the
+scope, cuts, or source-only validation status of the trim.
+
+## 7. Trimmed compiler estimate, per piece
+
+The reuse-priced estimate is **0 adaptation lines + 0 new implementation lines =
+0 new or substantively edited compiler lines**. Section 6 prices each retained
+piece against its concrete existing implementation. It is not a
 167-line target chosen to imitate the other feature: these three examples can
 avoid adding a language feature altogether. No compiler implementation phase
 is proposed. Source inspection/documentation and future example validation are
@@ -369,7 +458,7 @@ constraint in the estimate. If the owner later requires the deferred independent
 N/W APIs, provide a separate nonzero design; do not present this estimate as
 covering them.
 
-## 7. Decision
+## 8. Decision
 
 The larger design treated new value parameters as the starting point. The trim
 starts with the Slipstream operations and uses their existing storage/schema
