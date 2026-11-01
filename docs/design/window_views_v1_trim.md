@@ -184,3 +184,189 @@ The already-excluded serialization framework, LEB handling, refillable reader,
 atomics, general ownership changes, object overlays and arbitrary pointer
 conversion remain excluded. `binary::Reader` and existing fixed-width readers
 stay available. The original Slipstream/native-ABI caveats still apply.
+
+## 3. Rebase footprint: exact proposed compiler touch points
+
+The source anchors below refer to the full design's compiler baseline
+`f22a70de6b63dc5ae5d3fc2b98d122c354a11235`. Estimates count physical added or
+changed lines, including local comments, once per file; they are implementation
+budgets, not an implemented diff or a guarantee. Only these eight compiler
+files are planned to change. Six are existing files and two are new.
+
+| File | Local change / existing anchor | Estimated lines |
+|---|---|---:|
+| `src/builtins.h` | Add `B_READ_RECORD_LE` to the X-macro table beginning at line 71, arity 2, explicit type argument flag, no grow/shrink/write flags. Place it outside contiguous native-capability dispatch ranges. | 2–4 |
+| `src/typecheck.h` | Declare one checking helper beside `CheckBuiltin` at line 2488. | 2–4 |
+| `src/typecheck_builtins.h` | One dispatch case in `CheckBuiltin`, whose existing `B_FROM_BYTES` case at line 389 already demonstrates typed multiple results. | 3–6 |
+| `src/typecheck_record_read.h` **(new)** | Resolve/validate T, reject unsupported declarations, calculate checked width, check position then byte-slice arguments, set existing `Call::qtype`/`rettypes` and ordinary value/bool result provenance. | 90–140 |
+| `src/codegen.h` | Declare one emitter beside `EmitBuiltin` at line 1374. | 2–4 |
+| `src/codegen_builtins.h` | One dispatch case near `B_FROM_BYTES` at line 266. | 3–6 |
+| `src/codegen_record_read.h` **(new)** | Evaluate arguments once in order, capture slice, create fresh zero result, emit one guard and integer byte assembly into ordinary result fields, return existing multiple-result temporaries. | 110–170 |
+| `src/main.cpp` | Include the two new implementation headers before their builtin dispatchers; current checker/codegen builtin includes are at lines 22 and 38. | 2–4 |
+| **Existing shared files subtotal** | **Six small local edits** | **14–28** |
+| **New isolated files subtotal** | **Two implementation headers** | **200–310** |
+| **Compiler total** | **Eight files** | **214–338** |
+
+### Why no other compiler files are on the list
+
+* Existing generic-call parsing already accepts `read_record_le<T>(...)`;
+  the builtin table supplies the name and arity. No lexer/parser/resolver edits.
+* The operation is an ordinary builtin `Call`, not a new AST node. Its concrete
+  result type uses existing `qtype` and result lists; no persistent window
+  metadata, clone visitor, dump format, new type identity or schema cache.
+* Eligibility is deliberately shallow. Read the resolved `StructInst` fields
+  and direct integer types; reject root/generic structs, field defaults and
+  pads. Check `SStruct::declfields` for conditional fragments before relying
+  on selected fields: `src/ast.h:1583` retains the original declaration after
+  `SelectConditionalFields` (`src/typecheck_expansion.h:200`). Reject a
+  conditional declaration even when one active branch happens to fit. Do not
+  modify conditional selection to accommodate this builtin.
+* Use `CodeGen::StructLayout` / `LayoutFields` at
+  `src/codegen_types.h:259–290` unchanged. All allowed fields are ordinary
+  integers, so cumulative input widths equal packed offsets. Assert agreement
+  in the emitter; use established field naming/storage helpers to construct
+  the result. The eligibility helper must not invoke codegen from typechecking.
+* Return a fresh fixed value with existing temporary-result provenance, not
+  input-rooted provenance. There is no new lifetime state or alias conflict
+  rule. The builtin retains no pointer and calls no user code while reading.
+  Existing argument evaluation/lifetime checks still apply while computing
+  the slice expression itself.
+* Existing `Call` traversal covers argument effects. The new builtin has no
+  writes, growth, shrinking or callback effects and needs no BCE facts.
+  Leave conservative optimization behavior unchanged. No special BCE,
+  inlining, purity annotation or loop optimization is required to remove
+  checks: the emitter does not generate per-field checks in the first place.
+* Use byte loads and existing scalar bit conversions. No runtime, platform
+  loader, native capability, C library ABI, build definition or worker code.
+* Ordinary struct declarations/member access already support editor tooling.
+  Do not add specialized hover/completion work for this builtin in v1.
+
+The existing builtin enum has range-based dispatch (for example
+`src/typecheck_builtins.h:25` and `:60`). Incorrect placement of a new entry
+could enter the wrong handler. Append outside those ranges and test unrelated
+native builtins; adding an enum item is not permission to renumber a runtime
+protocol. The enum is internal compiler dispatch, not a wire format.
+
+If implementation discovers a need to edit `ast.h`, `parser.h`,
+`typecheck_flow.h`, `clone.h`, `bce.h` or the runtime, stop and revisit this
+budget. Do not silently turn a 300-line record read into the borrowed feature.
+The estimate assumes existing fixed-value construction and generic builtin
+plumbing can be reused, as their current interfaces indicate.
+
+### Tests and documentation are additional, not hidden compiler lines
+
+Plan a new `test/record_read.py` of roughly 180–260 lines for generated-C and
+native acceptance checks, fixtures/expected outputs totaling 120–200 lines in
+`test/codegen/`, `test/errors_tc/` and `test/expected/`, and 2–5 lines of
+`CMakeLists.txt` registration. Use the existing fixture runner unchanged.
+Budget another 60–100 lines across `docs/reference.md`, `docs/stdlib.md` and
+one small sample for the implemented API. These are **362–565 additional
+lines**, making the estimated complete implementation/test/documentation
+change **576–903 lines**, excluding this design document. Compiler footprint
+and total change size should not be conflated.
+
+### Expected recurring rebase cost
+
+For upstream changes away from these six shared insertion points, expect a
+normal automatic text merge followed by the focused tests. There are no new
+syntax nodes or lifetime states to thread through upstream visitor changes.
+Adding headers to `main.cpp` and cases to the builtin switches may conflict
+with nearby upstream insertions; those should be small manual reconciliations.
+
+When the builtin checker or codegen interfaces change, the isolated headers
+still need semantic adaptation. Budget roughly 0.5–2 hours for an ordinary
+nearby edit, including focused checks, and 0.5–1 day if upstream changes
+fixed-value result construction, builtin argument checking or packed-layout
+interfaces. These are planning allowances, not guarantees of clean rebases.
+A major typechecker/codegen rewrite invalidates the estimate. Keeping most new
+lines in two files reduces textual overlap; it does not eliminate dependence
+on compiler internals.
+
+## 4. Revised estimate and acceptance gate
+
+Recommend **5–8 engineering days** for the complete trimmed v1, instead of
+20–33 for the borrowed design. No work on Slipstream integration or a packed
+word implementation is included.
+
+| Work | Days |
+|---|---:|
+| Confirm builtin/result-construction path and eligibility rules | 0.5 |
+| Implement checker helper and registration | 1–1.5 |
+| Implement byte-decoding emitter and existing result plumbing | 1–1.5 |
+| Boundary, rejection, generated-code and regression tests | 1.5–2.5 |
+| API documentation, sample and review corrections | 0.5–1 |
+| **Unrounded total** | **4.5–7** |
+
+Round up to 5–8 for integration uncertainty. Most effort is now proving byte
+conversion and construction behavior, not adding a borrow subsystem. Small
+line count does not make incorrect failure initialization or signed conversion
+harmless. If the fixed-result return plumbing cannot be reused as expected,
+re-estimate before increasing the footprint.
+
+### Required tests before claiming the implementation complete
+
+1. **Range and failure:** N=42 with lengths 0, 41, 42 and 43; positions -1, 0,
+   `len-N`, `len-N+1`, `len`, `len+1`, `INT64_MIN` and `INT64_MAX` where
+   applicable. Exact fit succeeds, one byte short fails. Failure returns every
+   field as zero, never a partially decoded record, and performs no input read.
+2. **All allowed kinds:** independent byte fixtures for all eight integer
+   types, both signed extremes, high-bit patterns and unaligned starts.
+   Compare expected numerical/bit values, not only roundtrips. Decode the
+   flattened 42-byte signature, 120-byte metadata and 20-byte memory record.
+3. **Eligibility:** reject every excluded kind, empty/root/generic structs,
+   pads, defaults, const fields, result qualifiers and conditional declarations
+   under both build configurations. Accept aliases to eligible plain types.
+4. **Evaluation and ownership:** side effects demonstrate position then data,
+   each once; a position expression may resize its owner before the slice is
+   evaluated. Input mutations after the read do not change the result; local
+   result mutations do not change input. All input bytes, including neighbors,
+   remain unchanged. Ordinary result returns, aggregate storage and multiple
+   result uses need no special lifetime treatment.
+5. **Output aliasing:** materialize into a fresh temporary before assigning a
+   caller destination. Test a source slice derived from the destination's old
+   bytes so output initialization cannot erase input before decoding. This is
+   ordinary argument/result ordering, not a new write-through API.
+6. **No hidden checks:** inspect the relevant emitted C function and any
+   emitted helpers at O0 and O2. With runtime position/length, find one logical
+   range predicate and no `GS_IDX`, slice-abort call or field range predicate
+   in the decode. Include an unrelated dynamic index that retains its normal
+   check. Verify no source pointer calculation or load precedes the guard.
+7. **Portability/regressions:** run focused binary, builtin, fixed-struct and
+   multiple-result tests with GCC/Clang; pure-buffer TinyCC smoke coverage.
+   Check endian interpretation by exact fixture bytes. Do not claim execution
+   on untested architectures. No unsafe-memory or shared-memory path is used.
+
+Use temporary output directories with cleanup for generated C and binaries.
+Performance evidence is optional for landing the primitive, but required
+before claiming a Slipstream speed improvement. Compare against both existing
+`binary::read_*` code and the current typed/native-copy path. Reading every
+field can lose to lazy access when callers use only one field; the trim accepts
+that cost in exchange for eliminating retained-view machinery.
+
+## 5. What the owner gets, and does not get
+
+The owner gets one explicit little-endian record-read operation, conventional
+struct field names, a recoverable whole-record range test, and guaranteed
+absence of per-field bounds checks. The proposed compiler changes are two
+small helpers plus six local integration edits. The original full design
+remains available for later reference; this document does not merge it with
+packed word or begin its implementation.
+
+The owner **does not get a live window view**. V1 copies all fields eagerly,
+cannot update the original bytes, cannot describe arbitrary fixed offsets,
+and requires a flattened integer wire struct. A local field read is cheap
+because the bytes were decoded already. This is the central trade, not an
+implementation detail to obscure under the old feature name. Use the public
+name `read_record_le`, not `window_view`, if this trim is implemented.
+
+If zero-copy, lazy loads or write-through are non-negotiable, this trim is not
+a substitute. The original lifetime/type work becomes relevant again and the
+5–8 day / 214–338 compiler-line estimate no longer applies. On the stated
+priority of small compiler footprint and easier rebases, recommend the checked
+snapshot now and defer true borrowed views until measured need justifies them.
+
+Validation of this design revision: the original brief/design and the builtin,
+layout, conditional-field retention and include sites named above were read.
+The touch-point estimates were summed and the document was checked with
+`git diff --check`. No implementation, compiler build, benchmark or runtime
+test was performed, and no build artifacts were created.
