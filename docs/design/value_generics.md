@@ -347,11 +347,11 @@ struct Wire8 { value: u64 }
 
 // Hand-written wrappers to replace:
 fn read4(at: i64, data: const u8[:]) -> u64, bool {
-    let (r, ok) = read_record_le<Wire4>(at, data);
+    let r, ok = read_record_le<Wire4>(at, data);
     return r.value as u64, ok;
 }
 fn read8(at: i64, data: const u8[:]) -> u64, bool {
-    let (r, ok) = read_record_le<Wire8>(at, data);
+    let r, ok = read_record_le<Wire8>(at, data);
     return r.value, ok;
 }
 ```
@@ -361,11 +361,11 @@ Replace the width-named wrappers with one compile-time selection:
 ```goose
 fn read_width<const W: i64>(at: i64, data: const u8[:]) -> u64, bool {
     const if W == 4 {
-        let (r, ok) = read_record_le<Wire4>(at, data);
+        let r, ok = read_record_le<Wire4>(at, data);
         return r.value as u64, ok;
     } else {
         const if W == 8 {
-            let (r, ok) = read_record_le<Wire8>(at, data);
+            let r, ok = read_record_le<Wire8>(at, data);
             return r.value, ok;
         } else {
             return 0, false;
@@ -380,5 +380,162 @@ W is a byte count, not a bit count. This library function defines unsupported
 widths to return zero/false without reading input; it does not imply a language
 constraint or a compile-time error facility. A W=4 instance contains only the
 Wire4 path; W=8 contains only Wire8. Out-of-range offsets and short buffers
-continue to use the builtin's failure behavior. The wrappers and runtime
+continue to use the builtin's failure behavior: zero-initialized output and
+an overflow-safe whole-record guard before byte access
+([src/codegen_record_read.h:16](../../src/codegen_record_read.h#L16), 16–43). The wrappers and runtime
 width dispatch disappear; the two concrete schema declarations remain.
+
+## 7. Diagnostics
+
+Report the argument's span, the parameter declaration as a note, and the
+specialization chain when an error arises after substitution. Preserve the
+original expression and show its normalized value when helpful. Suggested
+primary messages (names and values substituted):
+
+| Trigger | Diagnostic |
+|---|---|
+| `const N: string`, float, enum, or type parameter | `value parameter N requires i64, u64, or bool` |
+| `Table<u64, 64>` | `value argument for N requires const; write const 64` |
+| A known type in N's slot | `expected a constant value for N: i64, found a type` |
+| A value in a type slot | `expected a type argument for T, found a value` |
+| Missing mixed argument | `Table requires 2 explicit generic arguments; 1 given` |
+| Duplicate parameter name | `duplicate generic parameter name N` (note first declaration) |
+| `const local_count` | `value argument N names a local variable, not a compile-time constant` |
+| `const compute()` | `function calls are not permitted in value arguments` |
+| `const build::LABEL` containing a string | `value argument for N: i64 has type string` |
+| `const (-1)` for u64 | `value -1 does not fit value parameter N: u64` |
+| Integer 1 for bool | `value parameter CHECKED requires bool, found integer` |
+| Overflow during evaluation | `constant overflow while evaluating value argument N` |
+| Division by zero / invalid shift | `division by zero in value argument N` / `shift count must be in 0..63 in value argument N` |
+| Mutable or cyclic global | `value argument N requires an immutable constant` / `cycle in constant initializer: A -> B -> A` |
+| N used in a field-list condition | `generic-dependent field conditions are unsupported; N is a value parameter` |
+| Assignment/address of N | `value parameter N is immutable and has no address` |
+| Excessive recursive instances | `instantiating F<const 17> exceeds 16 in-progress instances of F` (include chain) |
+
+Retain the ordinary extent/layout diagnostics, adding an instantiation note
+such as `while instantiating Table<u64, const -1>`. Debug displays should
+parenthesize negative source arguments consistently with §3.1. Unknown build
+names remain errors; never supply zero or false implicitly. Reject an invalid
+argument before entering its body even if that body never uses the parameter.
+
+## 8. What stays out
+
+| Deferred | Reason |
+|---|---|
+| Strings, floats, enum values, aggregates, references, arbitrary integers | Capacities/flags need none of their additional identity, encoding, lifetime, or arithmetic rules. Use numeric protocol constants until enum values have a separate design. |
+| i8/i16/i32/u8/u16/u32 parameter declarations | i64/u64 cover their values; a second narrow range system is unnecessary for this first capacity feature. |
+| Compile-time calls, local constant propagation, reflection expressions | Requires a broader evaluator and dependency model; existing global/build/parameter constants suffice. |
+| Value inference, defaults, named arguments, equation solving, constraints | Explicit positional arguments keep substitution finite and diagnostics local. Library-specific unsupported values can fail in operations or report failure, as in §6.3. |
+| Per-instance conditional field/variant lists | Requires changing declaration-wide selected-field ownership and every consumer of field indices. Fixed-size array fields give the immediate storage benefit. |
+| Generic packed words and computed bit-width descriptors | Requires instance-owned packed metadata and a separate width grammar; no accidental `u<N>` promise. |
+| Generic/array-containing `read_record_le` records | Requires a deliberate extension of the builtin's schema validation and byte decoder. Width-selected concrete schemas remain useful now. |
+| Specialization declarations, value-based overload ranking, ABI-stable C names | None is needed for one definition with distinct constant substitutions. |
+| A new global instantiation budget or warning threshold | Keep the existing recursion guard; collect finite-expansion costs before imposing arbitrary limits. |
+
+These deferrals are intentional recommendations, not unanswered owner choices.
+In particular, this first step solves parameterized storage and algorithm
+selection; it does not solve every parameterized wire-layout use case.
+
+## 9. Implementation phases and risks
+
+Estimates count added plus substantively edited handwritten **compiler**
+lines; tests, documentation, and editor grammars are additional. They are
+planning estimates, not measured work. One engineer familiar with this fork:
+
+| Phase | Deliverable | Compiler lines | Days |
+|---|---|---:|---:|
+| 1 | Tagged parameters/arguments, mixed grammar, source retention, resolver, dump and LSP handling | 350–550 | 2–3 |
+| 2 | Lexical constant bindings, checked evaluation/conversion, per-instance extent substitution, equality/cache/rollback propagation, diagnostics | 650–1,000 | 4–6 |
+| 3 | Body/initializer const-if integration, C identity and emission audit | 200–350 | 1–2 |
+| 4 | Regression fixes, focused tests, C inspection, tooling/docs integration | 100–200 | 3–4 |
+
+Total: **1,300–2,100 compiler lines, 10–15 engineering days**, plus roughly
+600–1,000 test lines and 150–300 documentation/tooling lines. The day estimate
+includes validation and documentation. It excludes all deferred layout/record
+extensions. If immutable type cloning or lexical specialization environments
+need redesign rather than extension, revise the estimate before expanding
+scope.
+
+Main risks and required safeguards:
+
+* **Shared state leakage:** specialize extent expressions and cache results
+  on instance-owned nodes; alternate N values in one compilation to expose
+  accidental reuse. Failed overload candidates and recovery roots must not
+  leak bindings or partial instances.
+* **Name capture:** resolve constants where written, distinguish declaration
+  identities, and test nested generics with reused names. Update default
+  parameter and nested function environments as well as direct calls.
+* **Incomplete identity propagation:** audit equality, mangling, formatting,
+  enum payload layouts, aliases, function values, and all specialization-key
+  comparisons. An unused value parameter still contributes to identity.
+* **Host arithmetic mistakes:** normalize u64.max and i64.min without signed
+  overflow; distinguish full-range constant values from legal object extents.
+* **Parser compatibility:** qualified `const` types, nested closing `>>`,
+  comparison expressions, tentative calls, and malformed editor buffers must
+  retain their current meaning or receive one local diagnostic.
+
+## 10. Test and evidence plan
+
+This is an implementation acceptance plan, not a claim that these tests ran.
+Use `goose++` from PATH and temporary output directories. Run focused cases
+at O0 and O2, then existing generic, constant, packed-word, record-reader,
+conditional-compilation, and ordinary regression suites. Do not modify
+compiler behavior as part of this design-only deliverable.
+
+1. **Grammar and compatibility:** mixed parameter order; structs, enums,
+   functions and concrete aliases; legacy `Wrap<const i64>`; nested `>>`;
+   `const (N >> 1)` and `const (N > 4)`; malformed markers; existing `<`
+   comparison parsing. Verify source roundtrips and LSP recovery.
+2. **Normalization:** literal/global/build/outer-parameter 64 reuse one type;
+   `32 * 2` agrees. Distinct values remain distinct even when unused; bool
+   and integer cannot substitute for one another. Include negative values,
+   zero, i64 extrema, u64.max, lossless conversion, rejected negative-to-u64,
+   overflow, division faults, and invalid shifts. Test global cycles and
+   a local name shadowing an eligible global.
+3. **Substitution and caches:** instantiate Table64, Table256, then Table64
+   in one program; check independent lengths/layouts and mutations. Cover
+   nested arrays, generic enum payloads, nested generic calls, default
+   arguments, function values, aliases, overload rejection, and recovery
+   after a failed instance. Repeat with reverse discovery order.
+4. **Body selection:** bool/value/build conditions; dead semantic errors
+   excluded at O0, dead syntax errors still rejected; value-dependent
+   initializer fragments checked after substitution. Reject generic-dependent
+   field conditions and preserve existing configuration-only layouts.
+5. **Recursion and volume:** same-instance recursive calls reuse; increasing
+   value chains hit the 16-instance guard with a useful trace; independent
+   finite instantiations exceeding 16 succeed. Measure compile time and C
+   size for a representative capacity family, without a new warning policy.
+6. **Generated C:** concrete array bounds and no capacity field or hidden
+   argument; distinct value type names; one cached body for equivalent
+   arguments where all other specialization keys agree. Retain required
+   runtime index guards. Compare representative table/ring operations with
+   their hand-written equivalents under identical compiler options.
+7. **Record selection:** W=4 and W=8 match the hand-written wrappers on
+   success, negative/extreme offsets, short buffers and unaligned data.
+   Unsupported W returns zero/false without reading. Inspect O0 C for only
+   the selected schema's decoding and its whole-record guard. Generic record
+   and generic packed-word declarations continue to be rejected.
+8. **Configuration:** check/run/build/LSP agree on build arguments. Alternate
+   CAP values and bool flags; equal values deduplicate locally, changed values
+   cannot reuse stale artifacts. Compare concrete layouts across configurations
+   rather than treating a type name as serialization compatibility evidence.
+
+## 11. Decisions for implementation
+
+The three hardest decisions are:
+
+1. **Syntax and inference:** explicit `const` markers and a full mixed argument
+   list for value-bearing declarations. This prevents type/value guessing and
+   avoids an equation-solving subsystem while preserving type-only programs.
+2. **Domain and equality:** i64/u64/bool only, losslessly normalized to the
+   declared parameter type before identity/cache lookup. This lets build values
+   work naturally without expression-spelling identities or truncation.
+3. **Scope at layout boundaries:** support dependent fixed extents and body
+   selection, defer dependent field lists, packed widths, and generic wire
+   schemas. This captures immediate storage/dispatch savings without silently
+   redesigning three independent layout systems.
+
+Owner-required open questions: **none**. These recommendations form one
+implementable first version; implementation itself is not authorized by this
+design-only task. The missing historical window-view design is recorded in
+the introduction; the landed source determines the integration limits here.
