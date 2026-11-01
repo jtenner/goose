@@ -195,3 +195,274 @@ unlimited switch. Evaluation itself is bounded; this is not a proof that every
 user loop terminates. The diagnostic identifies steps, storage or depth and
 suggests simplifying/splitting the computation. Ordinary compiler input-size
 limits still apply outside interpreter requests.
+
+## 6. Compiler integration and runtime code
+
+Parse declarations and both conditional branches without running code. Register
+all function signatures, globals and build inputs/derived definitions first.
+Introduce a constant-checking service available to both early layout resolution
+and ordinary checking. It owns typed constant values, dependency state, budgets
+and the interpreter; it must not recursively start the whole compiler pipeline.
+
+Each dependency has unseen/checking/ready/failed state. Resolving an early
+condition requests its functions, their signature types, selected bodies and
+constant globals on demand. A needed struct layout is itself a dependency.
+For example, a field condition calling a function whose parameter needs that
+same struct layout is a cycle, with a layout-to-function-to-condition trace.
+Do not treat an unfinished layout as an empty struct. This explicit dependency
+boundary is the main implementation risk, not the arithmetic interpreter.
+
+Type-check a marked function against its declared types without specializing
+on argument values. Select its own `const if` branches using only configuration
+and ordinary constant expressions. Check both branches of ordinary `if`; then
+verify the supported-node/type whitelist and interpret the checked body using
+fresh local frames. No source AST mutation with caller-specific bindings.
+Eagerly validate active marked declarations, including unused declarations;
+declarations inside excluded `const if` branches retain the existing exemption.
+
+Extend constant-context name traversal to all new expression forms. Preserve
+shadowing checks at the request site and collect reads through called functions.
+A function's free global names resolve at its declaration site. A caller-local
+binding must not leak into the callee or be mistaken for a same-named global.
+Keep the ban on type-parameter-dependent field conditions transitively: a call
+must not hide a dependency that direct syntax would reject.
+
+After obtaining a condition, select exactly one body/field/constructor branch
+and check/emit only it. Both branches must still parse. No inactive semantic
+error, function call, allocation, field or default enters the selected tree.
+This rule holds at O0. The feature does not change `defer` grammar; defer is
+outside the evaluable subset.
+
+Maintain separate constant-checking and runtime-checking records. Evaluator
+calls do not set `FnSpec::live`, register runtime call edges, or allocate runtime
+frames. Replace completed constant requests with typed scalar or aggregate
+constant nodes before runtime liveness analysis. Derived build declarations
+have no runtime initialization actions. Aggregate results used by runtime code
+may emit data or literal construction, but never the evaluator function call.
+Strings materialize as static immutable bytes with ordinary runtime lifetime.
+
+A `const fn` body receives runtime code only when a retained runtime call reaches
+it from an ordinary program root; that also applies to its callees. A definition
+used only in constants produces neither C prototype nor C function body.
+An ordinary call remains a runtime edge even with literal arguments; later
+optimization may eliminate it, but correctness never depends on that. V1 bans
+exporting or taking a marked function's address, avoiding additional runtime
+roots. A wrapper ordinary function can expose it when needed.
+
+Put an assertion at the codegen boundary that no unresolved `comptime` request
+or derived-definition initializer remains. Inspect generated C, not just the
+native optimizer's dead-code removal, to prove the no-emission guarantee.
+
+## 7. Diagnostics
+
+Use the original operation as the primary file/line location, with notes at
+each call site and the constant context that required execution. For example:
+
+```text
+layout.goose:14: error: call to ordinary function 'read_config' is not allowed in const fn
+layout.goose:10: note: checking const fn 'make_widths'
+build.goose:8: note: called here while evaluating build::WIDTHS
+build.goose:8: note: a derived build initializer must be evaluable at compile time
+```
+
+Eligibility errors are raised before execution, so a forbidden call cannot be
+hidden behind a runtime condition. At runtime-call-only uses, an invalid marked
+body still produces the first two diagnostics, without inventing an evaluation
+stack. Value errors include the operation and useful values: index and extent,
+divisor, conversion source/target or exhausted budget and limit. Cycles list
+all edges, including layout dependencies. Cap printed call traces at 16 frames,
+showing root and innermost frames plus the number omitted.
+
+Preserve source spans through checking and constant materialization; never
+report an internal cloned node or line zero as the primary location. For CLI
+inputs, note the definition name and value at the source use. LSP diagnostics
+must use the same service and limits as check/build/run. Cancellation is an
+editor cancellation, not a cached failed constant or permission to emit runtime
+fallback. Do not publish partial values after a diagnostic.
+
+## 8. Worked Slipstream examples
+
+These are representative migrations of the pain points in the brief, not
+claims about exact identifiers or files in a separately inspected Slipstream
+checkout. All after examples use proposed syntax. Widths below count bits
+needed to represent a field's maximum value, with a minimum of one bit.
+
+### 8.1 Derive a NEED flag
+
+Before, a build script repeats the relationship between fact families and
+shared storage and passes another definition:
+
+```python
+need_edges = fact_build_edges or fact_build_paths
+args += [f"--define=FACT_BUILD_EDGES={str(fact_build_edges).lower()}",
+         f"--define=FACT_BUILD_PATHS={str(fact_build_paths).lower()}",
+         f"--define=NEED_EDGES={str(need_edges).lower()}"]
+```
+
+After, the script supplies only the two independent FACT inputs:
+
+```goose
+struct FeatureSet { edges: bool, paths: bool }
+
+const fn needs_edges(features: FeatureSet) -> bool {
+    return features.edges || features.paths;
+}
+const build::NEED_EDGES: bool = needs_edges(FeatureSet {
+    edges: build::FACT_BUILD_EDGES,
+    paths: build::FACT_BUILD_PATHS,
+});
+
+fn build_facts() {
+    const if build::NEED_EDGES { /* allocate/populate edge facts */ }
+}
+```
+
+For `(edges, paths)` equal to `(false,false)`, `(false,true)`, `(true,false)`,
+`(true,true)`, NEED is respectively false, true, true, true. Keep the feature
+relation in one function; add other derived NEED values using the same feature
+struct. There is no build-script-to-source synchronization for those relations.
+
+### 8.2 Compute a width table
+
+Before, editing the layout requires manually maintaining the matching table
+and size alongside it, or generating these literals with a separate script:
+
+```goose
+struct FieldSpec { max_value: u64 }
+const LAYOUT: FieldSpec[3] = [
+    FieldSpec { max_value: 1 },
+    FieldSpec { max_value: 31 },
+    FieldSpec { max_value: 255 },
+];
+const WIDTHS: u8[3] = [1, 5, 8];
+const RECORD_BYTES: i64 = 2;
+```
+
+After, the layout alone supplies the numbers:
+
+```goose
+struct FieldSpec { max_value: u64 }
+
+const fn bit_width(max_value: u64) -> u8 {
+    var rest: u64 = max_value;
+    var width: u8 = 0;
+    while rest != 0 {
+        width += 1;
+        rest = rest >> 1;
+    }
+    return if width == 0 { 1 } else { width };
+}
+
+const fn widths(layout: FieldSpec[3]) -> u8[3] {
+    var result: u8[3] = [0, 0, 0];
+    for i in 0..3 { result[i] = bit_width(layout[i].max_value); }
+    return result;
+}
+
+const fn record_bytes(table: u8[3]) -> i64 {
+    var bits: i64 = 0;
+    for i in 0..3 { bits += table[i] as i64; }
+    return (bits + 7) / 8;
+}
+
+const build::LAYOUT: FieldSpec[3] = [
+    FieldSpec { max_value: 1 },
+    FieldSpec { max_value: 31 },
+    FieldSpec { max_value: 255 },
+];
+const build::WIDTHS: u8[3] = widths(build::LAYOUT);
+const build::RECORD_BYTES: i64 = record_bytes(build::WIDTHS);
+
+struct RecordBytes { data: u8[build::RECORD_BYTES] }
+fn first_width() -> u8 { return build::WIDTHS[0]; }
+```
+
+The computed table is `[1, 5, 8]`, its total is 14 bits, and the byte count is 2.
+Changing the third maximum to 1023 gives `[1, 5, 10]` and still 2 bytes;
+changing it to 2047 gives `[1, 5, 11]` and 3 bytes. `bit_width(0)` is 1 and
+`bit_width(u64.max)` is 64, so no logarithm or overflowing left shift is needed.
+Fixed length three is deliberate: v1 needs no value generics or dynamic arrays.
+A larger schema uses a fixed declared schema length shared by signatures and
+loops through ordinary constants; schema-length edits remain source edits.
+
+### 8.3 What this removes
+
+For these migrations, delete the Python/shell NEED derivation expressions,
+derived NEED CLI arguments, manually updated width/size literals, and any
+script that exists solely to emit those tables. Retain CLI parsing of independent
+FACT inputs, schema descriptions, configuration tests, and actual build steps.
+Do not promise deletion of scripts that also read external schemas or generate
+unrelated code. Retain layout/FFI/persistence compatibility checks: computing a
+table correctly does not make different feature configurations ABI-compatible.
+
+## 9. Implementation phases, estimates and acceptance
+
+| Phase | Compiler work | Estimated handwritten compiler lines |
+|---|---|---:|
+| 1 | Parse/AST markers, derived declarations, intrinsic, source locations and dumps | 200–350 |
+| 2 | Typed constant values, eligibility checker, bounded interpreter and numeric adapters | 700–1,100 |
+| 3 | Early checking, dependency/cycle service, constant-context adapters and invalidation | 450–750 |
+| 4 | Runtime liveness separation, value materialization and diagnostics | 250–450 |
+
+Total: **1,600–2,650 compiler lines**, plus roughly 700–1,100 test lines and
+reference/sample updates. Estimate **10–15 engineer working days** for one
+engineer familiar with the checker: 1–2 for syntax, 3–4 for evaluation, 3–5 for
+early-check integration, and 3–4 for tests and documentation. These are design
+estimates, not measured implementation results. Early layout dependencies and
+aggregate materialization dominate uncertainty. Generic functions, recursion,
+heap interpretation and a compile-time standard library are not in this cost.
+
+Acceptance tests must cover:
+
+1. Scalar arithmetic parity, all integer widths, zero/max values, casts, shifts,
+   division/remainder and overflow; byte-string identity independent of locale.
+2. Feature truth table and the exact three width-table configurations above;
+   arrays/structs copied and locally mutated without aliasing caller data.
+3. Every constant context in §3, including table indexing in extents, computed
+   strings in atomic-order validation, and computed strings passed to embed
+   builtins outside the interpreter. Preserve consumers' existing diagnostics.
+4. Both conditional branches parse; inactive semantic errors are ignored in
+   bodies, field lists and constructors. Active ones fail at O0 and O2.
+5. A parameter works in ordinary `if` but fails as a `const if` condition or
+   signature extent. Hidden generic dependencies, local shadowing and illegal
+   globals fail; independent forward references succeed.
+6. Self/mutual recursion, initializer/layout cycles, infinite loops, excessive
+   acyclic depth and oversized aggregates fail with bounded diagnostics. Test
+   limit boundaries and identical acceptance with cold/warm caches.
+7. Forbidden effects and ordinary calls fail even in ordinary `if false`;
+   excluded `const if` bodies remain exempt. An unexecuted valid branch does
+   not produce interpreter value faults.
+8. Inspect generated C at O0/O2: constant-only helpers and their callees have
+   no prototypes/bodies or runtime init calls. A runtime caller makes the
+   needed helper live; unused siblings remain absent. Returned table/string
+   data may exist, and runtime execution matches interpreted values.
+9. Alternate build definitions in fresh compilers and one LSP session; edit a
+   helper/global/layout dependency and verify recomputation, correct file/line
+   traces, cancellation recovery and no stale selected fields.
+
+Implement tests when implementing the feature; this design branch does not
+claim these proposed programs compile on today's compiler.
+
+## 10. Decisions for implementation
+
+The three hardest choices are:
+
+* **One marker, context-driven execution.** Use `const fn` for both phases,
+  implicit calls in required constant contexts, and `comptime(e)` elsewhere.
+  This preserves existing const-variable meaning without two function dialects.
+* **Computed build values with explicit ownership.** Permit only the dedicated
+  `const build::NAME` form, reject CLI collisions, and resolve a dependency graph
+  during checking. This gives Slipstream derived flags without override order
+  or build-script round trips.
+* **Small typed interpreter, separate runtime liveness.** Support fixed value
+  aggregates and bounded loops, reject recursion/effects, and keep evaluation
+  records out of runtime specializations. This provides tables and guarantees
+  no helper emission even without optimization.
+
+Deferred: generic marked functions/value generics (not needed for a fixed
+schema), recursion (loops suffice), dynamic containers and references (aliasing
+and lifetime complexity), floats (determinism), enums/packed words/reflection
+(extra representations), string construction (no demonstrated need), function
+values/exports (extra roots), and configurable budgets (avoid unbounded builds).
+No external specification lookup or owner decision is required to implement
+this recommended v1. **Owner questions: none.**
