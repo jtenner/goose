@@ -161,3 +161,224 @@ not imply it is a legal object size. Clone/substitute dependent type details
 and their size expressions per instance; never mutate the template's cached
 array size. Values used solely in a function body must still distinguish its
 specialization key.
+
+## 5. Specialization, C generation, and interactions
+
+### 5.1 Monomorphization and limits
+
+Add a tagged generic argument representation and a value-binding environment.
+Thread it through substitution, cloning, equality, overload candidate checking,
+instance caches, rollback, diagnostics, dumps, and editor recovery. Do not
+encode constants as fake `TypeExpr` nodes. Keep existing type-only paths
+compatible, including function specialization's non-generic context keys (§2).
+
+For type C names append a kind-delimited canonical component, for example
+`Table_u64_vi64_p64`, `Mask_vu64_18446744073709551615`, or `Flag_vb1`.
+Use `n` followed by unsigned magnitude for negative i64 values; do not negate
+INT64_MIN in a signed host integer. The examples specify component encoding,
+not a new ABI guarantee for complete compiler-generated names. Update raw
+mangling and its equality/collision owner check together; distinct values
+must never share a C declaration accidentally. Preserve the current unique
+function specialization naming policy (§2); dumps should show the mixed
+source arguments even when the C function only has an id suffix.
+
+Substitute values before checking the specialized body, selecting `const if`,
+and emitting C. Emit constants and concrete extents, not a dictionary,
+dispatcher, hidden parameter, or runtime comparison of generic values.
+Ordinary runtime `if` remains ordinary; users request compile-time exclusion
+with `const if`. Reachable code may retain bounds checks required for safety.
+
+**Keep the existing 16-in-progress-per-declaration guard; add no total cap
+or warning in v1.** A growing recursive chain must fail predictably, but a
+large finite set of tables is not evidence of a mistake. Apply the same
+guard to value-specialized functions, structs, and enums after cache lookup;
+recursion to the same instance remains reusable. Report the argument chain
+including values. This deliberately also rejects terminating recursions
+requiring more than 16 simultaneous instances of one declaration. Do not
+silently raise the existing limit. Wide finite expansion remains a compile
+time/code-size risk; measure it before designing warning thresholds.
+
+### 5.2 `const if` and configuration
+
+Allow value parameters in **function-body** conditions and constructor
+initializer conditions after substitution. Both branches must parse; only
+the selected body/initializer fragment is checked and emitted, including
+at O0. Extend constant name validation to recognize lexical value bindings.
+A constructor must still initialize the target's actual fields exactly once.
+
+Keep **field-list** conditions configuration-dependent only in v1. Reject
+conditions naming any generic parameter, including a value parameter.
+Changing the number/order of fields per instance would require moving the
+current declaration-wide flattening and auditing all field-index consumers
+(§2); fixed array fields already deliver capacity specialization. Bool values
+still select algorithms, checks, and initializers without changing field lists.
+
+Accept `build::CAP` or `build::CHECKED` as value arguments when their actual
+value has the allowed kind and fits. Reject a string build value. Equal
+normalized inputs share instances within a compilation; different configuration
+values select different instances. A configuration can also affect a body
+without appearing in its argument list, so any cross-compilation artifact
+cache must include the whole relevant build configuration. Type equality
+alone is not a persistent ABI or layout fingerprint. Compare concrete layout
+fingerprints when crossing configuration, FFI, or persistent-data boundaries.
+
+### 5.3 Packed words and window record extents
+
+Do not add generic packed-word declarations or an `u<N>` field descriptor in
+this change. The current width rules and generic rejection are explicit
+(§2). A wrapper can specialize storage for an array of an existing word type,
+or a function can select among concrete word formats with `const if`.
+This does **not** remove duplication between different packed-word schemas;
+that is a separately scoped follow-up needing per-instance word metadata.
+
+Do not relax `read_record_le`'s schema restrictions in this change. A generic
+function can call it with a concrete permitted record after substitution,
+but a generic record type itself still fails its current check (§2). A width
+parameter can select one of several concrete schemas, as in §6.3. The record
+extent remains derived from the selected record, never supplied independently
+by W: there can be no disagreement between a caller's width and the bytes
+that the builtin checks. Arbitrary byte-array records and generic wire fields
+need a separate record-reader extension; this proposal makes no claim to
+implement them or to eliminate their current restrictions.
+
+### 5.4 Ordinary generics
+
+Preserve nominal identity, type-only inference, reference/ownership rules,
+existing enum modes, overload selection, and existing generic restrictions.
+For mixed declarations, argument kind and arity filter overload candidates
+before body specialization; a rejected candidate is a diagnostic reason, not
+a mutation of a shared template. No overload ranking based on particular
+constant values, specialization declarations, or value constraints.
+
+Enums may carry fixed arrays depending on a value parameter; value-dependent
+variant lists/tags are excluded. A type alias can name a concrete mixed
+instantiation, with no additional alias metaprogramming. A specialized function
+value has its ordinary runtime signature: constants distinguish its code,
+not its runtime arguments. No new permission to make extern/export/thread
+entry declarations generic is implied.
+
+## 6. Worked examples
+
+These examples use proposed syntax; they are design examples, not claimed
+passing tests on master. Table and ring capacities below are positive and
+must also satisfy ordinary layout limits. No constraint-language syntax is
+being introduced. Invalid extents fail layout checking; a library needing
+stricter semantic invariants can check them in its public operations.
+
+### 6.1 Fixed-capacity table
+
+A small direct-index table currently needs repeated definitions and readers:
+
+```goose
+struct Table64 { slots: u64[64] }
+struct Table256 { slots: u64[256] }
+fn get64(t: Table64&, index: i64) -> u64 { return t.slots[index]; }
+fn get256(t: Table256&, index: i64) -> u64 { return t.slots[index]; }
+```
+
+Replace them with one element/capacity family (the `Table` definition from §3):
+
+```goose
+fn get<T, const N: i64>(t: Table<T, const N>&, index: i64) -> T {
+    return t.slots[index];
+}
+fn table_example() {
+    var small = default<Table<u64, const 64>>();
+    var large = default<Table<u64, const 256>>();
+    small.slots[3] = 42;
+    large.slots[3] = 99;
+    print(get<u64, const 64>(small, 3));
+    print(get<u64, const 256>(large, 3));
+}
+```
+
+There is no stored capacity. The index operation still requires safety
+checking unless the compiler proves it safe. This is a direct-index table,
+not a proposed hashing library; a hash table can use the same parameter for
+its slots and occupancy arrays without repeating that capacity in its type.
+
+### 6.2 Ring buffer
+
+The hand-written storage and cursor arithmetic repeat together:
+
+```goose
+struct Ring256 { slots: u8[256], head: i64, count: i64 }
+struct Ring1024 { slots: u8[1024], head: i64, count: i64 }
+fn advance256(head: i64) -> i64 { return (head + 1) % 256; }
+fn advance1024(head: i64) -> i64 { return (head + 1) % 1024; }
+```
+
+Use the `Ring` definition in §3 and one insertion operation:
+
+```goose
+fn push<T, const N: i64>(r: Ring<T, const N>&, value: T) -> bool {
+    if r.count == N { return false; }
+    // Invariant: 0 <= head < N and 0 <= count < N.
+    // Subtract before adding so head + count cannot overflow.
+    var tail: i64 = 0;
+    if r.count >= N - r.head { tail = r.count - (N - r.head); }
+    else { tail = r.head + r.count; }
+    r.slots[tail] = value;
+    r.count += 1;
+    return true;
+}
+fn ring_example() {
+    var a = default<Ring<u8, const 256>>();
+    var b = default<Ring<u8, const 1024>>();
+    print(push<u8, const 256>(a, 7));
+    print(push<u8, const 1024>(b, 9));
+}
+```
+
+The producer uses the compile-time N for both layout and wrap arithmetic.
+The head/count remain runtime state. Public fields here make this an algorithm
+example: callers must preserve its stated invariant. A production library
+would supply matching pop/reset operations. Power-of-two masking can later
+be selected with `const if`; the value-generic feature does not require it.
+
+### 6.3 Reader specialized by record width
+
+A one-field wire format has two supported versions. Its concrete schemas
+remain explicit under the current record API:
+
+```goose
+struct Wire4 { value: u32 }
+struct Wire8 { value: u64 }
+
+// Hand-written wrappers to replace:
+fn read4(at: i64, data: const u8[:]) -> u64, bool {
+    let (r, ok) = read_record_le<Wire4>(at, data);
+    return r.value as u64, ok;
+}
+fn read8(at: i64, data: const u8[:]) -> u64, bool {
+    let (r, ok) = read_record_le<Wire8>(at, data);
+    return r.value, ok;
+}
+```
+
+Replace the width-named wrappers with one compile-time selection:
+
+```goose
+fn read_width<const W: i64>(at: i64, data: const u8[:]) -> u64, bool {
+    const if W == 4 {
+        let (r, ok) = read_record_le<Wire4>(at, data);
+        return r.value as u64, ok;
+    } else {
+        const if W == 8 {
+            let (r, ok) = read_record_le<Wire8>(at, data);
+            return r.value, ok;
+        } else {
+            return 0, false;
+        }
+    }
+}
+// Call expressions: read_width<const 4>(at, data)
+//                   read_width<const build::RECORD_WIDTH>(at, data)
+```
+
+W is a byte count, not a bit count. This library function defines unsupported
+widths to return zero/false without reading input; it does not imply a language
+constraint or a compile-time error facility. A W=4 instance contains only the
+Wire4 path; W=8 contains only Wire8. Out-of-range offsets and short buffers
+continue to use the builtin's failure behavior. The wrappers and runtime
+width dispatch disappear; the two concrete schema declarations remain.
