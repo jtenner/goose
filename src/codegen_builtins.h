@@ -1480,7 +1480,6 @@ inline vector<string> CodeGen::EmitThreadSpawn(Call *c, vector<Node *> &an) {
     auto base = BytesTemp(stk);
     vector<string> sharedcaps;
     vector<string> channels;
-    vector<string> pointertemps;
     for (size_t i = 0; i < sp->argtypes.size(); i++) {
         auto pt = sp->argtypes[i];
         if (pt->kind == TY_NATIVE && pt->native->kind == NK_CHANNEL) {
@@ -1493,11 +1492,14 @@ inline vector<string> CodeGen::EmitThreadSpawn(Call *c, vector<Node *> &an) {
             pt->native->kind != NK_CHANNEL) {
             auto cap = Snapshot(pt, GenPure(an[1 + i]));
             if (pt->kind == TY_NATIVE && pt->native->kind == NK_POINTER) {
-                if (auto ac = Is<Call>(an[1 + i]); ac && ac->builtin == B_SHARED_POINTER_RETAIN)
-                    pointertemps.push_back(cap);
-                auto worker = T();
-                L("gs_shared_cap ", worker, " = gs_shared_pointer_retain(", cap, ", ", LocArgs(c->line), ");");
-                cap = worker;
+                auto n = an[1 + i];
+                bool stored = Is<Ident>(n) || Is<Index>(n) ||
+                    (Is<Dot>(n) && Is<Dot>(n)->IsField());
+                if (stored) {
+                    auto worker = T();
+                    L("gs_shared_cap ", worker, " = gs_shared_pointer_retain(", cap, ", ", LocArgs(c->line), ");");
+                    cap = worker;
+                }
             }
             sharedcaps.push_back(cap);
             EmitValStore(stk, pt, cap);
@@ -1589,8 +1591,6 @@ inline vector<string> CodeGen::EmitThreadSpawn(Call *c, vector<Node *> &an) {
     L(structured ? "gs_handle " : "int64_t ", id, " = ",
       structured ? "gs_thread_spawn_structured(" : "gs_thread_spawn(",
       thunk, ", ", base, ", ", Top(stk), " - ", base, contained ? ", 1);" : ", 0);");
-    for (auto &cap : pointertemps)
-        L("gs_shared_pointer_release(", cap, ", ", LocArgs(c->line), ");");
     return { id };
 }
 
