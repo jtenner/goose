@@ -726,6 +726,7 @@ inline void TypeCheck::ValidateType(TypeExpr *t, Line l, int pos) {
         case TY_NATIVE:
             if (t->native->arg) {
                 ValidateType(t->native->arg, l, VT_LOCAL);
+                if (t->native->kind == NK_POINTER) return;
                 if (!IsFlat(t->native->arg))
                     Error(l, cat(NativeName(t->native->kind), " payload must be flat (§11.2), not ",
                                  TypeStr(t->native->arg)));
