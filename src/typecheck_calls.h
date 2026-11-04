@@ -2638,7 +2638,7 @@ inline void TypeCheck::AddNeed(FnSpec *s, FnSpec *t) {
 // A fixed-size value C takes by value (§7.10): a scalar, bool, or a flat
 // fixed struct or array (packed, no references).
 inline bool TypeCheck::ExternValueOk(TypeExpr *t, string &why) {
-    if (t->simdvector) {
+    if (HoldsVectorT(t)) {
         why = "explicit vectors have no public C ABI (§7.12)";
         return false;
     }
@@ -3910,6 +3910,8 @@ inline FnSpec *TypeCheck::EnsureThreadSpec(SFunction *sf, Line l) {
         ValidateType(t, sf->line, VT_PARAM);
         if (!IsFlat(t) && !IsSharedSendable(t))
             Error(l, cat("thread_fn parameters must be flat (§11.2), not ", TypeStr(t)));
+        if (HoldsAlignedT(t))
+            Error(l, "aligned values are unsupported in worker argument packets");
         spec->argtypes.push_back(t);
     }
     spec->roots.resize(spec->argtypes.size());
