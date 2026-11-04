@@ -778,14 +778,17 @@ inline void TypeCheck::ValidateType(TypeExpr *t, Line l, int pos) {
                     if (!SharedPointerPayloadOk(t->native->arg))
                         Error(l, cat("SharedPointer value type must be recursively fixed and flat, not ",
                                      TypeStr(t->native->arg)));
-                    return;
+                } else {
+                    if (!IsFlat(t->native->arg))
+                        Error(l, cat(NativeName(t->native->kind), " payload must be flat (§11.2), not ",
+                                     TypeStr(t->native->arg)));
+                    if (HoldsIndexT(t->native->arg))
+                        Error(l, cat(TypeStr(t), " cannot cross thread contexts: its payload holds an "
+                                     "index type (§3.11)"));
+                    if (HoldsAlignedT(t->native->arg))
+                        Error(l, cat(NativeName(t->native->kind),
+                                     " payload cannot contain aligned values"));
                 }
-                if (!IsFlat(t->native->arg))
-                    Error(l, cat(NativeName(t->native->kind), " payload must be flat (§11.2), not ",
-                                 TypeStr(t->native->arg)));
-                if (HoldsIndexT(t->native->arg))
-                    Error(l, cat(TypeStr(t), " cannot cross thread contexts: its payload holds an "
-                                 "index type (§3.11)"));
             }
             return;
         case TY_VOID:
