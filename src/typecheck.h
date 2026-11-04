@@ -1303,6 +1303,8 @@ struct TypeCheck {
     bool IsFlat(TypeExpr *t);
     bool Reaches(TypeExpr *t, const function<bool(TypeExpr *)> &pred);
     bool HoldsIndexT(TypeExpr *t);
+    bool HoldsVectorT(TypeExpr *t);
+    bool HoldsAlignedT(TypeExpr *t);
     bool HoldsPlainRef(TypeExpr *t);
     bool HasDefault(TypeExpr *t, string &why);
 
