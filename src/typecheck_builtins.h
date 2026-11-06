@@ -58,8 +58,10 @@ inline Val TypeCheck::CheckBuiltin(Call *c, const BuiltinDef &d, vector<Node *> 
                 CheckIntAny(args[1]); CheckArg(args[2], t);
             } else CheckArg(args[0], t);
             auto p = ast.NewType(TY_NATIVE, c->line);
-            p->native = ast.NewDetail<TypeNative>(); p->native->kind = NK_POINTER; p->native->arg = t; c->qtype = t;
-            Val pv; pv.type = p; Val ov; ov.type = ast.NewType(TY_NATIVE, c->line); ov.type->native = ast.NewDetail<TypeNative>(); ov.type->native->kind = NK_OWNER;
+            p->native = ast.NewDetail<TypeNative>();
+            p->native->kind = NK_POINTER; p->native->arg = t; c->qtype = t;
+            Val pv; pv.type = p; Val ov; ov.type = ast.NewType(TY_NATIVE, c->line);
+            ov.type->native = ast.NewDetail<TypeNative>(); ov.type->native->kind = NK_OWNER;
             Val bv; bv.type = ast.booltype;
             c->rettypes = args.size() == 1 ? vector<TypeExpr *>{p, ov.type, bv.type}
                                            : vector<TypeExpr *>{p, bv.type};
