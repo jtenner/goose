@@ -888,7 +888,6 @@ inline void CodeGen::EmitGlobalDecls() {
             // dedicated stack where it has one.
             auto member = [&](const string &decl) {
                 auto a = std::max<int64_t>(d->align, TypeAlign(d->type));
-                gblockalign = std::max(gblockalign, a);
                 if (a > 1) usesalign = true;
                 Append(gblock, "    ", a > 1 ? cat("GS_ALIGNAS(", a, ") ") : string(),
                        decl, ";\n");
@@ -1118,7 +1117,7 @@ inline void CodeGen::EmitProgramInit() {
                      "    if (!gs_program_initialized) return;\n"
                      "    gs_entry_state = 0;\n"
                      "    gs_rt_stop();\n"
-                     "    free(gs_stks);\n"
+                     "    gs_aligned_free(gs_stks);\n"
                      "    gs_stks = NULL;\n"
                      "    gs_nstks = 0;\n");
         for (auto &q : qnames) Append(code, "    gs_qfree(&", q, ");\n");

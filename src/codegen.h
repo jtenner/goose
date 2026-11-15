@@ -108,7 +108,6 @@ struct CodeGen {
     // stacks of the resizable ones. Accessed through GS_GL, main's static
     // instance directly or a worker's through the thread-local gs_gl.
     string gblock;
-    int64_t gblockalign = 1;
     set<const VarDef *> unusedliteralglobals;
     void FindUnusedLiteralGlobals();
     // The globals a thread program uses, in declaration order: what a spawn
