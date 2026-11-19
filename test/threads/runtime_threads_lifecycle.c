@@ -148,7 +148,7 @@ static void exercise_stacks(uint8_t *args) {
     check(gs_nregions == GS_MAX_STACKS, "worker owns its region registry");
     for (int i = 0; i < GS_MAX_STACKS; ++i) {
         gs_region *r = stack_region(GS(i));
-        check(r && GS(i)->top >= r->base && GS(i)->top - r->base < 4096,
+        check(r && GS(i)->top == r->base + ((size_t)(r - gs_regions) % 64) * 64,
               "a stack's top starts at its region's colored offset");
         GS(i)->top[0] = (uint8_t)stamp;
         r->base[r->usable - 1] = (uint8_t)(stamp + i);
