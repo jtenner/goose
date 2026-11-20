@@ -70,9 +70,6 @@
 "root" @keyword.storage.modifier
 (extern_block "extern" @keyword.storage.modifier)
 
-; The queries of a const if condition, keywords there only.
-(const_query name: (identifier) @keyword)
-
 [
   "fn"
   "thread_fn"
@@ -151,3 +148,7 @@
 
 (line_comment) @comment
 (block_comment) @comment
+
+(packed_word_declaration name: (_) @type.definition)
+(packed_word_field name: (identifier) @variable.member)
+["packed" "word"] @keyword

@@ -22,7 +22,6 @@
   (type_parameters)
   (type_arguments)
   (const_for_types)
-  (const_query)
   (const_for_statement)
   (const_for_initializer)
 ] @rainbow.scope
@@ -34,7 +33,6 @@
 (type_parameters ["<" ">"] @rainbow.bracket)
 (type_arguments ["<" ">"] @rainbow.bracket)
 (const_for_types ["<" ">"] @rainbow.bracket)
-(const_query ["<" ">"] @rainbow.bracket)
 (reference_type ["<" ">"] @rainbow.bracket)
 (const_for_statement ["<" ">"] @rainbow.bracket)
 (const_for_initializer ["<" ">"] @rainbow.bracket)
