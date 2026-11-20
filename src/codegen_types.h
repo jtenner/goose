@@ -350,7 +350,11 @@ inline int64_t CodeGen::FixedSize(TypeExpr *t) {
 
 inline int64_t CodeGen::TypeAlign(TypeExpr *t) {
     switch (t->kind) {
-        case TY_STRUCT: return IsWord(t) ? 1 : StructLayout(SI(t)).align;
+        case TY_STRUCT: {
+            if (IsWord(t)) return 1;
+            auto si = SI(t);
+            return si->sclass == SC_FIXED ? StructLayout(si).align : 1;
+        }
         case TY_ARRAY: {
             auto a = TypeAlign(t->arr->sub);
             if (t->arr->akind != A_FIXED && a > 1)
@@ -358,6 +362,7 @@ inline int64_t CodeGen::TypeAlign(TypeExpr *t) {
             return t->arr->akind == A_FIXED ? a : 1;
         }
         case TY_VARIANT: {
+            if (!IsFix(t)) return 1;
             auto ei = EIVar(t);
             auto vi = ei->en->VariantIndex(t->var->variant);
             if (VariantLayout(ei, vi).align > 1)
@@ -366,6 +371,7 @@ inline int64_t CodeGen::TypeAlign(TypeExpr *t) {
         }
         case TY_ENUM: {
             auto ei = EIOf(t);
+            if (!ei->allfixed) return 1;
             for (size_t vi = 0; vi < ei->en->variants.size(); vi++)
                 if (VariantLayout(ei, (int)vi).align > 1)
                     Fail(t->line, "aligned types are unsupported in enum payloads");
