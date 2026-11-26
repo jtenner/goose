@@ -303,6 +303,10 @@ def check_builtin_docs_sync(repo):
         if name not in ref_sec25:
             raise RuntimeError(f"reference.md §25 missing {name}")
         canonical[name] = ref_sec25[name]
+    # Section 25 also defines the native extensions and indexes functions
+    # whose canonical signatures are in the dedicated sections above.
+    for name, entry in ref_sec25.items():
+        canonical.setdefault(name, entry)
 
     for name in cpp_docs:
         if not re.search(rf"\b{re.escape(name)}\b", sec25):

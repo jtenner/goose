@@ -1842,7 +1842,8 @@ def main():
     # once (CodeGen::MergeSpecs): every function of the fixture but main and
     # triple is specialized twice (--specs), and has one C function, at -O0,
     # which inlines nothing, but for mapped, whose copies differ in a
-    # constant and keep two. total's copies call triple, specialized once,
+    # constant and keep two, and wide_sum, whose SIMD feedback identifies
+    # each emitted specialization. total's copies call triple, specialized once,
     # whose name stays in their text. ignore and discard, two functions
     # whose C is the same (checked, so that this is not vacuous), keep one
     # each, as only copies of one function merge. Each target number thrown
@@ -1862,12 +1863,40 @@ def main():
         wrong = [f"{n}: {specs.count(n)} specializations, want {want}"
                  for n, want in [(n, 2) for n in names + ["mapped"]] + [("triple", 1)]
                  if specs.count(n) != want]
-        for n, er, want in ([(n, "", 1) for n in names + ["triple"]] +
+        for n, er, want in ([(n, "", 1) for n in names + ["triple"] if n != "wide_sum"] +
                             [("doubled", "_er", 1), ("mapped", "", 2)]):
             defs = re.findall(rf"^static [^\n;]*\b{n}_g(?:_\d+)?{er}\([^\n]*\) \{{$",
                               text, re.MULTILINE)
             if len(defs) != want:
                 wrong.append(f"{n}{er}: {len(defs)} C functions, want {want}")
+        # Compare the full SIMD emission, including target versions and dispatch.
+        # Keep the feedback IDs in the emitted C for Clang's remark attribution.
+        wide_defs = re.findall(r"^static [^\n;]*\bwide_sum_g(?:_\d+)?\([^\n]*\) \{$",
+                               text, re.MULTILINE)
+        wide_copies = list(re.finditer(
+            r'^#if GS_SIMD >= 2\n#ifdef GS_SIMD_FEEDBACK\n'
+            r'#line \d+ "#goose-simd-(?P<id>\d+)-e0-v2\.goose"\n'
+            r'#endif\n\n#undef GS_MUL_ADD_MODE\n#define GS_MUL_ADD_MODE fused\n'
+            r'GS_SIMD_TARGET2 static [^\n;]*\b(?P<name>wide_sum_g(?:_\d+)?)_simd2\('
+            r'.*?^GS_SIMD_TARGET1 static [^\n;]*\b(?P=name)_simd1\('
+            r'.*?^static [^\n;]*\b(?P=name)\([^\n]*\) \{\n.*?^\}\n'
+            r'#ifdef GS_SIMD_FEEDBACK\n#line [^\n]+\n#endif$',
+            text, re.MULTILINE | re.DOTALL))
+        if len(wide_copies) != len(wide_defs):
+            wrong.append("wide_sum: could not match every C definition to its SIMD emission")
+        elif len({copy["id"] for copy in wide_copies}) != len(wide_copies) or len(wide_copies) > 2:
+            wrong.append("wide_sum: expected at most two distinct feedback IDs")
+        else:
+            normalized = set()
+            for copy in wide_copies:
+                name, spec_id = copy["name"], copy["id"]
+                c = re.sub(rf"\b{re.escape(name)}(?=\b|_simd[12]\b)", "wide_sum_g", copy[0])
+                c = re.sub(rf'(^[ \t]*#line \d+ "#goose-simd-){spec_id}'
+                           r'(?=-e0-v[012](?:-loop\d+)?\.goose"$)',
+                           r'\g<1>ID', c, flags=re.MULTILINE)
+                normalized.add(c)
+            if len(normalized) != 1:
+                wrong.append(f"wide_sum: {len(normalized)} distinct SIMD C bodies, want 1")
         # A function's parameters and body, without its name.
         def body(n):
             m = re.search(rf"^static [^\n;]*\b{n}_g(?:_\d+)?(\([^\n]*\) \{{\n.*?^\}})$",

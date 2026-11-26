@@ -1,4 +1,5 @@
 // no-jit: queues require the native threads runtime.
+// warning: no qput sends u32[4], so qpoll<u32[4]> receives nothing (§11.2)
 import simd_vectors;
 
 fn main() {

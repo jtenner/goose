@@ -3966,11 +3966,11 @@ preserves the isolation of ordinary Goose references and copied globals.
 | `qget<T>(ms) -> T, bool` | the same, waiting at most `ms` milliseconds; else `T`'s zero value and `false` |
 | `qpoll<T>() -> T, bool` | takes one if there is one; else `T`'s zero value and `false` |
 | `qlimit<T>(n)` | lets the queue for `T` hold at most `n` messages |
-| `channel<T>() -> Channel<T>`, `channel<T>(n) -> Channel<T>` | creates an independent unbounded or bounded channel |
-| `channel_send(ch, v)`, `channel_try_send(ch, v) -> bool` | copies a value, waiting for bounded capacity or trying once |
-| `channel_receive(ch)`, `channel_try_receive(ch) -> T, bool` | receives a copied value, waiting or trying once |
+| `channel<T>() -> Channel<T>`, `channel<T>(limit) -> Channel<T>` | creates an independent unbounded or bounded channel |
+| `channel_send(ch, value) -> bool`, `channel_try_send(ch, value) -> bool` | copies a value, waiting for bounded capacity or trying once |
+| `channel_receive(ch) -> T, bool`, `channel_try_receive(ch) -> T, bool` | receives a copied value, waiting or trying once |
 | `channel_close(ch) -> bool` | closes once; queued values remain drainable |
-| `channel_wait_any(ch…) -> i64` | waits for receive readiness and chooses the lowest ready argument |
+| `channel_wait_any(first, others…) -> i64` | waits for receive readiness and chooses the lowest ready argument |
 
 Ordinary values cross between programs through **typed queues**, one per
 type, and ordinary worker arguments and queue elements must be **flat**: no
@@ -4511,11 +4511,65 @@ standard library, written in Goose under `stdlib/` and documented in
 | `abort(msg)`, `exit(code)` | end the program; neither returns | [20](#stopping-the-program) |
 | `copy(x) -> T` | a fresh copy of the stored value `x` names | [4](#copies-are-visible) |
 | `default<T>() -> T` | the value a fixed-size `T` has before anything is written to it, declared defaults applied | [8](#field-defaults) |
-| `hardware_threads()`, `thread_spawn(worker, args…)`, `thread_spawn_contained(worker, args…)`, `thread_wait(id)`, `thread_wait(id, msg)`, `thread_spawn_join(worker, args…)`, `thread_spawn_contained_join(worker, args…)`, `thread_join(handle)`, `thread_cancel(handle)`, `thread_cancelled()` | workers | [22](#22-threads) |
-| `qput(v)`, `qget<T>()`, `qpoll<T>()`, `qlimit<T>(n)`, `channel<T>()`, `channel_send(ch, v)`, `channel_try_send(ch, v)`, `channel_receive(ch)`, `channel_try_receive(ch)`, `channel_close(ch)`, `channel_wait_any(ch…)` | typed queues and channels | [22](#22-threads) |
+| `hardware_threads()`, `thread_spawn(worker, args…)`, `thread_spawn_contained(worker, args…)`, `thread_wait(id)`, `thread_wait(id, msg)`, `thread_spawn_join(worker, args…)`, `thread_spawn_contained_join(worker, args…)`, `thread_join(handle)`, `thread_join(handle, msg)`, `thread_cancel(handle)`, `thread_cancelled()` | workers | [22](#22-threads) |
+| `qput(v)`, `qget<T>()`, `qpoll<T>()`, `qlimit<T>(n)`, `channel<T>()`, `channel<T>(limit)`, `channel_send(ch, value)`, `channel_try_send(ch, value)`, `channel_receive(ch)`, `channel_try_receive(ch)`, `channel_close(ch)`, `channel_wait_any(first, others…)` | typed queues and channels | [22](#22-threads) |
 | `to_bytes(a)`, `to_bytes(a, out)`, `bytes_of(a)`, `from_bytes<T[>..]>(b)` | serialization | [23](#23-serialization) |
 | `embed_file(path)`, `embed_shader(…)` | a file's bytes, or a compiled shader, read at compile time | [21](#embed_file) |
 | `src_file()`, `src_line()` | the call's file name and line; a default reports the call that omitted it | [21](#src_file-and-src_line) |
+| `shared_alloc(size) -> SharedOwner, bool` | Allocates writable shared storage and reports success. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `shared_view(storage, offset, size) -> SharedView` | Creates a bounded shared view of an owner or another view. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `shared_size(storage) -> u64` | Returns the byte size of an owner, view, or borrow. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `shared_borrow(view: SharedView) -> SharedAccess`, `shared_borrow(view: SharedView, offset, size) -> SharedAccess` | Borrows a whole shared view or a byte range of it. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `shared_release(access: SharedAccess)` | Releases a shared borrow. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `shared_close(owner: SharedOwner) -> bool` | Closes shared storage when all outstanding holds allow it. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `memory_read<T>(access: SharedAccess, offset, big_endian: bool) -> T` | Reads a fixed-width integer from borrowed shared storage. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `memory_write<T>(access: SharedAccess, offset, value: T, big_endian: bool)` | Writes a fixed-width integer to borrowed shared storage. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `memory_copy(dst: SharedAccess, dst_offset, src: SharedAccess, src_offset, size)` | Copies a range between shared borrows. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `shared_map_readonly(path: const u8[:], size) -> SharedOwner, bool` | Opens a read-only file mapping of the requested positive size and reports success. | [Mapped files and byte ranges](native_memory.md#readonly-files-byte-buffers-and-page-advice) |
+| `shared_page_advice(view: SharedView, offset, size, advice: const u8[:]) -> bool, bool` | Applies page advice to a shared range and returns whether the advice is supported and whether it was applied. | [Mapped files and byte ranges](native_memory.md#readonly-files-byte-buffers-and-page-advice) |
+| `memory_read_bytes(access: SharedAccess, offset, dst: u8[:])` | Copies shared bytes into the writable destination slice. | [Mapped files and byte ranges](native_memory.md#readonly-files-byte-buffers-and-page-advice) |
+| `memory_write_bytes(access: SharedAccess, offset, src: const u8[:])` | Copies the source slice into borrowed shared storage. | [Mapped files and byte ranges](native_memory.md#readonly-files-byte-buffers-and-page-advice) |
+| `shared_pointer_alloc<T>(value: T) -> SharedPointer<T>, SharedOwner, bool`, `shared_pointer_alloc<T>(owner: SharedOwner, offset, value: T) -> SharedPointer<T>, bool` | Stores a fixed, flat value in shared storage and returns a claim and success flag. The one-argument form allocates a new owner. | [Shared pointers](#sharedpointer) |
+| `shared_pointer_copy(p: SharedPointer<T>) -> T` | Copies the current shared value without borrowing it. | [Shared pointers](#sharedpointer) |
+| `shared_pointer_store(p: SharedPointer<T>, value: T)` | Replaces the shared value with a synchronized copy. | [Shared pointers](#sharedpointer) |
+| `shared_pointer_retain(p: SharedPointer<T>) -> SharedPointer<T>` | Creates a fresh retained claim to the shared value. | [Shared pointers](#sharedpointer) |
+| `shared_pointer_release(p: SharedPointer<T>)` | Releases the claim and invalidates its bitwise copies. | [Shared pointers](#sharedpointer) |
+| `shared_atomic_u32(owner: SharedOwner, offset, initial: u32) -> SharedAtomicU32` | Creates and initializes a typed atomic cell in shared storage. | [Typed atomic cells](#typed-atomic-cells) |
+| `shared_atomic_u64(owner: SharedOwner, offset, initial: u64) -> SharedAtomicU64` | Creates and initializes a typed atomic cell in shared storage. | [Typed atomic cells](#typed-atomic-cells) |
+| `shared_atomic_array_u32(owner: SharedOwner, offset, count, initial: u32) -> SharedView` | Initializes an array of typed atomic cells and returns its view. | [Typed atomic cells](#typed-atomic-cells) |
+| `shared_atomic_array_u64(owner: SharedOwner, offset, count, initial: u64) -> SharedView` | Initializes an array of typed atomic cells and returns its view. | [Typed atomic cells](#typed-atomic-cells) |
+| `shared_atomic_view_u32(view: SharedView, index) -> SharedAtomicU32` | Returns a typed capability for an existing cell in a shared atomic array. | [Typed atomic cells](#typed-atomic-cells) |
+| `shared_atomic_view_u64(view: SharedView, index) -> SharedAtomicU64` | Returns a typed capability for an existing cell in a shared atomic array. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_is_lock_free(cell) -> bool` | Reports whether operations on the typed shared atomic cell are lock-free. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_load(cell, order: const u8[:]) -> T` | Loads the current value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_store(cell, value: T, order: const u8[:])` | Stores a new value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_exchange(cell, value: T, order: const u8[:]) -> T` | Replaces the value and returns the old value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_fetch_add(cell, value: T, order: const u8[:]) -> T` | Adds to the value and returns the old value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_fetch_sub(cell, value: T, order: const u8[:]) -> T` | Subtracts from the value and returns the old value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_fetch_and(cell, value: T, order: const u8[:]) -> T` | Applies bitwise AND and returns the old value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_fetch_or(cell, value: T, order: const u8[:]) -> T` | Applies bitwise OR and returns the old value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_fetch_xor(cell, value: T, order: const u8[:]) -> T` | Applies bitwise XOR and returns the old value. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `atomic_compare_exchange(cell, expected: T, desired: T, success: const u8[:], failure: const u8[:]) -> T, bool` | Replaces the value if it matches expected and returns the observed value and success flag. The cell capability determines the width. | [Typed atomic cells](#typed-atomic-cells) |
+| `unsafe_ptr_from_handle(address: u64) -> UnsafePtr` | Forms an unsafe pointer from a raw address without checking its validity. | [Unsafe object pointers](#explicitly-unsafe-object-pointers) |
+| `unsafe_handle_from_ptr(p: UnsafePtr) -> u64` | Returns the raw address represented by the unsafe pointer. | [Unsafe object pointers](#explicitly-unsafe-object-pointers) |
+| `unsafe_ptr_add(p: UnsafePtr, offset: i64) -> UnsafePtr` | Offsets an unsafe pointer by a byte count. | [Unsafe object pointers](#explicitly-unsafe-object-pointers) |
+| `unsafe_load<T>(p: UnsafePtr, big_endian: bool) -> T` | Loads a fixed-width integer through an unsafe pointer. | [Unsafe object pointers](#explicitly-unsafe-object-pointers) |
+| `unsafe_store<T>(p: UnsafePtr, value: T, big_endian: bool)` | Stores a fixed-width integer through an unsafe pointer. | [Unsafe object pointers](#explicitly-unsafe-object-pointers) |
+| `unsafe_atomic_is_lock_free<T>() -> bool` | Reports whether the backend supports always-lock-free raw atomics for `u32` or `u64`. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_load<T>(address: u64, order: const u8[:]) -> T` | Loads the current value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_store<T>(address: u64, value: T, order: const u8[:])` | Stores a new value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_exchange<T>(address: u64, value: T, order: const u8[:]) -> T` | Replaces the value and returns the old value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_fetch_add<T>(address: u64, value: T, order: const u8[:]) -> T` | Adds to the value and returns the old value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_fetch_sub<T>(address: u64, value: T, order: const u8[:]) -> T` | Subtracts from the value and returns the old value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_fetch_and<T>(address: u64, value: T, order: const u8[:]) -> T` | Applies bitwise AND and returns the old value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_fetch_or<T>(address: u64, value: T, order: const u8[:]) -> T` | Applies bitwise OR and returns the old value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_fetch_xor<T>(address: u64, value: T, order: const u8[:]) -> T` | Applies bitwise XOR and returns the old value. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `unsafe_atomic_compare_exchange<T>(address: u64, expected: T, desired: T, success: const u8[:], failure: const u8[:]) -> T, bool` | Replaces the value if it matches expected and returns the observed value and success flag. The caller supplies a valid naturally aligned raw address. | [Unsafe raw address atomics](native_memory.md#fork-only-unsafe-raw-address-atomics) |
+| `__simd_splat<V>(value) -> V` | Broadcasts a scalar to every lane of vector V. | [Fixed-width vectors](#fixed-width-vectors-and-alignment) |
+| `__simd_load<V>(src, offset: i64) -> V` | Loads the lanes of vector V from a slice starting at offset. | [Fixed-width vectors](#fixed-width-vectors-and-alignment) |
+| `__simd_store<V>(dst, offset: i64, value: V)` | Writes the lanes of value to a writable slice starting at offset. | [Fixed-width vectors](#fixed-width-vectors-and-alignment) |
+| `__simd_shuffle<V>(value: V, first: i64, indices: i64...) -> V` | Selects one input lane for each output lane. Supply one compile-time index per lane. | [Fixed-width vectors](#fixed-width-vectors-and-alignment) |
+| `read_record_le<T>(offset: i64, src: const u8[:]) -> T, bool` | Reads an ordinary record of fixed-width little-endian integers and reports whether it fit in the source slice. | [Record snapshots](#little-endian-record-snapshots) |
 
 The array members, `.len`, `.cap`, `.push`, `.append`, `.pop`, `.pop_n`,
 `.resize`, `.clear`, `.index_of`, `.range_index`, `.check_length`, `.move_from` are in
