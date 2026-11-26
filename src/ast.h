@@ -246,7 +246,7 @@ struct TypeDetail { virtual ~TypeDetail() {} };
 
 struct TypeNative : TypeDetail {     // TY_NATIVE
     NativeKind kind = NK_OWNER;
-    TypeExpr *arg = nullptr;         // Thread<T>/Channel<T>; null for other native types.
+    TypeExpr *arg = nullptr;         // Thread<T>/Channel<T>/SharedPointer<T>; null otherwise.
 };
 
 struct TypeStruct : TypeDetail {     // TY_STRUCT

@@ -76,7 +76,7 @@ inline string BuiltinHeader(const BuiltinDef &b) {
     if (b.flags & BF_PROPERTY) return cat("builtin .", b.name, ": i64");
     ParsedBuiltinForm forms[2];
     int nforms = 0;
-    ParseBuiltinForms(BuiltinDocByKind(b.kind).forms, forms, nforms);
+    ParseBuiltinForms(BuiltinDocByKind(b.kind).forms, forms, nforms, b);
     string s;
     for (int i = 0; i < nforms; i++) Append(s, i ? "\n" : "", BuiltinFormHeader(forms[i]));
     return s;
@@ -119,7 +119,7 @@ inline string BuiltinCompletionDetail(const BuiltinDef &b) {
     if (b.flags & BF_PROPERTY) return cat("builtin .", b.name, ": i64");
     ParsedBuiltinForm forms[2];
     int nforms = 0;
-    ParseBuiltinForms(BuiltinDocByKind(b.kind).forms, forms, nforms);
+    ParseBuiltinForms(BuiltinDocByKind(b.kind).forms, forms, nforms, b);
     return nforms > 0 ? BuiltinFormHeader(forms[0]) : string("builtin");
 }
 
@@ -603,7 +603,7 @@ inline HoverText BuiltinCallHover(const Located &loc, const Occurrence &occ, con
     auto &doc = BuiltinDocByKind(b.kind);
     ParsedBuiltinForm forms[2];
     int nforms = 0;
-    ParseBuiltinForms(doc.forms, forms, nforms);
+    ParseBuiltinForms(doc.forms, forms, nforms, b);
     HoverText h;
     h.doc = doc.doc;
     auto span = loc.fi->CallAt(occ.start);
@@ -1412,7 +1412,7 @@ inline bool SignatureHelp(Workspace &ws, const Json &params, JsonOut &j) {
         const auto &doc = BuiltinDocByKind(b->kind);
         ParsedBuiltinForm forms[2];
         int nforms = 0;
-        ParseBuiltinForms(doc.forms, forms, nforms);
+        ParseBuiltinForms(doc.forms, forms, nforms, *b);
         for (int i = 0; i < nforms; i++) {
             const auto &f = forms[i];
             WriteBuiltinSignature(j, f, doc.doc);
@@ -1430,7 +1430,7 @@ inline bool SignatureHelp(Workspace &ws, const Json &params, JsonOut &j) {
         const auto &doc = BuiltinDocByKind(b->kind);
         ParsedBuiltinForm forms[2];
         int nforms = 0;
-        ParseBuiltinForms(doc.forms, forms, nforms);
+        ParseBuiltinForms(doc.forms, forms, nforms, *b);
         activesig = builtin_base;
         for (int i = 0; i < nforms; i++) {
             const auto &f = forms[i];
@@ -1927,7 +1927,7 @@ inline bool InlayHints(Workspace &ws, const Json &params, JsonOut &j) {
         if (written < (skip_recv ? 3 : 2)) continue;
         ParsedBuiltinForm forms[2];
         int nforms = 0;
-        ParseBuiltinForms(BuiltinDocByKind(bc->builtin).forms, forms, nforms);
+        ParseBuiltinForms(BuiltinDocByKind(bc->builtin).forms, forms, nforms, bdef);
         auto form = MatchBuiltinForm(forms, nforms, first + written);
         for (size_t i = skip_recv ? 1 : 0; i < written; i++) {
             if ((bc->builtin == B_THREAD_SPAWN || bc->builtin == B_THREAD_SPAWN_CONTAINED) && i + first >= 1) {
