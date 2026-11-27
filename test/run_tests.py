@@ -3203,21 +3203,23 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
             else:
                 r.fail(f"goose {what}", text)
     r.show_task(driver_verbs)
-    def run_bench_script(script):
-        """Share the native benchmark lock with parallel test-runner slots.
+    bench_script_lock = threading.Lock()
 
-        The compiler deliberately does not wait on this process-wide resource;
-        the harness has a bounded retry so its own benchmark groups can still
-        run concurrently with unrelated test setup without bypassing the lock.
+    def run_bench_script(script):
+        """Serialize this suite's benchmark scripts and retry external contention.
+
+        The compiler deliberately does not wait for the host's benchmark lock.
+        Unrelated test slots can still run while a benchmark script waits.
         """
-        deadline = time.monotonic() + 120
-        while True:
-            result = tc.run_capture([sys.executable, HERE / script, exe])
-            if "shared-native benchmark lock unavailable or occupied" not in result[1] + result[2]:
-                return result
-            if time.monotonic() >= deadline:
-                return result
-            time.sleep(0.25)
+        with bench_script_lock:
+            deadline = time.monotonic() + 120
+            while True:
+                result = tc.run_capture([sys.executable, HERE / script, exe])
+                if "shared-native benchmark lock unavailable or occupied" not in result[1] + result[2]:
+                    return result
+                if time.monotonic() >= deadline:
+                    return result
+                time.sleep(0.25)
     def bench_declarations():
         code, out, err = run_bench_script("bench_declarations.py")
         if code:
