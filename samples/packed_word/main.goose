@@ -1,11 +1,11 @@
 // goose++ build --cc gcc samples/packed_word/main.goose -o /tmp/packed-word
 // Expected output: 2, true, 42 (one per line).
 enum Kind { Object, Array, String }
-packed word Header : u64 {
-    marked: bool,
-    age: u2,
-    kind: Kind,
-    _: u27,
+packed word Header: u64 {
+    marked:  bool,
+    age:     u2,
+    kind:    Kind,
+    _:       u27,
     type_id: u32,
 }
 fn main() {

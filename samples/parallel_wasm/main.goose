@@ -3,9 +3,9 @@
 import std;
 import os;
 
-let RECORD_BYTES: u64 = 40;
+let RECORD_BYTES:  u64 = 40;
 let MAX_FUNCTIONS: u64 = 100000;
-let MAX_BODY: u64 = 4096;
+let MAX_BODY:      u64 = 4096;
 struct Job { index: u32, offset: u64, length: u64, output: u64, capacity: u64 }
 
 // Bounds use subtraction; every LEB is limited to five bytes and 32 bits.
@@ -44,12 +44,12 @@ fn parse_module(a: SharedAccess, jobs: Job[>..]&) -> bool {
     if size < 8 { return false; }
     if memory_read<u32>(a, 0, false) != 0x6d736100 ||
        memory_read<u32>(a, 4, false) != 1 { return false; }
-    var pos: u64 = 8;
-    var last: u8 = 0;
+    var pos:  u64 = 8;
+    var last: u8  = 0;
     var typed = false;
     var functions: u64 = 0;
-    var bodies: u64 = 0;
-    var out: u64 = 0;
+    var bodies:    u64 = 0;
+    var out:       u64 = 0;
     while pos < size {
         let id = memory_read<u8>(a, pos, false); pos++;
         if id <= last || (id != 1 && id != 3 && id != 10) { return false; }

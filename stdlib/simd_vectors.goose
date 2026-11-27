@@ -277,4 +277,3 @@ fn shuffle_f32x16(v: f32x16, k0: i64, k1: i64, k2: i64, k3: i64, k4: i64, k5: i6
 fn shuffle_f64x2(v: f64x2, k0: i64, k1: i64) -> f64x2 { return __simd_shuffle<f64x2>(v, k0, k1); }
 fn shuffle_f64x4(v: f64x4, k0: i64, k1: i64, k2: i64, k3: i64) -> f64x4 { return __simd_shuffle<f64x4>(v, k0, k1, k2, k3); }
 fn shuffle_f64x8(v: f64x8, k0: i64, k1: i64, k2: i64, k3: i64, k4: i64, k5: i64, k6: i64, k7: i64) -> f64x8 { return __simd_shuffle<f64x8>(v, k0, k1, k2, k3, k4, k5, k6, k7); }
-
