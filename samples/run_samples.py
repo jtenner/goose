@@ -163,7 +163,8 @@ def main():
         if any(not native[m] for m in modules):
             nativeskips.append(f.name)
             return lines, failures, jitskips, nativeskips
-        if args.profile == "baseline":
+        windows_atomics = tc.IS_WINDOWS and f.name == "32_shared_jobs.goose"
+        if args.profile == "baseline" and not windows_atomics:
             # Built as a user builds: the compiler finds the C compiler, the
             # runtime object and the packages' link inputs itself.
             code, out, err = tc.run_capture([exe, "build", "-O2", "-o", str(efile)] +
@@ -171,9 +172,19 @@ def main():
                                             [str(f)])
             ok, log = code == 0, out + err
         else:
-            # The sanitizers' flags go to the C compiler this runner drives.
-            ok, log = cc.compile(cfile, efile, opt=1, extra=extra, strict_decls=True,
-                                 runtime=runtime, log=gendir / f"{name}.cc.log")
+            if windows_atomics:
+                # Clang needs GNU compatibility for the lock-free C macros
+                # checked by the generated shared atomic operations.
+                tool = cc if cc.name == "clang" else tc.find_clang_c()
+                if tool is None:
+                    say("FAIL sample-cc 32_shared_jobs.goose: Windows needs Clang for shared atomics")
+                    return lines, failures + 1, jitskips, nativeskips
+                opt, flags = 2, ("-fno-ms-compatibility",)
+            else:
+                # The sanitizers' flags go to the C compiler this runner drives.
+                tool, opt, flags = cc, 1, extra
+            ok, log = tool.compile(cfile, efile, opt=opt, extra=flags, strict_decls=True,
+                                   runtime=runtime, log=gendir / f"{name}.cc.log")
         if not ok:
             say("\n".join(log.splitlines()[:8]))
             say(f"FAIL sample-cc {f.name}")
