@@ -47,10 +47,22 @@ for src in sorted(glob.glob(os.path.join(ROOT, "bench", "*.md"))):
     PAGES.append(("bench/" + name, "bench/" + name[:-3] + ".html"))
 PAGES.append(("vscode/README.md", "vscode/index.html"))
 PAGES.append(("test/goose_in_goose/README.md", "test/goose_in_goose/index.html"))
+PAGES.append(("docs/evidence/packed-word-validation.md", "docs/evidence/packed-word-validation.html"))
+for directory in (
+    "bench/shared_native",
+    "bench/shared_native/results",
+    "bench/shared_native/results/deferred-state-2026-10-23",
+    "samples/jit_clobbers",
+    "samples/parallel_wasm",
+    "test/memory/conditional_shared_layout",
+    "test/memory/native_config_definitions",
+):
+    PAGES.append((directory + "/README.md", directory + "/index.html"))
 
 # Source files shown as highlighted pages, and files copied as they are.
 SOURCES = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
                  for p in glob.glob(os.path.join(ROOT, "samples", "*.goose")))
+SOURCES += ["samples/compile_time_functions/main.goose", "samples/record_read/main.goose"]
 SOURCES.append("LICENSE")
 COPIES = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
                 for p in glob.glob(os.path.join(ROOT, "docs", "logo", "*.png")))
@@ -58,6 +70,17 @@ COPIES.append("vscode/goose-language.vsix")
 # The raw results the benchmark reports link to.
 COPIES += sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
                  for p in glob.glob(os.path.join(ROOT, "bench", "*.json")))
+COPIES += [
+    "docs/evidence/packed-word-full-suite.txt",
+    "docs/evidence/packed-word-residency.txt",
+    "bench/shared_native/results/compiler-check-linux-x86_64-2026-10-23.json",
+    "bench/shared_native/results/environment-linux-x86_64-2026-10-23.json",
+    "bench/shared_native/results/linux-x86_64-2026-10-23.json",
+]
+COPIES += ["bench/shared_native/results/deferred-state-2026-10-23/" + name for name in (
+    "SHA256SUMS", "collect.py", "collection.log", "commands.json",
+    "input-dependencies.json", "summary.csv",
+)]
 # Finished HTML pages, and anything they load, are published untouched.
 COPIES += sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
                  for p in glob.glob(os.path.join(ROOT, "docs", "html", "**", "*"), recursive=True)
