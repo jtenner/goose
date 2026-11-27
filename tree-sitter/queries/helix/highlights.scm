@@ -67,11 +67,15 @@
 (self) @variable.builtin
 
 (function_modifier) @keyword.storage.modifier
+(native_thread_contract) @keyword.storage.modifier
+(alignment "align" @keyword.storage.modifier)
 "root" @keyword.storage.modifier
 (extern_block "extern" @keyword.storage.modifier)
 
 [
   "fn"
+  "bench"
+  "vector"
   "thread_fn"
   "struct"
   "enum"

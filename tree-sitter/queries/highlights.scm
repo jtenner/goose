@@ -66,11 +66,15 @@
 (self) @variable.builtin
 
 (function_modifier) @keyword.modifier
+(native_thread_contract) @keyword.modifier
+(alignment "align" @keyword.modifier)
 "root" @keyword.modifier
 (extern_block "extern" @keyword.modifier)
 
 [
   "fn"
+  "bench"
+  "vector"
   "thread_fn"
   "struct"
   "enum"

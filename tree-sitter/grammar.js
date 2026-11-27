@@ -84,6 +84,8 @@ module.exports = grammar({
     [$._postfix_expression, $._callee],
     // `if f(x) {` against a trailing block.
     [$.call_expression, $._trailing_call],
+    // `align(16) var x` is an annotation, but `align(16);` is a call.
+    [$.alignment, $._expression_name],
   ],
 
   rules: {
@@ -125,7 +127,7 @@ module.exports = grammar({
       field('name', $.identifier),
     ),
 
-    _qualified_name: $ => choice($.identifier, $.scoped_identifier),
+    _qualified_name: $ => choice($.identifier, $.scoped_identifier, alias('vector', $.identifier)),
 
     // --- Declarations ---
 
@@ -159,11 +161,12 @@ module.exports = grammar({
 
     field_declaration_list: $ => seq(
       '{',
-      commaSep(choice($.field_declaration, $.pad_declaration)),
+      commaSep(choice($.field_declaration, $.pad_declaration, $.conditional_fields)),
       '}',
     ),
 
     field_declaration: $ => seq(
+      optional($.alignment),
       optional(choice('let', 'const')),
       field('name', $.identifier),
       ':',
@@ -172,6 +175,13 @@ module.exports = grammar({
     ),
 
     pad_declaration: $ => seq('pad', optional(field('size', $.int_literal))),
+
+    conditional_fields: $ => seq(
+      'const', 'if', field('condition', $._expression), $.field_declaration_list,
+      optional(seq('else', $.field_declaration_list)),
+    ),
+
+    alignment: $ => seq('align', '(', $.int_literal, ')'),
 
     enum_declaration: $ => seq(
       'enum',
@@ -203,14 +213,15 @@ module.exports = grammar({
     ),
 
     function_declaration: $ => seq(
-      repeat($.function_modifier),
-      choice('fn', 'thread_fn', seq('const', 'fn')),
+      choice(seq(repeat($.function_modifier), choice('fn', 'thread_fn')),
+             seq('const', 'fn'),
+             seq('bench', field('label', $.string_literal), 'fn')),
       field('name', $._qualified_name),
       optional(field('type_parameters', $.type_parameters)),
       field('parameters', $.parameters),
       optional(seq('->', field('result', sep1($._type, ',')))),
       // An extern's C symbol goes where its body would.
-      choice(field('body', $.block), seq(optional($._symbol), ';')),
+      choice(field('body', $.block), seq(optional($.native_thread_contract), optional($._symbol), ';')),
     ),
 
     // `extern "lib" { ... }`: functions bound from a shared library, each
@@ -229,12 +240,15 @@ module.exports = grammar({
       optional(field('type_parameters', $.type_parameters)),
       field('parameters', $.parameters),
       optional(seq('->', field('result', sep1($._type, ',')))),
+      optional($.native_thread_contract),
       optional($._symbol),
       ';',
     ),
 
     // `= "sym"` after an extern's signature: the C symbol it binds.
     _symbol: $ => seq('=', field('symbol', $.string_literal)),
+
+    native_thread_contract: _ => choice('worker_callable', 'main_thread_only'),
 
     // `export` takes the C symbol's name, as `extern` did before the
     // symbol moved after the signature (still accepted, deprecated).
@@ -259,6 +273,7 @@ module.exports = grammar({
 
     // Globals and locals; `.=` binds a reference.
     variable_declaration: $ => seq(
+      optional($.alignment),
       optional(seq('reusable', optional(seq('[', ']')))),
       choice('let', 'var', 'const'),
       sep1(field('name', $._qualified_name), ','),
@@ -287,6 +302,7 @@ module.exports = grammar({
       $.function_type,
       $.parenthesized_type,
       $.array_type,
+      $.vector_type,
       $.slice_type,
       $.reference_type,
       $.optional_type,
@@ -303,6 +319,9 @@ module.exports = grammar({
     )),
 
     type_arguments: $ => seq('<', commaSep1($._type), '>'),
+
+    vector_type: $ => seq('vector', field('lane', $.primitive_type),
+                          '[', field('size', $._expression), ']'),
 
     function_type: $ => prec.right(1, seq(
       'fn',
@@ -461,12 +480,22 @@ module.exports = grammar({
     // --- Expressions ---
 
     _expression: $ => choice(
+      $._non_const_expression,
+      $.const_if_expression,
+    ),
+
+    _non_const_expression: $ => choice(
       $._value_expression,
-      $._block_ended_expression,
+      $._runtime_block_ended_expression,
       $._jump_expression,
     ),
 
     _block_ended_expression: $ => choice(
+      $._runtime_block_ended_expression,
+      $.const_if_expression,
+    ),
+
+    _runtime_block_ended_expression: $ => choice(
       $.if_expression,
       $.match_expression,
       $.block_expression,
@@ -515,7 +544,7 @@ module.exports = grammar({
       $.variant_constant,
     ),
 
-    _expression_name: $ => choice($.identifier, $.scoped_identifier),
+    _expression_name: $ => choice($._qualified_name, alias('align', $.identifier)),
 
     binary_expression: $ => {
       const table = [
@@ -662,19 +691,33 @@ module.exports = grammar({
 
     _initializer: $ => choice(
       $.field_initializer,
-      $._expression,
+      $._non_const_expression,
       $.const_for_initializer,
+      $.const_if_initializer,
     ),
 
     field_initializer: $ => seq(field('name', $.identifier), ':', field('value', $._expression)),
 
     const_for_initializer: $ => seq($._const_for_head, field('body', $.initializer_list)),
 
+    const_if_initializer: $ => seq(
+      'const', 'if', field('condition', $._expression),
+      field('consequence', $.initializer_list),
+      optional(seq('else', field('alternative', $.initializer_list))),
+    ),
+
     if_expression: $ => prec.right(seq(
       'if',
       field('condition', $._expression),
       field('consequence', $.block),
       optional(seq('else', field('alternative', choice($.block, $.if_expression)))),
+    )),
+
+    const_if_expression: $ => prec.right(seq(
+      'const', 'if',
+      field('condition', $._expression),
+      field('consequence', $.block),
+      optional(seq('else', field('alternative', choice($.block, $.if_expression, $.const_if_expression)))),
     )),
 
     match_expression: $ => seq(
