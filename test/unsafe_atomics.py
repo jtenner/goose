@@ -3,7 +3,7 @@ from pathlib import Path
 import toolchain as tc
 
 
-def check_unsafe_atomics(exe, base, cc=None, *, runtime=None, extra=()):
+def check_unsafe_atomics(exe, base, cc=None, *, runtime=None, extra=(), msvc_abi=False):
     base = (Path(base) / "unsafe-atomic-contract").resolve()
     base.mkdir(parents=True, exist_ok=True)
     orders = ["Relaxed", "Acquire", "Release", "AcqRel", "SeqCst"]
@@ -74,7 +74,7 @@ def check_unsafe_atomics(exe, base, cc=None, *, runtime=None, extra=()):
                     code, out, err = tc.run_capture([cc.cc, '-E', '-D' + macro, cfile])
                     if code == 0 or 'Unsafe raw address atomics require GCC or Clang' not in err:
                         raise RuntimeError(f'{macro}: missing explicit backend rejection\n{out}{err}')
-        if cc and cc.style == 'gcc' and not tc.IS_WINDOWS:
+        if cc and cc.style == 'gcc' and not msvc_abi:
             source = check(f'misaligned-{width}', f'unsafe_atomic_load<{width}>(1, "Relaxed")')
             cfile = source.with_suffix('.c')
             code, out, err = tc.run_capture([exe, '-o', cfile, source])

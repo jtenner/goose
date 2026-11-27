@@ -676,7 +676,7 @@ class Runner:
         res = Fixture()
         res.line = line = first_line(f)
         res.sidecar = f.with_suffix(".build").exists() or f.parent.name == "packages"
-        if tc.IS_WINDOWS and f == HERE / "memory" / "unsafe_atomics.goose":
+        if self.windows_msvc and f == HERE / "memory" / "unsafe_atomics.goose":
             res.backend_error = "Unsafe raw address atomics require GCC or Clang; TinyCC and MSVC unsupported"
         bce = has_bce_annotations(f)
         with self.into(res.front):
@@ -1450,7 +1450,13 @@ def main():
     # a shared file (the JIT probe) happens here, before any job starts.
     cc = None if args.nocgen else tc.test_cc("clang" if args.profile == "sanitize" else args.cc)
     extra = tc.SANITIZER_FLAGS if args.profile == "sanitize" else ()
-    windows_clang = tc.IS_WINDOWS and cc and cc.name == "clang"
+    windows_msvc = bool(tc.IS_WINDOWS and cc and cc.style == "msvc")
+    if tc.IS_WINDOWS and cc and cc.name == "clang":
+        code, target, err = tc.run_capture([cc.cc, "-dumpmachine"], timeout=10)
+        if code:
+            ap.error(f"could not read Clang's target triple: {err}")
+        windows_msvc = "-msvc" in target.strip()
+    windows_clang = windows_msvc and cc.name == "clang"
     msvc = tc.test_cc("msvc") if windows_clang else None
     # Keep the Windows ABI and headers, and expose Clang's GNU atomic macros.
     if windows_clang:
@@ -1462,6 +1468,7 @@ def main():
     # when the compiler exits, which LeakSanitizer reports against the compiler.
     jit = not args.no_jit and args.profile != "sanitize"
     r = Runner(exe, args.jobs, args.verbose)
+    r.windows_msvc = windows_msvc
     r.gpulock = threading.BoundedSemaphore(args.gpu_jobs) if args.gpu_jobs else None
     r.batch = args.batch
 
@@ -2804,7 +2811,8 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
     def unsafe_atomic_contract():
         from unsafe_atomics import check_unsafe_atomics
         try:
-            check_unsafe_atomics(exe, gendir, cc, runtime=r.runtime, extra=extra)
+            check_unsafe_atomics(exe, gendir, cc, runtime=r.runtime, extra=extra,
+                                 msvc_abi=windows_msvc)
             r.ok("unsafe raw atomic orders, emission and backend rejection")
         except RuntimeError as e:
             r.fail("unsafe raw atomics", str(e))
