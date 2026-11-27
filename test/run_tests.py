@@ -766,8 +766,9 @@ class Runner:
 
     def generate(self, f, line, res):
         """Generates C at each level, and runs the program through TinyCC.
-        Where both happen, one compiler run writes the C and runs the
-        program in-process: --jit with -o."""
+        One compiler run normally writes the C and runs it in-process. A
+        sidecar's includes are relative to the C output when it is written,
+        so test standalone C generation and in-process execution separately."""
         name = f.stem
         res.modules = modules = native_modules(f, self.native)
         levels = fixture_levels(self.levels, line) if self.cc else ()
@@ -784,9 +785,15 @@ class Runner:
                     cfiles[ol] = self.gendir / f"{name}-O{ol}.c"
                     cfiles[ol].unlink(missing_ok=True)
                     args += ["-o", cfiles[ol]]
-                if ol in jitlevels:
-                    args.append("--jit")
                 with self.gpu(modules):
+                    if ol in jitlevels:
+                        if res.sidecar and ol in levels:
+                            gen[ol] = self.goose(*args, f)
+                            if gen[ol][0]:
+                                cfiles[ol].unlink(missing_ok=True)
+                                continue
+                            args = [f"-O{ol}"]
+                        args.append("--jit")
                     gen[ol] = self.goose(*args, f)
 
     def build_options(self, key):
