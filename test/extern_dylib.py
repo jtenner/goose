@@ -137,7 +137,8 @@ def check_extern_dylib(exe, cc, base, *, jit, runtime, extra=()):
         if code:
             raise RuntimeError(f"{source.name} -O{level}:\n{out}{err}")
         binary = source.with_name(f"{source.stem}-{level}{tc.EXE_SUFFIX}")
-        ok, log = cc.compile(cfile, binary, opt=level if not extra else 1, extra=extra,
+        opt = 1 if tc.SANITIZER_FLAGS[0] in extra else level
+        ok, log = cc.compile(cfile, binary, opt=opt, extra=extra,
                              strict_decls=True, runtime=runtime)
         if not ok:
             raise RuntimeError(f"{source.name} -O{level}:\n{log}")

@@ -33,7 +33,8 @@ def check_library_headers(exe, cc, base, *, extra=()):
         p = subprocess.run(argv, cwd=ROOT, env=env, capture_output=True,
                            text=True, errors="replace", timeout=120)
         output = p.stdout + p.stderr
-        good = (p.returncode == expected and
+        exit_ok = p.returncode != 0 if expected is None else p.returncode == expected
+        good = (exit_ok and
                 (diagnostic is None or diagnostic in output) and
                 not tc.sanitizer_failure(output))
         results.append(dict(command=argv, returncode=p.returncode,
@@ -138,10 +139,11 @@ int main(int argc, char **argv) {
                     continue
                 decls = header.read_text(encoding="utf-8")
                 if source.stem == "public" and level == 0 and cc.style != "msvc":
-                    if "#define GS_ALIGNAS(n) GS_ALIGN_REQUIRES_NATIVE_BACKEND" not in decls:
-                        failures.append(f"{header}: missing unsupported alignment backend sentinel")
-                    run([cc.cc, "-std=c11", "-D__TINYC__", "-x", "c", "-fsyntax-only", header],
-                        expected=1)
+                    probe = [cc.cc, "-std=c11", "-ffreestanding", "-U_MSC_VER",
+                             "-D__TINYC__", "-x", "c"]
+                    run([*probe, "-E", "-dM", header],
+                        diagnostic="#define GS_ALIGNAS(n) GS_ALIGN_REQUIRES_NATIVE_BACKEND")
+                    run([*probe, "-fsyntax-only", header], expected=None, diagnostic="ApiAligned_g")
                 # Private implementation types are not part of the API.
                 if any(n in decls for n in ("gs_shared_cap", "gs_shared_atomic_cap",
                                             "Private", "Box_g")):
@@ -154,7 +156,10 @@ int main(int argc, char **argv) {
                 obj = base / f"{stem}.o"
                 compile_flags = (["/nologo", "/std:c11", "/c", f"/Fo:{obj}"] if cc.style == "msvc" else
                                  ["-std=c11", f"-O{level}", "-c", "-o", obj])
-                ok = run([cc.cc, *compile_flags, *flags, cfile])
+                unsupported = cc.style == "msvc" and source.stem in ("minimal", "private_native")
+                run_error = "Native shared atomics require GCC or Clang" if unsupported else None
+                ok = run([cc.cc, *compile_flags, *flags, cfile],
+                         expected=None if unsupported else 0, diagnostic=run_error)
                 host_text = common.replace("HEADER", header.name)
                 for suffix, cpp in (("c", False), ("cpp", True)):
                     if cpp and not cc.cxx:
@@ -165,7 +170,7 @@ int main(int argc, char **argv) {
                     driver = cc.cxx if cpp else cc.cc
                     syntax = (["/nologo", "/std:c++17" if cpp else "/std:c11", "/Zs"] if cc.style == "msvc" else
                               ["-std=c++17" if cpp else "-std=c11", "-fsyntax-only"])
-                    if not run([driver, *syntax, *flags, host]) or not ok:
+                    if not run([driver, *syntax, *flags, host]) or not ok or unsupported:
                         continue
                     binary = base / f"{stem}-{suffix}{tc.EXE_SUFFIX}"
                     link_flags = (["/nologo", "/std:c++17" if cpp else "/std:c11",

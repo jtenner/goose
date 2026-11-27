@@ -33,7 +33,9 @@ with tempfile.TemporaryDirectory() as directory:
     source = Path(directory) / 'real.goose'
     source.write_text('fn main(){}\n')
     p = subprocess.run([sys.executable, HARNESS, '--source', source], capture_output=True, text=True)
-    assert json.loads(p.stdout)['sources'][0]['source'] == str(source)
+    assert p.returncode == 0, p.stderr
+    reported = Path(json.loads(p.stdout)['sources'][0]['source'])
+    assert reported == source.resolve(), (reported, source.resolve())
 summary = bench.aggregate([dict(seconds=x, process_peak_rss_kib=x*100) for x in (1, 2, 3, 4, 100)])
 assert summary['median_seconds'] == 3 and summary['seconds_mad'] == 1
 p = subprocess.run([sys.executable, HARNESS, '--run'], capture_output=True, text=True)

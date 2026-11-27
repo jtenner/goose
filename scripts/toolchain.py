@@ -346,8 +346,10 @@ class CC:
             argv += [f"/I{i}" for i in includes]
             argv += ["/LD", *map(str, sources), f"/Fe:{out}", f"/Fo:{out.parent}{os.sep}"]
         else:
+            if not IS_WINDOWS:
+                argv.append("-fPIC")
             argv += [f"-I{i}" for i in includes]
-            argv += ["-shared", "-fPIC", *map(str, sources), "-o", str(out)]
+            argv += ["-shared", *map(str, sources), "-o", str(out)]
         r = subprocess.run(argv, capture_output=True, text=True, errors="replace")
         return r.returncode == 0, (r.stdout or "") + (r.stderr or "")
 

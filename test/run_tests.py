@@ -2178,11 +2178,16 @@ def main():
         # Algebraic properties of the compiler's root domain are easier to
         # exhaust over small abstract states than to express in Goose, and
         # its containers to compare with the standard ones directly.
+        # Use the compiler build's C++ toolchain on Windows. Clang for
+        # generated C can be older than the Visual Studio STL requires.
+        unit_cc = msvc or cc
+        unit_extra = () if msvc else extra
+
         def compiler_unit(name, sources=(), flags=()):
             out_exe = gendir / f"{name}{tc.EXE_SUFFIX}"
-            ok, log = cc.compile([HERE / f"{name}.cpp", *sources], out_exe, cpp=True,
-                                 opt=2 if args.profile == "baseline" else 1,
-                                 extra=[*extra, *flags], log=gendir / f"{name}.cc.log")
+            ok, log = unit_cc.compile([HERE / f"{name}.cpp", *sources], out_exe, cpp=True,
+                                      opt=2 if args.profile == "baseline" else 1,
+                                      extra=[*unit_extra, *flags], log=gendir / f"{name}.cc.log")
             if not ok:
                 r.fail(f"compiler-cc {name}", log)
             else:
@@ -2195,7 +2200,7 @@ def main():
             r.show_task(compiler_unit, name)
         r.show_task(compiler_unit, "compiler_process",
                     [HERE.parent / "src" / name for name in ("process.cpp", "progress.cpp")],
-                    [("/I" if cc.style == "msvc" else "-I") +
+                    [("/I" if unit_cc.style == "msvc" else "-I") +
                      str(HERE.parent / "third_party" / "subprocess")])
 
         # Direct runtime lifecycle checks use small region limits and allocator
