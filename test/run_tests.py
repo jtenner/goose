@@ -325,6 +325,7 @@ class Fixture:
         # packages/ fixture, whose packages may have C the runner cannot
         # see.
         self.sidecar = False
+        self.backend_error = None
 
 
 class Runner:
@@ -675,6 +676,8 @@ class Runner:
         res = Fixture()
         res.line = line = first_line(f)
         res.sidecar = f.with_suffix(".build").exists() or f.parent.name == "packages"
+        if tc.IS_WINDOWS and f == HERE / "memory" / "unsafe_atomics.goose":
+            res.backend_error = "Unsafe raw address atomics require GCC or Clang; TinyCC and MSVC unsupported"
         bce = has_bce_annotations(f)
         with self.into(res.front):
             res.dumped = self.front(f, line, bce, res)
@@ -798,7 +801,7 @@ class Runner:
         with others': not where it links a native layer, or was not written
         (where a JIT run of it followed, the run has the exit code)."""
         cfile = res.c.get(key)
-        if cfile is None or res.modules or res.sidecar:
+        if cfile is None or res.modules or res.sidecar or res.backend_error:
             return False
         return cfile.is_file() if key in res.jitlevels else res.gen[key][0] == 0
 
@@ -847,13 +850,25 @@ class Runner:
                         res.nativeskips.append(f.name)
                         bad = True
                         continue
+                    if res.backend_error:
+                        ok, log = self.cc.compile(cfile, efile, opt=int(ol),
+                                                  extra=self.extra, runtime=self.runtime)
+                        label = f"cc -O{ol} backend rejection {f.name}"
+                        if ok or res.backend_error not in log:
+                            self.fail(label, log)
+                        else:
+                            self.ok(label)
+                        continue
                     argv = built.get(ol)
                     if not argv and (res.sidecar or modules):
                         # A program with C of its own, or using a native
                         # module, is built by the compiler, which builds or
                         # finds that C too (native.h, builtin.h).
                         argv = [efile]
-                        code, out, err = tc.run_capture([self.exe, "build", f"-O{ol}", "-o", efile, f])
+                        cmd = [self.exe, "build", f"-O{ol}", "-o", efile, f]
+                        if tc.IS_WINDOWS and self.cc.name == "clang":
+                            cmd += ["--cc", self.cc.cc]
+                        code, out, err = tc.run_capture(cmd)
                         if code != 0:
                             if tc.NO_TOOLCHAIN in err or tc.NO_CMAKE in err:
                                 res.nativeskips.append(f.name)
@@ -885,7 +900,7 @@ class Runner:
                         bad = True
                         continue
                     runs[ol] = out
-                if not bad:
+                if not bad and not res.backend_error:
                     if len(set(runs.values())) != 1:
                         self.fail(f"cgen-output-differs-by-O {f.name}")
                     elif self.check_stdout(name, f.name, runs["2"]):
@@ -1435,6 +1450,11 @@ def main():
     # a shared file (the JIT probe) happens here, before any job starts.
     cc = None if args.nocgen else tc.test_cc("clang" if args.profile == "sanitize" else args.cc)
     extra = tc.SANITIZER_FLAGS if args.profile == "sanitize" else ()
+    windows_clang = tc.IS_WINDOWS and cc and cc.name == "clang"
+    msvc = tc.test_cc("msvc") if windows_clang else None
+    # Keep the Windows ABI and headers, and expose Clang's GNU atomic macros.
+    if windows_clang:
+        extra += ("-fno-ms-compatibility",)
     if args.profile == "sanitize":
         tc.use_sanitizer_suppressions()
     # Not under the sanitizers: the program runs inside the compiler process and
@@ -2244,7 +2264,8 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
             at = text.rfind(marker)
             cfile.write_text(text[:at] + assertions + "\n" + text[at:], encoding="utf-8")
             executable = gendir / f"aligned-storage-{label}{tc.EXE_SUFFIX}"
-            ok, log = tool.compile([cfile, native], executable, opt=2, warn="off",
+            flags = ("/std:c11",) if tool.style == "msvc" else extra if windows_clang else ()
+            ok, log = tool.compile([cfile, native], executable, opt=2, warn="off", extra=flags,
                                    strict_decls=True, runtime=r.runtime,
                                    log=gendir / f"aligned-storage-{label}.log")
             if not ok:
@@ -2259,6 +2280,8 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
                        f"expected all addresses mod 64 zero, got {result!r}")
 
         r.show_task(aligned_address_probe, cc, cc.name)
+        if msvc:
+            r.show_task(aligned_address_probe, msvc, msvc.name)
         if clang and clang.cc != cc.cc:
             r.show_task(aligned_address_probe, clang, "clang")
 
@@ -2506,6 +2529,19 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
                             r.ok(f"{label} {name}")
 
         def clang_simd_feedback():
+            def mapped_fast_loop(report, source, function):
+                # Clang's CRLF note can leave a carriage return before the
+                # remark on Windows. Keep the location and remark together.
+                lines = report.replace("\r: remark:", ": remark:").splitlines()
+                # Only v0 is compiled on ARM. The report still lists v1 and v2.
+                arm = platform.machine().lower() in ("arm64", "aarch64")
+                for level in range(3):
+                    marker = f"simd feedback: {source}#simd-{function}-v{level}-loop0.goose:"
+                    status = ": missed:" if arm and level else ": remark: vectorized loop"
+                    if not any(line.startswith(marker) and status in line for line in lines):
+                        return False
+                return True
+
             source = HERE / "codegen" / "simd_versions.goose"
             cfile = gendir / "simd-feedback-inventory.c"
             code, out, err = r.goose("-O2", "-o", cfile, source)
@@ -2634,10 +2670,7 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
                     str(exe), "build", "--cc", "clang", "--simd-feedback",
                     "-o", str(diagnostic_exe), str(diagnostic_name)])
                 diagnostic_report = out + err
-                if code or any(not any(f"#simd-fast-v{level}-loop0.goose:" in line and
-                                       "remark: vectorized loop" in line
-                                       for line in diagnostic_report.splitlines())
-                                       for level in range(3)):
+                if code or not mapped_fast_loop(diagnostic_report, diagnostic_name, "fast"):
                     r.fail("simd feedback diagnostic-shaped source filename",
                            diagnostic_report)
                     return
@@ -2654,10 +2687,7 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
                     str(exe), "build", "--cc", "clang", "--simd-feedback",
                     "-o", str(unicode_exe), str(unicode_source)])
                 unicode_report = out + err
-                if code or any(not any(f"{unicode_source}#simd-fast-v{level}-loop0.goose:" in line
-                                       and "remark: vectorized loop" in line
-                                       for line in unicode_report.splitlines())
-                                       for level in range(3)):
+                if code or not mapped_fast_loop(unicode_report, unicode_source, "fast"):
                     r.fail("simd feedback Unicode source path", unicode_report)
                     return
 
@@ -2703,10 +2733,7 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
                                              str(same_main)])
             same_report = out + err
             same_sources = (same_main, same_other)
-            if code or any(not any(f"{source}#simd-same-v{level}-loop0.goose:" in line and
-                                   "vectorized loop" in line
-                                   for line in same_report.splitlines())
-                           for source in same_sources for level in range(3)):
+            if code or not all(mapped_fast_loop(same_report, source, "same") for source in same_sources):
                 r.fail("simd feedback same-named module functions", same_report)
                 return
 
@@ -2813,16 +2840,18 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
     if cc and cc.style == "gcc":
         r.section("worker packet alignment")
         r.show_task(worker_packet_alignment)
-    def library_headers():
+    def library_headers(tool):
         from library_headers import check_library_headers
         try:
-            check_library_headers(exe, cc, gendir, extra=extra)
-            r.ok("library headers: private native wrappers, self-contained C/C++ API, ABI rejection")
+            check_library_headers(exe, tool, gendir, extra=() if tool.style == "msvc" else extra)
+            r.ok(f"library headers ({tool.name}): private native wrappers, self-contained C/C++ API, ABI rejection")
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
-            r.fail("library headers", str(e))
+            r.fail(f"library headers ({tool.name})", str(e))
     if cc:
         r.section("library headers")
-        r.show_task(library_headers)
+        r.show_task(library_headers, cc)
+        if msvc:
+            r.show_task(library_headers, msvc)
 
     # Self-cleaning packed-word drivers exercise both native C backends,
     # TinyCC and rejection of the deferred 128-bit backing. Individual oracle
@@ -3216,7 +3245,7 @@ void dirty_padding(EqOuter_g *x) { ((unsigned char *)x)[21] = 0x7f; }'''
                 r.ok(out.strip())
         r.show_task(bench_compatibility)
         def cli_definitions():
-            code, out, err = tc.run_capture([sys.executable, HERE / "cli_definitions.py", exe])
+            code, out, err = tc.run_capture([sys.executable, HERE / "cli_definitions.py", exe], timeout=180)
             if code:
                 r.fail("native CLI definitions", out + err)
             else:

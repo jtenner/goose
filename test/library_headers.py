@@ -152,7 +152,7 @@ int main(int argc, char **argv) {
                     if any(n in decls for n in ("Hidden", "gs_unsafe_ptr", "UINTPTR_MAX")):
                         failures.append(f"{header}: unrelated enum sibling/target guard leaked")
                 obj = base / f"{stem}.o"
-                compile_flags = (["/nologo", "/c", f"/Fo:{obj}"] if cc.style == "msvc" else
+                compile_flags = (["/nologo", "/std:c11", "/c", f"/Fo:{obj}"] if cc.style == "msvc" else
                                  ["-std=c11", f"-O{level}", "-c", "-o", obj])
                 ok = run([cc.cc, *compile_flags, *flags, cfile])
                 host_text = common.replace("HEADER", header.name)
@@ -163,12 +163,13 @@ int main(int argc, char **argv) {
                     tc.write_text(host, host_text + bodies.get(source.stem, scalar_body))
                     # Inclusion is independent of whether generated C links.
                     driver = cc.cxx if cpp else cc.cc
-                    syntax = (["/nologo", "/Zs"] if cc.style == "msvc" else
+                    syntax = (["/nologo", "/std:c++17" if cpp else "/std:c11", "/Zs"] if cc.style == "msvc" else
                               ["-std=c++17" if cpp else "-std=c11", "-fsyntax-only"])
                     if not run([driver, *syntax, *flags, host]) or not ok:
                         continue
                     binary = base / f"{stem}-{suffix}{tc.EXE_SUFFIX}"
-                    link_flags = (["/nologo", f"/Fe:{binary}", f"/Fo:{base}{os.sep}"]
+                    link_flags = (["/nologo", "/std:c++17" if cpp else "/std:c11",
+                                   f"/Fe:{binary}", f"/Fo:{base}{os.sep}"]
                                   if cc.style == "msvc" else
                                   ["-std=c++17" if cpp else "-std=c11", f"-O{level}",
                                    "-o", binary])

@@ -31,7 +31,9 @@ ctest --test-dir build-lsp -C Debug -R lsp_call_hierarchy --output-on-failure
 ```
 
 Run `python test/run_tests.py --profile baseline --cc native --require-clang`
-after a normal compiler build. CI runs this on Windows, macOS and Linux.
+after a normal compiler build. Windows CI uses `--cc clang` for the generated
+C suite because shared pointers and atomics need Clang or GCC. It also checks
+alignment and library headers with MSVC.
 
 The runners execute `-j`/`--jobs` jobs at once, defaulting to one per logical
 processor up to 32. Their threads mostly wait for Goose, the C compiler, and the

@@ -6,7 +6,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
-from lsp_protocol import Client
+from lsp_protocol import Client, uri_of
 
 
 def check_transactions(exe, root, core_only=False, fields_only=False, diagnostics_only=False):
@@ -145,10 +145,10 @@ def check_transactions(exe, root, core_only=False, fields_only=False, diagnostic
         messages = '\n'.join(d['message'] for d in json.loads(p.stdout))
         assert 'unknown function: unrelated' in messages, messages
         assert 'return from ' in messages or 'export fn api:' in messages, messages
-    uri = source.as_uri()
+    uri = uri_of(source)
     client = Client(str(exe), root)
     try:
-        client.request('initialize', {'processId': None, 'rootUri': root.as_uri(), 'capabilities': {},
+        client.request('initialize', {'processId': None, 'rootUri': uri_of(root), 'capabilities': {},
                                      'initializationOptions': {'entryFiles': [str(source)]}})
         client.send('initialized', {}, request=False)
         client.send('textDocument/didOpen', {'textDocument': {'uri': uri, 'languageId': 'goose',

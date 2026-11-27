@@ -1,7 +1,7 @@
 // no-jit
 import os;
 
-extern fn raw_malloc(n: u64) -> UnsafePtr = "malloc";
+extern fn raw_malloc(n: u64) -> UnsafePtr = "goose_test_malloc";
 extern fn raw_free(p: UnsafePtr) = "free";
 thread_fn claim32(address: u64) {
     for i in 10000 { unsafe_atomic_fetch_add<u32>(address, 1, "Relaxed"); }

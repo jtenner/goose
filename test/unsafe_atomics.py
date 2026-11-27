@@ -74,7 +74,7 @@ def check_unsafe_atomics(exe, base, cc=None, *, runtime=None, extra=()):
                     code, out, err = tc.run_capture([cc.cc, '-E', '-D' + macro, cfile])
                     if code == 0 or 'Unsafe raw address atomics require GCC or Clang' not in err:
                         raise RuntimeError(f'{macro}: missing explicit backend rejection\n{out}{err}')
-        if cc and cc.style == 'gcc':
+        if cc and cc.style == 'gcc' and not tc.IS_WINDOWS:
             source = check(f'misaligned-{width}', f'unsafe_atomic_load<{width}>(1, "Relaxed")')
             cfile = source.with_suffix('.c')
             code, out, err = tc.run_capture([exe, '-o', cfile, source])

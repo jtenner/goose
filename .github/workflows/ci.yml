@@ -5,7 +5,7 @@
 # One additional Linux profile instruments the compiler and generated C;
 # sanitizer x platform x optimization x runtime mode is deliberately not a matrix.
 # The runners bring the compilers
-# the test script looks for: MSVC and its bundled clang on Windows, gcc and
+# the test script looks for: Clang and MSVC on Windows, gcc and
 # clang on Ubuntu, Apple clang on macOS.
 name: CI
 
@@ -88,7 +88,7 @@ jobs:
         run: build/goose format --check samples stdlib
 
       - name: Test
-        run: python test/run_tests.py --exe build/${{ runner.os == 'Windows' && 'Debug/goose.exe' || 'goose' }} --profile baseline --cc native --require-clang
+        run: python test/run_tests.py --exe build/${{ runner.os == 'Windows' && 'Debug/goose.exe' || 'goose' }} --profile baseline --cc ${{ runner.os == 'Windows' && 'clang' || 'native' }} --require-clang
 
       - uses: actions/setup-node@v4
         with:

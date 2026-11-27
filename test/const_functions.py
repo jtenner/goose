@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
-from lsp_protocol import Client
+from lsp_protocol import Client, uri_of
 
 EXE = pathlib.Path(sys.argv[1]).resolve()
 CHECKS = 0
@@ -204,9 +204,9 @@ fn main(){const if RESULT==build::FLAG {} else {missing();}}
 '''
         source.write_text(text)
         client=Client(str(EXE),root,['-D',f'FLAG={str(flag).lower()}'])
-        uri=source.as_uri()
+        uri=uri_of(source)
         try:
-            client.request('initialize',{'processId':None,'rootUri':root.as_uri(),'capabilities':{},
+            client.request('initialize',{'processId':None,'rootUri':uri_of(root),'capabilities':{},
                            'initializationOptions':{'entryFiles':[str(source)]}})
             client.send('initialized',{},request=False)
             client.send('textDocument/didOpen',{'textDocument':{'uri':uri,'languageId':'goose','version':1,'text':text}},request=False)

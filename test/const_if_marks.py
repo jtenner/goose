@@ -6,7 +6,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
-from lsp_protocol import Client
+from lsp_protocol import Client, uri_of
 
 
 def check_marks(exe, root, core_only=False, fields_only=False):
@@ -135,9 +135,9 @@ def check_marks(exe, root, core_only=False, fields_only=False):
         p = invoke(['check', level, '--diagnostics', 'json', source])
         assert json.loads(p.stdout) == [], p.stdout
     client = Client(str(exe), root)
-    uri = source.as_uri()
+    uri = uri_of(source)
     try:
-        client.request('initialize', {'processId': None, 'rootUri': root.as_uri(), 'capabilities': {},
+        client.request('initialize', {'processId': None, 'rootUri': uri_of(root), 'capabilities': {},
                                      'initializationOptions': {'entryFiles': [str(source)]}})
         client.send('initialized', {}, request=False)
         client.send('textDocument/didOpen', {'textDocument': {'uri': uri, 'languageId': 'goose',

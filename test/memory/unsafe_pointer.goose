@@ -1,6 +1,6 @@
 // no-jit runtime-debug: TinyCC cannot lower the alignment of pointer typedefs.
-// These are real libc objects; no application allocation/read/write helpers.
-extern fn unsafe_test_malloc(n: u64) -> UnsafePtr = "malloc";
+// The C adapter converts u64 to size_t for the libc allocator.
+extern fn unsafe_test_malloc(n: u64) -> UnsafePtr = "goose_test_malloc";
 extern fn unsafe_test_free(p: UnsafePtr) = "free";
 
 fn check_scalar<T>(p: UnsafePtr, value: T) {

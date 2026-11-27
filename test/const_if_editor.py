@@ -1,6 +1,6 @@
 """LSP refactoring regressions shared by the const-if layer acceptance runs."""
 import subprocess
-from lsp_protocol import Client
+from lsp_protocol import Client, uri_of
 
 
 def check_editor(exe, root, core_only=False, fields_only=False):
@@ -14,13 +14,13 @@ def check_editor(exe, root, core_only=False, fields_only=False):
     for i, (kind, text, name) in enumerate(cases):
         source = root / f'editor_{i}.goose'
         source.write_text(text)
-        uri = source.as_uri()
+        uri = uri_of(source)
         client = Client(str(exe), root)
         def position(offset):
             prefix = text[:offset]
             return {'line': prefix.count('\n'), 'character': len(prefix.rsplit('\n', 1)[-1])}
         try:
-            client.request('initialize', {'processId': None, 'rootUri': root.as_uri(), 'capabilities': {},
+            client.request('initialize', {'processId': None, 'rootUri': uri_of(root), 'capabilities': {},
                                          'initializationOptions': {'entryFiles': [str(source)]}})
             client.send('initialized', {}, request=False)
             client.send('textDocument/didOpen', {'textDocument': {'uri': uri, 'languageId': 'goose',

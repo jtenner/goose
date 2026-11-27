@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
-from lsp_protocol import Client
+from lsp_protocol import Client, uri_of
 
 EXE = pathlib.Path(sys.argv[1]).resolve()
 CHECKS = 0
@@ -232,12 +232,12 @@ with tempfile.TemporaryDirectory(prefix="goose-definitions-") as directory:
             source.write_text(main_text)
         client = Client(str(EXE), root, flags)
         try:
-            client.request("initialize", {"processId": None, "rootUri": root.as_uri(), "capabilities": {},
+            client.request("initialize", {"processId": None, "rootUri": uri_of(root), "capabilities": {},
                                           "initializationOptions": {"entryFiles": [str(source)]}})
             client.send("initialized", {}, request=False)
-            client.send("textDocument/didOpen", {"textDocument": {"uri": target.as_uri(), "languageId": "goose",
+            client.send("textDocument/didOpen", {"textDocument": {"uri": uri_of(target), "languageId": "goose",
                                                                   "version": 1, "text": text}}, request=False)
-            diagnostics = client.diagnostics_for(target.as_uri())
+            diagnostics = client.diagnostics_for(uri_of(target))
             assert diagnostics and all(d["range"]["start"]["line"] == 3 for d in diagnostics), diagnostics
             client.request("shutdown", {})
             client.send("exit", {}, request=False)
@@ -249,10 +249,10 @@ with tempfile.TemporaryDirectory(prefix="goose-definitions-") as directory:
     # The editor must report the same configuration and expose read-only symbols.
     text = 'fn main() { print(build::COUNT); }\n'
     source.write_text(text)
-    uri = source.as_uri()
+    uri = uri_of(source)
     client = Client(str(EXE), root, ["-D", "COUNT=3"])
     try:
-        client.request("initialize", {"processId": None, "rootUri": root.as_uri(),
+        client.request("initialize", {"processId": None, "rootUri": uri_of(root),
                                       "capabilities": {},
                                       "initializationOptions": {"entryFiles": [str(source)]}})
         client.send("initialized", {}, request=False)
@@ -282,7 +282,7 @@ with tempfile.TemporaryDirectory(prefix="goose-definitions-") as directory:
             sidecar.write_text('c_defines = ["COUNT=3"];\n')
         client = Client(str(EXE), root, flags)
         try:
-            client.request("initialize", {"processId": None, "rootUri": root.as_uri(), "capabilities": {},
+            client.request("initialize", {"processId": None, "rootUri": uri_of(root), "capabilities": {},
                                           "initializationOptions": {"entryFiles": [str(source)]}})
             client.send("initialized", {}, request=False)
             client.send("textDocument/didOpen", {"textDocument": {"uri": uri, "languageId": "goose",

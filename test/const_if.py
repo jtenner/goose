@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
-from lsp_protocol import Client
+from lsp_protocol import Client, uri_of
 from const_if_editor import check_editor
 from const_if_transactions import check_transactions
 from const_if_marks import check_marks
@@ -293,10 +293,10 @@ with tempfile.TemporaryDirectory(prefix='goose-const-if-') as directory:
                 "fn main() { const if build::DEBUG { let bad: ns::Unknown = ns::Unknown {}; } "
                 "else { print(1); } }\n")
     source.write_text(text)
-    uri = source.as_uri()
+    uri = uri_of(source)
     client = Client(str(EXE), root, ['-D', 'DEBUG=false'])
     try:
-        client.request('initialize', {'processId': None, 'rootUri': root.as_uri(), 'capabilities': {},
+        client.request('initialize', {'processId': None, 'rootUri': uri_of(root), 'capabilities': {},
                                      'initializationOptions': {'entryFiles': [str(source)]}})
         client.send('initialized', {}, request=False)
         client.send('textDocument/didOpen', {'textDocument': {'uri': uri, 'languageId': 'goose',

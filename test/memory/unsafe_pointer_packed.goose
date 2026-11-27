@@ -1,5 +1,5 @@
 // no-jit runtime-debug: internal packed pointer storage must support alignment 1.
-extern fn unsafe_packed_malloc(n: u64) -> UnsafePtr = "malloc";
+extern fn unsafe_packed_malloc(n: u64) -> UnsafePtr = "goose_test_malloc";
 extern fn unsafe_packed_free(p: UnsafePtr) = "free";
 struct UnsafePointerHolder { prefix: u8, pointer: UnsafePtr }
 fn pointer_identity(p: UnsafePtr) -> UnsafePtr { p }

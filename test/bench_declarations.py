@@ -78,7 +78,14 @@ with tempfile.TemporaryDirectory(prefix="goose-bench-declarations-") as director
     assert '\\u007f\\u009b' in result.stdout, result.stdout
     source.write_text('fn main() {}\n')
     invoke("bench", source, "--list", ok=False, contains="no benchmarks declared")
-    # Listing and execution must reject index/bound checksum components alike.
+    # Check the execution platform independently of declaration validation.
+    linux = sys.platform.startswith("linux")
+    if not linux:
+        source.write_text('bench "valid" fn valid() -> i64 { 1 }\n')
+        invoke("bench", source, "--temperature", "off", ok=False,
+               contains="benchmark execution currently requires Linux")
+    # Listing and Linux execution must reject index/bound checksum components alike.
+    modes = (("--list",), ("--temperature", "off")) if linux else (("--list",),)
     for qualifier in ("in", "upto"):
         prefix = ('var nodes: i32[>..] = [7];\n'
                   f'type NodeId = u32 {qualifier} nodes;\n')
@@ -87,7 +94,7 @@ with tempfile.TemporaryDirectory(prefix="goose-bench-declarations-") as director
                       'fn indexed() -> i64, NodeId { return 7, 0 as NodeId; }'):
             source.write_text(prefix + 'bench "index" ' + entry + '\nfn main() {}\n')
             invoke("check", source, ok=False, contains="bench results cannot be index-qualified integers")
-            for options in (("--list",), ("--temperature", "off")):
+            for options in modes:
                 result = invoke("bench", source, *options, ok=False,
                                 contains="bench results cannot be index-qualified integers")
                 assert result.bench_report["error"]["code"] == "compile", result.bench_report

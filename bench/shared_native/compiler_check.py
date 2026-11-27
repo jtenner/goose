@@ -112,6 +112,8 @@ def main():
         if not env.get('GOOSE_STDLIB'):
             parser.error('--run requires an explicit common GOOSE_STDLIB')
         if ns.cpu is not None:
+            if not hasattr(os, 'sched_setaffinity'):
+                parser.error('--cpu requires OS support for setting CPU affinity')
             os.sched_setaffinity(0, {ns.cpu})
     sources = [(dict(case=case, globals=ns.globals_count, unused_functions=size,
                      stdlib=ns.stdlib, named_return=ns.named_return),
@@ -119,7 +121,8 @@ def main():
                for case in (ns.case or ['ordinary']) for size in sizes]
     if ns.source:
         sources = [(dict(source=str(path.resolve())), path.read_bytes().decode(), path.resolve()) for path in ns.source]
-    report = dict(platform=platform.platform(), affinity=sorted(os.sched_getaffinity(0)),
+    affinity = sorted(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None
+    report = dict(platform=platform.platform(), affinity=affinity,
                   samples=ns.samples, warmups=ns.warmups, run_requires_explicit_flag=True,
                   requested_cpu=ns.cpu, harness_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   requested_source_refs=dict(baseline=ns.baseline_source_ref, extended=ns.extended_source_ref),
