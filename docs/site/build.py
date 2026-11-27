@@ -126,9 +126,13 @@ def build_page(src_rel, out_rel, out_dir, pandoc_exe):
     text = open(src, encoding="utf-8").read()
     depth = out_rel.count("/")
     root = "../" * depth
+    repository = os.environ.get("GITHUB_REPOSITORY", "jtenner/goose")
+    revision = os.environ.get("GITHUB_SHA", "master")
     args = ["--toc", "--toc-depth", "3",
             "--metadata", "pagetitle=" + title_of(text, os.path.basename(src_rel)),
             "--variable", "root=" + root,
+            "--variable", "repository=" + repository,
+            "--variable", "revision=" + revision,
             "--variable", "source=" + src_rel]
     pandoc(args, pandoc_exe, src=src, out=out)
 
