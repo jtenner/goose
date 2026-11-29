@@ -5,6 +5,40 @@
    two); this, runtime_threads.h and runtime_os.h are the only parts of
    either that include the platform's headers. */
 
+#ifdef GOOSE_HAS_SIGNAL_BOUNDARY
+#include <stdatomic.h>
+#include <sys/syscall.h>
+
+/* Initial-exec TLS is assigned by the loader before control reaches the
+   runtime. It needs no resolver on the handler path, even in a shared
+   library. Keep it independent of GS_TLS, which can be empty. */
+_Static_assert(ATOMIC_INT_LOCK_FREE == 2, "the signal marker must always be lock-free");
+static __thread _Atomic(goose_signal_token) gs_signal_active
+    __attribute__((tls_model("initial-exec")));
+
+/* A sidecar linked into a shared build must use that library's marker even
+   when the process also contains another copy of the Goose runtime. */
+__attribute__((visibility("protected")))
+goose_signal_token goose_signal_enter(void) {
+    return atomic_exchange_explicit(&gs_signal_active, 1, memory_order_relaxed);
+}
+
+__attribute__((visibility("protected")))
+void goose_signal_leave(goose_signal_token previous) {
+    atomic_store_explicit(&gs_signal_active, previous, memory_order_relaxed);
+}
+
+GS_API void gs_signal_check_entry(void) {
+    if (!atomic_load_explicit(&gs_signal_active, memory_order_relaxed)) return;
+
+    /* Linux's _exit semantics, without a libc call or a lazy PLT binding.
+       In hosted execution this terminates the compiler process too. */
+    __asm__ volatile("syscall" : : "a"((long)SYS_exit_group), "D"(125L)
+                     : "rcx", "r11", "memory");
+    __builtin_trap();  /* exit_group does not return. */
+}
+#endif
+
 static const char *gs_errmsgs[] = {
     "limited array capacity exceeded",
     "slice bounds out of range",

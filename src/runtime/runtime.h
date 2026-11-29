@@ -69,6 +69,8 @@
 #include <math.h>
 #endif
 
+#include "goose_signal.h"
+
 /* Goose values can start at any byte, including scalars reached through a
    reference or slice. GCC and Clang must retain that alignment on the
    pointee type, even after taking a packed member's address. MSVC and
@@ -181,6 +183,17 @@ typedef double gs_f64 GS_ALIGN1;
 #define GS_API extern
 #else
 #define GS_API static
+#endif
+
+#ifdef GOOSE_HAS_SIGNAL_BOUNDARY
+/* Register the hosted version explicitly in jit_runtime.c. The native
+   wrapper's call must bind locally, including inside a shared library. */
+#ifdef GS_EMBEDDED_JIT
+extern void gs_signal_check_entry(void);
+#else
+GS_API __attribute__((visibility("hidden")))
+void gs_signal_check_entry(void);
+#endif
 #endif
 
 #define GS_CAT_(a, b) a##b

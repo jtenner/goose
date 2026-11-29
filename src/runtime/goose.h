@@ -15,6 +15,8 @@
 #ifndef GOOSE_H
 #define GOOSE_H
 
+#include "goose_signal.h"
+
 #include <stdint.h>
 #include <string.h>
 

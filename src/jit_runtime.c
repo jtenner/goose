@@ -42,6 +42,11 @@ static void gs_jit_exit(int code) {
 static const GooseJitSymbol gs_jit_symbols[] = {
 #include "jit_symbols.inc"
     GS_JIT_SYMBOL(gs_jit_on_main_thread)
+#ifdef GOOSE_HAS_SIGNAL_BOUNDARY
+    GS_JIT_SYMBOL(gs_signal_check_entry)
+    GS_JIT_SYMBOL(goose_signal_enter)
+    GS_JIT_SYMBOL(goose_signal_leave)
+#endif
     GS_JIT_SYMBOL(memcpy)
     GS_JIT_SYMBOL(memmove)
     GS_JIT_SYMBOL(memset)

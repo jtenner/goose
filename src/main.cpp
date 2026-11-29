@@ -601,7 +601,8 @@ void DumpTokens(const string &path) {
 // order a standalone program holds them (runtime.h has how they divide), and
 // goose.h, the header native parts compile against (native.h).
 static const char *runtimefiles[] = { "runtime.h", "runtime_impl.h", "runtime_threads.h",
-                                      "runtime_ext.h", "runtime_os.h", "goose.h", "jit_c.h" };
+                                      "runtime_ext.h", "runtime_os.h", "goose.h", "goose_signal.h",
+                                      "jit_c.h" };
 
 static string RuntimeSections(std::initializer_list<const char *> names) {
     string s;
@@ -669,6 +670,15 @@ void GenRuntimeHeader(const char *exe) {
         string src;
         if (!LoadFile(cat(dir, rf), src))
             throw CompileError { cat("cannot read runtime file: ", dir, rf) };
+        // Emitted C and installed native headers must be self-contained.
+        const string include = "#include \"goose_signal.h\"";
+        if (auto at = src.find(include); at != string::npos) {
+            string api;
+            if (!LoadFile(cat(dir, "goose_signal.h"), api))
+                throw CompileError { cat("cannot read runtime file: ", dir, "goose_signal.h") };
+            auto end = src.find('\n', at + include.size());
+            src.replace(at, end == string::npos ? end : end + 1 - at, api);
+        }
         if (src.find(")GSRT\"") != string::npos)
             throw CompileError { cat(rf, " contains the raw-string delimiter )GSRT\"") };
         Append(out, "    { \"", rf, "\", string_view(\n");
@@ -2203,7 +2213,7 @@ int Main(int argc, char **argv, bool &measuring) {
             if (stats) fprintf(msgs, "wrote %s (%d bytes)\n", outfile.c_str(), (int)out.size());
         }
         if (!headername.empty()) {
-            auto header = cg.ExportHeader();
+            auto header = cg.ExportHeader(RuntimeSections({ "goose_signal.h" }));
             if (!WriteFileMakingDirs(headername, header))
                 throw CompileError { cat("cannot write export header: ", headername) };
             if (stats) fprintf(msgs, "wrote %s (%d bytes)\n", headername.c_str(), (int)header.size());

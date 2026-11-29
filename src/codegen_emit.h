@@ -1267,6 +1267,9 @@ inline void CodeGen::EmitExports() {
             rf.empty() ? string() : cat("    if (", prior, " == GS_ENTRY_NATIVE) gs_rf = ", rf, ";\n"),
             "    gs_entry_state = ", prior, ";\n");
         Append(code, hostexport, ret, " ", sf->cname, "(", params, ") {\n"
+                     "#ifdef GOOSE_HAS_SIGNAL_BOUNDARY\n"
+                     "    gs_signal_check_entry();\n"
+                     "#endif\n"
                      "#if defined(GS_EMBEDDED_JIT)\n"
                      "    if (!gs_jit_on_main_thread())\n"
                      "        gs_panic(\"exported functions must run on the initializing thread\");\n"
@@ -1311,7 +1314,7 @@ inline void CodeGen::EmitExports() {
     }
 }
 
-inline string CodeGen::ExportHeader() {
+inline string CodeGen::ExportHeader(string_view signal_header) {
     // The scalar aliases as the runtime defines them (runtime.h), which the
     // exported signatures and the type definitions spell their scalars by;
     // a host's unit that has them already may repeat them.
@@ -1338,6 +1341,7 @@ inline string CodeGen::ExportHeader() {
                     "#pragma pack(push, 1)\n";
     header += exporttypes;
     header += "#pragma pack(pop)\n\n";
+    Append(header, signal_header, "\n");
     header += "#ifdef __cplusplus\nextern \"C\" {\n#endif\n"
               "void goose_init(int argc, char **argv);\n"
               "void goose_exit(void);\n";

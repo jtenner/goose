@@ -1,0 +1,47 @@
+import os;
+import signal_native from "./signal_native";
+
+extern fn signal_bridge(mode: i64, n: i64) -> i64;
+extern fn signal_nested_bridge(n: i64) -> i64;
+
+export fn signal_leaf(n: i64) -> i64 {
+    if n == 99 { signal_native::record_entry(); }
+    let text = str("leaf ", n);
+    assert(text == str("leaf ", n));
+    return n + 1;
+}
+
+export fn signal_middle(n: i64) -> i64 {
+    if n == 99 { signal_native::record_entry(); }
+    var values: i64[>..] = [n, n + 1];
+    values.push(signal_nested_bridge(n));
+    assert(values.len == 3 && values[0] == n && values[1] == n + 1 && values[2] == n + 1);
+    return values[2] + 1;
+}
+
+recursive fn pending_source(n: i64) -> u8[>..] {
+    if n > 100 { return pending_source(n - 1); }
+    defer { assert(signal_bridge(0, 40) == 42); }
+    return str("pending payload ", n) from pending_target;
+}
+
+fn pending_target(n: i64) -> u8[>..] {
+    let text = pending_source(n);
+    return str("replaced ", text);
+}
+
+fn main() {
+    let options = args();
+    if options.len < 2 { return; }
+    if options[1] == "normal" {
+        assert(signal_bridge(0, 40) == 42);
+        let pending = pending_target(73);
+        assert(pending == "pending payload 73");
+        print("resumed callbacks and pending return");
+        return;
+    }
+    defer signal_native::record_entry();
+    let mode: i64 = if options[1] == "nested" { 2 } else { 1 };
+    let result = signal_bridge(mode, 40);
+    print("unexpected result ", result);
+}

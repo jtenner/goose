@@ -88,6 +88,36 @@ R"GSRT(#ifndef GS_EMBEDDED_JIT
 #endif
 
 )GSRT"
+R"GSRT(/* Native signal-handler boundary. The compiler also embeds these declarations
+   in generated C, goose.h, and the C host's export header. */
+#ifndef GOOSE_SIGNAL_H
+#define GOOSE_SIGNAL_H
+
+)GSRT"
+R"GSRT(#if defined(__linux__) && defined(__x86_64__) && defined(__LP64__) && \
+    (defined(GS_EMBEDDED_JIT) || (defined(__GNUC__) && !defined(__TINYC__)))
+#define GOOSE_HAS_SIGNAL_BOUNDARY 1
+
+)GSRT"
+R"GSRT(#ifdef __cplusplus
+extern "C" {
+#endif
+
+)GSRT"
+R"GSRT(typedef unsigned int goose_signal_token;
+goose_signal_token goose_signal_enter(void);
+void goose_signal_leave(goose_signal_token previous);
+
+)GSRT"
+R"GSRT(#ifdef __cplusplus
+}
+#endif
+#endif
+
+)GSRT"
+R"GSRT(#endif
+
+)GSRT"
 R"GSRT(/* Goose values can start at any byte, including scalars reached through a
    reference or slice. GCC and Clang must retain that alignment on the
    pointee type, even after taking a packed member's address. MSVC and
@@ -207,6 +237,18 @@ R"GSRT(/* The linkage of everything the runtime defines outside this file. */
 #define GS_API extern
 #else
 #define GS_API static
+#endif
+
+)GSRT"
+R"GSRT(#ifdef GOOSE_HAS_SIGNAL_BOUNDARY
+/* Register the hosted version explicitly in jit_runtime.c. The native
+   wrapper's call must bind locally, including inside a shared library. */
+#ifdef GS_EMBEDDED_JIT
+extern void gs_signal_check_entry(void);
+#else
+GS_API __attribute__((visibility("hidden")))
+void gs_signal_check_entry(void);
+#endif
 #endif
 
 )GSRT"
@@ -1575,6 +1617,46 @@ R"GSRT(/* Goose runtime — what runtime.h declares and leaves to the runtime: a
    standalone program's unit or in the runtime object (runtime.h has the
    two); this, runtime_threads.h and runtime_os.h are the only parts of
    either that include the platform's headers. */
+
+)GSRT"
+R"GSRT(#ifdef GOOSE_HAS_SIGNAL_BOUNDARY
+#include <stdatomic.h>
+#include <sys/syscall.h>
+
+)GSRT"
+R"GSRT(/* Initial-exec TLS is assigned by the loader before control reaches the
+   runtime. It needs no resolver on the handler path, even in a shared
+   library. Keep it independent of GS_TLS, which can be empty. */
+_Static_assert(ATOMIC_INT_LOCK_FREE == 2, "the signal marker must always be lock-free");
+static __thread _Atomic(goose_signal_token) gs_signal_active
+    __attribute__((tls_model("initial-exec")));
+
+)GSRT"
+R"GSRT(/* A sidecar linked into a shared build must use that library's marker even
+   when the process also contains another copy of the Goose runtime. */
+__attribute__((visibility("protected")))
+goose_signal_token goose_signal_enter(void) {
+    return atomic_exchange_explicit(&gs_signal_active, 1, memory_order_relaxed);
+}
+
+)GSRT"
+R"GSRT(__attribute__((visibility("protected")))
+void goose_signal_leave(goose_signal_token previous) {
+    atomic_store_explicit(&gs_signal_active, previous, memory_order_relaxed);
+}
+
+)GSRT"
+R"GSRT(GS_API void gs_signal_check_entry(void) {
+    if (!atomic_load_explicit(&gs_signal_active, memory_order_relaxed)) return;
+
+)GSRT"
+R"GSRT(    /* Linux's _exit semantics, without a libc call or a lazy PLT binding.
+       In hosted execution this terminates the compiler process too. */
+    __asm__ volatile("syscall" : : "a"((long)SYS_exit_group), "D"(125L)
+                     : "rcx", "r11", "memory");
+    __builtin_trap();  /* exit_group does not return. */
+}
+#endif
 
 )GSRT"
 R"GSRT(static const char *gs_errmsgs[] = {
@@ -7582,6 +7664,36 @@ R"GSRT(#ifndef GOOSE_H
 #define GOOSE_H
 
 )GSRT"
+R"GSRT(/* Native signal-handler boundary. The compiler also embeds these declarations
+   in generated C, goose.h, and the C host's export header. */
+#ifndef GOOSE_SIGNAL_H
+#define GOOSE_SIGNAL_H
+
+)GSRT"
+R"GSRT(#if defined(__linux__) && defined(__x86_64__) && defined(__LP64__) && \
+    (defined(GS_EMBEDDED_JIT) || (defined(__GNUC__) && !defined(__TINYC__)))
+#define GOOSE_HAS_SIGNAL_BOUNDARY 1
+
+)GSRT"
+R"GSRT(#ifdef __cplusplus
+extern "C" {
+#endif
+
+)GSRT"
+R"GSRT(typedef unsigned int goose_signal_token;
+goose_signal_token goose_signal_enter(void);
+void goose_signal_leave(goose_signal_token previous);
+
+)GSRT"
+R"GSRT(#ifdef __cplusplus
+}
+#endif
+#endif
+
+)GSRT"
+R"GSRT(#endif
+
+)GSRT"
 R"GSRT(#include <stdint.h>
 #include <string.h>
 
@@ -7606,6 +7718,37 @@ static inline void gs_bld_append(gs_rref b, const void *p, int64_t n) {
     b.stk->top += n;
     b.hdr->len += n;
 }
+
+)GSRT"
+R"GSRT(#endif
+)GSRT"
+    ) },
+    { "goose_signal.h", string_view(
+R"GSRT(/* Native signal-handler boundary. The compiler also embeds these declarations
+   in generated C, goose.h, and the C host's export header. */
+#ifndef GOOSE_SIGNAL_H
+#define GOOSE_SIGNAL_H
+
+)GSRT"
+R"GSRT(#if defined(__linux__) && defined(__x86_64__) && defined(__LP64__) && \
+    (defined(GS_EMBEDDED_JIT) || (defined(__GNUC__) && !defined(__TINYC__)))
+#define GOOSE_HAS_SIGNAL_BOUNDARY 1
+
+)GSRT"
+R"GSRT(#ifdef __cplusplus
+extern "C" {
+#endif
+
+)GSRT"
+R"GSRT(typedef unsigned int goose_signal_token;
+goose_signal_token goose_signal_enter(void);
+void goose_signal_leave(goose_signal_token previous);
+
+)GSRT"
+R"GSRT(#ifdef __cplusplus
+}
+#endif
+#endif
 
 )GSRT"
 R"GSRT(#endif

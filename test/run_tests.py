@@ -2310,6 +2310,20 @@ def main():
                     r.ok(label)
             r.show_task(selected_jit_callback)
 
+        if sys.platform == "linux" and platform.machine() == "x86_64":
+            def signal_boundary():
+                from signal_boundary import check_signal_boundary
+                try:
+                    cases = check_signal_boundary(exe, cc, gendir / "signal-boundary", jit)
+                except (AssertionError, OSError, subprocess.TimeoutExpired) as e:
+                    r.fail("native signal-handler boundary", str(e))
+                else:
+                    for case in cases:
+                        r.ok(case)
+            r.show_task(signal_boundary)
+        else:
+            r.show_later(r.say, "skip native signal-handler boundary: requires Linux x86-64")
+
         # align(N) is a physical native layout contract, not a generated-text
         # hint. Compile assertions in the generated translation unit and run
         # address probes for local/global/fixed-array/worker copies.

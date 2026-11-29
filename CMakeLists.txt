@@ -85,6 +85,7 @@ add_executable(goose
     src/runtime/runtime_ext.h
     src/runtime/runtime_os.h
     src/runtime/goose.h
+    src/runtime/goose_signal.h
     src/gfx.h
 )
 
@@ -202,6 +203,13 @@ file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/jit_symbols.inc" CONTENT "${jit_symbo
 target_sources(goose PRIVATE src/jit_runtime.c src/jit_runtime.h)
 target_include_directories(goose PRIVATE "${CMAKE_BINARY_DIR}")
 set_property(TARGET goose PROPERTY C_STANDARD 11)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$"
+   AND CMAKE_C_COMPILER_ID MATCHES "^(GNU|Clang)$" AND CMAKE_SIZEOF_VOID_P EQUAL 8)
+    # Native sidecars loaded by the JIT bind these two functions at load time.
+    target_link_options(goose PRIVATE
+        "LINKER:--export-dynamic-symbol=goose_signal_enter"
+        "LINKER:--export-dynamic-symbol=goose_signal_leave")
+endif()
 
 # The blessed packages GOOSE_BUILTIN_LIBS names (src/blessed.txt; `all`, or
 # a list of their names), compiled into the compiler (cmake/package.cmake),

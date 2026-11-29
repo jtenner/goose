@@ -3681,10 +3681,14 @@ transfers across the boundary, such as C `longjmp` or a C++ exception
 through Goose, are outside the contract.
 
 Native code must never call a Goose export from a signal handler, including
-while a selected callback-capable native call is active. The entry guard
-checks the thread, initialization, entry state, and callback eligibility.
-It cannot reliably identify signal-handler execution. Signal-handler entry
-remains outside the supported contract even when it passes the guard.
+while a selected callback-capable native call is active. On Linux x86-64,
+a [native signal-handler boundary](packages.md#native-signal-handler-boundaries)
+lets a cooperating handler mark its execution. Every export wrapper refuses
+entry from a marked handler before it checks ordinary entry state or runs
+Goose code. The refusal ends the process with status 125, including when a
+program runs inside the compiler. Unmarked signal handlers remain outside
+the native contract and cannot be reliably detected. For normal signal use,
+record an event in the handler and call the export after the handler returns.
 
 The native code must honor §7.10's storage and lifetime rules, including
 the lifetime of callback arguments and of Goose temporaries passed to an

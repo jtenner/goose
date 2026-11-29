@@ -130,6 +130,89 @@ implementation macro and includes the header. Alternatively,
 C; this still works for small shims written against the generated types
 (spec §7.10, [command_line.md](command_line.md#8-writing-the-c-yourself)).
 
+### Native signal-handler boundaries
+
+On Linux x86-64 (64-bit ABI), native C compiled with GCC or Clang can use
+these declarations from `goose.h` or a host header emitted by `--header`.
+They work with native executables, shared builds, and the native runtime
+hosting embedded TinyCC. The header defines `GOOSE_HAS_SIGNAL_BOUNDARY`
+where this API is available.
+
+```c
+typedef unsigned int goose_signal_token;
+goose_signal_token goose_signal_enter(void);
+void goose_signal_leave(goose_signal_token previous);
+```
+
+Call `goose_signal_enter()` before the handler body and give its returned
+token to `goose_signal_leave()` on normal return. Use the token once in the
+same handler and on the same thread. Each token restores the marker that was
+active before that handler, so nested handlers restore the outer marker.
+Both functions preserve `errno`. Save and restore `errno` around the body
+as well. The host registers the handler with `sigaction` or `signal` and
+remains responsible for a balanced, normal return. A `longjmp`, exception
+or other escape past `goose_signal_leave()` is outside the contract.
+
+The marker belongs to the calling thread and the Goose runtime used by the
+exports. It uses loader-assigned static TLS and lock-free atomic operations.
+The boundary itself requires neither `goose_init` nor per-thread setup.
+Before installing the handler, load the runtime and bind the handler's
+functions to the same runtime as the protected exports. Resolve any dynamic
+calls the handler can make outside signal context. For example, use
+`-Wl,-z,now` for a separately linked C host, or use `RTLD_NOW` and resolve
+function pointers before registering the handler. A shared runtime may
+require static TLS capacity from the loader. Keep it loaded until its
+handlers have been removed and returned.
+
+A marked handler attempting any Goose export terminates the process with
+exit status 125. It emits no diagnostic, flushes no streams, and runs no
+Goose cleanup. With embedded TinyCC this also terminates the containing
+process. The export wrapper checks the marker even while an ordinary C host
+is idle or a selected synchronous native call is active. Each wrapper runs
+a native check that loads the marker and branches. A native compiler may
+inline the check. Embedded TinyCC calls into the host runtime. The successful
+check makes no system call.
+
+Use the handler to record an event with signal-safe native operations, then
+handle that event in ordinary control flow. This example sets a flag. The C
+host reads the flag after the handler returns and invokes the Goose export.
+
+```c
+#include <errno.h>
+#include <signal.h>
+#include "signal_events.h" /* Emitted by goose++ build --shared --header. */
+
+static volatile sig_atomic_t event_pending;
+
+static void handler_body(int signal_number) {
+    (void)signal_number;
+    event_pending = 1;
+}
+
+static void handler(int signal_number) {
+    int saved_errno = errno;
+    goose_signal_token previous = goose_signal_enter();
+
+    handler_body(signal_number);
+
+    goose_signal_leave(previous);
+    errno = saved_errno;
+}
+```
+
+The [complete example](../samples/native_signal_boundary/) calls `on_event()`
+after `raise(SIGUSR1)` returns to the idle C host. Run it from that directory:
+
+```sh
+goose++ build --shared --header signal_events.h -o libsignal_events.so signal_events.goose
+cc -std=c11 -Wl,-z,now signal_events_host.c "$PWD/libsignal_events.so" -o signal_events_host
+./signal_events_host
+```
+
+The boundary rejects entry from cooperating handlers. Goose exports must
+never be called from unmarked handlers either. Such calls cannot reliably be
+detected, and a successful guard check gives no assurance of signal safety.
+
 ## 4. Making a package
 
 A package is a git repository (or any directory) laid out like this:

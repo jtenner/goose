@@ -1695,7 +1695,7 @@ struct CodeGen {
     // the types in the first.
     string head;     // Types and data.
     string result;   // Includes, prototypes and code.
-    string ExportHeader();
+    string ExportHeader(string_view signal_header);
 
     // Extern-support C and user headers are inputs to this emission, not
     // process state that the driver must install before constructing us.
