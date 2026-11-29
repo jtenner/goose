@@ -3676,9 +3676,16 @@ that export as a callback.
 The initializing thread can enter after global initialization completes.
 Calls from foreign threads or Goose workers and calls before or during
 global initialization are refused. Native code must make each callback
-synchronously within the selected call. Signal handlers, delayed
-callbacks and nonlocal transfers across the boundary, such as C
-`longjmp` or a C++ exception through Goose, are outside the contract.
+synchronously within the selected call. Delayed callbacks and nonlocal
+transfers across the boundary, such as C `longjmp` or a C++ exception
+through Goose, are outside the contract.
+
+Native code must never call a Goose export from a signal handler, including
+while a selected callback-capable native call is active. The entry guard
+checks the thread, initialization, entry state, and callback eligibility.
+It cannot reliably identify signal-handler execution. Signal-handler entry
+remains outside the supported contract even when it passes the guard.
+
 The native code must honor §7.10's storage and lifetime rules, including
 the lifetime of callback arguments and of Goose temporaries passed to an
 extern. Listing an extern leaves those obligations with its implementation.
