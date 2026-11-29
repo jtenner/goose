@@ -346,6 +346,8 @@ inline void Optimizer::SetupBaseCase(FnSpec *sp) {
 }
 
 inline Node *Optimizer::TryBaseCase(Call *c) {
+    if ((c->spec && !c->spec->sf->locality.empty()) ||
+        (curspec && !curspec->sf->locality.empty())) return nullptr;
     return basecase ? basecase->Try(c) : nullptr;
 }
 

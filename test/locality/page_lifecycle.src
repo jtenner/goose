@@ -1,0 +1,105 @@
+import memory;
+
+extern fn invoke_page(address: u64) -> u64;
+
+thread_fn bad_read(view: SharedView) {
+    let access = shared_borrow(view);
+    shared_release(access);
+}
+thread_fn stop_with_pin() {
+    let owner, ok = page_allocate(1);
+    assert(ok);
+    memory::with_write_view<u64>(owner, 0, 1) { values =>
+        values[0] = 2;
+        abort("test abort inside page callback");
+    };
+}
+thread_fn out_of_bounds(index: i64) {
+    let owner, ok = page_allocate(1);
+    assert(ok);
+    memory::with_write_view<u64>(owner, 0, 1) { values => values[index] = 1; };
+}
+thread_fn use_stale_lease() {
+    let owner, allocated = page_allocate(1);
+    assert(allocated && page_publish(owner, 0, 1));
+    let lease, pinned = page_exec_lease(owner, 0, 1);
+    assert(pinned);
+    shared_release(lease);
+    unsafe_page_address(lease, 0);
+}
+fn return_from_callback(owner: SharedOwner) -> u64 {
+    memory::with_write_view<u64>(owner, 0, 1) { values => return values[0]; };
+    99
+}
+fn main() {
+    let page = page_size();
+    assert(page >= 512 && page % 8 == 0);
+    let empty, zero_ok = page_allocate(0);
+    let huge, huge_ok = page_reserve(18446744073709551615);
+    assert(!zero_ok && !huge_ok && !shared_close(empty) && !shared_close(huge));
+    let ordinary, ordinary_ok = shared_alloc(page);
+    assert(ordinary_ok && !page_commit(ordinary, 0, 1, "ReadWrite") && shared_close(ordinary));
+
+    let owner, ok = page_reserve(3);
+    assert(ok && shared_size(owner) == page * 3);
+    assert(unsafe_page_address(owner, 0) % page == 0);
+    assert(!page_commit(owner, 3, 1, "ReadWrite"));
+    assert(!page_commit(owner, 1, 18446744073709551615, "ReadWrite"));
+    assert(!page_commit(owner, 0, 0, "ReadWrite"));
+    assert(!page_publish(owner, 0, 1));
+    assert(!page_protect(owner, 0, 1, "ReadOnly"));
+    let reserved = shared_view(owner, 0, page);
+    assert(!thread_wait(thread_spawn_contained(bad_read, reserved)));
+    assert(!memory::with_read_view<u64>(owner, 0, 1) { abort("reserved read"); });
+
+    assert(page_commit(owner, 0, 1, "ReadWrite"));
+    assert(!page_commit(owner, 0, 1, "ReadOnly"));
+    assert(!memory::with_write_view<u64>(owner, 1, 1) { abort("misaligned view"); });
+    assert(!memory::with_write_view<u64>(owner, 0, 0) { abort("empty view"); });
+    assert(!memory::with_read_view<u64>(owner, 0, 18446744073709551615) { abort("overflow"); });
+    assert(!memory::with_read_view<u64>(owner, page - 8, 2) { abort("crosses reserved page"); });
+    assert(memory::with_write_view<u64>(owner, 0, 4) { values =>
+        assert(values.len == 4 && values[0] == 0);
+        values[0] = 42;
+        assert(!shared_close(owner) && !page_protect(owner, 0, 1, "ReadOnly"));
+        assert(!page_decommit(owner, 0, 1) && !page_publish(owner, 0, 1));
+        assert(page_commit(owner, 1, 1, "ReadOnly"));
+    });
+    assert(return_from_callback(owner) == 42);
+    assert(page_protect(owner, 0, 1, "ReadOnly"));
+    assert(!memory::with_write_view<u64>(owner, 0, 1) { abort("readonly write"); });
+    assert(memory::with_read_view<u64>(owner, 0, 1) { values => assert(values[0] == 42); });
+    assert(page_decommit(owner, 0, 2));
+    assert(page_commit(owner, 0, 2, "ReadWrite"));
+    assert(memory::with_read_view<u64>(owner, 0, 1) { values => assert(values[0] == 0); });
+
+    let entry_before, early = page_exec_lease(owner, page, 6);
+    assert(!early);
+    assert(memory::with_write_view<u8>(owner, page, 10) { bytes =>
+        // endbr64; mov eax,42; ret
+        bytes[0] = 0xf3; bytes[1] = 0x0f; bytes[2] = 0x1e; bytes[3] = 0xfa;
+        bytes[4] = 0xb8; bytes[5] = 42; bytes[6] = 0; bytes[7] = 0;
+        bytes[8] = 0; bytes[9] = 0xc3;
+    });
+    assert(page_publish(owner, 1, 1));
+    assert(!page_protect(owner, 1, 1, "ReadWrite"));
+    assert(!memory::with_write_view<u8>(owner, page, 1) { abort("executable write"); });
+    let entry, published = page_exec_lease(owner, page, 10);
+    let second, published_again = page_exec_lease(owner, page, 10);
+    assert(published && published_again);
+    assert(invoke_page(unsafe_page_address(entry, 0)) == 42);
+    assert(!page_decommit(owner, 1, 1) && !shared_close(owner));
+    shared_release(entry);
+    assert(!shared_close(owner));
+    shared_release(second);
+    assert(page_decommit(owner, 1, 1));
+    assert(shared_close(owner) && !shared_close(owner));
+    let replacement, replaced = page_allocate(1);
+    assert(replaced && !page_commit(owner, 0, 1, "ReadWrite"));
+    assert(!memory::with_read_view<u8>(owner, 0, 1) { abort("stale owner"); });
+    assert(shared_close(replacement));
+    assert(!thread_wait(thread_spawn_contained(stop_with_pin)));
+    assert(!thread_wait(thread_spawn_contained(out_of_bounds, 1)));
+    assert(!thread_wait(thread_spawn_contained(use_stale_lease)));
+    print("native page lifecycle ok");
+}

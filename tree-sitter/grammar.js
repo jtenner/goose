@@ -93,6 +93,8 @@ module.exports = grammar({
       $.namespace_declaration,
       $.namespace_alias,
       $.import_declaration,
+      $.locality_declaration,
+      $.locality_member_declaration,
       $.struct_declaration,
       $.packed_word_declaration,
       $.enum_declaration,
@@ -117,6 +119,26 @@ module.exports = grammar({
     ),
 
     import_path: $ => sep1($.identifier, '.'),
+
+    locality_declaration: $ => choice(
+      seq('locality', '(', field('group', $.string_literal), ')', ';'),
+      seq('locality_config', '(', field('group', $.string_literal), ',',
+        $._locality_integer, ',', $._locality_integer, ',', $._locality_integer, ')', ';'),
+      seq('locality_place', '(', field('group', $.string_literal), ',', field('member', $.string_literal),
+        ',', $._locality_integer, ',', $._locality_integer, ',', $._locality_integer, ',',
+        $._locality_integer, ')', ';'),
+      seq('locality_slot', '(', field('group', $.string_literal), ',',
+        $._locality_integer, ',', $._locality_integer, ')', ';'),
+      seq('locality_import', '(', field('group', $.string_literal), ',',
+        field('symbol', $.string_literal), ')', ';'),
+    ),
+
+    locality_member_declaration: $ => seq(
+      'locality_member', '(', field('group', $.string_literal), ')',
+      field('member', choice($.function_declaration, $.variable_declaration)),
+    ),
+
+    _locality_integer: $ => seq(optional('-'), $.int_literal),
 
     // `name`, `ns::name`, or `::name`.
     scoped_identifier: $ => seq(

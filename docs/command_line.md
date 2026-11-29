@@ -160,6 +160,7 @@ beyond those in [§5](#5-options-for-run-build-and-check):
 | Option | What it does |
 |---|---|
 | `-o exe` | Where the executable goes. Its directory is made if needed. |
+| `--locality=static`, `--locality=mapped` | Emit declared [locality groups](locality.md) as verified native sections or loadable mapped images. Static is the default. The build writes `<executable>.locality.json`. |
 | `--debug` | Turn on the overflow, range and tag checks (`GS_DEBUG=1`), and build the C without optimization and with debug information (`/Od /Zi`, or `-O0 -g`), for a debugger. |
 | `--cc name\|path` | The C compiler, as above. |
 | `--standalone` | Compile the runtime into the program, rather than linking the runtime object built once per C compiler. |

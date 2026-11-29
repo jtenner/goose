@@ -122,6 +122,21 @@ inline int RecvKindOf(TypeExpr *t) {
     F(B_MEMORY_READ, "memory_read", 3, 3, "", "", 0, "", BF_TYARGS) \
     F(B_MEMORY_WRITE, "memory_write", 4, 4, "", "", 0, "", BF_TYARGS) \
     F(B_MEMORY_COPY, "memory_copy", 5, 5, "", "", 0, "", 0) \
+    F(B_PAGE_SIZE, "page_size", 0, 0, "", "", 0, "", 0) \
+    F(B_PAGE_ALLOCATE, "page_allocate", 1, 1, "", "", 0, "", 0) \
+    F(B_PAGE_RESERVE, "page_reserve", 1, 1, "", "", 0, "", 0) \
+    F(B_PAGE_COMMIT, "page_commit", 4, 4, "", "", 0, "", 0) \
+    F(B_PAGE_PROTECT, "page_protect", 4, 4, "", "", 0, "", 0) \
+    F(B_PAGE_DECOMMIT, "page_decommit", 3, 3, "", "", 0, "", 0) \
+    F(B_PAGE_PUBLISH, "page_publish", 3, 3, "", "", 0, "", 0) \
+    F(B_PAGE_BORROW, "page_borrow", 4, 4, "", "", 0, "", BF_TYARGS) \
+    F(B_PAGE_EXEC_LEASE, "page_exec_lease", 3, 3, "", "", 0, "", 0) \
+    F(B_UNSAFE_PAGE_ADDRESS, "unsafe_page_address", 2, 2, "", "", 0, "", 0) \
+    F(B_UNSAFE_PAGE_SLICE, "unsafe_page_slice", 2, 2, "", "", 0, "", BF_TYARGS) \
+    F(B_LOCALITY_LOAD, "locality_load", 1, 1, "", "", 0, "", 0) \
+    F(B_LOCALITY_ENTRY, "locality_entry", 2, 2, "", "", 0, "", 0) \
+    F(B_LOCALITY_MANIFEST, "locality_manifest", 1, 1, "", "", 0, "", 0) \
+    F(B_UNSAFE_LOCALITY_BASE, "unsafe_locality_base", 1, 1, "", "", 0, "", 0) \
     F(B_PRINT,            "print",            0, 99,   "",   "",  0,              "",            0) \
     F(B_STR,              "str",              0, 99,   "",   "",  0,              "",            0) \
     F(B_FORMAT,           "format",           1, 99,   "",   "",  BR_GROWABLE,    "format into", BF_MEMBER | BF_WRITE) \

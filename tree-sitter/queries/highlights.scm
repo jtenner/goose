@@ -66,6 +66,14 @@
 (self) @variable.builtin
 
 (function_modifier) @keyword.modifier
+[
+  "locality"
+  "locality_member"
+  "locality_config"
+  "locality_place"
+  "locality_slot"
+  "locality_import"
+] @keyword.modifier
 "root" @keyword.modifier
 (extern_block "extern" @keyword.modifier)
 

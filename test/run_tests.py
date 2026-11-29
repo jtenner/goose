@@ -2103,6 +2103,16 @@ def main():
         r.show_task(runtime_lifecycle, "runtime_threads_lifecycle", "threads")
         r.show_task(runtime_lifecycle, "runtime_shared_lifecycle", "memory")
         r.show_task(runtime_lifecycle, "runtime_trim_memory", "runtime")
+        if args.profile == "baseline" and sys.platform == "linux":
+            def native_locality():
+                from native_locality import check_native_locality
+                try:
+                    reason = check_native_locality(exe, str(cc.cc), gendir)
+                    if reason: r.say("skip native locality: " + reason)
+                    else: r.ok("native pages and locality images")
+                except (RuntimeError, AssertionError) as e:
+                    r.fail("native pages and locality images", str(e))
+            r.show_task(native_locality)
 
         # A library build's C host: goose_exit ends the program and goose_init
         # starts it again over fresh globals and queues, and ending it while a

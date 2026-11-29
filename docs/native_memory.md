@@ -436,3 +436,100 @@ alignment, lifetime, overlap and borrow exclusions remain unchanged. Workers
 may receive plain packed-word copies or existing atomic capabilities. u128
 backings and general u128 scalars are deferred; memory_read/write, unsafe scalar
 loads/stores and atomic APIs retain their documented 8/16/32/64-bit limits.
+
+## Owned native pages
+
+The native page API uses the same `SharedOwner`, `SharedView`, and
+`SharedAccess` registry as shared byte allocations. Native Linux builds
+support page mappings. The execution tests use Linux x86-64 with GCC and
+Clang. `page_size()` reports the operating system's base protection page
+size in bytes.
+
+| Intrinsic | Units and result |
+| --- | --- |
+| `page_allocate(page_count: u64)` | `(SharedOwner, bool)`. Maps read/write pages with initially zero contents. |
+| `page_reserve(page_count: u64)` | `(SharedOwner, bool)`. Reserves inaccessible address space. |
+| `page_commit(owner, first_page: u64, page_count: u64, permission)` | `bool`. Makes reserved pages readable or writable. Linux can defer supplying physical memory until first access. |
+| `page_protect(owner, first_page: u64, page_count: u64, permission)` | `bool`. Changes permissions between read-only and read/write on committed data pages. |
+| `page_decommit(owner, first_page: u64, page_count: u64)` | `bool`. Revokes access and discards contents. A later commit sees zeroes. |
+| `page_publish(owner, first_page: u64, page_count: u64)` | `bool`. Synchronizes the instruction cache and seals writable pages read/execute. |
+| `page_borrow<T>(owner, byte_offset: u64, element_count: u64, permission)` | `(SharedAccess, bool)`. Acquires a typed data pin. |
+| `page_exec_lease(owner, byte_offset: u64, byte_count: u64)` | `(SharedAccess, bool)`. Acquires an executable pin over published bytes. |
+| `shared_size(owner)` | `u64`, the original mapping length in bytes. |
+| `shared_close(owner)` | `bool`. Releases the original complete mapping. |
+| `unsafe_page_address(owner_or_exec_lease, byte_offset: u64)` | `u64`. Obtains a process address relative to the owner or executable lease. |
+
+`permission` is a compile-time string, `"ReadOnly"` or `"ReadWrite"`.
+A writable data pin excludes overlapping pins. Read-only data pins permit
+overlapping readers. Permission changes and decommitment refuse any
+overlapping pin. Close also refuses live worker leases and data or executable
+pins anywhere in the mapping. `shared_release` consumes the authorization
+for an individual pin. Capability copies share that authorization.
+
+Page indexes and counts are independent of CPU cache lines. Page counts must
+be positive and ranges must fit the original reservation. Typed offsets are
+byte offsets and must be aligned for `T`. The element types are
+`i8/i16/i32/i64/u8/u16/u32/u64`, and typed views use native byte order.
+Acquisition, transition, and close failures return false. A failed acquisition
+returns an invalid capability or skips the callback. A raw address query with
+an invalid capability, stale lease, or out-of-range offset raises a Goose
+runtime error. If the OS reports a transition failure, a successful decommit
+can recover the affected pages. The runtime withholds data and executable pins
+for those pages until recovery.
+
+Use `import memory;` and the scoped typed-view functions for indexed access.
+
+<!-- check-only -->
+```goose
+import memory;
+
+fn main() {
+    let pages, ok = page_reserve(2);
+    assert(ok);
+    defer assert(shared_close(pages));
+
+    assert(page_commit(pages, 0, 1, "ReadWrite"));
+    assert(memory::with_write_view<u64>(pages, 0, 128) { values =>
+        values[0] = 42;
+        values[1] = 100;
+    });
+    assert(page_protect(pages, 0, 1, "ReadOnly"));
+    assert(memory::with_read_view<u64>(pages, 0, 128) { values =>
+        assert(values[0] + values[1] == 142);
+    });
+    assert(page_decommit(pages, 0, 1));
+}
+```
+
+The callback receives a Goose slice. The checker roots it in the library's
+private pin, and the library releases that pin on scope exit, including a
+return through the callback. Contained worker abort cleanup releases its
+pins and owners. Slice indexing uses ordinary Goose bounds checks and can
+use the existing bounds-check eliminator. Each access is a load or store
+with no registry work. The low-level `unsafe_page_slice<T>(pin, permission)`
+intrinsic requires a named typed pin. Code calling it directly must keep the
+pin alive and maintain its permissions for the entire use of the slice.
+
+Ordinary `shared_view` values can name a page mapping and can travel through
+the existing worker handoff API. `shared_borrow` checks page permissions at
+acquisition. A borrow covering a mixture of read-only and read/write pages
+is read-only as a whole. Atomic and shared-pointer registration use ordinary
+`shared_alloc` mappings.
+
+### Executable publication
+
+Reserve pages, commit them read/write, write the entire image and apply all
+relocations, and release every overlapping data pin. Then call `page_publish`
+and acquire an executable lease. Keep that lease live through all execution
+of the entry point, including activation of callees in the same image.
+After the last lease is released, decommit can discard published pages for
+reuse. The image loader seals permissions for its entire lifetime.
+
+Obtaining an address and invoking native code are unsafe operations. The
+caller is responsible for the ABI, target features, instruction contents,
+all referenced storage, and synchronization. A raw address can outlive its
+capability as a number, and all uses must end before the mapping or lease
+ends. Publication governs permissions and lifetime of the mapped pages.
+
+See the [native page example](../samples/native_pages/main.goose) and
+[locality groups](locality.md) for the compiler-produced image loader.

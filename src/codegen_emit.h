@@ -423,7 +423,7 @@ inline string CodeGen::EnsureEr(FnSpec *sp) {
     auto it = ernames.find(sp);
     if (it != ernames.end()) return it->second;
     auto rt = sp->rets.size() == 1 ? sp->rets[0] : nullptr;
-    auto ok = rt && rt->kind == TY_ARRAY && rt->arr->akind == A_VAR && sp->body &&
+    auto ok = sp->sf->locality.empty() && rt && rt->kind == TY_ARRAY && rt->arr->akind == A_VAR && sp->body &&
               !fromids.count(sp);
     if (!ok) return ernames[sp] = "";
     auto name = Unique(cat(sinfo[sp].cname, "_er"));
@@ -633,7 +633,8 @@ inline void CodeGen::EmitSimdVersions(FnSpec *sp, const string &name, const stri
                "}\n", reset,
                "#undef GS_MUL_ADD_MODE\n#define GS_MUL_ADD_MODE GS_MUL_ADD_BASE\n#endif\n");
     }
-    Append(code, marker(0), "static ", ret, " ", name, "(", params, ") {\n",
+    auto linkage = sp->sf->locality.empty() ? string("static ") : SpecLinkage(sp, true);
+    Append(code, marker(0), linkage, ret, " ", name, "(", params, ") {\n",
            "#if GS_SIMD >= 1\n    switch (gs_simd_level()) {\n");
     for (int lv = SIMD_LEVELS; lv >= 1; lv--) {
         if (lv > 1) Append(code, "#if GS_SIMD >= ", lv, "\n");
@@ -749,12 +750,23 @@ inline void CodeGen::EmitSpec(FnSpec *sp, bool er) {
     fnbody += bodyout;
     auto name = er ? ernames[sp] : curinfo->cname;
     if (sp->sf->issimd) EmitSimdVersions(sp, name, params, fnbody);
-    else Append(code, "static ", FnAttrs(sp), SigRet(sp), " ", name, "(", params, ") {\n", fnbody,
+    else Append(code, SpecLinkage(sp, true), SigRet(sp), " ", name, "(", params, ") {\n", fnbody,
                 "}\n\n");
     curspec = nullptr;
     curinfo = nullptr;
     emiter = false;
     markers = false;
+}
+
+inline void CodeGen::EmitMappedSpec(FnSpec *sp) {
+    auto name = sinfo.at(sp).cname;
+    auto params = SigParams(sp, false);
+    auto ret = SigRet(sp);
+    Append(protos, "typedef ", ret, " (*", name, "_type)(", params, ");\n",
+           "static ", name, "_type ", name, ";\n");
+    auto &group = locality->groups.at(sp->sf->locality);
+    Append(locality_init, "    ", name, " = (", name, "_type)gs_locality_default_",
+           group.symbol, "(", CStr(name), ");\n");
 }
 
 // ------------------------------------------------------------------
@@ -870,9 +882,38 @@ inline void CodeGen::FindUnusedLiteralGlobals() {
 }
 
 inline void CodeGen::EmitGlobalDecls() {
-    for (auto g : ast.globals) {
+    for (auto g : localitygroup ? localitygroup->globals : ast.globals) {
         for (size_t di = 0; di < g->defs.size(); di++) {
             auto d = g->defs[di];
+            if (locality && !g->locality.empty()) {
+                auto &placed = *locality->globals.at(d);
+                auto type = VarCT(d);
+                auto qualifier = d->isvar ? "" : "const ";
+                auto name = placed.symbol;
+                if (localitygroup) {
+                    string init;
+                    if (!IsFlatFixed(d->type) || !StaticInitX(g->inits[di], d->type, init))
+                        Fail(g->line, "locality data needs a static initializer for fixed flat storage");
+                    auto align = std::max<int64_t>(d->align, TypeAlign(d->type));
+                    Append(data, align > 1 ? cat("GS_ALIGNAS(", align, ") ") : string(),
+                           "__attribute__((visibility(\"hidden\"), used, section(\".", name,
+                           "\"))) ", qualifier, type, " ", name, " = ", init, ";\n");
+                } else if (localitymapped) {
+                    Append(data, "static ", type, " *", name, ";\n");
+                    auto &group = locality->groups.at(g->locality);
+                    Append(locality_init, "    ", name, " = (", type, " *)gs_locality_default_",
+                           group.symbol, "(", CStr(name), ");\n");
+                    name = cat("(*", name, ")");
+                } else {
+                    Append(data, "extern __attribute__((visibility(\"hidden\"))) ",
+                           qualifier, type, " ", name, ";\n");
+                }
+                if (!d->isvar) {
+                    gstatic[d] = g->inits[di];
+                    gnames[d] = cat("(*(", type, " *)&", name, ")");
+                } else gnames[d] = name;
+                continue;
+            }
             if (unusedliteralglobals.count(d)) continue;
             auto name = Unique(Sanitize(g->ns, d->name));
             // Registered as they are created; see CacheableStk.
@@ -998,6 +1039,7 @@ inline void CodeGen::EmitGlobalInit() {
         PushSc(SC_STMT);
         for (size_t i = 0; i < g->defs.size(); i++) {
             auto d = g->defs[i];
+            if (locality && !g->locality.empty()) continue;
             if (unusedliteralglobals.count(d)) continue;
             if (gstatic.count(d)) continue;   // Initialized at its declaration.
             InitGlobalValue(d, g->inits[i]);
@@ -1085,7 +1127,7 @@ inline void CodeGen::EmitProgramInit() {
     for (auto &[m, q] : queues) qnames.push_back(q);
     sort(qnames.begin(), qnames.end());
     for (auto &q : qnames) Append(code, "    gs_qinit(&", q, ");\n");
-    Append(code, "    gs_gl = &gs_globals_main;\n    gs_init_globals();\n");
+    Append(code, "    gs_gl = &gs_globals_main;\n", locality_init, "    gs_init_globals();\n");
     Append(code, "    gs_program_initialized = 1;\n}\n\n");
     // A C host starts the program here: its globals, then fn main() if there
     // is one, which may call the exports and can hold the host's own setup.

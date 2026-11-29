@@ -4144,6 +4144,11 @@ opaque owners/views, synchronized range access, typed atomic regions, readonly
 file maps, and pre-spawn worker leases. Ordinary thread arguments and globals
 keep the isolation rules above.
 
+[Owned native pages](native_memory.md#owned-native-pages) use the same
+capabilities for reservation, commitment, protection, scoped typed slices,
+and executable publication. [Locality groups](locality.md) independently
+compile specified functions and data and give them verified native placement.
+
 ## 23. Serialization
 
 A structure whose links are self-relative offsets means the same wherever

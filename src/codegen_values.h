@@ -1361,7 +1361,7 @@ inline void CodeGen::GenBranch(Node *n, bool when, string lbl, int exitscope) {
         auto restores = false;
         if (exitscope >= 0)
             for (auto i = exitscope; i < (int)cscopes.size(); i++)
-                restores = restores || !cscopes[i].saves.empty();
+                restores = restores || !cscopes[i].saves.empty() || !cscopes[i].defers.empty();
         if (!restores) {
             L(c.empty() ? "" : cat("if (", c, ") "), "goto ", lbl, ";");
             return;

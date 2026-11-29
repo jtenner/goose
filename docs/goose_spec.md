@@ -5215,6 +5215,35 @@ implementation refuses it on all mutable anonymous mappings and permits it
 only on read-only file mappings. POSIX exposes the available `madvise` actions;
 the current Windows backend reports advice unsupported.
 
+### 11.6 Owned native pages
+
+The page intrinsics extend `SharedOwner` with anonymous native mappings.
+`page_allocate`, `page_reserve`, `page_commit`, `page_protect`,
+`page_decommit`, and `page_publish` express mapping ranges in units of
+`page_size()`. `page_borrow<T>` checks a byte offset and an element count,
+and returns a `SharedAccess` pin. The standard library's scoped
+`memory::with_read_view` and `memory::with_write_view` use the normal
+slice lifetime and bounds rules. Pin lifetimes prevent invalidating
+permission changes and mapping release. Publication seals writable pages
+as read/execute after instruction-cache synchronization. Native address
+queries and calls through native entry addresses are explicitly unsafe.
+The [native memory reference](native_memory.md#owned-native-pages) defines
+the full signatures, ranges and failure behavior.
+
+### 11.7 Native locality groups
+
+`locality("group");` is a file default for native function and data members.
+The contextual `locality_member("group")` prefix supplies a declaration's
+membership, with an empty name excluding it from its file's default.
+`locality_config`, `locality_place`, `locality_slot`, and `locality_import`
+are top-level placement and dependency declarations. A group compiles
+independently and preserves its instructions and group-relative layout
+for identical group inputs and target settings, excluding relocation
+values. A build emits an actual placement manifest. Static and mapped
+images use the same group model and keep writable and executable ranges
+on separate protection pages. The [locality reference](locality.md)
+defines the declarations, image intrinsics, constraints, and target ABI.
+
 ## 12. Builtins, the standard library, and what v1 leaves out
 
 The language's own functions:

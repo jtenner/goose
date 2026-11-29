@@ -30,6 +30,7 @@
 #include "optimize_loops.h"
 #include "optimize_reassoc.h"
 #include "bce.h"
+#include "locality.h"
 #include "codegen.h"
 #include "codegen_types.h"
 #include "codegen_frames.h"
@@ -58,6 +59,7 @@
 #include "native.h"
 #include "format.h"
 #include "bench.h"
+#include "locality_native.h"
 #include "lsp_rpc.h"
 #include "lsp_analysis.h"
 #include "lsp_workspace.h"
@@ -824,6 +826,8 @@ R"(  --cc name|path        The C compiler: msvc, clang-cl, clang, gcc, cc or a
   --standalone          Compile the runtime into the program rather than link
                         the runtime object built once per C compiler.
   --simd-feedback       Print Clang vectorization remarks for simd fn loops.
+  --locality=static     Emit declared locality groups as verified native sections (default).
+  --locality=mapped     Emit declared locality groups as loadable mapped images.
   --shared              Build a self-contained shared library (.dll, .dylib or
                         .so). Its export fns and goose_init/goose_exit are the
                         host entry points; implies --standalone.
@@ -1475,6 +1479,7 @@ int Main(int argc, char **argv, bool &measuring) {
     auto forcejit = false, standalone = false, shared = false;
     auto json = false, refresh = false, debug = false, verbose = false, dryrun = false;
     auto simd_feedback = false;
+    string localitymode;
     auto jsondiag = false;
     string ccrequest;
     // The inlining at its highest. The C compiler optimizes whatever the
@@ -1572,6 +1577,8 @@ int Main(int argc, char **argv, bool &measuring) {
         else if (arg == "--no-copy-elision") noelide = true;
         else if (arg == "--jit") forcejit = true;
         else if (arg == "--standalone") standalone = true;
+        else if (arg == "--locality=static" || arg == "--locality=mapped")
+            localitymode = arg.substr(strlen("--locality="));
         else if (arg == "--shared") shared = true;
         else if (arg == "--multi-test") multitest = true;
         else if (arg == "--gen-runtime-header") {
@@ -1663,6 +1670,10 @@ int Main(int argc, char **argv, bool &measuring) {
     if (verbose || dryrun) ProgressPlain();
     if (simd_feedback && verb != "build") {
         fprintf(stderr, "--simd-feedback requires a native build\n");
+        return 1;
+    }
+    if (!localitymode.empty() && verb != "build") {
+        fprintf(stderr, "--locality requires a native build\n");
         return 1;
     }
     if (verb == "toolchain") {
@@ -1864,6 +1875,7 @@ int Main(int argc, char **argv, bool &measuring) {
     // The program's Ast outlives the compile: a build and a JIT run read
     // its packages, for the native parts the program needs (native.h).
     unique_ptr<Ast> astp;
+    unique_ptr<LocalityProgram> locality;
     optional<FileLock> programlock;
     auto collectbenchinputs = [&] {
         if (!benchreport || !astp) return;
@@ -1973,6 +1985,14 @@ int Main(int argc, char **argv, bool &measuring) {
         TypeCheckProgram(ast, library, nocgen || verb == "bench");
         // The checker reported the errors it went on past, root by root.
         if (!ast.errors.empty()) return 1;
+        locality = make_unique<LocalityProgram>(ast);
+        if (!locality->groups.empty() && !nocgen) {
+            if (verb != "build" || standalone || dryrun || simd_feedback)
+                throw CompileError {"locality groups require a native executable build with the linked runtime"};
+#if !defined(__linux__) || !defined(__x86_64__)
+            throw CompileError {"locality groups require a Linux x86-64 native build"};
+#endif
+        }
         if (verb == "bench") {
             vector<SFunction *> selected;
             for (auto sf : ast.functions) {
@@ -2107,15 +2127,31 @@ int Main(int argc, char **argv, bool &measuring) {
         for (auto &rf : runtime_files)
             if (string_view(rf.name) == "runtime_ext.h") runtime_ext_text = rf.text;
         auto stackcfg = StackConfigOf(cdefines);
+        vector<FnSpec *> group_externs;
+        for (auto &[_, group] : locality->groups) {
+            CodeGen g(ast, runtime_ext_text, {}, norfcheck, false, false,
+                      stackcfg.maxstacks, noelide, false, locality.get(), &group);
+            group.c = "#define GS_SEPARATE_RUNTIME 1\n#define GS_RUNTIME_VERSION " + RuntimeVersion() + "\n";
+            for (auto &d : cdefines) {
+                auto eq = d.find('=');
+                Append(group.c, "#define ", eq == string::npos ? d : d.substr(0, eq), " ",
+                       eq == string::npos ? string("1") : d.substr(eq + 1), "\n");
+            }
+            Append(group.c, RuntimeSections({"runtime.h"}), g.head, runtime_ext_text, g.result);
+            group_externs.insert(group_externs.end(), g.usedexterns.begin(), g.usedexterns.end());
+        }
+        auto placed = locality->groups.empty() ? nullptr : locality.get();
         CodeGen cg(ast, runtime_ext_text, includes, norfcheck, library, shared,
-                   stackcfg.maxstacks, noelide, verb == "bench");
+                   stackcfg.maxstacks, noelide, verb == "bench", placed, nullptr,
+                   localitymode == "mapped");
         if (stacks) cg.StackReport(msgs, stackcfg);
         // The packages whose native parts the program needs, which a JIT
         // run takes functions from and a build links: its own, when it has
         // one, and every package an extern fn it calls was declared in,
         // each before the packages it requires, which is the order a
         // linker resolves their archives in.
-        nativepkgs = NativePackagesUsed(ast, cg.usedexterns);
+        group_externs.insert(group_externs.end(), cg.usedexterns.begin(), cg.usedexterns.end());
+        nativepkgs = NativePackagesUsed(ast, group_externs);
         // Assemble: compiler-set feature defines, the embedded runtime, then
         // the generated program. A program built with a separate runtime
         // holds what runtime.h has of it and the extern support's
@@ -2214,6 +2250,7 @@ int Main(int argc, char **argv, bool &measuring) {
                 if (FileExists(inc)) inc = AbsolutePath(inc);
         }
         program.clear();
+        locality.reset();
         astp.reset();
         nativepkgs.clear();
         found.clear();
@@ -2527,6 +2564,21 @@ int Main(int argc, char **argv, bool &measuring) {
                     for (auto &key : benchkeys) benchprograms.push_back({ executable, key, benchsize, benchdir });
                     return 0;
                 }
+#if defined(__linux__) && defined(__x86_64__)
+                if (locality && !locality->groups.empty()) {
+                    vector<string> configuration {cat("Goose -O", optlevel),
+                        nobce ? "--no-bce" : "--bounds-checks",
+                        norfcheck ? "--unsafe-no-rf-check" : "--recursive-frame-check",
+                        noelide ? "--no-copy-elision" : "--copy-elision"};
+                    for (auto &d : defines) configuration.push_back(cat("--define ", d));
+                    for (auto &d : cdefines) configuration.push_back("-D" + d);
+                    return BuildLocalityExecutable(*locality, b, filename, outfile, builddir,
+                        astp->packages[0].output, rsps, localitymode == "mapped", std::move(configuration),
+                        cat(CompilerVersion(), " runtime ", RuntimeVersion()),
+                        "#define GS_SEPARATE_RUNTIME 1\n#define GS_RUNTIME_VERSION " + RuntimeVersion() +
+                        "\n" + RuntimeSections({"runtime.h"}));
+                }
+#endif
                 return BuildExecutable(filename, outfile, builddir, tc, buildopts, msgs, rsps,
                                        astp->packages[0].output);
             }

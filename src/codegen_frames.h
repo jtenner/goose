@@ -126,7 +126,7 @@ inline void CodeGen::FindKnownRootParams() {
     };
     for (auto sp : livespecs) {
         for (auto p : sp->params) admit(p);
-        if (sp->sf->isexport || sp->sf->isthread) opaque(sp);
+        if (sp->sf->isexport || sp->sf->isthread || !sp->sf->locality.empty()) opaque(sp);
     }
     auto scan = [&](Node *body, FnSpec *caller) {
         function<void(Node *)> walk = [&](Node *n) {
@@ -224,7 +224,7 @@ inline void CodeGen::FindSplitRootParams() {
         if (k) for (auto p : k->params) fixed.insert(p);
     };
     for (auto sp : livespecs)
-        if (sp->sf->isexport || sp->sf->isthread) opaque(sp);
+        if (sp->sf->isexport || sp->sf->isthread || !sp->sf->locality.empty()) opaque(sp);
     auto scan = [&](Node *body) {
         set<const Node *> handled;
         auto group = [&](Node *x) -> const VarDef * {
@@ -317,7 +317,8 @@ inline void CodeGen::PushRootMembers(vector<string> &args, TypeExpr *t, string v
 }
 
 inline void CodeGen::CollectSpecs() {
-    for (auto sp : ast.fnspecs) {
+    if (localitygroup) livespecs = localitygroup->functions;
+    else for (auto sp : ast.fnspecs) {
         assert(!sp->sf->isconstfn);
         if (sp->live && sp->body) livespecs.push_back(sp);
     }
@@ -328,7 +329,8 @@ inline void CodeGen::CollectSpecs() {
     for (auto sp : livespecs) {
         auto &si = sinfo[sp];
         auto base = Sanitize(sp->sf->ns, sp->sf->name);
-        if (namecount[sp->sf->qname] > 1) Append(base, "_", sp->id);
+        if (locality && !sp->sf->locality.empty()) base = locality->functions.at(sp)->symbol;
+        else if (namecount[sp->sf->qname] > 1) Append(base, "_", sp->id);
         si.cname = Unique(base);
         si.hasrf = !sp->needs.empty();
         // An export's C signature is the host's, and main has no caller.
@@ -471,6 +473,11 @@ inline void CodeGen::CollectSpecs() {
                 }
             }
         }
+    }
+    if (localitygroup) for (auto sp : livespecs) {
+        auto &si = sinfo.at(sp);
+        if (si.needssp || si.located || !si.freevars.empty())
+            Fail(sp->sf->line, "locality functions must use a stack-independent ABI and cannot capture variables");
     }
 }
 

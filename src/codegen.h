@@ -96,6 +96,10 @@ struct RelFacts {
 
 struct CodeGen {
     Ast &ast;
+    const LocalityProgram *locality = nullptr;
+    const LocalityGroup *localitygroup = nullptr;
+    bool localitymapped = false;
+    string locality_init;
 
     // Output sections, concatenated by Run() in this order (after the
     // driver-prepended runtime): predefs go before the runtime paste.
@@ -274,6 +278,7 @@ struct CodeGen {
             auto f = l.fileidx >= 0 && l.fileidx < (int)ast.sources.size()
                          ? ast.sources[l.fileidx].first : string("?");
             for (auto &c : f) if (c == '\\') c = '/';
+            if (localitygroup) f = f.substr(f.find_last_of('/') + 1);
             auto name = Unique(cat("gs_file", filerefs.size()));
             Append(data, "static const char ", name, "[] = ", CStr(f), ";\n");
             it = filerefs.emplace(l.fileidx, name).first;
@@ -282,7 +287,12 @@ struct CodeGen {
     }
     bool AtCaller(Line l) { return curinfo && curinfo->located && ast.StdlibFile(l.fileidx); }
     string LocFile(Line l) { return AtCaller(l) ? string("gs_at->file") : FileRef(l); }
-    string LocLine(Line l) { return AtCaller(l) ? string("gs_at->line") : cat(l.line); }
+    string LocLine(Line l) {
+        if (AtCaller(l)) return "gs_at->line";
+        if (localitygroup && curspec && l.fileidx == curspec->sf->line.fileidx)
+            return cat(l.line - curspec->sf->line.line + 1);
+        return cat(l.line);
+    }
     string LocArgs(Line l) { return cat(LocFile(l), ", ", LocLine(l)); }
     // What a call at l hands a callee that takes its caller's location.
     string CallerLoc(Line l) {
@@ -292,7 +302,7 @@ struct CodeGen {
         if (it == locrefs.end()) {
             auto file = FileRef(l);
             auto name = Unique(cat("gs_loc", locrefs.size()));
-            Append(data, "static const gs_loc ", name, " = { ", file, ", ", l.line, " };\n");
+            Append(data, "static const gs_loc ", name, " = { ", file, ", ", LocLine(l), " };\n");
             it = locrefs.emplace(key, name).first;
         }
         return cat("&", it->second);
@@ -1601,6 +1611,14 @@ struct CodeGen {
     static const char *FnAttrs(FnSpec *sp) {
         return sp->outofline ? "GS_NOINLINE " : sp->cinline ? "GS_INLINE " : "";
     }
+    string SpecLinkage(FnSpec *sp, bool definition) {
+        if (!locality || sp->sf->locality.empty()) return cat("static ", FnAttrs(sp));
+        auto &symbol = locality->functions.at(sp)->symbol;
+        if (!localitygroup && localitymapped) return "static ";
+        if (definition)
+            return cat("__attribute__((visibility(\"hidden\"), used, section(\".", symbol, "\"))) ");
+        return "extern __attribute__((visibility(\"hidden\"))) ";
+    }
     const VarDef *NamedResult(Block *fnbody, SFunction *target, size_t nrets, size_t resultidx);
     const VarDef *OpenIbNrvo(InlineBlock *ib, const Dst &d);
     void PlanTopClasses(FnSpec *sp);
@@ -1608,6 +1626,7 @@ struct CodeGen {
     void ResetFnState();
     string EnsureEr(FnSpec *sp);
     void EmitSpec(FnSpec *sp, bool er = false);
+    void EmitMappedSpec(FnSpec *sp);
     // The instruction-set levels above the baseline a simd function has a
     // version for; runtime.h names them (GS_SIMD_TARGET1, ...).
     static constexpr int SIMD_LEVELS = 2;
@@ -1663,16 +1682,26 @@ struct CodeGen {
     // A function the extern support declares gets no prototype here.
     CodeGen(Ast &_ast, string_view runtime_ext_text, const vector<string> &headers,
             bool _norfcheck = false, bool _library = false, bool _sharedlibrary = false,
-            int64_t _maxstacks = 0, bool _noelide = false, bool _benchmark = false)
-        : ast(_ast), library(_library), sharedlibrary(_sharedlibrary),
+            int64_t _maxstacks = 0, bool _noelide = false, bool _benchmark = false,
+            const LocalityProgram *_locality = nullptr, const LocalityGroup *_group = nullptr,
+            bool _mapped = false)
+        : ast(_ast), locality(_locality), localitygroup(_group), localitymapped(_mapped),
+          library(_library), sharedlibrary(_sharedlibrary),
           norfcheck(_norfcheck), noelide(_noelide), maxstacks(_maxstacks) {
         benchmark = _benchmark;
+        usesthreads = locality && localitymapped && !localitygroup;
+        if (locality && !localitygroup && !locality->groups.empty()) {
+            Append(protos, "extern const gs_locality_image *gs_locality_find(const uint8_t *, int64_t);\n");
+            if (localitymapped) for (auto &[_, g] : locality->groups)
+                Append(protos, "extern void *gs_locality_default_", g.symbol, "(const char *);\n");
+        }
         for (auto t : ast.alltypes)
             if (t->kind == TY_REF && t->ref->pool) poolglobals.insert(t->ref->pool);
-        ComputeRelRootMax();
+        if (localitygroup) relrootmax = INT64_MAX;
+        else ComputeRelRootMax();
         CollectSpecs();
-        FindUnusedLiteralGlobals();
-        if (library) EmitExportTypes();
+        if (!localitygroup) FindUnusedLiteralGlobals();
+        if (library && !localitygroup) EmitExportTypes();
         for (auto sp : livespecs)
             for (auto fv : sinfo[sp].freevars) capturedvars.insert(fv);
         FindKnownRootParams();
@@ -1683,24 +1712,31 @@ struct CodeGen {
         EmitGlobalDecls();
         // Prototypes for every live specialization, then their bodies.
         for (auto sp : livespecs) {
+            if (locality && !localitygroup && localitymapped && !sp->sf->locality.empty()) continue;
             auto ret = SigRet(sp), params = SigParams(sp, false);
-            Append(protos, "static ", FnAttrs(sp), ret, " ", sinfo[sp].cname, "(", params, ");\n");
+            Append(protos, SpecLinkage(sp, false), ret, " ", sinfo[sp].cname, "(", params, ");\n");
         }
-        for (auto sp : livespecs) EmitSpec(sp);
-        EmitGlobalInit();
+        for (auto sp : livespecs)
+            if (!locality || localitygroup || sp->sf->locality.empty()) EmitSpec(sp);
+            else if (localitymapped) EmitMappedSpec(sp);
+        if (!localitygroup) EmitGlobalInit();
         // Element-run twins requested by call sites, the globals'
         // initializers included (may request more).
         for (size_t i = 0; i < erqueue.size(); i++) EmitSpec(erqueue[i], true);
         // The render functions any of those asked for (may ask for more).
         for (size_t i = 0; i < renderqueue.size(); i++) EmitRenderFn(renderqueue[i]);
-        EmitProgramInit();
-        EmitExports();
-        if (benchmark) EmitBench();
-        else if (!library) EmitMain();
+        if (!localitygroup) {
+            EmitProgramInit();
+            EmitExports();
+            if (benchmark) EmitBench();
+            else if (!library) EmitMain();
+        } else if (usesthreads) {
+            Fail(localitygroup->line, "locality functions cannot own runtime thread state");
+        }
         if (usesthreads) predefs = "#define GS_NEED_THREADS 1\n";
         // The instance block: with workers each thread reaches its own
         // through gs_gl; without them there is only main's.
-        Append(data, "typedef struct {\n", gblock.empty() ? "    uint8_t gs_none;\n" : gblock,
+        if (!localitygroup) Append(data, "typedef struct {\n", gblock.empty() ? "    uint8_t gs_none;\n" : gblock,
                "} gs_globals_t;\nstatic gs_globals_t gs_globals_main;\n",
                usesthreads ? "#define GS_GL ((gs_globals_t *)gs_gl)\n"
                            : "#define GS_GL (&gs_globals_main)\n");
@@ -1711,6 +1747,8 @@ struct CodeGen {
         // reaches. Emit their types without making the functions live.
         for (auto sp : ast.fnspecs) {
             if (!sp->sf->isextern) continue;
+            if (localitygroup && std::find(usedexterns.begin(), usedexterns.end(), sp) == usedexterns.end())
+                continue;
             for (auto t : sp->argtypes) {
                 CT(t);
                 // CT only forward-declares a struct behind a pointer; an

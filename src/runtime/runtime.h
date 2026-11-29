@@ -1021,6 +1021,33 @@ GS_API void gs_free_msg(uint8_t *msg);
 typedef struct { uint64_t slot, generation; } gs_shared_cap;
 typedef struct { uint64_t slot, generation, index; } gs_shared_atomic_cap;
 #pragma pack(pop)
+typedef struct { uint32_t offset, size; const uint8_t *data; } gs_locality_chunk;
+typedef struct { uint32_t offset, size; uint8_t permission; } gs_locality_range;
+typedef struct {
+    uint32_t offset, target;
+    int64_t addend;
+    uint8_t absolute;
+    const void *import;
+} gs_locality_relocation;
+typedef struct { uint32_t offset; const void *address; } gs_locality_stub;
+typedef struct {
+    const char *name, *signature, *native;
+    uint32_t offset, size;
+    uint8_t executable;
+} gs_locality_symbol;
+typedef struct gs_locality_image {
+    const char *name, *manifest;
+    uint32_t page_size, mapped_size;
+    const uint8_t *static_base;
+    const gs_locality_chunk *chunks; size_t chunk_count;
+    const gs_locality_range *ranges; size_t range_count;
+    const gs_locality_relocation *relocations; size_t relocation_count;
+    const gs_locality_stub *stubs; size_t stub_count;
+    const gs_locality_symbol *symbols; size_t symbol_count;
+} gs_locality_image;
+GS_API gs_shared_cap gs_locality_load(const gs_locality_image *image, uint8_t *ok);
+GS_API gs_shared_cap gs_locality_entry(gs_shared_cap owner, const uint8_t *name, int64_t length, uint8_t *ok);
+GS_API void *gs_locality_default_address(const gs_locality_image *image, gs_shared_cap *owner, const char *symbol);
 GS_API gs_shared_cap gs_shared_atomic_region(gs_shared_cap owner, uint64_t offset,
     uint64_t count, int width, uint64_t initial, const char *file, int line);
 #define GS_SHARED_SLAB_SIZE 256
@@ -1037,8 +1064,21 @@ typedef struct GS_SHARED_ALIGN8 gs_shared_record {
     int64_t actor;
     uint64_t workers, pointers, refs;
     int kind, readonly, filemap, orphan;
+    struct gs_page_mapping *pages; /* page-managed owners only */
 } gs_shared_record;
+enum {
+    GS_PAGE_RESERVED, GS_PAGE_READ, GS_PAGE_WRITE, GS_PAGE_EXEC, GS_PAGE_UNCERTAIN
+};
+enum {
+    GS_PAGE_COMMIT, GS_PAGE_PROTECT, GS_PAGE_DECOMMIT, GS_PAGE_PUBLISH
+};
 GS_API gs_shared_record *gs_shared_slabs[GS_SHARED_SLABS];
+GS_API uint64_t gs_native_page_size(void);
+GS_API gs_shared_cap gs_page_allocate(uint64_t count, int writable, uint8_t *ok);
+GS_API uint8_t gs_page_change(gs_shared_cap owner, uint64_t first, uint64_t count, int action, int perm);
+GS_API gs_shared_cap gs_page_borrow(gs_shared_cap owner, uint64_t offset, uint64_t count, size_t width, int perm, uint8_t *ok);
+GS_API uint64_t gs_unsafe_page_address(gs_shared_cap cap, uint64_t offset, const char *file, int line);
+GS_API void *gs_unsafe_page_slice(gs_shared_cap access, size_t width, int writable, int64_t *count, const char *file, int line);
 GS_API gs_shared_cap gs_shared_map_readonly(const uint8_t *path, int64_t pathlen, uint64_t size, uint8_t *ok);
 GS_API int gs_shared_page_advice(gs_shared_cap view, uint64_t offset, uint64_t size, int advice, const char *file, int line);
 GS_API gs_shared_cap gs_shared_borrow_range(gs_shared_cap view, uint64_t offset, uint64_t size, const char *file, int line);
