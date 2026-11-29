@@ -24,7 +24,16 @@ static void gs_jit_exit(int code);
 #include "runtime/runtime_ext.h"
 #include "runtime/runtime_os.h"
 
+/* TinyCC cannot address TLS in generated code; check the calling thread
+   here before its wrappers use their entry state. */
+static GS_TLS int gs_jit_started_here;
+static int gs_jit_on_main_thread(void) { return gs_jit_started_here; }
+
 static void gs_jit_exit(int code) {
+    if (!gs_jit_started_here) {
+        fflush(NULL);
+        _Exit(code);
+    }
     gs_jit_status = code;
     longjmp(gs_jit_jump, 1);
 }
@@ -32,6 +41,7 @@ static void gs_jit_exit(int code) {
 #define GS_JIT_SYMBOL(f) { #f, (const void *)f },
 static const GooseJitSymbol gs_jit_symbols[] = {
 #include "jit_symbols.inc"
+    GS_JIT_SYMBOL(gs_jit_on_main_thread)
     GS_JIT_SYMBOL(memcpy)
     GS_JIT_SYMBOL(memmove)
     GS_JIT_SYMBOL(memset)
@@ -120,6 +130,7 @@ int goose_jit_run(int (*entry)(int, char **), void (*cleanup)(void),
     gs_jit_resource_dir = resource_dir;
     gs_thread_cap = INT64_MAX;
     gs_jit_status = 0;
+    gs_jit_started_here = 1;
     if (!setjmp(gs_jit_jump)) gs_jit_status = entry(argc, argv);
     fflush(NULL);
     /* Main's regions and fault handling, then the program's stack block.
@@ -128,5 +139,6 @@ int goose_jit_run(int (*entry)(int, char **), void (*cleanup)(void),
     gs_rt_release();
     cleanup();
     gs_jit_resource_dir = NULL;
+    gs_jit_started_here = 0;
     return gs_jit_status;
 }

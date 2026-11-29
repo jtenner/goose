@@ -583,6 +583,14 @@ inline void RunChildren(Node *n, const function<void(Node *)> &f) {
     n->Children(f);
 }
 
+// The specializations a checked call can run. Its in-place function-value
+// body and argument/default expressions are visited by RunChildren.
+template<typename F> void EachCallSpec(Call *c, F f) {
+    if (c->spec) f(c->spec);
+    for (auto sp : c->dispatch) f(sp);
+    for (auto &fs : c->fmtspecs) f(fs.second);
+}
+
 // The nodes of a checked tree that run, itself included.
 inline int CountNodes(Node *n) {
     if (!n) return 0;

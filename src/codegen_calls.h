@@ -116,6 +116,12 @@ inline vector<string> CodeGen::EmitExternCall(Call *c, FnSpec *sp) {
     }
     if (sp->sf->takesloc) Append(argstr, an.empty() ? "" : ", ", CallerLoc(c->line));
     if (grows) MarkFlush();
+    string entry;
+    if (sp->sf->callback_extern) {
+        entry = T();
+        L("int ", entry, " = gs_entry_state;");
+        L("if (", entry, " == GS_ENTRY_RUNNING) gs_entry_state = GS_ENTRY_NATIVE;");
+    }
     vector<string> rets;
     if (sp->rets.empty()) {
         L(callee, "(", argstr, ");");
@@ -124,6 +130,7 @@ inline vector<string> CodeGen::EmitExternCall(Call *c, FnSpec *sp) {
         L(CT(sp->rets[0]), " ", r0, " = ", callee, "(", argstr, ");");
         rets.push_back(r0);
     }
+    if (!entry.empty()) L("gs_entry_state = ", entry, ";");
     if (grows) MarkReload();
     return rets;
 }

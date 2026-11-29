@@ -199,6 +199,9 @@ struct LocalityProgram {
                     if (!callee) return;
                     auto sf = callee->sf;
                     if (sf->isextern) {
+                        if (sf->callback_extern)
+                            Fail(c->line, "callback extern requires the main program's entry state: " +
+                                              sf->cname);
                         if (!sf->dylib.empty() || !g.imports.count(sf->cname))
                             Fail(c->line, "undeclared native import: " + sf->cname);
                     } else if (sf->locality != g.name) {

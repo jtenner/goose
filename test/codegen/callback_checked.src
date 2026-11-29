@@ -1,0 +1,105 @@
+extern fn callback_mode() -> i64;
+extern fn bridge(n: i64) -> i64 = "callback_bridge";
+extern fn callback_nested(n: i64) -> i64;
+extern fn callback_unselected(n: i64) -> i64;
+
+let initialized: i64 = if callback_mode() == 1 { bridge(0) } else { 0 };
+var count: i64 = 0;
+var changed: bool = false;
+let immutable: const u8[:] = "static data";
+var outside: i64[>..] = [17, 23];
+let writable_table: i64[2] = [17, 23];
+let table_values: u8[2] = [7, 11];
+
+struct CallbackEntry { name: const u8[:], value: i64 }
+let callback_table: CallbackEntry[2] = [
+    CallbackEntry { "first", 7 },
+    CallbackEntry { "second", 11 },
+];
+
+struct WideCallbackResult { first: i64, second: i64, third: i64 }
+
+fn first_entry(name: const u8[:]) -> bool { name == "first" }
+
+export fn callback_leaf(n: i64) -> i64 {
+    let text = str("leaf ", n);
+    var values: i64[>..] = [n, n * 2];
+    values.push(31);
+    assert(text == str("leaf ", n) && values.len == 3);
+    assert(values[0] == n && values[1] == n * 2 && values[2] == 31);
+    let table = if n < 0 { callback_table[0..1] } else { callback_table[..] };
+    assert(immutable == "static data" && first_entry(table[0].name));
+    assert(table[0].value == table_values[0]);
+    count += 1;
+    changed = true;
+    return values[0] + values[2];
+}
+
+export fn callback_touch(values: i64[:], result: WideCallbackResult&) {
+    values[0] += result.third;
+    result.second += values[1];
+}
+
+export fn callback_middle(n: i64) -> WideCallbackResult {
+    let text = str("middle ", n, " contents");
+    var values: i64[>..] = [n - 1, n];
+    let result = if n < 0 { callback_unselected(n) } else { callback_nested(n) };
+    assert(text == str("middle ", n, " contents") && values.len == 2);
+    assert(values[0] == n - 1 && values[1] == n);
+    values.push(result);
+    assert(values.len == 3 && values[0] == n - 1 && values[2] == result);
+    return WideCallbackResult { first: values[0], second: values[1], third: values[2] };
+}
+
+// A recursive boundary stays a separate C frame at -O2. The live data in
+// callback_exercise must be published even though this frame never names it.
+recursive fn intermediate(n: i64) -> i64 {
+    if n > 10 { return intermediate(n - 1); }
+    return bridge(n);
+}
+
+export fn callback_exercise(n: i64) -> i64 {
+    let text = str("outer ", n, " must survive");
+    var values: i64[>..] = [n, n + 1];
+    let result = intermediate(n);
+    assert(text == str("outer ", n, " must survive") && values.len == 2);
+    assert(values[0] == n && values[1] == n + 1);
+    values.push(result);
+    assert(values.len == 3 && values[0] == n && values[1] == n + 1 && values[2] == result);
+    assert(count == 2 && changed);
+    return result;
+}
+
+recursive fn pending_source(n: i64) -> u8[>..] {
+    if n > 100 { return pending_source(n - 1); }
+    defer { assert(callback_nested(n) == n + 31); }
+    return str("pending payload ", n) from pending_target;
+}
+
+recursive fn pending_pass(n: i64) -> u8[>..] {
+    if n > 100 { return pending_pass(n - 1); }
+    defer { assert(callback_nested(n) == n + 31); }
+    return pending_source(n);
+}
+
+fn pending_target(n: i64) -> u8[>..] {
+    let text = pending_pass(n);
+    return str("replaced ", text);
+}
+
+export fn callback_pending(n: i64) {
+    let result = pending_target(n);
+    assert(result == str("pending payload ", n));
+}
+
+fn read_outside() -> i64 { outside[1] }
+export fn callback_bad_global() -> i64 { read_outside() }
+export fn callback_bad_table() -> i64 { writable_table[0] }
+export fn callback_write_table() {
+    let view = writable_table[..];
+    view[0]++;
+}
+export fn callback_slice() -> const u8[:] { "ordinary slice" }
+
+fn leave_inside() -> i64 { return 55 from callback_nonlocal; }
+export fn callback_nonlocal() -> i64 { leave_inside() + 1 }

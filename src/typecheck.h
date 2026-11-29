@@ -2504,6 +2504,10 @@ struct TypeCheck {
     bool DylibValueOk(SFunction *sf, TypeExpr *t, string &why);
     void CheckExternSpec(FnSpec *spec);
     void CheckExport(SFunction *sf);
+    void ResolveCallbackExterns();
+    void CheckCallbackExports();
+    map<VarDef *, pair<Line, string_view>> callback_writable;  // Globals written to or exposed through a writable alias.
+    void NoteCallbackWrite(const Roots &place, Line at, string_view reason);
     int ClassDepth(VarDef *r);
     vector<VarDef *> NarrowedOptionals(const MatchInfo &mi);
     int EnvReach(const MatchInfo &mi);
@@ -3509,6 +3513,7 @@ struct TypeCheck {
     // the code that root reached after it; the rest is checked as if the
     // root had completed.
     void CheckRoots() {
+        ResolveCallbackExterns();
         for (auto st : ast.structs)
             if (!st->wordbacking.empty() && !st->broken)
                 CheckRoot([&] { GetStructInst(ast.StructOf(st, {}, st->line)); });
@@ -3609,6 +3614,8 @@ struct TypeCheck {
         CheckRoot([&] { ReportRedundantCasts(); });
         CheckRoot([&] { ReportUnsentQueues(); });
         CheckRoot([&] { CheckDefers(); });
+        if (exportcount && ast.errors.empty() && !ast.callback_externs.empty())
+            CheckCallbackExports();
         if (ast.exemplars) CheckExemplars();
     }
 
@@ -3925,9 +3932,7 @@ struct TypeCheck {
                             default: break;
                         }
                     }
-                    rec(c->spec, n);
-                    for (auto d : c->dispatch) rec(d, n);
-                    for (auto &fs : c->fmtspecs) rec(fs.second, n);
+                    EachCallSpec(c, [&](FnSpec *callee) { rec(callee, n); });
                 }
                 RunChildren(n, walk);
             };

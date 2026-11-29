@@ -1573,6 +1573,8 @@ struct SFunction {
     // (os.trim_memory): each caller, and transitively theirs, publishes all
     // of its cached tops before the call (CodeGen::CollectSpecs, SyncReach).
     bool readsalltops = false;
+    bool callback_extern = false;
+    string callback_refusal;   // Export's eligibility failure, if checked and ineligible.
     // A runtime entry point that reports a failure where the program called
     // the standard library: it takes a trailing const gs_loc * (runtime.h),
     // which its callers pass as they do a library function's (CodeGen::CallerLoc).
@@ -2727,6 +2729,7 @@ struct Ast {
     // And embed_file's bytes, by "file\n" and the path, read the same way.
     map<string, string> shaders;
     bool strict_worker_native = false; // Opt-in native trust boundary for worker graphs.
+    set<string> callback_externs;      // C symbols selected for synchronous callbacks.
     bool record_bench_inputs = false;
     vector<pair<string, string>> bench_inputs; // Embedded source bytes used during checking.
 

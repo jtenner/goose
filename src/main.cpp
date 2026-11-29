@@ -728,6 +728,7 @@ R"(  --stats               Print what the compile did: the declarations parsed,
                         Also accepts -DNAME[=VALUE] and -dNAME[=VALUE].
                         The -d argument must be attached.
   --strict-worker-native Require audited worker-callable externs in worker graphs.
+  --callback-extern <C-symbol> Allow checked synchronous callbacks from this extern (repeatable).
   --stdlib dir          The standard library's directory (or GOOSE_STDLIB);
                         found from where goose is by default.
   --update              Fetch packages at a tag or branch again (a commit is
@@ -1460,6 +1461,7 @@ int Main(int argc, char **argv, bool &measuring) {
     string outname, headername, stdlibdir, shaderfile, shadersource, dumpfile;
     auto dump = false, dumpdocs = false, tokens = false, parseonly = false, specs = false;
     auto strict_worker_native = false;
+    set<string> callback_externs;
     auto nocgen = false;
     auto benchlist = false;
     bool benchfresh = false;
@@ -1542,6 +1544,8 @@ int Main(int argc, char **argv, bool &measuring) {
         else if (arg == "--sizes" && verb == "bench" && i + 1 < argc) benchsize = argv[++i];
         else if (arg == "--dump") dump = true;
         else if (arg == "--strict-worker-native") strict_worker_native = true;
+        else if (arg == "--callback-extern" && i + 1 < argc && argv[i + 1][0] != '-')
+            callback_externs.insert(argv[++i]);
         else if (arg == "--tokens") tokens = true;
         else if (arg == "--parse") parseonly = true;
         else if (arg == "--roundtrip") roundtrip = true;
@@ -1916,6 +1920,7 @@ int Main(int argc, char **argv, bool &measuring) {
         astp = make_unique<Ast>();
         auto &ast = *astp;
         ast.strict_worker_native = strict_worker_native;
+        ast.callback_externs = callback_externs;
         ast.record_bench_inputs = verb == "bench";
         AddDefines(ast, defines);
         if (jsondiag) ast.sink = [&](const Diagnostic &d) { found.push_back(d); };

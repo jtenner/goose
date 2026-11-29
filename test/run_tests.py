@@ -2236,12 +2236,13 @@ def main():
         # its program (--header). host_exit's ends the program with goose_exit
         # and starts it again over fresh globals and queues, and ending it
         # while a worker still runs is a runtime error. export's and
-        # bce_export_entry's call the exports' wrappers, which only a C host
-        # may (§7.11).
-        def host_program(sub, stem, hostc, runs):
-            src = HERE / sub / f"{stem}.goose"
+        # bce_export_entry's call the exports' ordinary idle-host wrappers.
+        def host_program(sub, stem, hostc, runs, source_suffix=".goose",
+                         goose_args=(), opt=1):
+            src = HERE / sub / f"{stem}{source_suffix}"
             cfile = gendir / f"{stem}.c"
-            code, out, err = r.goose("-O1", "--header", gendir / f"{stem}.h", "-o", cfile, src)
+            code, out, err = r.goose(f"-O{opt}", *goose_args,
+                                     "--header", gendir / f"{stem}.h", "-o", cfile, src)
             if code != 0:
                 r.fail(f"host cgen {stem}.goose", out + err)
                 return
@@ -2249,7 +2250,9 @@ def main():
             host = gendir / f"{stem}_main.c"
             shutil.copyfile(HERE / sub / hostc, host)
             out_exe = gendir / f"{stem}{tc.EXE_SUFFIX}"
-            ok, log = cc.compile([host, cfile], out_exe, opt=1, extra=extra, strict_decls=True,
+            ok, log = cc.compile([host, cfile], out_exe,
+                                 opt=opt if args.profile == "baseline" else 1,
+                                 extra=extra, strict_decls=True,
                                  runtime=r.runtime, log=gendir / f"{stem}.cc.log")
             if not ok:
                 r.fail(f"host cc {stem}", "\n".join(log.splitlines()[:8]))
@@ -2264,6 +2267,48 @@ def main():
                     (("export_host", []), ("export_host_early", ["early"])))
         r.show_task(host_program, "optimizer", "bce_export_entry", "bce_export_entry_host.c",
                     (("bce_export_entry_host", []),))
+        callback_cases = ("early", "init", "foreign", "global", "nonlocal", "slice", "table", "unselected")
+        r.show_task(host_program, "codegen", "callback_checked", "callback_checked_host.c",
+                    [("callback_checked", [])] +
+                    [(f"callback_checked_{case}", [case]) for case in callback_cases],
+                    ".src", ("--callback-extern", "callback_bridge",
+                             "--callback-extern", "callback_nested"), 2)
+
+        def selected_worker_callback():
+            name = "export_from_worker"
+            src = HERE / "threads" / f"{name}.goose"
+            cfile = gendir / "callback_selected_worker.c"
+            code, out, err = r.goose("-O2", "--callback-extern", "call_back", "-o", cfile, src)
+            if code:
+                r.fail("selected callback worker cgen", out + err)
+                return
+            out_exe = cfile.with_suffix(tc.EXE_SUFFIX)
+            ok, log = cc.compile(cfile, out_exe, opt=2 if args.profile == "baseline" else 1,
+                                 extra=extra, strict_decls=True, runtime=r.runtime)
+            if not ok:
+                r.fail("selected callback worker cc", log)
+                return
+            label = "selected callback refused on a worker"
+            code, out, err = tc.run_capture([str(out_exe)])
+            observed = r.check_run(name, label, code, out, err)
+            if observed is None or not r.check_stdout(name, label, observed):
+                return
+            if "callback entry from a Goose worker is unsupported" not in err:
+                r.fail(label, err)
+            else:
+                r.ok(label)
+
+        r.show_task(selected_worker_callback)
+
+        if jit:
+            def selected_jit_callback():
+                name = "export_callback_selected"
+                label = "selected callback in TinyCC"
+                out = r.run_expected([exe, "run", "-O2", "--callback-extern", "call_back",
+                                      HERE / "codegen" / "export_callback.goose"], name, label)
+                if out is not None and r.check_stdout(name, label, out):
+                    r.ok(label)
+            r.show_task(selected_jit_callback)
 
         # align(N) is a physical native layout contract, not a generated-text
         # hint. Compile assertions in the generated translation unit and run

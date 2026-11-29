@@ -2847,6 +2847,7 @@ inline void TypeCheck::CheckAssign(Assign *a) {
     auto held = lv;
     auto throughref = a->op != T_DOTASSIGN && IsPlainRef(held.type);
     if (throughref) DerefLValue(held, a->lval);
+    NoteCallbackWrite(held, a->line, "assignment");
     // A shrink only frees element storage. A field path from a variable, or
     // from a reference to a resizable value, stays in that value's own
     // storage (a frame object's prefix included). A path through an element,
@@ -3278,6 +3279,10 @@ inline void TypeCheck::CheckIncDec(IncDec *x) {
     if (!IsIntT(st))
         Error(x, cat(TName(x->op), " requires an integer lvalue, got ", TypeStr(st)));
     if (st->ix) NoIndexUpdate(x, TName(x->op), st);
+    if (!ast.callback_externs.empty()) {
+        if (IsPlainRef(lv.type)) DerefLValue(lv, x->lval);
+        NoteCallbackWrite(lv, x->line, "increment or decrement");
+    }
 }
 
 // An update computes a plain integer, which an index or bound type does not

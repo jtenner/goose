@@ -404,8 +404,9 @@ inline void CodeGen::CollectSpecs() {
             // (GenAdtAdapted).
             if (auto from = AdtFrom(n)) si.needssp |= NeedsStack(from);
             if (auto c = Is<Call>(n)) {
-                if (c->spec && c->spec->sf->isextern && c->spec->sf->readsalltops)
-                    si.readsalltops = true;
+                EachCallSpec(c, [&](FnSpec *callee) {
+                    if (callee->sf->isextern && callee->sf->readsalltops) si.readsalltops = true;
+                });
                 auto add = [&](FnSpec *k) {
                     pair<FnSpec *, const Call *> e { k, c->fvremap.empty() ? nullptr : c };
                     if (k && k != sp && sinfo.count(k) && seencalls.insert(e).second)

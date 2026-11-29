@@ -1490,6 +1490,8 @@ inline FnSpec *TypeCheck::UserFormatIn(Call *c, TypeExpr *t, string_view ns,
         }
         if (sf->isextern && IsRefOrSlice(pt1) && !pt1->cq && !argvals[1].writable)
             Error(c, "extern format hook needs a writable value or a const parameter");
+        if (IsRefOrSlice(pt1) && !pt1->cq && argvals[1].writable)
+            NoteCallbackWrite(argvals[1], arg ? arg->line : c->line, "format argument");
         // Given a variable argument by a writable reference, the overload may
         // write it as a reference parameter may, a `let` included (§4.4).
         if (auto id = Is<Ident>(arg); id && id->vdef && value.lvalue && IsPlainRef(pt1) &&
@@ -4619,11 +4621,7 @@ template<typename F, typename G> void TypeCheck::EachUse(Node *n, F named, G cal
             named(id, n);
             if (base != n) return;
         }
-        if (auto c = Is<Call>(n)) {
-            if (c->spec) called(c, c->spec);
-            for (auto sp : c->dispatch) called(c, sp);
-            for (auto &fs : c->fmtspecs) called(c, fs.second);
-        }
+        if (auto c = Is<Call>(n)) EachCallSpec(c, [&](FnSpec *sp) { called(c, sp); });
         RunChildren(n, walk);
     };
     walk(n);

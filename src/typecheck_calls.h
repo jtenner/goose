@@ -2832,13 +2832,12 @@ inline void TypeCheck::CheckExport(SFunction *sf) {
     for (auto other : ast.functions) {
         if (other != sf && other->isexport && other->cname == sf->cname)
             fail(cat("C symbol ", sf->cname, " is exported more than once"));
-        // The wrapper runs the export on the stacks of whatever Goose code is
-        // running, whose tops that code may still hold in locals; only a C
-        // host may call it, between its calls into Goose (§7.11).
+        // Calling an export from Goose uses its normal Goose signature,
+        // even if that export also supports callbacks from C (§7.11).
         if (other->isextern && other->dylib.empty() && other->cname == sf->cname)
             Error(other->line, cat("extern fn ", other->name, " is the C symbol of export fn ",
                                    sf->name, ": call ", sf->name,
-                                   " directly; only a C host may call an export (§7.11)"));
+                                   " directly from Goose (§7.11)"));
     }
     for (auto &p : sf->params) {
         if (!p.type) fail(cat("parameter ", p.name, " needs a type"));
@@ -2890,6 +2889,166 @@ inline void TypeCheck::CheckExport(SFunction *sf) {
         string why;
         if (!ExternValueOk(t, why))
             fail(cat("cannot return ", TypeStr(t), " to C: ", why));
+    }
+}
+
+inline void TypeCheck::ResolveCallbackExterns() {
+    for (auto &symbol : ast.callback_externs) {
+        SFunction *match = nullptr;
+        for (auto sf : ast.functions) {
+            if (!sf->isextern || sf->cname != symbol) continue;
+            if (match)
+                throw CompileError { cat("--callback-extern: ambiguous C symbol ", symbol,
+                                         " (", match->qname, " and ", sf->qname, ")") };
+            match = sf;
+        }
+        if (!match)
+            throw CompileError { cat("--callback-extern: unknown C symbol ", symbol) };
+        match->callback_extern = match->readsalltops = true;
+    }
+}
+
+inline void TypeCheck::NoteCallbackWrite(const Roots &place, Line at, string_view reason) {
+    if (ast.callback_externs.empty()) return;
+    for (auto &a : place.alts)
+        if (a.root && a.root->isglobal) callback_writable.try_emplace(a.root, at, reason);
+}
+
+// A callback can start above live callers' indexed stacks once the native
+// boundary has published their tops. Keep the checking assumptions about
+// the callers' storage and long-distance return channels valid as well.
+inline void TypeCheck::CheckCallbackExports() {
+    // A fixed let table may lack a const qualifier even though the program
+    // only reads it. Look for escapes of its writable storage across the
+    // whole checked program, including code outside the callback graph.
+    // The checker already tracked the roots of each view through merged
+    // branches and local bindings. An ephemeral slice used for indexing,
+    // reslicing or .len, or kept in a local let, exposes no new writer:
+    // subsequent stores through it are covered by NoteCallbackWrite.
+    function<void(Node *, Node *)> check_aliases = [&](Node *n, Node *parent) {
+        if (!n) return;
+        if (auto v = nodevals.find(n); v && v->writable && v->type) {
+            if (v->type->kind == TY_REF) NoteCallbackWrite(*v, n->line, "writable reference");
+            if (v->type->kind == TY_SLICE) {
+                auto subscript = Is<Index>(parent);
+                auto slice = Is<SliceExpr>(parent);
+                auto member = Is<Dot>(parent);
+                auto block = Is<Block>(parent);
+                auto branches = Is<IfExpr>(parent);
+                auto decl = Is<VarDecl>(parent);
+                auto local = decl && decl->defs.size() == 1 &&
+                             !decl->defs[0]->isglobal && !decl->defs[0]->isvar;
+                if (!(subscript && subscript->obj == n) && !(slice && slice->obj == n) &&
+                    !(member && member->obj == n) && !(block && block->tail == n) &&
+                    !(branches && branches->cond != n) && !local)
+                    NoteCallbackWrite(*v, n->line, "escaping slice");
+            }
+        }
+        if (auto call = Is<Call>(n)) {
+            // Some builtins take a writable view of an argument
+            // without a reference node in the checked tree.
+            for (auto arg : call->ArgNodes()) {
+                auto av = arg ? nodevals.find(arg) : nullptr;
+                if (!av || !av->writable || !av->type || av->type->cq) continue;
+                auto t = av->type;
+                if (IsRefOrSlice(t) ||
+                    (call->builtin >= 0 && (t->kind == TY_ARRAY || t->kind == TY_STRUCT ||
+                                            t->kind == TY_ENUM || t->kind == TY_VARIANT)))
+                    NoteCallbackWrite(*av, arg->line, "call argument");
+            }
+        }
+        RunChildren(n, [&](Node *child) { check_aliases(child, n); });
+    };
+    for (auto g : ast.globals) check_aliases(g, nullptr);
+    for (auto sp : ast.fnspecs) if (sp->body) check_aliases(sp->body, nullptr);
+
+    // Codegen installs channels on entry to their targets, even if the
+    // path that writes them is reached elsewhere in the program.
+    set<FnSpec *> targets;
+    for (auto sp : ast.fnspecs)
+        targets.insert(sp->needs.begin(), sp->needs.end());
+
+    for (auto sf : ast.functions) {
+        if (!sf->isexport) continue;
+        auto entry = sf->specs[0];
+        auto &refusal = sf->callback_refusal;
+        for (size_t i = 0; i < entry->argtypes.size(); i++) {
+            auto t = entry->argtypes[i];
+            auto payload = t;
+            if (t->kind == TY_REF && !t->ref->optional && !IsRelRef(t) && !CarriesPool(t))
+                payload = t->ref->sub;
+            if (t->kind == TY_SLICE) payload = t->sub;
+            if (!SharedPointerPayloadOk(payload)) {
+                refusal = cat("parameter ", sf->params[i].name, " (", TypeStr(t),
+                              ") must be a flat fixed value, reference to one, or flat slice");
+                break;
+            }
+        }
+        if (!refusal.empty()) continue;
+        for (auto t : entry->rets)
+            if (!SharedPointerPayloadOk(t))
+                refusal = cat("result (", TypeStr(t), ") must be a flat fixed value");
+        if (!refusal.empty()) continue;
+
+        set<FnSpec *> seen;
+        set<TypeExpr *> namedtypes;
+        vector<string_view> path;
+        auto refuse = [&](string why) {
+            if (!refusal.empty()) return;
+            refusal = std::move(why);
+            Append(refusal, " (callback path: ", path.front());
+            for (size_t i = 1; i < path.size(); i++) Append(refusal, " -> ", path[i]);
+            refusal += ")";
+        };
+        auto outside = [&](VarDef *v) {
+            if (!v) return;
+            while (v->componentowner) v = v->componentowner;
+            if (!v->isglobal) return;
+            auto t = v->type;
+            if (!v->reusable && t && !HoldsIndexT(t)) {
+                if (t->kind == TY_BOOL || t->kind == TY_FLT ||
+                    (t->kind == TY_INT && t->intstorage != IS_VARINT)) return;
+                auto cls = ClassOf(t);
+                auto immutable = t->cq || (cls == SC_FIXED && !callback_writable.count(v));
+                if (!v->isvar && immutable && cls != SC_ROOT &&
+                    (IsFlat(t) || StaticViewsOnly(v))) return;
+            }
+            auto write = callback_writable.find(v);
+            refuse(cat("uses outside variable ", v->name,
+                       "; only numeric or Boolean scalars and immutable static data are allowed",
+                       write == callback_writable.end() ? string() :
+                       cat("; possible write from ", write->second.second, " at ", Where(write->second.first))));
+        };
+        function<void(FnSpec *)> visit = [&](FnSpec *sp) {
+            if (!refusal.empty() || !seen.insert(sp).second) return;
+            path.push_back(sp->sf->qname);
+            auto named = [&](TypeExpr *t) {
+                NamedArraysIn(t, namedtypes, [&](VarDef *v, bool) { outside(v); });
+            };
+            for (auto t : sp->argtypes) named(t);
+            for (auto t : sp->rets) named(t);
+            if (sp->failed || sp->inprogress || sp->stale ||
+                (!sp->sf->isextern && !sp->body))
+                refuse("call graph could not be fully checked");
+            if (!sp->needs.empty() || targets.count(sp))
+                refuse("uses a nonlocal return channel");
+            function<void(Node *)> walk = [&](Node *n) {
+                if (!n || !refusal.empty()) return;
+                NodeVars(n, outside);
+                NodeNamedArrays(n, namedtypes, [&](VarDef *v, bool) { outside(v); });
+                if (auto ret = Is<Return>(n); ret && ret->targetspec != sp)
+                    refuse("uses a nonlocal return channel");
+                if (auto c = Is<Call>(n)) {
+                    if (!c->spec && c->dispatch.empty() && c->builtin < 0 && !c->fvbody)
+                        refuse("call graph could not be fully checked");
+                    EachCallSpec(c, visit);
+                }
+                RunChildren(n, walk);
+            };
+            if (!sp->sf->isextern) walk(sp->body);
+            path.pop_back();
+        };
+        visit(entry);
     }
 }
 

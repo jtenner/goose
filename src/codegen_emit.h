@@ -1102,12 +1102,19 @@ inline void CodeGen::InitGlobalStack(VarDef *d) {
 
 inline void CodeGen::EmitProgramInit() {
     Append(data, "static int gs_program_initialized;\n");
-    // What an export's wrapper admits a call on (§7.11): 0 on a thread other
-    // than the one the program started on, 1 there while no Goose code runs,
-    // 2 while Goose code runs on the thread. Only 1 does: the export enters
-    // at gs_sp 0, over stacks whose tops running Goose code may hold in
-    // locals, and on a worker's block it may not even have its stacks.
-    Append(data, "static GS_TLS int gs_entry_state;\n");
+    // Only the initialized main thread can open a callback window. Keep
+    // this TLS even in a native program that never starts Goose workers.
+    Append(data,
+           "enum { GS_ENTRY_NONE, GS_ENTRY_INITIALIZING, GS_ENTRY_IDLE, GS_ENTRY_RUNNING, "
+           "GS_ENTRY_NATIVE, GS_ENTRY_WORKER };\n"
+           "#if defined(GS_EMBEDDED_JIT)\n"
+           "static int gs_entry_state;\n"
+           "int gs_jit_on_main_thread(void);\n"
+           "#elif defined(_MSC_VER)\n"
+           "static __declspec(thread) int gs_entry_state;\n"
+           "#else\n"
+           "static __thread int gs_entry_state;\n"
+           "#endif\n");
     // Every function is emitted by now, so the counts are final: the main
     // program's stacks, and the most regions it and any one worker hold.
     // The worker thunks follow, each opening its program's block.
@@ -1124,6 +1131,7 @@ inline void CodeGen::EmitProgramInit() {
     }
     Append(code, "static void gs_program_init(int argc, char **argv) {\n"
                  "    if (gs_program_initialized) return;\n"
+                 "    gs_entry_state = GS_ENTRY_INITIALIZING;\n"
                  "    gs_rt_init(argc, argv, ", mainstacks, ", ", mainstacks + globalregions,
            ", ", workerregions, ");\n");
     // The shared libraries' functions, before a global's initializer could
@@ -1141,9 +1149,9 @@ inline void CodeGen::EmitProgramInit() {
     for (auto &[m, q] : queues) qnames.push_back(q);
     sort(qnames.begin(), qnames.end());
     for (auto &q : qnames) Append(code, "    gs_qinit(&", q, ");\n");
-    Append(code, "    gs_entry_state = 2;\n    gs_gl = &gs_globals_main;\n",
+    Append(code, "    gs_gl = &gs_globals_main;\n",
            locality_init, "    gs_init_globals();\n");
-    Append(code, "    gs_program_initialized = 1;\n}\n\n");
+    Append(code, "    gs_program_initialized = 1;\n    gs_entry_state = GS_ENTRY_RUNNING;\n}\n\n");
     // A C host starts the program here: its globals, then fn main() if there
     // is one, which may call the exports and can hold the host's own setup.
     // It ends the program with goose_exit, which gives back what the start
@@ -1156,10 +1164,10 @@ inline void CodeGen::EmitProgramInit() {
         Append(code, hostexport, "void goose_init(int argc, char **argv) {\n"
                      "    if (gs_program_initialized) return;\n"
                      "    gs_program_init(argc, argv);\n",
-                     MainCall(), "    gs_entry_state = 1;\n}\n\n");
+                     MainCall(), "    gs_entry_state = GS_ENTRY_IDLE;\n}\n\n");
         Append(code, hostexport, "void goose_exit(void) {\n"
                      "    if (!gs_program_initialized) return;\n"
-                     "    gs_entry_state = 0;\n"
+                     "    gs_entry_state = GS_ENTRY_NONE;\n"
                      "    gs_rt_stop();\n"
                      "    gs_aligned_free(gs_stks);\n"
                      "    gs_stks = NULL;\n"
@@ -1242,40 +1250,61 @@ inline void CodeGen::EmitExports() {
         if (!refusal) {
             refusal = true;
             Append(code, "static GS_NORETURN void gs_export_refused(const char *reentered) {\n"
-                         "    if (!gs_program_initialized)\n"
-                         "        gs_panic(\"goose_init must be called before exported functions\");\n"
-                         "    if (!gs_entry_state)\n"
-                         "        gs_panic(\"exported functions must be called on the thread the "
-                         "program started on (goose_init's)\");\n"
+                         "    if (gs_entry_state == GS_ENTRY_NONE)\n"
+                         "        gs_panic(\"goose_init must be called before exported functions, "
+                         "and exports must run on the initializing thread\");\n"
+                         "    if (gs_entry_state == GS_ENTRY_INITIALIZING)\n"
+                         "        gs_panic(\"exported functions cannot be called during global initialization\");\n"
                          "    gs_panic(reentered);\n"
                          "}\n\n");
         }
+        auto eligible = !ast.callback_externs.empty() && sf->callback_refusal.empty();
+        auto prior = Unique("gs_prior_entry");
+        auto rf = eligible && !fromids.empty() ? Unique("gs_prior_rf") : string();
+        auto reason = cat("export fn ", sf->name,
+                          " was called by C that Goose code called, before it returned");
+        auto restore = cat(
+            rf.empty() ? string() : cat("    if (", prior, " == GS_ENTRY_NATIVE) gs_rf = ", rf, ";\n"),
+            "    gs_entry_state = ", prior, ";\n");
         Append(code, hostexport, ret, " ", sf->cname, "(", params, ") {\n"
-                     "    if (gs_entry_state != 1)\n"
-                     "        gs_export_refused(\"export fn ", sf->name, " was called by C that "
-                     "Goose code called, before it returned; only a C host may call an export, "
-                     "between its calls into Goose\");\n"
-                     "    gs_entry_state = 2;\n");
+                     "#if defined(GS_EMBEDDED_JIT)\n"
+                     "    if (!gs_jit_on_main_thread())\n"
+                     "        gs_panic(\"exported functions must run on the initializing thread\");\n"
+                     "#endif\n"
+                     "    int ", prior, " = gs_entry_state;\n"
+                     "    if (", prior, " == GS_ENTRY_WORKER)\n"
+                     "        gs_export_refused(", CStr(cat(reason, "; callback entry from a Goose worker is unsupported")), ");\n"
+                     "    if (", prior, " != GS_ENTRY_IDLE",
+                     eligible ? cat(" && ", prior, " != GS_ENTRY_NATIVE") : "", ")\n"
+                     "        gs_export_refused(", CStr(cat(reason,
+                        sf->callback_refusal.empty()
+                            ? "; callback requires a selected --callback-extern call"
+                            : cat("; callback is ineligible: ", sf->callback_refusal))), ");\n"
+                     "    gs_entry_state = GS_ENTRY_RUNNING;\n");
+        if (!rf.empty())
+            Append(code, "    int32_t ", rf, " = 0;\n"
+                         "    if (", prior, " == GS_ENTRY_NATIVE) { ", rf,
+                         " = gs_rf; gs_rf = 0; }\n");
         if (returnslice) {
             auto value = Unique("gs_export_result");
             Append(code, "    if (!", outlen,
                    ") gs_panic(\"exported slice length pointer is null\");\n");
             Append(code, "    ", CT(sp->rets[0]), " ", value, " = ", si.cname, "(", args,
-                   ");\n"
-                   "    gs_entry_state = 1;\n"
+                   ");\n",
+                   restore,
                    "    *", outlen, " = ", value, ".len;\n"
                    "    return (const uint8_t *)", value, ".data;\n");
         } else if (sp->rets.empty()) {
-            Append(code, "    ", si.cname, "(", args, ");\n    gs_entry_state = 1;\n");
+            Append(code, "    ", si.cname, "(", args, ");\n", restore);
         } else if (!outres.empty()) {
             Append(code, "    ", CT(sp->rets[0]), " ", outres, ";\n",
                    "    ", si.cname, "(", args, ");\n",
-                   "    gs_entry_state = 1;\n"
+                   restore,
                    "    return ", outres, ";\n");
         } else {
             auto value = Unique("gs_export_result");
             Append(code, "    ", CT(sp->rets[0]), " ", value, " = ", si.cname, "(", args, ");\n",
-                   "    gs_entry_state = 1;\n"
+                   restore,
                    "    return ", value, ";\n");
         }
         Append(code, "}\n\n");

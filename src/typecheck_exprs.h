@@ -793,6 +793,7 @@ inline Node *TypeCheck::AutoRef(Node *n, Val &v, bool writes) {
     auto u = ast.New<Unary>(n->line, T_BITAND, n);
     u->synth = true;
     SlotRoots(v);
+    if (writes && v.writable) NoteCallbackWrite(v, n->line, "implicit reference");
     v.type = ast.RefTo(ast.PlainOf(StorageType(v)), n->line);
     v.type->cq = !v.writable;   // The reference carries a const value's qualifier.
     v.lvalue = false;

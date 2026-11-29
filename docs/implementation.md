@@ -6624,22 +6624,28 @@ workers running, which the process ends. Where programs share a runtime
 object, `gs_rt_start` refuses to start one while another's regions are
 live, rather than forget them.
 
-**Entering through an export.** An export's wrapper calls its function at
-`gs_sp` 0, which reads the tops of the thread's stacks from memory. Goose
-code that is running may still hold those tops in locals (§6.10), so the
-export is only entered while no Goose code runs on the thread. A per-thread
-`gs_entry_state` says where the thread stands: 0 on a thread other than the
-one the program started on (and before `goose_init`, or after
-`goose_exit`), 1 there while no Goose code runs, and 2 while it does.
-`gs_program_init` sets 2 before the globals' initializers run, `goose_init`
-sets 1 once `main` returns, `goose_exit` sets 0, and a worker's thunk sets 2
-on its own thread. The wrapper requires 1, holds 2 around the call, and
-otherwise reports why through `gs_export_refused`, which is all an export
-call costs beyond the call itself. Where the program uses no threads,
-`GS_TLS` is empty and the state is one for the process, so a call from
-another thread is not told apart. An `extern fn` that names an export's own
-C symbol, which would make the same call from Goose code, is refused by the
-checker (`CheckExport`).
+**Entering through an export.** Each wrapper calls its specialization at
+`gs_sp` 0. `MainRoots` includes every export when sizing the initializing
+thread's stack block. Entry can come from the idle C host or, for an
+eligible export, from a selected native call. The wrapper holds
+`GS_ENTRY_RUNNING` around its call and restores the saved state on return.
+`gs_entry_state` is thread-local in native builds, including programs with
+no workers. The embedded TinyCC backend checks the thread in its hosted
+runtime before accessing the generated program's entry state. Global
+initialization and worker execution have their own states and cannot
+open a callback window. An `extern fn` naming an export's C symbol is
+refused by `CheckExport`.
+
+`ResolveCallbackExterns` marks selected declarations as `readsalltops`.
+`CollectSpecs` propagates that effect through callers. `EmitExternCall`
+snapshots arguments, flushes cached tops and lengths, switches from running
+Goose to `GS_ENTRY_NATIVE` for the call, restores the prior entry state,
+and reloads cached positions. Each callback uses ordinary scope cleanup on
+the existing stack block. If the program emits `gs_rf`, the wrapper saves
+it and clears it for the callback, then restores it on return. The
+pre-optimization eligibility check excludes users and targets of
+nonlocal-return channels, including channels that hold a payload before the
+flag is set.
 
 **Native stacks.** Recursion consumes only the native call stack (spec
 §7.8), whose size is set when its thread starts. A worker reserves

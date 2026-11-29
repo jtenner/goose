@@ -3609,14 +3609,8 @@ function. It initializes the runtime and the globals and then runs the Goose
 start-up code; exported functions may be called from it. A second call does
 nothing. Initialization is idempotent on the initializing thread; exported
 calls and mutable Goose globals are not thread-safe and must remain on that
-thread. Only the C host calls an export through its C symbol, between its
-calls into Goose. C that Goose code called (an `extern fn`, from `main`, a
-worker or a global's initializer) calling an export before it returns is a
-runtime error, since the export would run over the data stacks of the Goose
-code that is still running. In a program that starts threads, a call on a
-thread other than the initializing one is a runtime error too. An `extern
-fn` whose C symbol is one of the program's exports is a compile error: Goose
-code calls the export as the Goose function it is. `--header` requires
+thread. An `extern fn` whose C symbol is one of the program's exports is
+a compile error. Goose calls the export as a Goose function. `--header` requires
 generated C output and at least one export, and
 writes declarations and the required packed C type definitions for the
 exported API.
@@ -3640,6 +3634,102 @@ reserve (`main`, `goose_init`, `goose_exit`, or a name beginning with `gs_`).
 The wrapper calls the normal generated Goose specialization, not its hidden
 internal C signature. This keeps Goose's stack argument and other compiler
 implementation details out of the function's public C signature.
+
+#### Synchronous native callbacks
+
+Pass `--callback-extern <C-symbol>` to `goose++ build`, `goose++ run`, C
+emission, or `goose++ check`. The name matches the actual C symbol of an
+`extern fn`, including the spelling after `= "symbol"` or in an extern
+library block. Matching is case-sensitive and covers declarations in the
+whole program, including imports and unused declarations. Unknown symbols
+and symbols shared by multiple declarations are errors. Repeat the option
+for different symbols. Selecting the same symbol twice has the same effect
+as selecting it once. Calls from locality-group code require their
+stack-independent ABI and cannot use a selected extern.
+
+When initialized Goose code calls a selected extern on the initializing
+thread, that native call can invoke eligible exports before returning.
+The caller's live data remains in place. A callback can build temporary
+strings and arrays, and can open a nested callback window through another
+selected extern. A native call reached from a callback needs its own
+selection. Ordinary idle C-host calls continue to use the regular export ABI.
+
+The callback subset limits arguments, results, and outside state.
+
+- Numeric and Boolean scalars, recursively flat fixed values, plain
+  references to flat fixed values, and flat slices as arguments. Growable
+  array references, root owners, pool capabilities, and optional and
+  relative references are outside this subset.
+- Void, scalar and recursively flat fixed results passed by value.
+- Access to numeric and Boolean scalar globals and to compiler-proven
+  immutable static data. For a fixed `let` table without a `const` qualifier,
+  the compiler checks the whole program for writes and escaping writable
+  aliases, and requires any references it holds to lead only to static data.
+
+These rules apply through the export's typed call graph, including
+dispatch, formatting overloads, function values, and deferred code.
+Use of a nonlocal-return channel anywhere in that graph disqualifies the
+export, even when a return's source and target are both in the graph.
+The wrapper reports an eligibility failure if native code tries to use
+that export as a callback.
+
+The initializing thread can enter after global initialization completes.
+Calls from foreign threads or Goose workers and calls before or during
+global initialization are refused. Native code must make each callback
+synchronously within the selected call. Signal handlers, delayed
+callbacks and nonlocal transfers across the boundary, such as C
+`longjmp` or a C++ exception through Goose, are outside the contract.
+The native code must honor §7.10's storage and lifetime rules, including
+the lifetime of callback arguments and of Goose temporaries passed to an
+extern. Listing an extern leaves those obligations with its implementation.
+
+This program opens two nested windows. Save the Goose file as
+`nested.goose`.
+
+```goose
+extern fn call_outer(n: i64) -> i64;
+extern fn call_inner(n: i64) -> i64;
+
+export fn inner(n: i64) -> i64 {
+    let text = str("inner ", n);
+    return text.len;
+}
+
+export fn outer(n: i64) -> i64 {
+    let text = str("outer ", n);
+    let len = call_inner(n);
+    return text.len + len;
+}
+
+fn main() {
+    let text = str("caller ", 42);
+    let len = call_outer(42);
+    print(text, " / ", len);
+}
+```
+
+Save the native adapters as `nested.h`.
+
+```c
+#include <stdint.h>
+int64_t outer(int64_t n);
+int64_t inner(int64_t n);
+static inline int64_t call_outer(int64_t n) { return outer(n); }
+static inline int64_t call_inner(int64_t n) { return inner(n); }
+```
+
+The sidecar `nested.build` supplies the header.
+
+```text
+c_headers = ["nested.h"];
+```
+
+```sh
+goose++ build -O2 --callback-extern call_outer --callback-extern call_inner nested.goose
+./nested
+```
+
+The program prints `caller 42 / 16`.
 
 ### 7.12 `simd fn`: versions per instruction set
 
