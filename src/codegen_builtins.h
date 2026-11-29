@@ -214,6 +214,79 @@ inline vector<string> CodeGen::EmitBuiltin(Call *c, Dst d0) {
             default: assert(false);
         }
     }
+    if (c->builtin >= B_LOCALITY_LOAD && c->builtin <= B_UNSAFE_LOCALITY_BASE) {
+        if (!locality || locality->groups.empty() || localitygroup)
+            Fail(ln, "locality image operations require a native program with a declared locality group");
+        auto bk = c->builtin;
+        auto entry = bk == B_LOCALITY_ENTRY;
+        string owner;
+        if (entry) owner = Snapshot(an[0]->exprtype, GenPure(an[0]));
+        auto n = an[entry ? 1 : 0];
+        auto key = Snapshot(n->exprtype, GenPure(n));
+        auto out = T();
+        if (entry) {
+            usesthreads = true;
+            auto ok = T(); L("uint8_t ", ok, ";");
+            L("gs_shared_cap ", out, " = gs_locality_entry(", owner, ", ", key, ".data, ", key, ".len, &", ok, ");");
+            return {out, ok};
+        }
+        auto image = T();
+        L("const gs_locality_image *", image, " = gs_locality_find(", key, ".data, ", key, ".len);");
+        if (bk == B_LOCALITY_LOAD) {
+            usesthreads = true;
+            auto ok = T(); L("uint8_t ", ok, ";");
+            L("gs_shared_cap ", out, " = gs_locality_load(", image, ", &", ok, ");");
+            return {out, ok};
+        }
+        if (bk == B_UNSAFE_LOCALITY_BASE)
+            return {cat("(", image, " ? (uint64_t)(uintptr_t)", image, "->static_base : 0)")};
+        auto text = T();
+        L("const char *", text, " = ", image, " ? ", image, "->manifest : \"\";");
+        L(CT(c->rettypes[0]), " ", out, " = {(uint8_t *)", text, ", (int64_t)strlen(", text, ")};");
+        return {out};
+    }
+    if (c->builtin >= B_PAGE_SIZE && c->builtin <= B_UNSAFE_PAGE_SLICE) {
+        usesthreads = true;
+        auto bk = c->builtin;
+        if (bk == B_PAGE_SIZE) return {"gs_native_page_size()"};
+        vector<string> a;
+        size_t nargs = an.size();
+        if (bk == B_PAGE_COMMIT || bk == B_PAGE_PROTECT || bk == B_PAGE_BORROW ||
+            bk == B_UNSAFE_PAGE_SLICE) nargs--;
+        for (size_t i = 0; i < nargs; i++) a.push_back(Snapshot(an[i]->exprtype, GenPure(an[i])));
+        auto out = T();
+        if (bk == B_PAGE_ALLOCATE || bk == B_PAGE_RESERVE) {
+            auto ok = T(); L("uint8_t ", ok, ";");
+            L("gs_shared_cap ", out, " = gs_page_allocate(", a[0], ", ",
+              bk == B_PAGE_ALLOCATE ? 1 : 0, ", &", ok, ");");
+            return {out, ok};
+        }
+        if (bk == B_UNSAFE_PAGE_ADDRESS) {
+            L("uint64_t ", out, " = gs_unsafe_page_address(", a[0], ", ", a[1], ", ", LocArgs(ln), ");");
+            return {out};
+        }
+        if (bk == B_UNSAFE_PAGE_SLICE) {
+            auto len = T(), ptr = T();
+            L("int64_t ", len, ";");
+            L("void *", ptr, " = gs_unsafe_page_slice(", a[0], ", sizeof(", CT(c->qtype), "), ",
+              c->memory_order == 2 ? 1 : 0, ", &", len, ", ", LocArgs(ln), ");");
+            L(CT(c->rettypes[0]), " ", out, " = {", ptr, ", ", len, "};");
+            return {out};
+        }
+        if (bk == B_PAGE_BORROW || bk == B_PAGE_EXEC_LEASE) {
+            auto ok = T(); L("uint8_t ", ok, ";");
+            L("gs_shared_cap ", out, " = gs_page_borrow(", a[0], ", ", a[1], ", ", a[2], ", ",
+              bk == B_PAGE_BORROW ? cat("sizeof(", CT(c->qtype), ")") : "1", ", ",
+              bk == B_PAGE_BORROW ? cat(c->memory_order) : "GS_PAGE_EXEC", ", &", ok, ");");
+            return {out, ok};
+        }
+        static const char *actions[] = {"GS_PAGE_COMMIT", "GS_PAGE_PROTECT",
+                                         "GS_PAGE_DECOMMIT", "GS_PAGE_PUBLISH"};
+        L("uint8_t ", out, " = gs_page_change(", a[0], ", ", a[1], ", ", a[2], ", ",
+          actions[bk - B_PAGE_COMMIT], ", ",
+          bk <= B_PAGE_PROTECT ? c->memory_order : 0, ");");
+        return {out};
+    }
     if (c->builtin >= B_UNSAFE_ATOMIC_LOCKFREE && c->builtin <= B_UNSAFE_ATOMIC_CAS) {
         auto bk = c->builtin;
         bool u32 = c->qtype->intstorage == IS_U32;

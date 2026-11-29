@@ -249,8 +249,10 @@ struct Optimizer {
         auto mainsf = ast.MainFunction();
         if (mainsf && !mainsf->specs.empty()) Reach(mainsf->specs[0]);
         for (auto sf : ast.functions)
-            if ((sf->isthread || sf->isexport || (benchmark && sf->isbench)) &&
-                !sf->specs.empty()) Reach(sf->specs[0]);
+            if (!sf->locality.empty()) {
+                for (auto sp : sf->specs) Reach(sp);
+            } else if ((sf->isthread || sf->isexport || (benchmark && sf->isbench)) &&
+                       !sf->specs.empty()) Reach(sf->specs[0]);
         ast.ForEachRootTree([&](Node *n) { ReachTree(n); });
     }
 
@@ -587,7 +589,7 @@ struct Optimizer {
         depth = 1;   // In the body of the C function that sets the globals up.
         for (auto &i : g->inits) i = Opt(i);
         depth = 0;
-        if (g->names.size() == 1 && g->inits.size() == 1 && !g->defs.empty()) {
+        if (g->locality.empty() && g->names.size() == 1 && g->inits.size() == 1 && !g->defs.empty()) {
             auto d = g->defs[0];
             auto lit = AsLiteral(g->inits[0]);
             if (lit && Unwritten(facts, d))
@@ -802,6 +804,10 @@ struct Inliner {
 inline Node *Optimizer::TryInline(Call *c) {
     if (!caninline || !c->spec || c->builtin >= 0 || !c->dispatch.empty()) return nullptr;
     auto K = c->spec;
+    // Group entries are retained, and the native compiler can optimize
+    // their calls within the group's translation unit. Goose's use counts
+    // also include the host, so they cannot decide inlining here.
+    if (!K->sf->locality.empty() || (curspec && !curspec->sf->locality.empty())) return nullptr;
     auto &info = inlineinfo[K];
     if (!K->live || !K->body) return nullptr;
     auto ncuhere = loopdepth > 0 && !colddepth ? ncu * LOOPNCU : ncu;

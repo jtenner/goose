@@ -623,6 +623,11 @@ inline void FunVal::Dump(string &s, int ind) const {
 }
 
 inline void VarDecl::Dump(string &s, int ind) const {
+    if (!locality.empty()) {
+        s += "locality_member(";
+        EscapeString(s, locality, '"');
+        s += ") ";
+    }
     if (align > 1) Append(s, "align(", align, ") ");
     if (reusable) s += reusable == RU_SLICES ? "reusable[] " : "reusable ";
     s += isconst ? "const " : isvar ? "var " : "let ";
@@ -694,6 +699,11 @@ inline void DumpFields(string &s, const vector<Field> &fields, int ind) {
 }
 
 inline void FnDecl::Dump(string &s, int ind) const {
+    if (!sf->locality.empty()) {
+        s += "locality_member(";
+        EscapeString(s, sf->locality, '"');
+        s += ") ";
+    }
     if (sf->isconstfn) s += "const ";
     if (sf->isbench) { s += "bench "; EscapeString(s, sf->benchlabel, '"'); s += " "; }
     if (sf->isdeprecated) {
@@ -788,6 +798,17 @@ inline void AliasDecl::Dump(string &s, int) const {
 }
 
 inline void Ast::Dump(string &s) const {
+    for (auto &d : locality_directives) {
+        static const char *names[] = {"locality_config", "locality_place", "locality_slot", "locality_import"};
+        Append(s, names[d.kind], "(");
+        EscapeString(s, d.group, '"');
+        if (d.kind == LocalityDirective::Place || d.kind == LocalityDirective::Import) {
+            s += ", ";
+            EscapeString(s, d.symbol, '"');
+        }
+        for (auto value : d.values) Append(s, ", ", value);
+        s += ");\n";
+    }
     // The members of an extern block (§7.10) are consecutive declarations
     // with its library, printed back inside the block; two blocks of one
     // library in a row print as one, which declares the same.

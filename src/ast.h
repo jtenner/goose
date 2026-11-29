@@ -1479,6 +1479,7 @@ NODE(VarDecl)
     bool isglobal = false;
     bool byref = false;         // `x .= e`: bound by reference, no decay (§3.8).
     bool inline_arg = false;    // Synthesized call argument: caller-scope storage.
+    string locality;            // Native placement group for a top-level declaration.
     string_view ns;             // A global's namespace ("" = global; docs/design/namespaces.md).
     string_view doc;            // The comment lines above it (Lexer::doc).
     vector<string_view> names;  // let a, b = f();
@@ -1535,6 +1536,7 @@ struct SFunction {
     string_view name;           // The leaf name, as lexical lookups and diagnostics use it.
     string_view ns;             // Its namespace, "" for the global one (docs/design/namespaces.md).
     string_view qname;          // `ns::name`, or just name in the global namespace; interned in Ast.
+    string locality;
     Line line;
     Line end;                   // One past the declaration's last byte (its `}` or `;`).
     string_view doc;            // The comment lines above it (Lexer::doc).
@@ -2570,6 +2572,13 @@ struct Package {
 };
 
 struct Ast {
+    struct LocalityDirective {
+        enum Kind { Config, Place, Slot, Import } kind;
+        Line line;
+        string group, symbol;
+        vector<int64_t> values;
+    };
+    vector<LocalityDirective> locality_directives;
     // Non-null only while specializing a const-for fragment. Ordinary clones
     // retain templates; expansion clones substitute lexically bound uses.
     ExpansionClone *expansionclone = nullptr;

@@ -122,6 +122,21 @@ inline int RecvKindOf(TypeExpr *t) {
     F(B_MEMORY_READ, "memory_read", 3, 3, "", "", 0, "", BF_TYARGS) \
     F(B_MEMORY_WRITE, "memory_write", 4, 4, "", "", 0, "", BF_TYARGS) \
     F(B_MEMORY_COPY, "memory_copy", 5, 5, "", "", 0, "", 0) \
+    F(B_PAGE_SIZE, "page_size", 0, 0, "", "", 0, "", 0) \
+    F(B_PAGE_ALLOCATE, "page_allocate", 1, 1, "", "", 0, "", 0) \
+    F(B_PAGE_RESERVE, "page_reserve", 1, 1, "", "", 0, "", 0) \
+    F(B_PAGE_COMMIT, "page_commit", 4, 4, "", "", 0, "", 0) \
+    F(B_PAGE_PROTECT, "page_protect", 4, 4, "", "", 0, "", 0) \
+    F(B_PAGE_DECOMMIT, "page_decommit", 3, 3, "", "", 0, "", 0) \
+    F(B_PAGE_PUBLISH, "page_publish", 3, 3, "", "", 0, "", 0) \
+    F(B_PAGE_BORROW, "page_borrow", 4, 4, "", "", 0, "", BF_TYARGS) \
+    F(B_PAGE_EXEC_LEASE, "page_exec_lease", 3, 3, "", "", 0, "", 0) \
+    F(B_UNSAFE_PAGE_ADDRESS, "unsafe_page_address", 2, 2, "", "", 0, "", 0) \
+    F(B_UNSAFE_PAGE_SLICE, "unsafe_page_slice", 2, 2, "", "", 0, "", BF_TYARGS) \
+    F(B_LOCALITY_LOAD, "locality_load", 1, 1, "", "", 0, "", 0) \
+    F(B_LOCALITY_ENTRY, "locality_entry", 2, 2, "", "", 0, "", 0) \
+    F(B_LOCALITY_MANIFEST, "locality_manifest", 1, 1, "", "", 0, "", 0) \
+    F(B_UNSAFE_LOCALITY_BASE, "unsafe_locality_base", 1, 1, "", "", 0, "", 0) \
     F(B_PRINT,            "print",            0, 99,   "",   "",  0,              "",            0) \
     F(B_STR,              "str",              0, 99,   "",   "",  0,              "",            0) \
     F(B_FORMAT,           "format",           1, 99,   "",   "",  BR_GROWABLE,    "format into", BF_MEMBER | BF_WRITE) \
@@ -280,6 +295,21 @@ inline constexpr BuiltinDoc builtindocs[] = {
     { B_MEMORY_READ, "memory_read<T>(access: SharedAccess, offset, big_endian: bool) -> T", "Reads a fixed-width integer from borrowed shared storage." },
     { B_MEMORY_WRITE, "memory_write<T>(access: SharedAccess, offset, value: T, big_endian: bool)", "Writes a fixed-width integer to borrowed shared storage." },
     { B_MEMORY_COPY, "memory_copy(dst: SharedAccess, dst_offset, src: SharedAccess, src_offset, size)", "Copies a range between shared borrows." },
+    { B_PAGE_SIZE, "page_size() -> u64", "Returns the operating system's base protection page size in bytes." },
+    { B_PAGE_ALLOCATE, "page_allocate(page_count: u64) -> SharedOwner, bool", "Maps read/write pages with initially zero contents." },
+    { B_PAGE_RESERVE, "page_reserve(page_count: u64) -> SharedOwner, bool", "Reserves inaccessible native address space." },
+    { B_PAGE_COMMIT, "page_commit(owner: SharedOwner, first_page: u64, page_count: u64, permission: const u8[:]) -> bool", "Commits reserved pages with compile-time ReadOnly or ReadWrite permission." },
+    { B_PAGE_PROTECT, "page_protect(owner: SharedOwner, first_page: u64, page_count: u64, permission: const u8[:]) -> bool", "Changes committed data pages to compile-time ReadOnly or ReadWrite permission." },
+    { B_PAGE_DECOMMIT, "page_decommit(owner: SharedOwner, first_page: u64, page_count: u64) -> bool", "Revokes access to the pages and discards their contents." },
+    { B_PAGE_PUBLISH, "page_publish(owner: SharedOwner, first_page: u64, page_count: u64) -> bool", "Synchronizes the instruction cache and seals writable pages read/execute." },
+    { B_PAGE_BORROW, "page_borrow<T>(owner: SharedOwner, byte_offset: u64, element_count: u64, permission: const u8[:]) -> SharedAccess, bool", "Pins a typed range of committed data with compile-time ReadOnly or ReadWrite permission." },
+    { B_PAGE_EXEC_LEASE, "page_exec_lease(owner: SharedOwner, byte_offset: u64, byte_count: u64) -> SharedAccess, bool", "Pins a range of published executable bytes." },
+    { B_UNSAFE_PAGE_ADDRESS, "unsafe_page_address(mapping, byte_offset: u64) -> u64", "Returns a process address relative to a page owner or executable lease." },
+    { B_UNSAFE_PAGE_SLICE, "unsafe_page_slice<T>(pin: SharedAccess, permission: const u8[:]) -> T[:]", "Obtains a typed slice rooted in a named page pin. ReadOnly yields a const slice. Keep the pin live while using the slice." },
+    { B_LOCALITY_LOAD, "locality_load(group: const u8[:]) -> SharedOwner, bool", "Loads a fresh instance of a mapped locality group." },
+    { B_LOCALITY_ENTRY, "locality_entry(owner: SharedOwner, name: const u8[:]) -> SharedAccess, bool", "Leases a published function by qualified name or full specialization signature." },
+    { B_LOCALITY_MANIFEST, "locality_manifest(group: const u8[:]) -> const u8[:]", "Returns the embedded placement manifest or an empty slice for an unknown group." },
+    { B_UNSAFE_LOCALITY_BASE, "unsafe_locality_base(group: const u8[:]) -> u64", "Returns the process address of a static locality group or zero if none matches." },
     { B_PRINT, "print(values...)", "Writes the arguments' text and a newline to standard output as a single write." },
     { B_STR, "str(values...) -> u8[>..]", "Returns the arguments' text as a fresh `u8[>..]`, built at its destination." },
     { B_FORMAT, "format(out, values...)", "Appends the arguments' text to `out`, any growable `u8` array." },

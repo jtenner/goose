@@ -5256,6 +5256,35 @@ implementation refuses it on all mutable anonymous mappings and permits it
 only on read-only file mappings. POSIX exposes the available `madvise` actions;
 the current Windows backend reports advice unsupported.
 
+### 11.6 Owned native pages
+
+The page intrinsics extend `SharedOwner` with anonymous native mappings.
+`page_allocate`, `page_reserve`, `page_commit`, `page_protect`,
+`page_decommit`, and `page_publish` express mapping ranges in units of
+`page_size()`. `page_borrow<T>` checks a byte offset and an element count,
+and returns a `SharedAccess` pin. The standard library's scoped
+`memory::with_read_view` and `memory::with_write_view` use the normal
+slice lifetime and bounds rules. Pin lifetimes prevent invalidating
+permission changes and mapping release. Publication seals writable pages
+as read/execute after instruction-cache synchronization. Native address
+queries and calls through native entry addresses are explicitly unsafe.
+The [native memory reference](native_memory.md#owned-native-pages) defines
+the full signatures, ranges and failure behavior.
+
+### 11.7 Native locality groups
+
+`locality("group");` is a file default for native function and data members.
+The contextual `locality_member("group")` prefix supplies a declaration's
+membership, with an empty name excluding it from its file's default.
+`locality_config`, `locality_place`, `locality_slot`, and `locality_import`
+are top-level placement and dependency declarations. A group compiles
+independently and preserves its instructions and group-relative layout
+for identical group inputs and target settings, excluding relocation
+values. A build emits an actual placement manifest. Static and mapped
+images use the same group model and keep writable and executable ranges
+on separate protection pages. The [locality reference](locality.md)
+defines the declarations, image intrinsics, constraints, and target ABI.
+
 ## 12. Builtins, the standard library, and what v1 leaves out
 
 The language's own functions:
@@ -5290,6 +5319,21 @@ The language's own functions:
 | `memory_read<T>(access: SharedAccess, offset, big_endian: bool) -> T` | Reads a fixed-width integer from borrowed shared storage. (§11.4) |
 | `memory_write<T>(access: SharedAccess, offset, value: T, big_endian: bool)` | Writes a fixed-width integer to borrowed shared storage. (§11.4) |
 | `memory_copy(dst: SharedAccess, dst_offset, src: SharedAccess, src_offset, size)` | Copies a range between shared borrows. (§11.4) |
+| `page_size() -> u64` | Returns the operating system's base protection page size in bytes. (§11.6) |
+| `page_allocate(page_count: u64) -> SharedOwner, bool` | Maps read/write pages with initially zero contents. (§11.6) |
+| `page_reserve(page_count: u64) -> SharedOwner, bool` | Reserves inaccessible native address space. (§11.6) |
+| `page_commit(owner: SharedOwner, first_page: u64, page_count: u64, permission: const u8[:]) -> bool` | Commits reserved pages with compile-time ReadOnly or ReadWrite permission. (§11.6) |
+| `page_protect(owner: SharedOwner, first_page: u64, page_count: u64, permission: const u8[:]) -> bool` | Changes committed data pages to compile-time ReadOnly or ReadWrite permission. (§11.6) |
+| `page_decommit(owner: SharedOwner, first_page: u64, page_count: u64) -> bool` | Revokes access to the pages and discards their contents. (§11.6) |
+| `page_publish(owner: SharedOwner, first_page: u64, page_count: u64) -> bool` | Synchronizes the instruction cache and seals writable pages read/execute. (§11.6) |
+| `page_borrow<T>(owner: SharedOwner, byte_offset: u64, element_count: u64, permission: const u8[:]) -> SharedAccess, bool` | Pins a typed range of committed data with compile-time ReadOnly or ReadWrite permission. (§11.6) |
+| `page_exec_lease(owner: SharedOwner, byte_offset: u64, byte_count: u64) -> SharedAccess, bool` | Pins a range of published executable bytes. (§11.6) |
+| `unsafe_page_address(mapping, byte_offset: u64) -> u64` | Returns a process address relative to a page owner or executable lease. (§11.6) |
+| `unsafe_page_slice<T>(pin: SharedAccess, permission: const u8[:]) -> T[:]` | Obtains a typed slice rooted in a named page pin. ReadOnly yields a const slice. Keep the pin live while using the slice. (§11.6) |
+| `locality_load(group: const u8[:]) -> SharedOwner, bool` | Loads a fresh instance of a mapped locality group. (§11.7) |
+| `locality_entry(owner: SharedOwner, name: const u8[:]) -> SharedAccess, bool` | Leases a published function by qualified name or full specialization signature. (§11.7) |
+| `locality_manifest(group: const u8[:]) -> const u8[:]` | Returns the embedded placement manifest or an empty slice for an unknown group. (§11.7) |
+| `unsafe_locality_base(group: const u8[:]) -> u64` | Returns the process address of a static locality group or zero if none matches. (§11.7) |
 | `shared_map_readonly(path: const u8[:], size) -> SharedOwner, bool` | Opens a read-only file mapping of the requested positive size and reports success. (§11.4) |
 | `shared_page_advice(view: SharedView, offset, size, advice: const u8[:]) -> bool, bool` | Applies page advice to a shared range and returns whether the advice is supported and whether it was applied. (§11.4) |
 | `memory_read_bytes(access: SharedAccess, offset, dst: u8[:])` | Copies shared bytes into the writable destination slice. (§11.4) |

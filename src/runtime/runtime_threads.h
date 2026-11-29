@@ -28,6 +28,7 @@ static int64_t gs_os_threads(void) {
 #else
 #include <unistd.h>
 #ifdef __linux__
+#include <sys/personality.h>
 #include <sys/syscall.h>
 #endif
 /* The CPUs the process may run on, which taskset or a cgroup cpuset can make
@@ -981,6 +982,7 @@ GS_API void gs_rt_stop(void) {
 #define GS_SH_ATOMIC64 5
 #define GS_SH_POINTER_OBJECT 6
 #define GS_SH_POINTER 7
+#define GS_SH_PAGE_EXEC 8
 #define GS_SHARED_QUEUE_ACTOR INT64_MIN
 #define GS_SHARED_PENDING_ACTOR (INT64_MIN + 1)
 #ifdef GS_SEPARATE_RUNTIME
@@ -1037,12 +1039,16 @@ static GS_NORETURN void gs_shared_bad(const char *msg, const char *file, int lin
     gs_mutex_unlock(&gs_shared_mutex);
     gs_abort_msg((const uint8_t *)msg, (int64_t)strlen(msg), file, line);
 }
+static gs_shared_record *gs_shared_find(gs_shared_cap c) {
+    if (!c.generation || c.slot >= gs_shared_highwater) return NULL;
+    gs_shared_record *r = gs_shared_at(c.slot);
+    return r->kind && r->generation == c.generation ? r : NULL;
+}
 static gs_shared_record *gs_shared_get(gs_shared_cap c, const char *file, int line) {
     if (!c.generation || c.slot >= gs_shared_highwater)
         gs_shared_bad("invalid shared capability", file, line);
-    gs_shared_record *r = gs_shared_at(c.slot);
-    if (!r->kind || r->generation != c.generation)
-        gs_shared_bad("closed or stale shared capability", file, line);
+    gs_shared_record *r = gs_shared_find(c);
+    if (!r) gs_shared_bad("closed or stale shared capability", file, line);
     return r;
 }
 static void gs_shared_bounds(uint64_t off, uint64_t n, uint64_t size,
@@ -1078,14 +1084,14 @@ static gs_shared_cap gs_shared_finish(uint64_t i, int kind) {
     gs_shared_cap c = { i, r->identity };
     return c;
 }
-static void gs_shared_unmap(uint64_t allocation) {
+static int gs_shared_unmap(uint64_t allocation) {
     gs_shared_record *r = gs_shared_at(allocation);
 #ifdef _WIN32
-    if (r->filemap) UnmapViewOfFile(r->data);
-    else VirtualFree(r->data, 0, MEM_RELEASE);
+    if (r->filemap ? !UnmapViewOfFile(r->data) : !VirtualFree(r->data, 0, MEM_RELEASE)) return 0;
 #else
-    munmap(r->data, (size_t)r->size);
+    if (munmap(r->data, (size_t)r->size)) return 0;
 #endif
+    free(r->pages);
     for (uint64_t i = 0; i < gs_shared_highwater; i++) {
         gs_shared_record *v = gs_shared_at(i);
         if (v->kind && v->allocation == allocation) {
@@ -1093,6 +1099,7 @@ static void gs_shared_unmap(uint64_t allocation) {
             v->kind = 0;
         }
     }
+    return 1;
 }
 GS_API gs_shared_cap gs_shared_alloc(uint64_t size, uint8_t *ok) {
     gs_shared_cap invalid = {0, 0}; *ok = 0;
@@ -1121,6 +1128,305 @@ GS_API gs_shared_cap gs_shared_alloc(uint64_t size, uint8_t *ok) {
     r->allocation = i; r->size = size; r->data = data; r->actor = gs_current_thread_id;
     gs_shared_cap c = gs_shared_finish(i, GS_SH_OWNER);
     gs_mutex_unlock(&gs_shared_mutex); *ok = 1; return c;
+}
+static int gs_shared_pin_conflicts(uint64_t allocation, uint64_t off, uint64_t size, int reader) {
+    for (uint64_t i = 0; i < gs_shared_highwater; i++) {
+        gs_shared_record *r = gs_shared_at(i);
+        if (r->allocation != allocation || !gs_shared_overlap(r->offset, r->size, off, size))
+            continue;
+        if ((r->kind >= GS_SH_ACCESS && r->kind <= GS_SH_POINTER_OBJECT) ||
+            r->kind == GS_SH_PAGE_EXEC) {
+            if (!(reader && r->kind == GS_SH_ACCESS && r->readonly)) return 1;
+        }
+    }
+    return 0;
+}
+typedef struct gs_page_mapping {
+    uint64_t page_size;
+    const gs_locality_image *image;
+    uint8_t permissions[];
+} gs_page_mapping;
+
+static int gs_page_allows(const gs_shared_record *owner, uint64_t off, uint64_t size, int perm) {
+    if (!size) return 1;
+    const gs_page_mapping *map = owner->pages;
+    size_t first = (size_t)(off / map->page_size);
+    size_t end = (size_t)((off + size - 1) / map->page_size) + 1;
+    for (size_t i = first; i < end; i++) {
+        int p = map->permissions[i];
+        if (p != perm && !(perm == GS_PAGE_READ && (p == GS_PAGE_WRITE || p == GS_PAGE_EXEC)))
+            return 0;
+    }
+    return 1;
+}
+GS_API uint64_t gs_native_page_size(void) {
+#ifdef _WIN32
+    SYSTEM_INFO info;
+    GetSystemInfo(&info);
+    return info.dwPageSize;
+#else
+    long size = sysconf(_SC_PAGESIZE);
+    return size > 0 ? (uint64_t)size : 0;
+#endif
+}
+#ifdef __linux__
+static int gs_page_explicit_exec(void) {
+    int flags = personality(0xffffffffUL);
+    return flags >= 0 && !(flags & READ_IMPLIES_EXEC);
+}
+#endif
+GS_API gs_shared_cap gs_page_allocate(uint64_t count, int writable, uint8_t *ok) {
+    gs_shared_cap invalid = {0, 0};
+    *ok = 0;
+#ifdef __linux__
+    uint64_t page = gs_native_page_size();
+    if (!page || !count || count > SIZE_MAX / page || count > INT64_MAX / page ||
+        count > SIZE_MAX - sizeof(gs_page_mapping) || !gs_page_explicit_exec()) return invalid;
+    size_t size = (size_t)(count * page);
+    size_t metadata = sizeof(gs_page_mapping) + (size_t)count;
+    gs_page_mapping *pages = (gs_page_mapping *)(writable ? malloc(metadata) : calloc(metadata, 1));
+    if (!pages) return invalid;
+    pages->page_size = page;
+    pages->image = NULL;
+    if (writable) memset(pages->permissions, GS_PAGE_WRITE, (size_t)count);
+    gs_mutex_lock(&gs_shared_mutex);
+    uint64_t i = gs_shared_slot();
+    if (i == UINT64_MAX) {
+        gs_mutex_unlock(&gs_shared_mutex);
+        free(pages);
+        return invalid;
+    }
+    uint8_t *data = (uint8_t *)mmap(NULL, size, writable ? PROT_READ | PROT_WRITE : PROT_NONE,
+                                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (data == MAP_FAILED) {
+        gs_mutex_unlock(&gs_shared_mutex);
+        free(pages);
+        return invalid;
+    }
+    gs_shared_record *r = gs_shared_at(i);
+    r->allocation = i;
+    r->size = size;
+    r->data = data;
+    r->actor = gs_current_thread_id;
+    r->pages = pages;
+    gs_shared_cap result = gs_shared_finish(i, GS_SH_OWNER);
+    gs_mutex_unlock(&gs_shared_mutex);
+    *ok = 1;
+    return result;
+#else
+    (void)count; (void)writable;
+    return invalid;
+#endif
+}
+static gs_shared_record *gs_page_owner(gs_shared_cap cap) {
+    gs_shared_record *r = gs_shared_find(cap);
+    return r && r->kind == GS_SH_OWNER && r->actor == gs_current_thread_id && r->pages ? r : NULL;
+}
+GS_API uint8_t gs_page_change(gs_shared_cap cap, uint64_t first, uint64_t count,
+                              int action, int perm) {
+#ifdef __linux__
+    if (!count || action < GS_PAGE_COMMIT || action > GS_PAGE_PUBLISH ||
+        (action != GS_PAGE_DECOMMIT && !gs_page_explicit_exec())) return 0;
+    if (action == GS_PAGE_DECOMMIT) perm = GS_PAGE_RESERVED;
+    else if (action == GS_PAGE_PUBLISH) perm = GS_PAGE_EXEC;
+    else if (perm != GS_PAGE_READ && perm != GS_PAGE_WRITE) return 0;
+    gs_mutex_lock(&gs_shared_mutex);
+    gs_shared_record *r = gs_page_owner(cap);
+    uint8_t ok = 0;
+    if (!r || r->pages->image) goto done;
+    uint64_t page = r->pages->page_size, total = r->size / page;
+    if (first >= total || count > total - first) goto done;
+    size_t offset = (size_t)(first * page), size = (size_t)(count * page);
+    if (gs_shared_pin_conflicts(cap.slot, offset, size, 0)) goto done;
+    for (uint64_t i = first; i < first + count; i++) {
+        int old = r->pages->permissions[i];
+        if (action == GS_PAGE_COMMIT && old != GS_PAGE_RESERVED) goto done;
+        if (action == GS_PAGE_PROTECT && old != GS_PAGE_READ && old != GS_PAGE_WRITE) goto done;
+        if (action == GS_PAGE_PUBLISH && old != GS_PAGE_WRITE) goto done;
+    }
+    uint8_t *data = r->data + offset;
+    int native = perm == GS_PAGE_RESERVED ? PROT_NONE : PROT_READ;
+    if (perm == GS_PAGE_WRITE) native |= PROT_WRITE;
+    if (perm == GS_PAGE_EXEC) {
+        __builtin___clear_cache((char *)data, (char *)data + size);
+        native |= PROT_EXEC;
+    }
+    /* Linux can change a prefix before mprotect fails. In that case no
+       borrow or publication can use this range until a successful discard. */
+    memset(r->pages->permissions + first, GS_PAGE_UNCERTAIN, (size_t)count);
+    if (mprotect(data, size, native)) goto done;
+    if (action == GS_PAGE_DECOMMIT && madvise(data, size, MADV_DONTNEED)) goto done;
+    memset(r->pages->permissions + first, perm, (size_t)count);
+    ok = 1;
+done:
+    gs_mutex_unlock(&gs_shared_mutex);
+    return ok;
+#else
+    (void)cap; (void)first; (void)count; (void)action; (void)perm;
+    return 0;
+#endif
+}
+GS_API gs_shared_cap gs_page_borrow(gs_shared_cap cap, uint64_t offset, uint64_t count,
+                                   size_t width, int perm, uint8_t *ok) {
+    gs_shared_cap result = {0, 0};
+    *ok = 0;
+    if ((width != 1 && width != 2 && width != 4 && width != 8) ||
+        !count || count > INT64_MAX / width ||
+        (perm != GS_PAGE_READ && perm != GS_PAGE_WRITE && perm != GS_PAGE_EXEC)) return result;
+    uint64_t size = count * width;
+    gs_mutex_lock(&gs_shared_mutex);
+    gs_shared_record *r = gs_page_owner(cap);
+    if (!r || offset > r->size || size > r->size - offset ||
+        (uintptr_t)(r->data + offset) % width ||
+        !gs_page_allows(r, offset, size, perm)) goto done;
+    if (perm != GS_PAGE_EXEC &&
+        gs_shared_pin_conflicts(cap.slot, offset, size, perm == GS_PAGE_READ)) goto done;
+    uint64_t i = gs_shared_slot();
+    if (i == UINT64_MAX) goto done;
+    gs_shared_record *pin = gs_shared_at(i);
+    pin->allocation = cap.slot;
+    pin->offset = offset;
+    pin->size = size;
+    pin->data = r->data + offset;
+    pin->actor = gs_current_thread_id;
+    pin->readonly = perm != GS_PAGE_WRITE;
+    pin->refs = width;
+    result = gs_shared_finish(i, perm == GS_PAGE_EXEC ? GS_SH_PAGE_EXEC : GS_SH_ACCESS);
+    *ok = 1;
+done:
+    gs_mutex_unlock(&gs_shared_mutex);
+    return result;
+}
+GS_API uint64_t gs_unsafe_page_address(gs_shared_cap cap, uint64_t offset,
+                                       const char *file, int line) {
+    gs_mutex_lock(&gs_shared_mutex);
+    gs_shared_record *r = gs_shared_get(cap, file, line);
+    if (r->actor != gs_current_thread_id ||
+        (r->kind != GS_SH_PAGE_EXEC && (r->kind != GS_SH_OWNER || !r->pages)))
+        gs_shared_bad("page address requires a page owner or executable lease", file, line);
+    if (offset >= r->size) gs_shared_bad("native page address out of range", file, line);
+    uint64_t address = (uint64_t)(uintptr_t)(r->data + offset);
+    gs_mutex_unlock(&gs_shared_mutex);
+    return address;
+}
+static int gs_locality_fits(uint64_t total, uint64_t offset, uint64_t size) {
+    return offset <= total && size <= total - offset;
+}
+GS_API gs_shared_cap gs_locality_load(const gs_locality_image *image, uint8_t *ok) {
+    gs_shared_cap invalid = {0, 0};
+    *ok = 0;
+#if defined(__linux__) && defined(__x86_64__)
+    uint64_t page = gs_native_page_size();
+    if (!image || image->static_base || !page || image->page_size != page ||
+        !image->mapped_size || image->mapped_size % page || !image->range_count) return invalid;
+    uint64_t end = 0;
+    for (size_t i = 0; i < image->range_count; i++) {
+        const gs_locality_range *r = &image->ranges[i];
+        if (r->offset != end || !r->size || r->size % page ||
+            !gs_locality_fits(image->mapped_size, r->offset, r->size) ||
+            r->permission < GS_PAGE_READ || r->permission > GS_PAGE_EXEC) return invalid;
+        end += r->size;
+    }
+    if (end != image->mapped_size) return invalid;
+    uint8_t allocated;
+    gs_shared_cap owner = gs_page_allocate(image->mapped_size / page, 0, &allocated);
+    if (!allocated) return invalid;
+    gs_shared_cap pin = {0, 0};
+    if (!gs_page_change(owner, 0, image->mapped_size / page, GS_PAGE_COMMIT, GS_PAGE_WRITE)) goto fail;
+    pin = gs_page_borrow(owner, 0, image->mapped_size, 1, GS_PAGE_WRITE, &allocated);
+    if (!allocated) goto fail;
+    int64_t length;
+    uint8_t *base = (uint8_t *)gs_unsafe_page_slice(pin, 1, 1, &length, "locality loader", 0);
+    for (size_t i = 0; i < image->chunk_count; i++) {
+        const gs_locality_chunk *c = &image->chunks[i];
+        if (!gs_locality_fits((uint64_t)length, c->offset, c->size)) goto fail;
+        memcpy(base + c->offset, c->data, c->size);
+    }
+    for (size_t i = 0; i < image->stub_count; i++) {
+        const gs_locality_stub *s = &image->stubs[i];
+        if (!s->address || !gs_locality_fits((uint64_t)length, s->offset, 16)) goto fail;
+        /* jmpq *2(%rip); nop; nop; .quad address. */
+        const uint8_t code[] = {0xff, 0x25, 2, 0, 0, 0, 0x90, 0x90};
+        uint64_t dst = (uint64_t)(uintptr_t)s->address;
+        memcpy(base + s->offset, code, sizeof(code));
+        memcpy(base + s->offset + sizeof(code), &dst, sizeof(dst));
+    }
+    for (size_t i = 0; i < image->relocation_count; i++) {
+        const gs_locality_relocation *r = &image->relocations[i];
+        uint64_t width = r->absolute ? 8 : 4;
+        if (!gs_locality_fits((uint64_t)length, r->offset, width) ||
+            (!r->import && r->target > (uint64_t)length)) goto fail;
+        if (r->absolute) {
+            __int128 target = (uintptr_t)(r->import ? r->import : base + r->target);
+            target += r->addend;
+            if (target < 0 || target > UINT64_MAX) goto fail;
+            uint64_t value = (uint64_t)target;
+            memcpy(base + r->offset, &value, sizeof(value));
+        } else {
+            __int128 delta = (__int128)r->target + r->addend - r->offset;
+            if (r->import || delta < INT32_MIN || delta > INT32_MAX) goto fail;
+            int32_t value = (int32_t)delta;
+            memcpy(base + r->offset, &value, sizeof(value));
+        }
+    }
+    gs_shared_release(pin, "locality loader", 0);
+    pin.generation = 0;
+    for (size_t i = 0; i < image->range_count; i++) {
+        const gs_locality_range *r = &image->ranges[i];
+        if (r->permission != GS_PAGE_WRITE &&
+            !gs_page_change(owner, r->offset / page, r->size / page,
+                            r->permission == GS_PAGE_EXEC ? GS_PAGE_PUBLISH : GS_PAGE_PROTECT,
+                            r->permission)) goto fail;
+    }
+    gs_mutex_lock(&gs_shared_mutex);
+    gs_shared_at(owner.slot)->pages->image = image;
+    gs_mutex_unlock(&gs_shared_mutex);
+    *ok = 1;
+    return owner;
+fail:
+    if (pin.generation) gs_shared_release(pin, "locality loader", 0);
+    gs_shared_close(owner, "locality loader", 0);
+#else
+    (void)image;
+#endif
+    return invalid;
+}
+static int gs_locality_named(const char *expected, const uint8_t *name, int64_t length) {
+    return length > 0 && strlen(expected) == (uint64_t)length &&
+           !memcmp(expected, name, (size_t)length);
+}
+GS_API gs_shared_cap gs_locality_entry(gs_shared_cap owner, const uint8_t *name, int64_t length,
+                                       uint8_t *ok) {
+    gs_shared_cap invalid = {0, 0};
+    *ok = 0;
+    gs_mutex_lock(&gs_shared_mutex);
+    gs_shared_record *r = gs_page_owner(owner);
+    const gs_locality_image *image = r ? r->pages->image : NULL;
+    gs_mutex_unlock(&gs_shared_mutex);
+    if (!image) return invalid;
+    const gs_locality_symbol *found = NULL;
+    for (size_t i = 0; i < image->symbol_count; i++) {
+        const gs_locality_symbol *s = &image->symbols[i];
+        if (!s->executable || (!gs_locality_named(s->signature, name, length) &&
+                               !gs_locality_named(s->name, name, length))) continue;
+        if (found) return invalid;
+        found = s;
+    }
+    return found ? gs_page_borrow(owner, found->offset, found->size, 1, GS_PAGE_EXEC, ok) : invalid;
+}
+GS_API void *gs_locality_default_address(const gs_locality_image *image, gs_shared_cap *owner,
+                                         const char *symbol) {
+    if (!owner->generation) {
+        uint8_t ok;
+        *owner = gs_locality_load(image, &ok);
+        if (!ok) gs_panic("could not load the program's locality image");
+    }
+    for (size_t i = 0; i < image->symbol_count; i++) {
+        const gs_locality_symbol *s = &image->symbols[i];
+        if (!strcmp(s->native, symbol))
+            return (void *)(uintptr_t)gs_unsafe_page_address(*owner, s->offset, "locality loader", 0);
+    }
+    gs_panic("unknown symbol in the program's locality image");
 }
 static gs_shared_record *gs_shared_pointer_claim(gs_shared_cap c, const char *file, int line) {
     gs_shared_record *claim = gs_shared_get(c, file, line);
@@ -1161,7 +1467,8 @@ static gs_shared_cap gs_shared_pointer_register(gs_shared_cap owner, uint64_t of
     gs_shared_record *own = gs_shared_get(owner, file, line);
     if (own->kind != GS_SH_OWNER || own->actor != gs_current_thread_id)
         gs_shared_bad("shared owner belongs to another thread", file, line);
-    if (own->readonly) gs_shared_bad("shared pointer in readonly shared memory", file, line);
+    if (own->readonly || own->pages)
+        gs_shared_bad("shared pointer requires ordinary writable shared memory", file, line);
     gs_shared_bounds(offset, size, own->size, file, line);
     for (uint64_t i = 0; i < gs_shared_highwater; i++) {
         gs_shared_record *v = gs_shared_at(i);
@@ -1279,17 +1586,18 @@ GS_API uint8_t gs_shared_close(gs_shared_cap owner, const char *file, int line) 
     if (r->workers || r->pointers) { gs_mutex_unlock(&gs_shared_mutex); return 0; }
     for (uint64_t i = 0; i < gs_shared_highwater; i++) {
         gs_shared_record *v = gs_shared_at(i);
-        if (v->kind == GS_SH_ACCESS && v->allocation == owner.slot) {
+        if ((v->kind == GS_SH_ACCESS || v->kind == GS_SH_PAGE_EXEC) &&
+            v->allocation == owner.slot) {
             gs_mutex_unlock(&gs_shared_mutex); return 0;
         }
     }
-    gs_shared_unmap(owner.slot);
-    gs_mutex_unlock(&gs_shared_mutex); return 1;
+    int ok = gs_shared_unmap(owner.slot);
+    gs_mutex_unlock(&gs_shared_mutex); return (uint8_t)ok;
 }
 GS_API uint64_t gs_shared_size(gs_shared_cap cap, const char *file, int line) {
     gs_mutex_lock(&gs_shared_mutex);
     gs_shared_record *r = gs_shared_get(cap, file, line);
-    if (r->kind == GS_SH_ACCESS && r->actor != gs_current_thread_id)
+    if ((r->kind == GS_SH_ACCESS || r->kind == GS_SH_PAGE_EXEC) && r->actor != gs_current_thread_id)
         gs_shared_bad("shared access belongs to another thread", file, line);
     uint64_t n = r->size; gs_mutex_unlock(&gs_shared_mutex); return n;
 }
@@ -1301,19 +1609,20 @@ static gs_shared_cap gs_shared_borrow_impl(gs_shared_cap view, uint64_t offset, 
     if (whole) size = r->size;
     gs_shared_bounds(offset, size, r->size, file, line);
     uint64_t absolute = r->offset + offset;
-    for (uint64_t i = 0; i < gs_shared_highwater; i++) {
-        gs_shared_record *v = gs_shared_at(i);
-        if (v->kind >= GS_SH_ACCESS && v->kind <= GS_SH_POINTER_OBJECT &&
-            v->allocation == r->allocation &&
-            !(v->kind == GS_SH_ACCESS && v->readonly && r->readonly) &&
-            gs_shared_overlap(v->offset, v->size, absolute, size))
-            gs_shared_bad("conflicting shared range access", file, line);
+    gs_shared_record *owner = gs_shared_at(r->allocation);
+    int readonly = r->readonly;
+    if (owner->pages) {
+        if (!gs_page_allows(owner, absolute, size, GS_PAGE_READ))
+            gs_shared_bad("shared borrow covers inaccessible native pages", file, line);
+        readonly = !gs_page_allows(owner, absolute, size, GS_PAGE_WRITE);
     }
+    if (gs_shared_pin_conflicts(r->allocation, absolute, size, readonly))
+        gs_shared_bad("conflicting shared range access", file, line);
     uint64_t i = gs_shared_slot();
     if (i == UINT64_MAX) gs_shared_bad("out of memory borrowing shared view", file, line);
     gs_shared_record *a = gs_shared_at(i);
     a->allocation = r->allocation; a->offset = absolute; a->size = size;
-    a->data = r->data + offset; a->readonly = r->readonly; a->actor = gs_current_thread_id;
+    a->data = r->data + offset; a->readonly = readonly; a->actor = gs_current_thread_id;
     gs_shared_cap c = gs_shared_finish(i, GS_SH_ACCESS);
     gs_mutex_unlock(&gs_shared_mutex); return c;
 }
@@ -1327,7 +1636,7 @@ GS_API gs_shared_cap gs_shared_borrow_range(gs_shared_cap view, uint64_t offset,
 GS_API void gs_shared_release(gs_shared_cap access, const char *file, int line) {
     gs_mutex_lock(&gs_shared_mutex);
     gs_shared_record *r = gs_shared_get(access, file, line);
-    if (r->kind != GS_SH_ACCESS || r->actor != gs_current_thread_id)
+    if ((r->kind != GS_SH_ACCESS && r->kind != GS_SH_PAGE_EXEC) || r->actor != gs_current_thread_id)
         gs_shared_bad("invalid shared access authorization", file, line);
     gs_shared_publish(r, 0); r->kind = 0;
     gs_mutex_unlock(&gs_shared_mutex);
@@ -1340,6 +1649,16 @@ static gs_shared_record *gs_shared_access(gs_shared_cap c, uint64_t off, uint64_
     gs_shared_bounds(off, size, r->size, file, line);
     if (write && r->readonly) gs_shared_bad("write to readonly shared memory", file, line);
     return r;
+}
+GS_API void *gs_unsafe_page_slice(gs_shared_cap cap, size_t width, int writable, int64_t *count,
+                                const char *file, int line) {
+    gs_mutex_lock(&gs_shared_mutex);
+    gs_shared_record *r = gs_shared_access(cap, 0, 0, writable, file, line);
+    if (!width || r->refs != width) gs_shared_bad("native typed view width mismatch", file, line);
+    *count = (int64_t)(r->size / width);
+    void *data = r->data;
+    gs_mutex_unlock(&gs_shared_mutex);
+    return data;
 }
 GS_API void gs_shared_read(gs_shared_cap access, uint64_t offset, void *out, size_t size,
                             int big, const char *file, int line) {
@@ -1468,7 +1787,9 @@ GS_API void gs_shared_worker_cleanup(void *leases, int64_t actor) {
     }
     if (actor >= -1) for (uint64_t i = 0; i < gs_shared_highwater; i++) {
         gs_shared_record *r = gs_shared_at(i);
-        if (r->kind == GS_SH_ACCESS && r->actor == actor) { gs_shared_publish(r, 0); r->kind = 0; }
+        if ((r->kind == GS_SH_ACCESS || r->kind == GS_SH_PAGE_EXEC) && r->actor == actor) {
+            gs_shared_publish(r, 0); r->kind = 0;
+        }
         if (r->kind == GS_SH_POINTER && r->actor == actor) {
             gs_shared_cap pcap = {i, r->generation};
             gs_shared_pointer_release_locked(pcap, 0, "runtime", 0);
@@ -1491,7 +1812,8 @@ GS_API gs_shared_cap gs_shared_atomic_region(gs_shared_cap owner, uint64_t offse
     gs_shared_record *r = gs_shared_get(owner, file, line);
     if (r->kind != GS_SH_OWNER || r->actor != gs_current_thread_id)
         gs_shared_bad("shared owner belongs to another thread", file, line);
-    if (r->readonly) gs_shared_bad("atomic storage in readonly shared memory", file, line);
+    if (r->readonly || r->pages)
+        gs_shared_bad("shared atomic storage requires ordinary writable shared memory", file, line);
     if ((width != 4 && width != 8) || !count || count > UINT64_MAX / (uint64_t)width)
         gs_shared_bad("invalid shared atomic region size", file, line);
     uint64_t size = count * (uint64_t)width;

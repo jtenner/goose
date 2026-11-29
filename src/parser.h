@@ -74,6 +74,7 @@ struct Parser {
     // `name::x` is read as `target::x`, in this file alone.
     unordered_map<string_view, string_view> nsaliases;
     bool declseen = false;           // The directive must come before any declaration.
+    optional<string> filelocality;
 
     // Recovery (docs/design/language_server.md §5 D): a statement or a
     // declaration an error is raised in is reported and lost, and the parse
@@ -479,18 +480,45 @@ struct Parser {
     // broken; nor is one past the name of a struct, an enum or a function,
     // which stands with what was parsed before the error (ParseMembers).
     void ParseTopDecl() {
-        if (AtAlign()) {
-            auto vd = ParseVarDecl(true);
-            Expect(T_SEMI, "global declaration");
-            ast.topdecls.push_back(vd);
-            return;
-        }
         ast.CheckCancel();
         auto mark = ast.Mark();
         auto startp = lex.attr.data();
         pendingdot = nullptr;
         try {
-            ParseTopDeclInner();
+            auto membership = filelocality.value_or("");
+            bool explicitmembership = false;
+            if (lex.tok == T_IDENT && lex.PeekTok() == T_LPAREN && lex.attr.starts_with("locality")) {
+                auto keyword = lex.attr;
+                if (keyword == "locality_member") {
+                    lex.Next();
+                    Expect(T_LPAREN, "locality membership");
+                    membership = LocalityString();
+                    Expect(T_RPAREN, "locality membership");
+                    explicitmembership = true;
+                } else if (ParseLocalityDirective(keyword)) {
+                    return;
+                }
+            }
+            auto before = ast.topdecls.size();
+            if (AtAlign()) {
+                auto vd = ParseVarDecl(true);
+                Expect(T_SEMI, "global declaration");
+                ast.topdecls.push_back(vd);
+            } else ParseTopDeclInner();
+            bool assigned = false;
+            for (size_t i = before; i < ast.topdecls.size(); i++) {
+                auto d = ast.topdecls[i];
+                if (auto fd = Is<FnDecl>(d); fd && !fd->sf->isextern && !fd->sf->isconstfn) {
+                    fd->sf->locality = membership;
+                    assigned = true;
+                }
+                if (auto vd = Is<VarDecl>(d)) {
+                    vd->locality = membership;
+                    assigned = true;
+                }
+            }
+            if (explicitmembership && !assigned)
+                Error("locality_member must prefix a native function or global declaration");
         } catch (CompileError &e) {
             if (tentative) throw;
             // An incomplete `.` was reported already; the error that
@@ -500,6 +528,56 @@ struct Parser {
             ast.DropSince(mark);
             Resync(true, startp);
         }
+    }
+
+    string LocalityString() {
+        if (lex.tok != T_STRLIT) Error("expected a string in locality declaration");
+        auto value = lex.sval;
+        lex.Next();
+        return value;
+    }
+
+    int64_t LocalityInteger() {
+        auto neg = IsNext(T_MINUS);
+        if (lex.tok != T_INTLIT || lex.iuns) Error("expected an i64 literal in locality declaration");
+        auto value = lex.ival;
+        lex.Next();
+        return neg ? -value : value;
+    }
+
+    bool ParseLocalityDirective(string_view keyword) {
+        using D = Ast::LocalityDirective;
+        D::Kind kind = D::Config;
+        int count = 0;
+        bool symbol = false;
+        if (keyword == "locality_config") count = 3;
+        else if (keyword == "locality_place") { kind = D::Place; count = 4; symbol = true; }
+        else if (keyword == "locality_slot") { kind = D::Slot; count = 2; }
+        else if (keyword == "locality_import") { kind = D::Import; symbol = true; }
+        else if (keyword != "locality") return false;
+
+        D directive { kind, CurLine(), {}, {}, {} };
+        lex.Next();
+        Expect(T_LPAREN, "locality declaration");
+        directive.group = LocalityString();
+        if (directive.group.empty()) Error("locality group name must be nonempty");
+        if (symbol) {
+            Expect(T_COMMA, "locality declaration");
+            directive.symbol = LocalityString();
+        }
+        for (int i = 0; i < count; i++) {
+            Expect(T_COMMA, "locality declaration");
+            directive.values.push_back(LocalityInteger());
+        }
+        Expect(T_RPAREN, "locality declaration");
+        Expect(T_SEMI, "locality declaration");
+        if (keyword == "locality") {
+            auto has_declaration = !ast.topdecls.empty() && ast.topdecls.back()->line.fileidx == fileidx;
+            if (declseen || has_declaration || filelocality)
+                Error("locality file default must appear once before declarations");
+            filelocality = std::move(directive.group);
+        } else ast.locality_directives.push_back(std::move(directive));
+        return true;
     }
 
     void ParseTopDeclInner() {

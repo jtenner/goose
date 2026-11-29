@@ -198,6 +198,88 @@ inline Val TypeCheck::CheckBuiltin(Call *c, const BuiltinDef &d, vector<Node *> 
             default: assert(false);
         }
     }
+    if (d.kind >= B_PAGE_SIZE && d.kind <= B_UNSAFE_LOCALITY_BASE) {
+        auto u64 = ast.inttypes[IS_U64];
+        auto result = [&](TypeExpr *type, bool pair = false) {
+            Val v; v.type = type;
+            c->rettypes.push_back(type);
+            if (pair) {
+                Val ok; ok.type = ast.booltype;
+                c->rettypes.push_back(ok.type);
+                lastcallrets = {v, ok};
+            }
+            return v;
+        };
+        auto capability = [&](NativeKind kind) {
+            auto t = ast.NewType(TY_NATIVE, c->line);
+            t->native = ast.NewDetail<TypeNative>();
+            t->native->kind = kind;
+            return t;
+        };
+        auto permission = [&](size_t i) {
+            auto lit = ConstStrLit(args[i]);
+            if (!lit || (lit->val != "ReadOnly" && lit->val != "ReadWrite"))
+                Error(c, cat(d.name, " requires a compile-time ReadOnly or ReadWrite permission"));
+            CheckArg(args[i], cu8slice);
+            c->memory_order = lit->val == "ReadWrite" ? 2 : 1;
+        };
+        auto scalar = [&] {
+            if (c->tyargs.size() != 1) Error(c, cat(d.name, " needs one explicit element type"));
+            auto t = Subst(c->tyargs[0]);
+            if (!IsIntT(t) || t->ix || t->intstorage == IS_VARINT)
+                Error(c, "native page element type must be i/u8/16/32/64");
+            c->qtype = t;
+            return t;
+        };
+        if (d.kind >= B_LOCALITY_LOAD) {
+            auto entry = d.kind == B_LOCALITY_ENTRY;
+            if (entry) {
+                auto owner = CheckValue(args[0], nullptr);
+                if (owner.type->kind != TY_NATIVE || owner.type->native->kind != NK_OWNER)
+                    Error(c, "locality_entry requires a loaded SharedOwner");
+            }
+            CheckArg(args[entry ? 1 : 0], cu8slice);
+            if (d.kind == B_LOCALITY_LOAD || entry)
+                return result(capability(entry ? NK_ACCESS : NK_OWNER), true);
+            if (d.kind == B_UNSAFE_LOCALITY_BASE) return result(u64);
+            auto v = result(cu8slice);
+            v.Set(nullptr, true);
+            v.writable = false;
+            return v;
+        }
+        if (d.kind == B_PAGE_SIZE) return result(u64);
+        if (d.kind == B_PAGE_ALLOCATE || d.kind == B_PAGE_RESERVE) {
+            CheckArg(args[0], u64);
+            return result(capability(NK_OWNER), true);
+        }
+        auto source = CheckValue(args[0], nullptr);
+        if (d.kind == B_UNSAFE_PAGE_SLICE) {
+            if (source.type->kind != TY_NATIVE || source.type->native->kind != NK_ACCESS ||
+                !source.lvalue || !Is<Ident>(args[0]))
+                Error(c, "unsafe_page_slice requires a named SharedAccess variable");
+            permission(1);
+            auto slice = ast.SliceOf(scalar(), c->line);
+            auto v = result(c->memory_order == 1 ? ast.ConstOf(slice) : slice);
+            v.SetProv(source);
+            v.writable = c->memory_order == 2;
+            v.freshview = true;
+            return v;
+        }
+        if (source.type->kind != TY_NATIVE ||
+            (source.type->native->kind != NK_OWNER &&
+             !(d.kind == B_UNSAFE_PAGE_ADDRESS && source.type->native->kind == NK_ACCESS)))
+            Error(c, cat(d.name, " requires a page mapping owner",
+                         d.kind == B_UNSAFE_PAGE_ADDRESS ? " or executable lease" : ""));
+        CheckArg(args[1], u64);
+        if (d.kind == B_UNSAFE_PAGE_ADDRESS) return result(u64);
+        CheckArg(args[2], u64);
+        if (d.kind == B_PAGE_COMMIT || d.kind == B_PAGE_PROTECT || d.kind == B_PAGE_BORROW)
+            permission(3);
+        if (d.kind == B_PAGE_BORROW) scalar();
+        if (d.kind == B_PAGE_BORROW || d.kind == B_PAGE_EXEC_LEASE)
+            return result(capability(NK_ACCESS), true);
+        return result(ast.booltype);
+    }
     bool rawatomic = d.kind >= B_UNSAFE_ATOMIC_LOCKFREE && d.kind <= B_UNSAFE_ATOMIC_CAS;
     if ((d.kind >= B_SHARED_ATOMIC32 && d.kind <= B_ATOMIC_CAS) || rawatomic) {
         auto bk = d.kind;

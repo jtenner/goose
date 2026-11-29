@@ -2273,7 +2273,7 @@ struct BCE {
     // about its parameters -- once every site has been analyzed, and only
     // when nothing reaches it any other way.
     void SeedEntryFacts(FnSpec *sp) {
-        if (opaquesites.count(sp)) return;
+        if (opaquesites.count(sp) || !sp->sf->locality.empty()) return;
         auto sit = sites.find(sp);
         auto nit = nsites.find(sp);
         if (sit == sites.end() || nit == nsites.end()) return;
@@ -3602,6 +3602,7 @@ struct BCE {
     // that some write then drops is checked again, in rounds until none is.
     void ValidateGlobalInvariants() {
         for (auto g : ast.globals) {
+            if (!g->locality.empty()) continue;
             if (g->defs.size() != 1 || g->inits.size() != 1) continue;
             auto v = g->defs[0];
             if (!IntBaseVar(v)) continue;

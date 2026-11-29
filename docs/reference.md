@@ -4159,6 +4159,11 @@ opaque owners/views, synchronized range access, typed atomic regions, readonly
 file maps, and pre-spawn worker leases. Ordinary thread arguments and globals
 keep the isolation rules above.
 
+[Owned native pages](native_memory.md#owned-native-pages) use the same
+capabilities for reservation, commitment, protection, scoped typed slices,
+and executable publication. [Locality groups](locality.md) independently
+compile specified functions and data and give them verified native placement.
+
 ## 23. Serialization
 
 A structure whose links are self-relative offsets means the same wherever
@@ -4525,6 +4530,21 @@ standard library, written in Goose under `stdlib/` and documented in
 | `memory_read<T>(access: SharedAccess, offset, big_endian: bool) -> T` | Reads a fixed-width integer from borrowed shared storage. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
 | `memory_write<T>(access: SharedAccess, offset, value: T, big_endian: bool)` | Writes a fixed-width integer to borrowed shared storage. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
 | `memory_copy(dst: SharedAccess, dst_offset, src: SharedAccess, src_offset, size)` | Copies a range between shared borrows. | [Shared storage and borrows](native_memory.md#allocate-borrow-and-close) |
+| `page_size() -> u64` | Returns the operating system's base protection page size in bytes. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_allocate(page_count: u64) -> SharedOwner, bool` | Maps read/write pages with initially zero contents. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_reserve(page_count: u64) -> SharedOwner, bool` | Reserves inaccessible native address space. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_commit(owner: SharedOwner, first_page: u64, page_count: u64, permission: const u8[:]) -> bool` | Commits reserved pages with compile-time ReadOnly or ReadWrite permission. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_protect(owner: SharedOwner, first_page: u64, page_count: u64, permission: const u8[:]) -> bool` | Changes committed data pages to compile-time ReadOnly or ReadWrite permission. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_decommit(owner: SharedOwner, first_page: u64, page_count: u64) -> bool` | Revokes access to the pages and discards their contents. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_publish(owner: SharedOwner, first_page: u64, page_count: u64) -> bool` | Synchronizes the instruction cache and seals writable pages read/execute. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_borrow<T>(owner: SharedOwner, byte_offset: u64, element_count: u64, permission: const u8[:]) -> SharedAccess, bool` | Pins a typed range of committed data with compile-time ReadOnly or ReadWrite permission. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `page_exec_lease(owner: SharedOwner, byte_offset: u64, byte_count: u64) -> SharedAccess, bool` | Pins a range of published executable bytes. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `unsafe_page_address(mapping, byte_offset: u64) -> u64` | Returns a process address relative to a page owner or executable lease. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `unsafe_page_slice<T>(pin: SharedAccess, permission: const u8[:]) -> T[:]` | Obtains a typed slice rooted in a named page pin. ReadOnly yields a const slice. Keep the pin live while using the slice. | [Owned native pages](native_memory.md#owned-native-pages) |
+| `locality_load(group: const u8[:]) -> SharedOwner, bool` | Loads a fresh instance of a mapped locality group. | [Native locality groups](locality.md) |
+| `locality_entry(owner: SharedOwner, name: const u8[:]) -> SharedAccess, bool` | Leases a published function by qualified name or full specialization signature. | [Native locality groups](locality.md) |
+| `locality_manifest(group: const u8[:]) -> const u8[:]` | Returns the embedded placement manifest or an empty slice for an unknown group. | [Native locality groups](locality.md) |
+| `unsafe_locality_base(group: const u8[:]) -> u64` | Returns the process address of a static locality group or zero if none matches. | [Native locality groups](locality.md) |
 | `shared_map_readonly(path: const u8[:], size) -> SharedOwner, bool` | Opens a read-only file mapping of the requested positive size and reports success. | [Mapped files and byte ranges](native_memory.md#readonly-files-byte-buffers-and-page-advice) |
 | `shared_page_advice(view: SharedView, offset, size, advice: const u8[:]) -> bool, bool` | Applies page advice to a shared range and returns whether the advice is supported and whether it was applied. | [Mapped files and byte ranges](native_memory.md#readonly-files-byte-buffers-and-page-advice) |
 | `memory_read_bytes(access: SharedAccess, offset, dst: u8[:])` | Copies shared bytes into the writable destination slice. | [Mapped files and byte ranges](native_memory.md#readonly-files-byte-buffers-and-page-advice) |
